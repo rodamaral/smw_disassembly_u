@@ -752,14 +752,14 @@ CutsceneInputTimer_88: skip 1
 ; which pipe animation to display
 PlayerPipeAction_89:
 ; Valid values
-!PlayerPipe_EnterRight = 0
-!PlayerPipe_EnterLeft = 1
-!PlayerPipe_EnterDown = 2
-!PlayerPipe_EnterUp = 3
-!PlayerPipe_ExitLeft = 4
-!PlayerPipe_ExitRight = 5
-!PlayerPipe_ExitUp = 6
-!PlayerPipe_ExitDown = 7
+!PipeEnterRight_00 = 0
+!PipeEnterLeft_01 = 1
+!PipeEnterDown_02 = 2
+!PipeEnterUp_03 = 3
+!PipeExitLeft_04 = 4
+!PipeExitRight_05 = 5
+!PipeExitUp_06 = 6
+!PipeExitDown_07 = 7
 
 ; === $7E0089 ===
 ; 1 byte
@@ -1670,7 +1670,7 @@ SpriteInPipeMode_1419: skip 1 ;done
 SublevelCount_141A: skip 1 ;done
 DidPlayBonusGame_141B: skip 1 ;done
 SecretGoalTape_141C: skip 1 ;done
-ShowMarioStart_141D: skip 1 ;done
+DisableMarioStart_141D: skip 1 ;done
 YoshiHasWings_141E: skip 1 ;done
 DisableNoYoshiIntro_141F: skip 1 ;done
 DragonCoinsCollected_1420: skip 1 ;done

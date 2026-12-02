@@ -6,50 +6,50 @@ TilesetMAP16Loc:
     db $00,$C8,$00,$D4,$00,$D4,$00,$D4
     db $70,$8B,$00,$E3,$00,$D4
 
-CODE_05801E:
+load_layer2_and_sprites_05801E:
     PHP
     SEP #$20                                ;$05801F | A->8
     REP #$10                                ;$058021 | XY->16
-    LDX.w #$0000                            ;$058023 |
+    LDX.w #$0000                            ;$058023 | X: loop counter
 -   LDA.b #$25                              ;$058026 |\
-    STA.l SwitchAniXPosHigh_B900,X          ;$058028 ||
+    STA.l SwitchAniXPosHigh_B900,X          ;$058028 || writes $B900-$BCFF
     STA.l SwitchAniZSpx_BAB8+$48,X          ;$05802C ||
     INX                                     ;$058030 ||
     CPX.w #$0200                            ;$058031 ||
-    BNE -                                   ;$058034 |/
+    BNE -                                   ;$058034 |/ loop for X:0 to 0x1FF
     STZ.w LevelLoadObject_1928              ;$058036 |
     LDA.b Layer2DataPtr_68+2                ;$058039 |
     CMP.b #$FF                              ;$05803B |
-    BNE .CODE_058074                        ;$05803D |
-    REP #$10                                ;$05803F | XY->16
-    LDY.w #$0000                            ;$058041 |
-    LDX.b Layer2DataPtr_68                  ;$058044 |
-    CPX.w #$E8FE                            ;$058046 |
-    BCC +                                   ;$058049 |\
-    LDY.w #$0001                            ;$05804B |/
-+   LDX.w #$0000                            ;$05804E |
-    TYA                                     ;$058051 |
--   STA.l Layer2TilemapHigh_BD00,X          ;$058052 |\
-    STA.l Layer2TilemapHigh_BD00+$200,X     ;$058056 ||
-    INX                                     ;$05805A ||
-    CPX.w #$0200                            ;$05805B ||
-    BNE -                                   ;$05805E |/
-    LDA.b #$0C                              ;$058060 |
-    STA.b Layer2DataPtr_68+2                ;$058062 |
-    STZ.w Empty_1932                        ;$058064 |
-    STZ.w ObjectTileset_1931                ;$058067 |
-    LDX.w #$B900                            ;$05806A |
-    STX $0D                                 ;$05806D |
-    REP #$20                                ;$05806F | A->16
-    JSR CODE_058126                         ;$058071 |
-.CODE_058074:
+    BNE .skip_layer_tilemap_058074          ;$05803D |\ skip if level does not have layer 2
+    REP #$10                                ;$05803F || XY->16
+    LDY.w #$0000                            ;$058041 ||
+    LDX.b Layer2DataPtr_68                  ;$058044 ||
+    CPX.w #$E8FE                            ;$058046 ||
+    BCC +                                   ;$058049 ||\ skip if ;;;
+    LDY.w #$0001                            ;$05804B ||/
++   LDX.w #$0000                            ;$05804E || X: loop counter
+    TYA                                     ;$058051 ||
+-   STA.l Layer2TilemapHigh_BD00,X          ;$058052 ||\ write $BD00-$C0FF
+    STA.l Layer2TilemapHigh_BD00+$200,X     ;$058056 |||
+    INX                                     ;$05805A |||
+    CPX.w #$0200                            ;$05805B |||
+    BNE -                                   ;$05805E ||/
+    LDA.b #!Bank_0C                         ;$058060 ||
+    STA.b Layer2DataPtr_68+2                ;$058062 ||
+    STZ.w Empty_1932                        ;$058064 ||
+    STZ.w ObjectTileset_1931                ;$058067 ||
+    LDX.w #$B900                            ;$05806A ||
+    STX $0D                                 ;$05806D ||
+    REP #$20                                ;$05806F || A->16
+    JSR write_map16_VRAM_pointers_058126    ;$058071 |/
+.skip_layer_tilemap_058074                  ;        |
     SEP #$20                                ;$058074 | A->8
-    LDX.w #$0000                            ;$058076 |
+    LDX.w #$0000                            ;$058076 | X: loop counter
 -   LDA.b #!Map16HighAir_00                 ;$058079 |\
-    JSR create_air_tiles_high_05833A        ;$05807B ||
+    JSR create_air_tiles_high_05833A        ;$05807B || write $1C800-$1FFFF
     DEX                                     ;$05807E ||
     LDA.b #!Map16LowAir_25                  ;$05807F ||
-    JSR create_air_tiles_low_0582C8         ;$058081 ||
+    JSR create_air_tiles_low_0582C8         ;$058081 || write $C800-$FFFF
     CPX.w #$0200                            ;$058084 ||
     BNE -                                   ;$058087 |/
     STZ.w LevelLoadObject_1928              ;$058089 |
@@ -57,8 +57,8 @@ CODE_05801E:
     SEP #$30                                ;$05808F | AXY->8
     LDA.w GameMode_0100                     ;$058091 |
     CMP.b #!FadeInEnemyList_22              ;$058094 |
-    BPL +                                   ;$058096 |
-    JSL CODE_02A751                         ;$058098 |
+    BPL +                                   ;$058096 |\ skip if in the credits
+    JSL load_room_sprites_nearby_02A751     ;$058098 |/
 +   PLP                                     ;$05809C |
     RTL                                     ;$05809D |
 
@@ -126,7 +126,7 @@ load_level_layers_05809E:
     PLP                                     ;$058124 |
     RTL                                     ;$058125 |
 
-CODE_058126:
+write_map16_VRAM_pointers_058126:
     PHP
     REP #$30                                ;$058127 | AXY->16
     LDY.w #$0000                            ;$058129 |
@@ -135,7 +135,7 @@ CODE_058126:
     SEP #$30                                ;$058130 | AXY->8
     LDA.b #!Bank_7E                         ;$058132 |
     STA $0F                                 ;$058134 |
-CODE_058136:
+.CODE_058136
     SEP #$20                                ;$058136 | A->8
     REP #$10                                ;$058138 | XY->16
     LDY $03                                 ;$05813A |
@@ -146,7 +146,7 @@ CODE_058136:
     STY $03                                 ;$058143 |
     SEP #$20                                ;$058145 | A->8
     AND.b #$80                              ;$058147 |
-    BEQ CODE_05816A                         ;$058149 |
+    BEQ .CODE_05816A                        ;$058149 |
     LDA $07                                 ;$05814B |
     AND.b #$7F                              ;$05814D |
     STA $07                                 ;$05814F |
@@ -155,17 +155,17 @@ CODE_058136:
     REP #$20                                ;$058154 | A->16
     STY $03                                 ;$058156 |
     LDY $05                                 ;$058158 |
-CODE_05815A:
+.CODE_05815A
     SEP #$20                                ;$05815A | A->8
     STA [$0D],Y                             ;$05815C |
     INY                                     ;$05815E |
     DEC $07                                 ;$05815F |
-    BPL CODE_05815A                         ;$058161 |
+    BPL .CODE_05815A                        ;$058161 |
     REP #$20                                ;$058163 | A->16
     STY $05                                 ;$058165 |
-    JMP CODE_058188                         ;$058167 |
+    JMP .CODE_058188                        ;$058167 |
 
-CODE_05816A:
+.CODE_05816A
     REP #$20                                ;$05816A | A->16
     LDY $03                                 ;$05816C |
     SEP #$20                                ;$05816E | A->8
@@ -181,23 +181,23 @@ CODE_05816A:
     STY $05                                 ;$058180 |
     SEP #$20                                ;$058182 | A->8
     DEC $07                                 ;$058184 |
-    BPL CODE_05816A                         ;$058186 |
-CODE_058188:
+    BPL .CODE_05816A                        ;$058186 |
+.CODE_058188
     REP #$20                                ;$058188 | A->16
     LDY $03                                 ;$05818A |
     SEP #$20                                ;$05818C | A->8
     LDA.b [Layer2DataPtr_68],Y              ;$05818E |
     CMP.b #$FF                              ;$058190 |
-    BNE CODE_058136                         ;$058192 |
+    BNE .CODE_058136                        ;$058192 |
     INY                                     ;$058194 |
     LDA.b [Layer2DataPtr_68],Y              ;$058195 |
     CMP.b #$FF                              ;$058197 |
-    BNE CODE_058136                         ;$058199 |
+    BNE .CODE_058136                        ;$058199 |
     REP #$20                                ;$05819B | A->16
     LDA.w #$9100                            ;$05819D |
     STA $00                                 ;$0581A0 |
     LDX.w #$0000                            ;$0581A2 |
-CODE_0581A5:
+.CODE_0581A5
     LDA $00
     STA.w Map16Pointers_0FBE,X              ;$0581A7 |
     LDA $00                                 ;$0581AA |
@@ -207,7 +207,7 @@ CODE_0581A5:
     INX                                     ;$0581B2 |
     INX                                     ;$0581B3 |
     CPX.w #$0400                            ;$0581B4 |
-    BNE CODE_0581A5                         ;$0581B7 |
+    BNE .CODE_0581A5                        ;$0581B7 |
     PLP                                     ;$0581B9 |
     RTS                                     ;$0581BA |
 
@@ -519,11 +519,10 @@ CODE_0584E3:
     LSR                                     ;$058526 |
     LDA.b LevelScreens_5D                   ;$058527 |
     LDX.b #$01                              ;$058529 |
-    BCC LevelModeEven                       ;$05852B |
-    TAX                                     ;$05852D |
-    LDA.b #$01                              ;$05852E |
-LevelModeEven:
-    STA.b LastScreenHoriz_5E
+    BCC +                                   ;$05852B |\
+    TAX                                     ;$05852D ||
+    LDA.b #$01                              ;$05852E |/
++   STA.b LastScreenHoriz_5E                ;$05852E |
     STX.b LastScreenVert_5F                 ;$058532 |
     LDA.b [Layer1DataPtr_65],Y              ;$058534 |
     LSR                                     ;$058536 |
@@ -547,14 +546,12 @@ LevelModeEven:
     TAX                                     ;$058550 |
     LDA.l LevelMusicTable,X                 ;$058551 |
     LDX.w MusicBackup_0DDA                  ;$058555 |
-    BPL CODE_05855C                         ;$058558 |
-    ORA.b #$80                              ;$05855A |
-CODE_05855C:
-    CMP.w MusicBackup_0DDA
-    BNE CODE_058563                         ;$05855F |
-    ORA.b #$40                              ;$058561 |
-CODE_058563:
-    STA.w MusicBackup_0DDA
+    BPL +                                   ;$058558 |\
+    ORA.b #$80                              ;$05855A |/
++   CMP.w MusicBackup_0DDA                  ;$05855C |
+    BNE +                                   ;$05855F |\
+    ORA.b #$40                              ;$058561 |/
++   STA.w MusicBackup_0DDA                  ;$058563 |
     LDA $00                                 ;$058566 |
     AND.b #$80                              ;$058568 |
     LSR                                     ;$05856A |
@@ -574,13 +571,12 @@ CODE_058563:
     LSR                                     ;$05857C |
     TAX                                     ;$05857D |
     LDA.w SublevelCount_141A                ;$05857E |
-    BNE CODE_058590                         ;$058581 |
-    LDA.l TimerTable,X                      ;$058583 |
-    STA.w InGameTimerHundreds_0F31          ;$058587 |
-    STZ.w InGameTimerTens_0F32              ;$05858A |
-    STZ.w InGameTimerOnes_0F33              ;$05858D |
-CODE_058590:
-    LDA $00
+    BNE +                                   ;$058581 |\
+    LDA.l TimerTable,X                      ;$058583 ||
+    STA.w InGameTimerHundreds_0F31          ;$058587 ||
+    STZ.w InGameTimerTens_0F32              ;$05858A ||
+    STZ.w InGameTimerOnes_0F33              ;$05858D |/
++   LDA $00                                 ;$058590 |
     AND.b #$07                              ;$058592 |
     STA.w ForegroundPalette_192D            ;$058594 |
     LDA $00                                 ;$058597 |
@@ -607,11 +603,10 @@ CODE_058590:
     LSR                                     ;$0585BC |
     LSR                                     ;$0585BD |
     CMP.b #$03                              ;$0585BE |
-    BNE HeaderVHscroll                      ;$0585C0 |
-    STZ.w HorizLayer1Setting_1411           ;$0585C2 |
-    LDA.b #$00                              ;$0585C5 |
-HeaderVHscroll:
-    STA.w VertLayer1Setting_1412
+    BNE +                                   ;$0585C0 |\
+    STZ.w HorizLayer1Setting_1411           ;$0585C2 ||
+    LDA.b #$00                              ;$0585C5 |/
++   STA.w VertLayer1Setting_1412            ;$0585C7 |
     LDA.b Layer1DataPtr_65                  ;$0585CA |
     CLC                                     ;$0585CC |
     ADC.b #$05                              ;$0585CD |
@@ -6620,7 +6615,7 @@ setup_level_environment_05D796:
     BRA ..star_castle_ghost_rope_05DA38     ;$05DA22 |/
 
 ..not_star_world_05DA24
-    LDX.b #$04                              ;$05DA26 | X: loop counter, index for tileset
+    LDX.b #$04                              ;$05DA24 | X: loop counter, index for tileset
     LDY.b #$04                              ;$05DA26 | Primary Level Header 5th byte
     LDA.b [Layer1DataPtr_65],Y              ;$05DA28 | get IIVVZZZZ
     AND.b #$0F                              ;$05DA2A | isolate the ZZZZ bits (FG/BG GFX setting)
@@ -6634,7 +6629,7 @@ setup_level_environment_05D796:
 ..star_castle_ghost_rope_05DA38
     LDA.w SublevelCount_141A                ;$05DA38 |
     BNE ..check_CI2_sublevel_05DA35         ;$05DA3B |\ branch to try handling Chocolate Island 2 if:
-    LDA.w ShowMarioStart_141D               ;$05DA3D ||  - entering sub level
+    LDA.w DisableMarioStart_141D            ;$05DA3D ||  - entering sub level
     BNE ..check_CI2_sublevel_05DA35         ;$05DA40 ||  - Mario Start should be shown
     LDA.w DisableNoYoshiIntro_141F          ;$05DA42 ||  - No Yoshi Intro is disabled
     BNE ..check_CI2_sublevel_05DA35         ;$05DA45 |/

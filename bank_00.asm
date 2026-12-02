@@ -161,14 +161,14 @@ start_SPC_upload_00811D:                    ;        \
 SPC_upload_return:                          ;        |
     RTS                                     ;$008133 /
 
-upload_level_music:
+upload_level_music_008134:
     LDA.w BonusGameFlag_1425                ;$008134 \ Load bank 2 music if you are going to a bonus game
     BNE upload_music_bank_2                 ;$008137 |
     LDA.w OverworldOverride_0109            ;$008139 | Load bank 2 music if this is the intro level
     CMP.b #$E9                              ;$00813C |
     BEQ upload_music_bank_2                 ;$00813E |
     ORA.w SublevelCount_141A                ;$008140 | If you are transitioning levels reupload music
-    ORA.w ShowMarioStart_141D               ;$008143 |
+    ORA.w DisableMarioStart_141D            ;$008143 |
     BNE SPC_upload_return                   ;$008146 /
 upload_music_bank_2:
     LDA.b #music_bank_2                     ;$008148 \ Set up pointer at $00 to the SPC data ($0EAED6)
@@ -2346,21 +2346,21 @@ GM19_credits_castle_load_009468:
     LDA.b #$01                              ;$00948D |
     STA.w ForegroundPalette_192D            ;$00948F |
     CPX.b #!SceneCastle_08                  ;$009492 |
-    BNE .CODE_0094B2                        ;$009494 |
-    JSR CODE_00955E                         ;$009496 |
-    LDA.b #$D2                              ;$009499 |
-    STA.b StripeImage_12                    ;$00949B |
-    JSR load_stripe_image_0085D2            ;$00949D |
-    JSR upload_music_bank_3                 ;$0094A0 |
-    JSL CODE_0C93DD                         ;$0094A3 |
-    JSR disable_HDMA_009260                 ;$0094A7 |
-    INC.w ObjectTileset_1931                ;$0094AA |
-    INC.w SpriteTileset_192B                ;$0094AD |
-    BRA .CODE_0094D7                        ;$0094B0 |
+    BNE .CODE_0094B2                        ;$009494 |\
+    JSR CODE_00955E                         ;$009496 ||
+    LDA.b #$D2                              ;$009499 ||
+    STA.b StripeImage_12                    ;$00949B ||
+    JSR load_stripe_image_0085D2            ;$00949D ||
+    JSR upload_music_bank_3                 ;$0094A0 ||
+    JSL CODE_0C93DD                         ;$0094A3 ||
+    JSR disable_HDMA_009260                 ;$0094A7 ||
+    INC.w ObjectTileset_1931                ;$0094AA ||
+    INC.w SpriteTileset_192B                ;$0094AD ||
+    BRA .CODE_0094D7                        ;$0094B0 |/
 
 .CODE_0094B2:
     LDA.b #$15
-    STA.w SPCIO2_1DFB                       ;$0094B4 |
+    STA.w SPCIO2_1DFB                       ;$0094B4 | play Rescue egg SFX
     LDA.w DATA_009460,X                     ;$0094B7 |
     STA.b StripeImage_12                    ;$0094BA |
     JSR load_stripe_image_0085D2            ;$0094BC |
@@ -2378,13 +2378,13 @@ GM19_credits_castle_load_009468:
     JSR upload_sprite_gfx_00A9DA
     JSR load_palette_00ABED                 ;$0094DA |
     JSR upload_palettes_to_CGRAM_00922F     ;$0094DD |
-    LDX.b #$0B                              ;$0094E0 |
--   STZ.b Layer1XPos_1A,X                   ;$0094E2 |\
+    LDX.b #$0B                              ;$0094E0 | X: loop counter
+-   STZ.b Layer1XPos_1A,X                   ;$0094E2 |\ reset layer positions
     DEX                                     ;$0094E4 ||
     BPL -                                   ;$0094E5 |/
     LDA.b #!Priority2_20                    ;$0094E7 |
     STA.b SpriteYXPPCCCT_64                 ;$0094E9 |
-    JSR CODE_00A635                         ;$0094EB |
+    JSR reset_state_set_entrance_00A635     ;$0094EB |
     STZ.b PlayerDir_76                      ;$0094EE |
     STZ.b PlayerInAir_72                    ;$0094F0 |
     JSL set_player_pose_00CEB1              ;$0094F2 |
@@ -2493,7 +2493,7 @@ GM23_ending_enemy_scene_0095C1:
     JSR Clear_1A_13D3                       ;$0095C4 |
     JSR SetUpScreen                         ;$0095C7 |
     JSL CODE_0CAD8C                         ;$0095CA |
-    JSL CODE_05801E                         ;$0095CE |
+    JSL load_layer2_and_sprites_05801E      ;$0095CE |
     LDA.w CreditsScreenNumber_1DE9          ;$0095D2 |
     CMP.b #$0A                              ;$0095D5 |
     BNE .CODE_0095E0                        ;$0095D7 |
@@ -2582,7 +2582,7 @@ GM10_level_start_00968E:
     LDA.w BonusGameFlag_1425                ;$009691 |
     BNE +                                   ;$009694 |\ skip if bonus game should be loaded
     LDA.w SublevelCount_141A                ;$009696 || Don't show "MARIO START!" if:
-    ORA.w ShowMarioStart_141D               ;$009699 ||  - entering sublevel
+    ORA.w DisableMarioStart_141D            ;$009699 ||  - entering sublevel
     ORA.w OverworldOverride_0109            ;$00969C ||  - no yoshi intro
     BNE .skip_level_title_0096AB            ;$00969F ||  - exiting to overworld
     LDA.w OverworldLayer1Tile_13C1          ;$0096A1 ||  - entering yoshi's house
@@ -2610,46 +2610,46 @@ GM03_title_load_1_0096AE:
 CODE_0096CF:
     STA.w OverworldOverride_0109
     STY.w OWPlayerSubmap_1F11               ;$0096D2 |
-GM11_level_load_1_0096D5:                   ;        | Game Mode 11 - Load Level (Mario Start!)
+GM11_level_load_1_0096D5:                   ;        | Game Mode 11 - Load Level (Mario Start, Castle Entrance, room transition)
     STZ.w $4200                             ;$0096D5 |
-    JSR disable_controls                    ;$0096D8 |
+    JSR disable_controls_00F62D             ;$0096D8 |
     LDA.w SublevelCount_141A                ;$0096DB |
-    BNE +                                   ;$0096DE |\ If entering a level that doesn't show Mario Start (e.g. castle entrance),
-    LDA.w ShowMarioStart_141D               ;$0096E0 ||
-    BEQ +                                   ;$0096E3 || reload the overworld map...?
+    BNE +                                   ;$0096DE |\ If entering a level from the OW
+    LDA.w DisableMarioStart_141D            ;$0096E0 ||  and a level that doesn't show Mario Start (e.g. castle entrance)
+    BEQ +                                   ;$0096E3 || reload the overworld map...
     JSL load_OW_layer1_tilemap_04DC09       ;$0096E5 |/ FIXME: why?
 +   STZ.w Layer3ScrollType_13D5             ;$0096E9 |
-    STZ.w EndMarchPhase_13D9                ;$0096EC |
+    STZ.w EndMarchPhase_13D9                ;$0096EC | set to show up the course clear text
     LDA.b #$50                              ;$0096EF |
-    STA.w DrumrollTimer_13D6                ;$0096F1 |
+    STA.w DrumrollTimer_13D6                ;$0096F1 | prepare time to wait until the score-incrementing drumroll begins when you beat a level
     JSL setup_level_environment_05D796      ;$0096F4 |
-    LDX.b #$07                              ;$0096F8 |
+    LDX.b #$07                              ;$0096F8 | X: loop counter
 -   LDA.b Layer1XPos_1A,X                   ;$0096FA |\
-    STA.w NextLayer1XPos_1462,X             ;$0096FC ||
+    STA.w NextLayer1XPos_1462,X             ;$0096FC || reset Layer 1/2 position calculations
     DEX                                     ;$0096FF ||
     BPL -                                   ;$009700 |/
-    JSR upload_level_music                  ;$009702 |
-    JSR CODE_00A635                         ;$009705 |
+    JSR upload_level_music_008134           ;$009702 |
+    JSR reset_state_set_entrance_00A635     ;$009705 | initialize RAM, prepare Mario's entrance animation
     LDA.b #$20                              ;$009708 |
-    STA.b LastScreenHoriz_5E                ;$00970A |
-    JSR CODE_00A796                         ;$00970C |
-    INC.w ScreenScrollAtWill_1404           ;$00970F |
-    JSL update_screen_position_00F6DB       ;$009712 |
-    JSL CODE_05801E                         ;$009716 |
+    STA.b LastScreenHoriz_5E                ;$00970A | set maximum screen number to 0x20
+    JSR CODE_00A796                         ;$00970C | Get initial Layer 2 scroll positions
+    INC.w ScreenScrollAtWill_1404           ;$00970F | Enable "vertical scroll at will" by default
+    JSL update_screen_position_00F6DB       ;$009712 | Reset layer positions
+    JSL load_layer2_and_sprites_05801E      ;$009716 | Load level data
     LDA.w OverworldOverride_0109            ;$00971A |
-    BEQ +                                   ;$00971D |\
+    BEQ +                                   ;$00971D |\ skip if not overriding the overworld level
     CMP.b #$E9                              ;$00971F ||
-    BNE .change_game_mod_009740             ;$009721 ||
-    LDA.b #$13                              ;$009723 ||
+    BNE .change_game_mod_009740             ;$009721 ||\ branch if not loading the intro level
+    LDA.b #$13                              ;$009723 ||/ play the Welcome! theme
     STA.w MusicBackup_0DDA                  ;$009725 |/
 +   LDA.w MusicBackup_0DDA                  ;$009728 |
     CMP.b #$40                              ;$00972B |
-    BCS .music_backup_00973B                ;$00972D |
-    LDY.w IRQNMICommand_0D9B                ;$00972F |
-    CPY.b #!IRQNMIBowser_C1                 ;$009732 |
-    BNE +                                   ;$009734 |
-    LDA.b #$16                              ;$009736 |
-+   STA.w SPCIO2_1DFB                       ;$009738 |
+    BCS .music_backup_00973B                ;$00972D |\ skip if Music Backup >= 0x40
+    LDY.w IRQNMICommand_0D9B                ;$00972F ||
+    CPY.b #!IRQNMIBowser_C1                 ;$009732 ||
+    BNE +                                   ;$009734 ||\ branch if not the Bowser fight
+    LDA.b #$16                              ;$009736 ||/ play Bowser Fight 2 music
++   STA.w SPCIO2_1DFB                       ;$009738 |/
 .music_backup_00973B:
     AND.b #$BF
     STA.w MusicBackup_0DDA                  ;$00973D |
@@ -2659,7 +2659,7 @@ GM11_level_load_1_0096D5:                   ;        | Game Mode 11 - Load Level
     INC.w GameMode_0100                     ;$009746 |
     JMP enable_NMI_auto_joypad_0093F7       ;$009749 |
 
-CODE_00974C:
+hex_to_dec_00974C:
     JSR hex_to_dec_009045
     RTL                                     ;$00974F |
 
@@ -3310,7 +3310,7 @@ GM07_title_main_009C64:
     JSR SetUp0DA0GM4
     JSR has_pressed_AXBYET_009CBE           ;$009C67 |
     BNE CODE_009C9F                         ;$009C6A |
-    JSR disable_controls                    ;$009C6C | has pressed a button
+    JSR disable_controls_00F62D             ;$009C6C | has pressed a button
     LDX.w TitleInputIndex_1DF4              ;$009C6F |
     DEC.w IntroSequenceTimer_1DF5           ;$009C72 |
     BNE +                                   ;$009C75 |
@@ -4022,7 +4022,7 @@ GM14_main_level_00A1DA:
     BEQ +                                   ;$00A1EC || if in a bonus level and timer is ending
     CMP.b #$40                              ;$00A1EE ||
     BCS +                                   ;$00A1F0 ||
-    JSR disable_controls                    ;$00A1F2 ||
+    JSR disable_controls_00F62D             ;$00A1F2 ||
     CMP.b #$1C                              ;$00A1F5 ||
     BCS +                                   ;$00A1F7 ||
     JSR SetMarioPeaceImg                    ;$00A1F9 ||
@@ -4461,7 +4461,7 @@ CODE_00A594:
 
 GM12_level_load_2_00A59C:
     JSR clear_out_layer3_0085FA
-    JSR disable_controls                    ;$00A59F |
+    JSR disable_controls_00F62D             ;$00A59F |
     STZ.w UploadMarioStart_143A             ;$00A5A2 |
     JSR SetUpScreen                         ;$00A5A5 |
     JSR GM04DoDMA                           ;$00A5A8 |
@@ -4508,201 +4508,219 @@ set_animated_tiles_00A5F9:
     BNE -                                   ;$00A60A |/
     RTS                                     ;$00A60C |
 
-.unused_00A60D:
+pipe_exit_directions_00A60D:
     db $00,$01,$01,$01
 
-DATA_00A611:
+pipe_y_offset_00A611:
     db $0D,$00,$F3,$FF,$FE,$FF,$FE,$FF
     db $00,$00,$00,$00
 
-DATA_00A61D:
+; indexed by pipe action $89
+pipe_timers_00A61D:
     db $0A,$00,$00,$00,$1A,$1A,$0A,$0A
-DATA_00A625:
+
+; indexed by tileset $1931
+; Bit 0: Skip Exclamation Block processing
+; Bit 1: Skip Exclamation Block processing; let Yoshi enter a No Yoshi Intro
+; Bit 6: display a No Yoshi Sign during level entrance
+; Bit 7: open a Castle door during level entrance, instead of a Ghost House door
+tileset_behaviour_config_00A625:
     db $00,$80,$40,$00,$01,$02,$40,$00
     db $40,$00,$00,$00,$00,$02,$00,$00
+; 0: 00 normal 1
+; 1: 80 castle entrance & castle 1
+; 2: 40 rope 1
+; 3: 00 underground 1
+; 4: 01 switch 1
+; 5: 02 GH entrance & ghost 1
+; 6: 40 rope 2
+; 7: 00 normal 2
+; 8: 40 rope 3
+; 9: 00 underground 2
+; A: 00 switch 2
+; B: 00 castle 2
+; C: 00 forest
+; D: 02 ghost 2
+; E: 00 undeground 2
+; F: 00 unused
 
-CODE_00A635:
+
+reset_state_set_entrance_00A635:
     LDA.w BlueSwitchTimer_14AD
     ORA.w SilverSwitchTimer_14AE            ;$00A638 |
     ORA.w DirectCoinTimer_190C              ;$00A63B |
-    BNE CODE_00A64A                         ;$00A63E |
-    LDA.w StarTimer_1490                    ;$00A640 |
-    BEQ CODE_00A660                         ;$00A643 |
-    LDA.w MusicBackup_0DDA                  ;$00A645 |
-    BPL CODE_00A64F                         ;$00A648 |
-CODE_00A64A:
-    LDA.w MusicBackup_0DDA
-    AND.b #$7F                              ;$00A64D |
-CODE_00A64F:
-    ORA.b #$40
-    STA.w MusicBackup_0DDA                  ;$00A651 |
-    STZ.w BlueSwitchTimer_14AD              ;$00A654 |
-    STZ.w SilverSwitchTimer_14AE            ;$00A657 |
-    STZ.w DirectCoinTimer_190C              ;$00A65A |
-    STZ.w StarTimer_1490                    ;$00A65D |
-CODE_00A660:
-    LDA.w BonusRoomBlocks_13F4
+    BNE .check_music_00A64A                 ;$00A63E |\ branch if P-Switch / Directional coin was playing
+    LDA.w StarTimer_1490                    ;$00A640 ||\
+    BEQ .check_1up_room_00A660              ;$00A643 ||| branch if no star power timer
+    LDA.w MusicBackup_0DDA                  ;$00A645 ||| if Star theme was playing:
+    BPL .reset_music_timers_00A64F          ;$00A648 ||/ branch if bit 7 of music backup is clear
+.check_music_00A64A                         ;        ||
+    LDA.w MusicBackup_0DDA                  ;$00A64A || remove bit 7 of music backup
+    AND.b #$7F                              ;$00A64D ||
+.reset_music_timers_00A64F                  ;        ||
+    ORA.b #$40                              ;$00A64F ||
+    STA.w MusicBackup_0DDA                  ;$00A651 ||
+    STZ.w BlueSwitchTimer_14AD              ;$00A654 ||
+    STZ.w SilverSwitchTimer_14AE            ;$00A657 ||
+    STZ.w DirectCoinTimer_190C              ;$00A65A ||
+    STZ.w StarTimer_1490                    ;$00A65D |/
+.check_1up_room_00A660                      ;        |
+    LDA.w BonusRoomBlocks_13F4              ;$00A660 |
     ORA.w BonusRoomBlocks_13F4+1            ;$00A663 |
     ORA.w BonusRoomBlocks_13F4+2            ;$00A666 |
     ORA.w BonusRoomBlocks_13F4+3            ;$00A669 |
     ORA.w BonusRoomBlocks_13F4+4            ;$00A66C |
-    BEQ CODE_00A674                         ;$00A66F |
-    STA.w DidPlayBonusGame_141B             ;$00A671 |
-CODE_00A674:
-    LDX.b #$23
-CODE_00A676:
-    STZ.b Map16HighPtr_6E+2,X
-    DEX                                     ;$00A678 |
-    BNE CODE_00A676                         ;$00A679 |
+    BEQ +                                   ;$00A66F |\ skip if no row of blocks was completed
+    STA.w DidPlayBonusGame_141B             ;$00A671 |/ set 1-Up Room as completed
++   LDX.b #$23                              ;$00A674 | X: loop counter
+-   STZ.b Map16HighPtr_6E+2,X               ;$00A676 |\ erase $71 to $93
+    DEX                                     ;$00A678 ||
+    BNE -                                   ;$00A679 |/
     LDX.b #$37                              ;$00A67B |
 -   STZ.w OWProcess_13D9,X                  ;$00A67D |\
-    DEX                                     ;$00A680 || erase $13d9 to $1410
+    DEX                                     ;$00A680 || erase $13DA to $1410
     BNE -                                   ;$00A681 |/
     ASL.w UnusedStarCounter_13CB            ;$00A683 |
     STZ.w KickTimer_149A                    ;$00A686 |
     STZ.w PickUpItemTimer_1498              ;$00A689 |
     STZ.w ColorFadeTimer_1495               ;$00A68C |
     STZ.w SpriteInPipeMode_1419             ;$00A68F |
-    LDY.b #$01                              ;$00A692 |
+    LDY.b #!PlayerDirRight_01               ;$00A692 |
     LDX.w ObjectTileset_1931                ;$00A694 |
     CPX.b #!TilesetUnused_10                ;$00A697 |
-    BCS CODE_00A6CC                         ;$00A699 |
-    LDA.w DATA_00A625,X                     ;$00A69B |
-    LSR                                     ;$00A69E |
-    BEQ CODE_00A6CC                         ;$00A69F |
-    LDA.w ShowMarioStart_141D               ;$00A6A1 |
-    ORA.w SublevelCount_141A                ;$00A6A4 |
-    ORA.w DisableNoYoshiIntro_141F          ;$00A6A7 |
-    BNE CODE_00A6CC                         ;$00A6AA |
-    LDA.w SkipMidwayCastleIntro_13CF        ;$00A6AC |
-    BEQ CODE_00A6B6                         ;$00A6AF |
-    JSR CODE_00C90A                         ;$00A6B1 |
-    BRA CODE_00A6CC                         ;$00A6B4 |
+    BCS set_room_entrance_00A6CC            ;$00A699 |\ branch if non-level tileset >= 0x10
+    LDA.w tileset_behaviour_config_00A625,X ;$00A69B || level tileset:
+    LSR                                     ;$00A69E ||
+    BEQ set_room_entrance_00A6CC            ;$00A69F ||\ branch if either
+    LDA.w DisableMarioStart_141D            ;$00A6A1 |||  - tileset config is $00 or $01
+    ORA.w SublevelCount_141A                ;$00A6A4 |||  - Mario Start appears
+    ORA.w DisableNoYoshiIntro_141F          ;$00A6A7 |||  - not entering from the OW
+    BNE set_room_entrance_00A6CC            ;$00A6AA ||/  - Yoshi can enter level
+    LDA.w SkipMidwayCastleIntro_13CF        ;$00A6AC ||
+    BEQ ..set_castle_intro_animation_00A6B6 ;$00A6AF ||\ branch if not collected midway point
+    JSR keep_yoshi_on_overworld_00C90A      ;$00A6B1 ||/
+    BRA set_room_entrance_00A6CC            ;$00A6B4 |/
 
-CODE_00A6B6:
+..set_castle_intro_animation_00A6B6
     STZ.b PlayerInAir_72
     STY.b PlayerDir_76                      ;$00A6B8 |
     STY.b PlayerPipeAction_89               ;$00A6BA |
     LDX.b #!AniEnterCastle_0A               ;$00A6BC |
     LDY.b #$00                              ;$00A6BE |
     LDA.w CarryYoshiLevels_0DC1             ;$00A6C0 |
-    BEQ CODE_00A6C7                         ;$00A6C3 |
-    LDY.b #$0F                              ;$00A6C5 |
-CODE_00A6C7:
+    BEQ set_initial_player_animation_00A6C7 ;$00A6C3 |\ skip if not riding Yoshi
+    LDY.b #$0F                              ;$00A6C5 |/ set extra time if entering a castle/ghost house with a pipe entrance
+set_initial_player_animation_00A6C7:
     STX.b PlayerAnimation_71
     STY.b PipeTimer_88                      ;$00A6C9 |
     RTS                                     ;$00A6CB |
 
-CODE_00A6CC:
+set_room_entrance_00A6CC:
     LDA.b Layer1YPos_1C
     CMP.b #$C0                              ;$00A6CE |
-    BEQ +                                   ;$00A6D0 |
-    INC.w VerticalScrollEnabled_13F1        ;$00A6D2 |
-+   LDA.w LevelEntranceType_192A            ;$00A6D5 |
-    BEQ CODE_00A6E0                         ;$00A6D8 |
-    CMP.b #$05                              ;$00A6DA |
-    BNE CODE_00A716                         ;$00A6DC |
-    ROR.b LevelIsSlippery_86                ;$00A6DE |
-CODE_00A6E0:
+    BEQ +                                   ;$00A6D0 |\ skip if not starting the room with the camera at the bottom
+    INC.w VerticalScrollEnabled_13F1        ;$00A6D2 |/ in which case vertical scroll is enabled
++   LDA.w LevelEntranceType_192A            ;$00A6D5 | A: entrance type
+    BEQ .default_entrance_00A6E0            ;$00A6D8 |\ skip if level entrance is not special
+    CMP.b #$05                              ;$00A6DA ||
+    BNE .pipe_or_water_entrance_00A716      ;$00A6DC || branch if not an slippery room
+    ROR.b LevelIsSlippery_86                ;$00A6DE |/ Slippery room (Entrance type 5):
+.default_entrance_00A6E0
     STY.b PlayerDir_76
-    LDA.b #$24                              ;$00A6E2 |
+    LDA.b #!InAirFalling_24                 ;$00A6E2 |
     STA.b PlayerInAir_72                    ;$00A6E4 |
     STZ.b SpriteLock_9D                     ;$00A6E6 |
     LDA.w KeyholeTimer_1434                 ;$00A6E8 |
-    BEQ CODE_00A704                         ;$00A6EB |
-    LDA.w MusicBackup_0DDA                  ;$00A6ED |
-    ORA.b #$7F                              ;$00A6F0 |
-    STA.w MusicBackup_0DDA                  ;$00A6F2 |
-    LDA.b PlayerXPos_94                     ;$00A6F5 |
-    ORA.b #$04                              ;$00A6F7 |
-    STA.w KeyholeXPos_1436                  ;$00A6F9 |
-    LDA.b PlayerYPos_96                     ;$00A6FC |
-    CLC                                     ;$00A6FE |
-    ADC.b #$10                              ;$00A6FF |
-    STA.w KeyholeYPos_1438                  ;$00A701 |
-CODE_00A704:
-    LDA.w YoshiHeavenFlag_1B95
-    BEQ Return00A715                        ;$00A707 |
-    LDA.b #!AniYoshiHeaven_08               ;$00A709 |
-    STA.b PlayerAnimation_71                ;$00A70B |
-    LDA.b #$A0                              ;$00A70D |
-    STA.b PlayerYPos_96                     ;$00A70F |
-    LDA.b #$90                              ;$00A711 |
-    STA.b PlayerYSpeed_7D                   ;$00A713 |
-Return00A715:
-    RTS
+    BEQ +                                   ;$00A6EB |\ skip if there is not keyhole activation
+    LDA.w MusicBackup_0DDA                  ;$00A6ED || TODO: why does it exist?
+    ORA.b #$7F                              ;$00A6F0 ||
+    STA.w MusicBackup_0DDA                  ;$00A6F2 ||
+    LDA.b PlayerXPos_94                     ;$00A6F5 ||
+    ORA.b #$04                              ;$00A6F7 ||
+    STA.w KeyholeXPos_1436                  ;$00A6F9 ||
+    LDA.b PlayerYPos_96                     ;$00A6FC ||
+    CLC                                     ;$00A6FE ||
+    ADC.b #$10                              ;$00A6FF ||
+    STA.w KeyholeYPos_1438                  ;$00A701 |/
++   LDA.w YoshiHeavenFlag_1B95              ;$00A704 |
+    BEQ +                                   ;$00A707 |\ return if not heading to a Heavens room
+    LDA.b #!AniYoshiHeaven_08               ;$00A709 || prepare Heavens room entrance
+    STA.b PlayerAnimation_71                ;$00A70B ||
+    LDA.b #$A0                              ;$00A70D ||
+    STA.b PlayerYPos_96                     ;$00A70F ||
+    LDA.b #$90                              ;$00A711 ||
+    STA.b PlayerYSpeed_7D                   ;$00A713 |/
++   RTS                                     ;$00A715 |
 
-CODE_00A716:
-    CMP.b #$06
-    BCC .CODE_00A740                        ;$00A718 |
-    BNE .CODE_00A734                        ;$00A71A |
-    STY.b PlayerDir_76                      ;$00A71C |
-    STY.w PlayerCapePose_13DF               ;$00A71E |
-    LDA.b #$FF                              ;$00A721 |
-    STA.w SpriteInPipeMode_1419             ;$00A723 |
-    LDA.b #$08                              ;$00A726 |
-    TSB.b PlayerXPos_94                     ;$00A728 |
-    LDA.b #$02                              ;$00A72A |
-    TSB.b PlayerYPos_96                     ;$00A72C |
-    LDX.b #!AniCannonPipe_07                ;$00A72E |
-    LDY.b #$20                              ;$00A730 |
-    BRA CODE_00A6C7                         ;$00A732 |
+.pipe_or_water_entrance_00A716
+    CMP.b #$06                              ;$00A716 |
+    BCC ..pipe_entrance_00A740              ;$00A718 |\ branch if less than 6
+    BNE ..water_entrance_00A734             ;$00A71A || branch if not 6
+    STY.b PlayerDir_76                      ;$00A71C || Shooting from a diagonal pipe:
+    STY.w PlayerCapePose_13DF               ;$00A71E ||  (Entrance type 6)
+    LDA.b #$FF                              ;$00A721 ||
+    STA.w SpriteInPipeMode_1419             ;$00A723 ||
+    LDA.b #$08                              ;$00A726 ||
+    TSB.b PlayerXPos_94                     ;$00A728 ||
+    LDA.b #$02                              ;$00A72A ||
+    TSB.b PlayerYPos_96                     ;$00A72C ||
+    LDX.b #!AniCannonPipe_07                ;$00A72E ||
+    LDY.b #$20                              ;$00A730 ||
+    BRA set_initial_player_animation_00A6C7 ;$00A732 |/
 
-.CODE_00A734:
+..water_entrance_00A734
     STY.b LevelIsWater_85
-    LDA.w SkipMidwayCastleIntro_13CF        ;$00A736 |
-    ORA.w KeyholeTimer_1434                 ;$00A739 |
-    BNE CODE_00A6E0                         ;$00A73C |
-    LDA.b #$04                              ;$00A73E |
-.CODE_00A740:
+    LDA.w SkipMidwayCastleIntro_13CF        ;$00A736 |\ branch if either
+    ORA.w KeyholeTimer_1434                 ;$00A739 ||  - entering a castle/ghost after you collecting the midway point
+    BNE .default_entrance_00A6E0            ;$00A73C |/  - keyhole timer is set
+    LDA.b #$04                              ;$00A73E | have a downward pipe entrance otherwise
+..pipe_entrance_00A740
     CLC
-    ADC.b #$03                              ;$00A741 |
+    ADC.b #!PipeEnterUp_03                  ;$00A741 |
     STA.b PlayerPipeAction_89               ;$00A743 |
-    TAY                                     ;$00A745 |
+    TAY                                     ;$00A745 | Y: pipe action index
     LSR                                     ;$00A746 |
     DEC A                                   ;$00A747 |
     STA.w SpriteInPipeMode_1419             ;$00A748 |
-    LDA.w $A609,Y                           ;$00A74B |
+    LDA.w pipe_exit_directions_00A60D-4,Y   ;$00A74B |
     STA.b PlayerDir_76                      ;$00A74E |
     LDX.b #!AniEnterHPipe_05                ;$00A750 |
-    CPY.b #$06                              ;$00A752 |
-    BCC CODE_00A768                         ;$00A754 |
-    LDA.b #$08                              ;$00A756 |
-    TSB.b PlayerXPos_94                     ;$00A758 |
-    LDX.b #!AniEnterVPipe_06                ;$00A75A |
-    CPY.b #$07                              ;$00A75C |
-    LDY.b #$1E                              ;$00A75E |
-    BCC CODE_00A76A                         ;$00A760 |
-    LDY.b #$0F                              ;$00A762 |
-    LDA.b Powerup_19                        ;$00A764 |
-    BEQ CODE_00A76A                         ;$00A766 |
-CODE_00A768:
-    LDY.b #$1C
-CODE_00A76A:
-    STY.b PlayerYSpeed_7D
-    JSR CODE_00A6C7                         ;$00A76C |
+    CPY.b #!PipeExitUp_06                   ;$00A752 |
+    BCC ...set_pipe_timer_and_speed_00A768  ;$00A754 |\ branch if not a vertical pipe
+    LDA.b #$08                              ;$00A756 ||
+    TSB.b PlayerXPos_94                     ;$00A758 || adjust player X position for vertical pipes
+    LDX.b #!AniEnterVPipe_06                ;$00A75A ||
+    CPY.b #!PipeExitDown_07                 ;$00A75C ||
+    LDY.b #$1E                              ;$00A75E || Y: pipe timer
+    BCC +                                   ;$00A760 || branch if exiting upward
+    LDY.b #$0F                              ;$00A762 ||
+    LDA.b Powerup_19                        ;$00A764 ||
+    BEQ +                                   ;$00A766 || branch if small Mario
+...set_pipe_timer_and_speed_00A768          ;        ||
+    LDY.b #$1C                              ;$00A768 |/ pipe timer and Y speed
++   STY.b PlayerYSpeed_7D                   ;$00A76A |
+    JSR set_initial_player_animation_00A6C7 ;$00A76C |
     LDA.w RidingYoshi_187A                  ;$00A76F |
-    BEQ Return00A795                        ;$00A772 |
-    LDX.b PlayerPipeAction_89               ;$00A774 |
-    LDA.b PipeTimer_88                      ;$00A776 |
-    CLC                                     ;$00A778 |
-    ADC.w DATA_00A61D,X                     ;$00A779 |
-    STA.b PipeTimer_88                      ;$00A77C |
-    TXA                                     ;$00A77E |
-    ASL                                     ;$00A77F |
-    TAX                                     ;$00A780 |
-    REP #$20                                ;$00A781 | A->16
-    LDA.b PlayerXPos_94                     ;$00A783 |
-    CLC                                     ;$00A785 |
-    ADC.w $A609,X                           ;$00A786 |
-    STA.b PlayerXPos_94                     ;$00A789 |
-    LDA.b PlayerYPos_96                     ;$00A78B |
-    CLC                                     ;$00A78D |
-    ADC.w DATA_00A611,X                     ;$00A78E |
-    STA.b PlayerYPos_96                     ;$00A791 |
-    SEP #$20                                ;$00A793 | A->8
-Return00A795:
-    RTS
+    BEQ +                                   ;$00A772 |\ return if not riding Yoshi
+    LDX.b PlayerPipeAction_89               ;$00A774 || X: pipe action index
+    LDA.b PipeTimer_88                      ;$00A776 ||
+    CLC                                     ;$00A778 ||
+    ADC.w pipe_timers_00A61D,X              ;$00A779 ||
+    STA.b PipeTimer_88                      ;$00A77C || add more time when riding
+    TXA                                     ;$00A77E ||
+    ASL                                     ;$00A77F ||
+    TAX                                     ;$00A780 ||
+    REP #$20                                ;$00A781 || A->16
+    LDA.b PlayerXPos_94                     ;$00A783 ||
+    CLC                                     ;$00A785 ||
+    ADC.w pipe_exit_directions_00A60D-4,X   ;$00A786 ||
+    STA.b PlayerXPos_94                     ;$00A789 ||
+    LDA.b PlayerYPos_96                     ;$00A78B ||
+    CLC                                     ;$00A78D ||
+    ADC.w pipe_y_offset_00A611,X            ;$00A78E ||
+    STA.b PlayerYPos_96                     ;$00A791 || adjust player Y position 
+    SEP #$20                                ;$00A793 |/ A->8
++   RTS                                     ;$00A795 |
 
 CODE_00A796:
     REP #$20                                ;$00A796 | A->16
@@ -7242,7 +7260,7 @@ timers_and_animation_00C47E:
     LDY.b #!FadeToOverworld_0B              ;$00C4B0 |||
     JSR beat_level_00C9FE                   ;$00C4B2 |||
     LDY.b #$00                              ;$00C4B5 ||/
-+   STY.w KeyholeTimer_1434                 ;$00C4B7 |/
++   STY.w KeyholeTimer_1434                 ;$00C4B7 |/ cancel keyhole timer
 .no_keyhole_timer_00C4BA:
     BRA .CODE_00C4F8
 
@@ -7374,7 +7392,7 @@ execute_player_animation_00C593:
     dw slanted_pipe_animation               ;$00C5A7 | 07
     dw yoshi_wings_animation                ;$00C5A9 | 08 Shooting up into the sky (Yoshi Wings)
     dw death_animation                      ;$00C5AB | 09
-    dw castle_enter_animation               ;$00C5AD | 0A No-Yoshi" entrance
+    dw castle_enter_animation_00C870        ;$00C5AD | 0A No-Yoshi" entrance
     dw .bowser_defeated_animation_00C5B5    ;$00C5AF | 0B Freeze player (used during the bowser defeated cutscene, and also disables HDMA)
     dw castle_destroy_animation             ;$00C5B1 | 0C
     dw return_00C592                        ;$00C5B3 | 0D Disable animation (used when entering doors or after a bonus game)
@@ -7397,7 +7415,7 @@ execute_player_animation_00C593:
     STA.w MessageBoxExpand_1B88             ;$00C5D3 |
     LDA.b #$07                              ;$00C5D6 |
     STA.w CreditsBgPointer_1928             ;$00C5D8 |
-    JSR disable_controls                    ;$00C5DB |
+    JSR disable_controls_00F62D             ;$00C5DB |
     JMP no_special_collision                ;$00C5DE |
 
 DATA_00C5E1:
@@ -7443,7 +7461,7 @@ DATA_00C6DF:
     db $01,$00,$10,$A0,$84,$50,$BC,$D8
 
 castle_destroy_animation:
-    JSR disable_controls
+    JSR disable_controls_00F62D
     STZ.w PlayerOverworldPose_13DE          ;$00C6EA |
     JSR calculate_player_positions_00DC2D   ;$00C6ED |
     LDA.b PlayerYSpeed_7D                   ;$00C6F0 |
@@ -7607,7 +7625,7 @@ wings_transitions_pos_00C7F9:
     dw $FFC0,$00A0
 
 yoshi_wings_animation:
-    JSR disable_controls
+    JSR disable_controls_00F62D
     LDA.b #$0B                              ;$00C800 |
     STA.b PlayerInAir_72                    ;$00C802 |
     JSR flight_and_air_physics_00D7E4       ;$00C804 |
@@ -7644,103 +7662,99 @@ yoshi_wings_animation:
     JSR go_to_sublevel                      ;$00C842 ||
 +   JMP set_yoshi_pose_if_mounted_00CD8F    ;$00C845 |/
 
-DATA_00C848:
+; even: input
+; odd: 
+inputs_and_durations_00C848:
     db $01,$5F,$00,$30,$08,$30,$00,$20
     db $40,$01,$00,$30,$01,$80,$FF,$01
     db $3F,$00,$30,$20,$01,$80,$06,$00
     db $3A,$01,$38,$00,$30,$08,$30,$00
     db $20,$40,$01,$00,$30,$01,$80,$FF
 
-castle_enter_animation:
+castle_enter_animation_00C870:
     STZ.w SpinjumpFireball_13E2
     LDX.w ObjectTileset_1931                ;$00C873 |
-    BIT.w DATA_00A625,X                     ;$00C876 |
-    BMI CODE_00C889                         ;$00C879 |
-    BVS ADDR_00C883                         ;$00C87B |
-    JSL CODE_02F57C                         ;$00C87D |
-    BRA CODE_00C88D                         ;$00C881 |
+    BIT.w tileset_behaviour_config_00A625,X ;$00C876 |
+    BMI .lower_y_position_00C889            ;$00C879 |\ branch if bit 7 is set
+    BVS .higher_y_position_00C883           ;$00C87B || branch if bit 6 is set
+    JSL CODE_02F57C                         ;$00C87D ||
+    BRA .animation_input_00C88D             ;$00C881 |/
 
-ADDR_00C883:
+.higher_y_position_00C883
     JSL ADDR_02F58C
-    BRA CODE_00C88D                         ;$00C887 |
+    BRA .animation_input_00C88D             ;$00C887 |
 
-CODE_00C889:
+.lower_y_position_00C889
     JSL CODE_02F584
-CODE_00C88D:
+.animation_input_00C88D
     LDX.b NoYoshiInputIndex_88
-    LDA.b byetudlrPress_16                  ;$00C88F |
-    ORA.b axlr0000Press_18                  ;$00C891 |
-    JSR disable_controls                    ;$00C893 |
-    BMI CODE_00C8FB                         ;$00C896 |
-    STZ.w PlayerOverworldPose_13DE          ;$00C898 |
-    DEC.b PlayerPipeAction_89               ;$00C89B |
-    BNE CODE_00C8A8                         ;$00C89D |
-    INX                                     ;$00C89F |
-    INX                                     ;$00C8A0 |
-    STX.b PipeTimer_88                      ;$00C8A1 |
-    LDA.w DATA_00C848-1,X                   ;$00C8A3 |
-    STA.b PlayerPipeAction_89               ;$00C8A6 |
-CODE_00C8A8:
-    LDA.w DATA_00C848-2,X
-    CMP.b #$FF                              ;$00C8AB |
-    BEQ CODE_00C8FB                         ;$00C8AD |
+    LDA.b byetudlrPress_16                  ;$00C88F |\
+    ORA.b axlr0000Press_18                  ;$00C891 || test if pressing A or B, the only buttons
+    JSR disable_controls_00F62D             ;$00C893 ||  that cancel the entrance sequence
+    BMI ..fade_to_level_mode_00C8FB         ;$00C896 |/ branch if pressed A or B this frame
+    STZ.w PlayerOverworldPose_13DE          ;$00C898 | from this point, all joypads are zeroed
+    DEC.b NoYoshiInputTimer_89              ;$00C89B |
+    BNE +                                   ;$00C89D |\ skip if current input timer decreased to zero
+    INX                                     ;$00C89F ||  go to the index of the next duration and input
+    INX                                     ;$00C8A0 ||
+    STX.b NoYoshiInputIndex_88              ;$00C8A1 ||
+    LDA.w inputs_and_durations_00C848-1,X   ;$00C8A3 || get new input duration
+    STA.b NoYoshiInputTimer_89              ;$00C8A6 |/
++   LDA.w inputs_and_durations_00C848-2,X   ;$00C8A8 | get new input
+    CMP.b #$FF                              ;$00C8AB |\
+    BEQ ..fade_to_level_mode_00C8FB         ;$00C8AD |/ branch if input sequence ended
     AND.b #!HeldPadABXYT_DF                 ;$00C8AF |
-    STA.b byetudlrHold_15                   ;$00C8B1 |
-    CMP.w DATA_00C848-2,X                   ;$00C8B3 |
-    BEQ CODE_00C8BC                         ;$00C8B6 |
-    LDY.b #!PressA_80                       ;$00C8B8 |
-    STY.b axlr0000Press_18                  ;$00C8BA |
-CODE_00C8BC:
-    ASL
-    BPL CODE_00C8D1                         ;$00C8BD |
-    JSR disable_controls                    ;$00C8BF |
-    LDY.b #$B0                              ;$00C8C2 |
-    LDX.w ObjectTileset_1931                ;$00C8C4 |
-    BIT.w DATA_00A625,X                     ;$00C8C7 |
-    BMI CODE_00C8CE                         ;$00C8CA |
-    LDY.b #$7F                              ;$00C8CC |
-CODE_00C8CE:
-    STY.w NoYoshiIntroTimer_18D9
-CODE_00C8D1:
-    JSR calculate_player_positions_00DC2D
-    LDA.b #$24                              ;$00C8D4 |
+    STA.b byetudlrHold_15                   ;$00C8B1 | only allow holding A, B, X, Y and Start
+    CMP.w inputs_and_durations_00C848-2,X   ;$00C8B3 | test if hardcoded input had an A
+    BEQ +                                   ;$00C8B6 |\ skip if ;;;
+    LDY.b #!PressA_80                       ;$00C8B8 || press A to unmount Yoshi
+    STY.b axlr0000Press_18                  ;$00C8BA |/
++   ASL                                     ;$00C8BC |
+    BPL ..skip_opening_door_00C8D1          ;$00C8BD |\ skip if ;;;
+    JSR disable_controls_00F62D             ;$00C8BF ||
+    LDY.b #$B0                              ;$00C8C2 ||
+    LDX.w ObjectTileset_1931                ;$00C8C4 ||
+    BIT.w tileset_behaviour_config_00A625,X ;$00C8C7 ||
+    BMI +                                   ;$00C8CA ||\ skip if using opening a castle door? ;;;
+    LDY.b #$7F                              ;$00C8CC ||/
++   STY.w NoYoshiIntroTimer_18D9            ;$00C8CE |/ set door opening timer
+..skip_opening_door_00C8D1                  ;        |
+    JSR calculate_player_positions_00DC2D   ;$00C8D1 |
+    LDA.b #!InAirFalling_24                 ;$00C8D4 |
     STA.b PlayerInAir_72                    ;$00C8D6 |
-    LDA.b #$6F                              ;$00C8D8 |
+    LDA.b #$6F                              ;$00C8D8 | A: ;;;
     LDY.w RidingYoshi_187A                  ;$00C8DA |
-    BEQ CODE_00C8E1                         ;$00C8DD |
-    LDA.b #$5F                              ;$00C8DF |
-CODE_00C8E1:
-    LDX.w ObjectTileset_1931
-    BIT.w DATA_00A625,X                     ;$00C8E4 |
-    BVC CODE_00C8EC                         ;$00C8E7 |
-    SEC                                     ;$00C8E9 |
-    SBC.b #$10                              ;$00C8EA |
-CODE_00C8EC:
-    CMP.b PlayerYPos_96
-    BCS CODE_00C8F8                         ;$00C8EE |
-    INC A                                   ;$00C8F0 |
-    STA.b PlayerYPos_96                     ;$00C8F1 |
-    STZ.b PlayerInAir_72                    ;$00C8F3 |
-    STZ.w SpinJumpFlag_140D                 ;$00C8F5 |
-CODE_00C8F8:
-    JMP use_land_physics_00CD82
+    BEQ +                                   ;$00C8DD |\ skip if riding Yoshi
+    LDA.b #$5F                              ;$00C8DF |/
++   LDX.w ObjectTileset_1931                ;$00C8E1 |
+    BIT.w tileset_behaviour_config_00A625,X ;$00C8E4 |
+    BVC +                                   ;$00C8E7 |\ skip if facing a No Yoshi Sign
+    SEC                                     ;$00C8E9 ||
+    SBC.b #$10                              ;$00C8EA |/
++   CMP.b PlayerYPos_96                     ;$00C8EC |
+    BCS +                                   ;$00C8EE |\ skip if ;;;
+    INC A                                   ;$00C8F0 || land player on the ground after the spin jump off Yoshi
+    STA.b PlayerYPos_96                     ;$00C8F1 ||
+    STZ.b PlayerInAir_72                    ;$00C8F3 ||
+    STZ.w SpinJumpFlag_140D                 ;$00C8F5 |/
++   JMP use_land_physics_00CD82             ;$00C8F8 |
 
-CODE_00C8FB:
-    INC.w ShowMarioStart_141D
+..fade_to_level_mode_00C8FB
+    INC.w DisableMarioStart_141D
     LDA.b #!FadeToLevel_0F                  ;$00C8FE |
     STA.w GameMode_0100                     ;$00C900 |
     CPX.b #$11                              ;$00C903 |
-    BCC CODE_00C90A                         ;$00C905 |
-    INC.w CarryYoshiLevels_0DC1             ;$00C907 |
-CODE_00C90A:
+    BCC keep_yoshi_on_overworld_00C90A      ;$00C905 |\ branch if started room without Yoshi (X < 0x11)
+    INC.w CarryYoshiLevels_0DC1             ;$00C907 |/
+keep_yoshi_on_overworld_00C90A:
     LDA.b #$01
     STA.w RemoveYoshiFlag_1B9B              ;$00C90C |
     LDA.b #$03                              ;$00C90F |
-    STA.w SPCIO1_1DFA                       ;$00C911 |
+    STA.w SPCIO1_1DFA                       ;$00C911 | Turn off Yoshi Drum channel
     RTS                                     ;$00C914 |
 
 ending_level:
-    JSR disable_controls
+    JSR disable_controls_00F62D
     STZ.w PlayerInCloud_18C2                ;$00C918 |
     STZ.w PlayerOverworldPose_13DE          ;$00C91B |
     STZ.w PlayerSlopePose_13ED              ;$00C91E |
@@ -8829,7 +8843,7 @@ DATA_00D193:
     db $00,$63,$1C,$00
 
 horizontal_pipe_animation:
-    JSR disable_controls
+    JSR disable_controls_00F62D
     STZ.w PlayerOverworldPose_13DE          ;$00D19A |
     JSL set_player_pose_00CEB1              ;$00D19D |
     JSL routine_00CFBC                      ;$00D1A1 |
@@ -8888,7 +8902,7 @@ PipeCntringSpeed:
     db $FF,$01
 
 vertical_pipe_animation:
-    JSR disable_controls
+    JSR disable_controls_00F62D
     STZ.w PlayerCapePose_13DF               ;$00D206 |
     LDA.b #$0F                              ;$00D209 |
     LDY.w RidingYoshi_187A                  ;$00D20B |
@@ -8963,7 +8977,7 @@ go_to_sublevel:
     RTS                                     ;$00D286 |
 
 slanted_pipe_animation:
-    JSR disable_controls
+    JSR disable_controls_00F62D
     LDA.b #$02                              ;$00D28A |
     STA.w PlayerBehindNet_13F9              ;$00D28C |
     LDA.b #$0C                              ;$00D28F |
@@ -11197,7 +11211,7 @@ normal_collision_00EB77:
     JSR go_to_sublevel                      ;$00EC15 || go to the sublevel,
     LDA.b #!AniDoor_0D                      ;$00EC18 ||
     STA.b PlayerAnimation_71                ;$00EC1A || set the door animation,
-    JSR disable_controls                    ;$00EC1C |/ and disable controls.
+    JSR disable_controls_00F62D             ;$00EC1C |/ and disable controls.
     BRA .goto_waist_00EC24                  ;$00EC1F /
 
 ..process_center_00EC21
@@ -12030,7 +12044,7 @@ handle_non_spike_tile_00F160:               ;        | TODO: test whether caller
     XBA                                     ;$00F167 ||
     PHX                                     ;$00F168 ||
     LDX.w ObjectTileset_1931                ;$00F169 ||
-    LDA.l DATA_00A625,X                     ;$00F16C ||
+    LDA.l tileset_behaviour_config_00A625,X ;$00F16C ||
     PLX                                     ;$00F170 ||
     AND.b #$03                              ;$00F171 || return for TilesetSwitch1_04, TilesetGhost1_05, TilesetOWVanilla_13
     BEQ .check_exclamation_blocks_00F176    ;$00F173 || branch otherwise
@@ -12452,7 +12466,7 @@ try_enter_pipe_00F40A:
 +   INX                                     ;$00F430 |
     STX.w SpriteInPipeMode_1419             ;$00F431 |
     STY.b PlayerAnimation_71                ;$00F434 |
-    JSR disable_controls                    ;$00F436 |
+    JSR disable_controls_00F62D             ;$00F436 |
     LDA.b #$04                              ;$00F439 |
     STA.w SPCIO0_1DF9                       ;$00F43B |
 .dont_enter_pipe_00F43E:
@@ -12771,7 +12785,7 @@ return_00F628:                              ;        |
 
 kill_player_disable_controls_00F629:
     JSL kill_player_00F606
-disable_controls:
+disable_controls_00F62D:
     STZ.b byetudlrHold_15
     STZ.b byetudlrPress_16                  ;$00F62F |
     STZ.b axlr0000Hold_17                   ;$00F631 |
@@ -13600,24 +13614,23 @@ LvlEndSprCoinsRt:
     STZ.w CarryYoshiLevels_0DC1             ;$00FC76 |
     RTL                                     ;$00FC79 |
 
-CODE_00FC7A:
+spawn_mounted_yoshi_00FC7A:
     LDA.b #$02
-    STA.w SPCIO1_1DFA                       ;$00FC7C |
-    LDX.b #$00                              ;$00FC7F |
-    LDA.w DisableBonusSprite_1B94           ;$00FC81 |
-    BNE .CODE_00FC98                        ;$00FC84 |
-    LDX.b #$05                              ;$00FC86 |
-    LDA.w SpriteMemorySetting_1692          ;$00FC88 |
-    CMP.b #$0A                              ;$00FC8B |
-    BEQ .CODE_00FC98                        ;$00FC8D |
-    JSL FindFreeSprSlot                     ;$00FC8F |
-    TYX                                     ;$00FC93 |
-    BPL .CODE_00FC98                        ;$00FC94 |
-    LDX.b #$03                              ;$00FC96 |
-.CODE_00FC98:
-    LDA.b #!StatusNormal_08
+    STA.w SPCIO1_1DFA                       ;$00FC7C | Turn on Yoshi Drum channel
+    LDX.b #$00                              ;$00FC7F | X: new Yoshi slot
+    LDA.w DisableBonusSprite_1B94           ;$00FC81 | at this point, level sprites have been initialized
+    BNE +                                   ;$00FC84 |\ skip if in a Bonus Game
+    LDX.b #$05                              ;$00FC86 ||
+    LDA.w SpriteMemorySetting_1692          ;$00FC88 ||
+    CMP.b #$0A                              ;$00FC8B ||
+    BEQ +                                   ;$00FC8D || skip if 
+    JSL FindFreeSprSlot                     ;$00FC8F ||
+    TYX                                     ;$00FC93 ||
+    BPL +                                   ;$00FC94 ||
+    LDX.b #$03                              ;$00FC96 |/ fallback to slot 3 is all are taken
++   LDA.b #!StatusNormal_08                 ;$00FC98 |
     STA.w SpriteStatus_14C8,X               ;$00FC9A |
-    LDA.b #!Yoshi_35                        ;$00FC9D |
+    LDA.b #!Yoshi_35                        ;$00FC9D | create a Yoshi under the player
     STA.b SpriteNumber_9E,X                 ;$00FC9F |
     LDA.b PlayerXPos_94                     ;$00FCA1 |
     STA.b SpriteXPosLow_E4,X                ;$00FCA3 |
@@ -13638,11 +13651,10 @@ CODE_00FC7A:
     LDA.w YoshiColor_13C7                   ;$00FCC5 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$00FCC8 |
     LDA.w YoshiHeavenFlag_1B95              ;$00FCCB |
-    BEQ .CODE_00FCD5                        ;$00FCCE |
-    LDA.b #$06                              ;$00FCD0 |
-    STA.w SpriteYXPPCCCT_15F6,X             ;$00FCD2 |
-.CODE_00FCD5:
-    INC.w RidingYoshi_187A
+    BEQ +                                   ;$00FCCE |\ skip if not in a Heavens level
+    LDA.b #$06                              ;$00FCD0 ||
+    STA.w SpriteYXPPCCCT_15F6,X             ;$00FCD2 |/
++   INC.w RidingYoshi_187A                  ;$00FCD5 |
     INC.b SpritePhase_C2,X                  ;$00FCD8 |
     LDA.b PlayerDir_76                      ;$00FCDA |
     EOR.b #$01                              ;$00FCDC |

@@ -4969,7 +4969,8 @@ DATA_04A400:
     db $86,$1C,$00,$5C,$81,$1C,$00,$50
     db $86,$10,$00,$50,$81,$10,$81,$1C
     db $89,$10,$00,$50,$96,$10,$81,$14
-DATA_04D678:
+
+path_direction_settings_04D678:
     db $00,$C0,$C0,$C0,$30,$C0,$C0,$00
     db $C0,$20,$30,$C0,$C0,$C0,$C0,$D0
     db $40,$40,$40,$D0,$40,$80,$80,$00
@@ -5090,26 +5091,26 @@ CODE_04D7F2:
     REP #$30                                ;$04D7F2 | AXY->16
     LDA.w #$0000                            ;$04D7F4 |
     SEP #$20                                ;$04D7F7 | A->8
-    LDA.b #$00                              ;$04D7F9 |
-    STA $0D                                 ;$04D7FB |
-    LDA.b #$D0                              ;$04D7FD |
-    STA $0E                                 ;$04D7FF |
-    LDA.b #!Bank_7E                         ;$04D801 |
-    STA $0F                                 ;$04D803 |
-    LDA.b #$00                              ;$04D805 |
-    STA $0A                                 ;$04D807 |
-    LDA.b #$D8                              ;$04D809 |
-    STA $0B                                 ;$04D80B |
-    LDA.b #!Bank_7E                         ;$04D80D |
-    STA $0C                                 ;$04D80F |
-    LDA.b #$00                              ;$04D811 |
-    STA $04                                 ;$04D813 |
-    LDA.b #$C8                              ;$04D815 |
-    STA $05                                 ;$04D817 |
-    LDA.b #!Bank_7E                         ;$04D819 |
-    STA $06                                 ;$04D81B |
+    LDA.b #$00                              ;$04D7F9 |\
+    STA $0D                                 ;$04D7FB ||
+    LDA.b #$D0                              ;$04D7FD ||
+    STA $0E                                 ;$04D7FF ||
+    LDA.b #!Bank_7E                         ;$04D801 || $0D = $7E:D000
+    STA $0F                                 ;$04D803 |/
+    LDA.b #$00                              ;$04D805 |\
+    STA $0A                                 ;$04D807 ||
+    LDA.b #$D8                              ;$04D809 ||
+    STA $0B                                 ;$04D80B ||
+    LDA.b #!Bank_7E                         ;$04D80D || $0A = $7E:D800
+    STA $0C                                 ;$04D80F |/
+    LDA.b #$00                              ;$04D811 |\
+    STA $04                                 ;$04D813 ||
+    LDA.b #$C8                              ;$04D815 ||
+    STA $05                                 ;$04D817 ||
+    LDA.b #!Bank_7E                         ;$04D819 || $04 = $7E:C800
+    STA $06                                 ;$04D81B |/
     LDY.w #$0001                            ;$04D81D |
-    STY $00                                 ;$04D820 |
+    STY $00                                 ;$04D820 | Y: some counter starting at #$0001
     LDY.w #$07FF                            ;$04D822 |
     LDA.b #$00                              ;$04D825 |
 -   STA [$0A],Y                             ;$04D827 |\ clear $D800 - $D8FF
@@ -5117,23 +5118,23 @@ CODE_04D7F2:
     DEY                                     ;$04D82B ||
     BPL -                                   ;$04D82C |/
     LDY.w #$0000                            ;$04D82E |
-    TYX                                     ;$04D831 |
--   LDA [$04],Y                             ;$04D832 |\
+    TYX                                     ;$04D831 | Y: loop counter, for $7EC800-$7ECFFF
+-   LDA [$04],Y                             ;$04D832 |\ read $7E:C800,Y
     CMP.b #$56                              ;$04D834 ||
-    BCC +                                   ;$04D836 ||
-    CMP.b #$81                              ;$04D838 ||
-    BCS +                                   ;$04D83A ||
-    LDA $00                                 ;$04D83C ||
-    STA [$0D],Y                             ;$04D83E ||
-    TAX                                     ;$04D840 ||
-    LDA.l DATA_04D678,X                     ;$04D841 ||
-    STA [$0A],Y                             ;$04D845 ||
-    INC $00                                 ;$04D847 ||
+    BCC +                                   ;$04D836 || skip if tile < 0x56
+    CMP.b #$81                              ;$04D838 ||  or tile >= 0x81
+    BCS +                                   ;$04D83A || for tiles 0x56..0x80:
+    LDA $00                                 ;$04D83C || get current translevel number
+    STA [$0D],Y                             ;$04D83E || $7E:D000,Y
+    TAX                                     ;$04D840 || get current translevel number
+    LDA.l path_direction_settings_04D678,X  ;$04D841 || get direcitons for current tile
+    STA [$0A],Y                             ;$04D845 || $7E:D800,Y
+    INC $00                                 ;$04D847 || increment translevel number
 +   INY                                     ;$04D849 ||
     CPY.w #$0800                            ;$04D84A ||
     BNE -                                   ;$04D84D |/
-    STZ $0F                                 ;$04D84F |
--   JSR CODE_04DA49                         ;$04D851 |\
+    STZ $0F                                 ;$04D84F | $0F: current event
+-   JSR set_open_path_tiles_04DA49          ;$04D851 |\
     INC $0F                                 ;$04D854 ||
     LDA $0F                                 ;$04D856 ||
     CMP.b #$6F                              ;$04D858 ||
@@ -5208,7 +5209,7 @@ DATA_04DA33:
     db $58,$43,$44,$45,$25,$5E,$5F,$77
     db $79,$63,$7C,$7E,$80,$23
 
-CODE_04DA49:
+set_open_path_tiles_04DA49:
     REP #$30                                ;$04DA49 | AXY->16
     LDA $0F                                 ;$04DA4B |
     AND.w #$00F8                            ;$04DA4D |
@@ -5216,13 +5217,13 @@ CODE_04DA49:
     LSR                                     ;$04DA51 |
     LSR                                     ;$04DA52 |
     TAY                                     ;$04DA53 |
-    LDA $0F                                 ;$04DA54 |
+    LDA $0F                                 ;$04DA54 | $0F: current event
     AND.w #$0007                            ;$04DA56 |
     TAX                                     ;$04DA59 |
     SEP #$20                                ;$04DA5A | A->8
     LDA.w OWEventsActivated_1F02,Y          ;$04DA5C |
     AND.l DATA_04E44B,X                     ;$04DA5F |
-    BEQ .return_04DAAC                      ;$04DA63 |
+    BEQ .return_04DAAC                      ;$04DA63 | return if ;;;
     REP #$20                                ;$04DA65 | A->16
     LDA.w #!Addr_C800                       ;$04DA67 |
     STA $04                                 ;$04DA6A |
@@ -5236,23 +5237,23 @@ CODE_04DA49:
     SEP #$20                                ;$04DA7B | A->8
     LDA.b #!Bank_7E                         ;$04DA7D |
     STA $06                                 ;$04DA7F |
-    LDA [$04],Y                             ;$04DA81 |
+    LDA [$04],Y                             ;$04DA81 | $04: $7E:C800
 -   CMP.l DATA_04DA1D,X                     ;$04DA83 |\
-    BEQ .CODE_04DA8F                        ;$04DA87 ||
+    BEQ .replace_overworld_tile_04DA8F      ;$04DA87 ||
     DEX                                     ;$04DA89 ||
     BPL -                                   ;$04DA8A |/
-    JMP .CODE_04DA9D                        ;$04DA8C |
+    JMP .process_overworld_event_04DA9D     ;$04DA8C |
 
-.CODE_04DA8F:
+.replace_overworld_tile_04DA8F
     LDA.l DATA_04DA33,X
     STA [$04],Y                             ;$04DA93 |
     CPX.w #$0015                            ;$04DA95 |
-    BNE .CODE_04DA9D                        ;$04DA98 |
+    BNE .process_overworld_event_04DA9D     ;$04DA98 |
     INY                                     ;$04DA9A |
     STA [$04],Y                             ;$04DA9B |
-.CODE_04DA9D:
+.process_overworld_event_04DA9D
     LDA $0F
-    JSR CODE_04E677                         ;$04DA9F |
+    JSR render_OW_event_tiles_04E677        ;$04DA9F |
     SEP #$10                                ;$04DAA2 | XY->8
     STZ.w OWEventProcess_1B86               ;$04DAA4 |
     LDA $0F                                 ;$04DAA7 |
@@ -5944,13 +5945,13 @@ CODE_04E4A9:
     LDA.w #!Addr_8000                       ;$04E4BA |
     STA $09                                 ;$04E4BD |
     CPY.w #$0900                            ;$04E4BF |
-    BCC CODE_04E4CA                         ;$04E4C2 |
+    BCC .CODE_04E4CA                        ;$04E4C2 |
     JSR CODE_04E4D0                         ;$04E4C4 |
-    JMP CODE_04E4CD                         ;$04E4C7 |
+    JMP .CODE_04E4CD                        ;$04E4C7 |
 
-CODE_04E4CA:
+.CODE_04E4CA
     JSR CODE_04E520
-CODE_04E4CD:
+.CODE_04E4CD
     SEP #$30                                ;$04E4CD | AXY->8
     RTS                                     ;$04E4CF |
 
@@ -5973,15 +5974,14 @@ CODE_04E4DC:
     REP #$20                                ;$04E4ED | A->16
     TXA                                     ;$04E4EF |
     AND.w #$003F                            ;$04E4F0 |
-    BNE CODE_04E4FF                         ;$04E4F3 |
-    DEX                                     ;$04E4F5 |
-    TXA                                     ;$04E4F6 |
-    AND.w #$FFC0                            ;$04E4F7 |
-    CLC                                     ;$04E4FA |
-    ADC.w #$0800                            ;$04E4FB |
-    TAX                                     ;$04E4FE |
-CODE_04E4FF:
-    DEC $0C
+    BNE +                                   ;$04E4F3 |\
+    DEX                                     ;$04E4F5 ||
+    TXA                                     ;$04E4F6 ||
+    AND.w #$FFC0                            ;$04E4F7 ||
+    CLC                                     ;$04E4FA ||
+    ADC.w #$0800                            ;$04E4FB ||
+    TAX                                     ;$04E4FE |/
++   DEC $0C                                 ;$04E4FF |
     BPL CODE_04E4DC                         ;$04E501 |
     LDA $04                                 ;$04E503 |
     TAX                                     ;$04E505 |
@@ -5989,14 +5989,13 @@ CODE_04E4FF:
     ADC.w #$0040                            ;$04E507 |
     STA $04                                 ;$04E50A |
     AND.w #$07C0                            ;$04E50C |
-    BNE CODE_04E51B                         ;$04E50F |
-    TXA                                     ;$04E511 |
-    AND.w #$F83F                            ;$04E512 |
-    CLC                                     ;$04E515 |
-    ADC.w #$1000                            ;$04E516 |
-    STA $04                                 ;$04E519 |
-CODE_04E51B:
-    DEC $00
+    BNE +                                   ;$04E50F |\
+    TXA                                     ;$04E511 ||
+    AND.w #$F83F                            ;$04E512 ||
+    CLC                                     ;$04E515 ||
+    ADC.w #$1000                            ;$04E516 ||
+    STA $04                                 ;$04E519 |/
++   DEC $00                                 ;$04E51B |
     BPL CODE_04E4D5                         ;$04E51D |
     RTS                                     ;$04E51F |
 
@@ -6132,7 +6131,7 @@ CODE_04E632:
 CODE_04E640:
     INC.w OWEventProcess_1B86
     LDA.w OverworldEvent_1DEA               ;$04E643 |
-    JSR CODE_04E677                         ;$04E646 |
+    JSR render_OW_event_tiles_04E677        ;$04E646 |
     TYA                                     ;$04E649 |
     ASL                                     ;$04E64A |
     ASL                                     ;$04E64B |
@@ -6159,20 +6158,19 @@ CODE_04E674:
     SEP #$30                                ;$04E674 | AXY->8
     RTS                                     ;$04E676 |
 
-CODE_04E677:
+render_OW_event_tiles_04E677:
     SEP #$30                                ;$04E677 | AXY->8
-    LDX.b #$17                              ;$04E679 |
-CODE_04E67B:
-    CMP.l DATA_04E5D6,X
-    BEQ CODE_04E68A                         ;$04E67F |
-    DEX                                     ;$04E681 |
-    BPL CODE_04E67B                         ;$04E682 |
-CODE_04E684:
+    LDX.b #$17                              ;$04E679 | X: loop counter
+-   CMP.l DATA_04E5D6,X                     ;$04E67B |\
+    BEQ .CODE_04E68A                        ;$04E67F ||
+    DEX                                     ;$04E681 ||
+    BPL -                                   ;$04E682 |/
+.CODE_04E684
     LDA.b #$02
     STA.w OWEventProcess_1B86               ;$04E686 |
     RTS                                     ;$04E689 |
 
-CODE_04E68A:
+.CODE_04E68A
     STX.w StructureCrushIndex_13D1
     TXA                                     ;$04E68D |
     ASL                                     ;$04E68E |
@@ -6187,27 +6185,25 @@ CODE_04E68A:
     SEP #$20                                ;$04E6A0 | A->8
     LDX.w #$0004                            ;$04E6A2 |
     LDA [$0A],Y                             ;$04E6A5 |
-CODE_04E6A7:
-    CMP.l DATA_04E5A7,X
-    BEQ CODE_04E6B3                         ;$04E6AB |
-    DEX                                     ;$04E6AD |
-    BPL CODE_04E6A7                         ;$04E6AE |
-    JMP CODE_04E684                         ;$04E6B0 |
+-   CMP.l DATA_04E5A7,X                     ;$04E6A7 |\
+    BEQ .CODE_04E6B3                        ;$04E6AB ||
+    DEX                                     ;$04E6AD ||
+    BPL -                                   ;$04E6AE |/
+    JMP .CODE_04E684                        ;$04E6B0 |
 
-CODE_04E6B3:
+.CODE_04E6B3
     TXA
     STA.w StructureCrushTile_13D0           ;$04E6B4 |
     CPX.w #$0003                            ;$04E6B7 |
-    BMI CODE_04E6CA                         ;$04E6BA |
-    LDA.l DATA_04E5AC,X                     ;$04E6BC |
-    STA [$0A],Y                             ;$04E6C0 |
-    REP #$20                                ;$04E6C2 | A->16
-    TYA                                     ;$04E6C4 |
-    CLC                                     ;$04E6C5 |
-    ADC.w #$0010                            ;$04E6C6 |
-    TAY                                     ;$04E6C9 |
-CODE_04E6CA:
-    SEP #$20                                ;$04E6CA | A->8
+    BMI +                                   ;$04E6BA |\
+    LDA.l DATA_04E5AC,X                     ;$04E6BC ||
+    STA [$0A],Y                             ;$04E6C0 ||
+    REP #$20                                ;$04E6C2 || A->16
+    TYA                                     ;$04E6C4 ||
+    CLC                                     ;$04E6C5 ||
+    ADC.w #$0010                            ;$04E6C6 ||
+    TAY                                     ;$04E6C9 |/
++   SEP #$20                                ;$04E6CA | A->8
     LDA.l DATA_04E5B1,X                     ;$04E6CC |
     STA [$0A],Y                             ;$04E6D0 |
     RTS                                     ;$04E6D2 |
@@ -6547,14 +6543,14 @@ CODE_04E9EC:
     LDA.w OverworldEvent_1DEA
     STA $0F                                 ;$04E9EF |
 CODE_04E9F1:
-    LDX.b #$2B
+    LDX.b #$2B                              ;$04E9F1 | X: loop counter
 -   CMP.l DATA_04E8E4,X                     ;$04E9F3 |\
-    BEQ .CODE_04EA25                        ;$04E9F7 ||
-.CODE_04E9F9:                               ;        ||
+    BEQ .apply_overworld_event_tile_04EA25  ;$04E9F7 ||
+.continue_loop_04E9F9:                      ;        ||
     DEX                                     ;$04E9F9 ||
     BPL -                                   ;$04E9FA |/
     LDA.w OWEventProcess_1B86               ;$04E9FC |
-    BEQ +                                   ;$04E9FF |\
+    BEQ +                                   ;$04E9FF |\ return if ;;;
     STZ.w OWEventProcess_1B86               ;$04EA01 ||
     INC.w OWProcess_13D9                    ;$04EA04 ||
     LDA.w OverworldEvent_1DEA               ;$04EA07 ||
@@ -6572,7 +6568,7 @@ CODE_04E9F1:
     STZ.w OWLoadEventFlag_1DE9              ;$04EA21 |/
 +   RTS                                     ;$04EA24 |
 
-.CODE_04EA25:
+.apply_overworld_event_tile_04EA25
     PHX
     LDA.l DATA_04E910,X                     ;$04EA26 |
     STA $02                                 ;$04EA2A |
@@ -6586,23 +6582,23 @@ CODE_04E9F1:
     STA $04                                 ;$04EA3B |
     LDA $02                                 ;$04EA3D |
     AND.w #$0001                            ;$04EA3F |
-    BEQ .CODE_04EA4E                        ;$04EA42 |
-    REP #$10                                ;$04EA44 | XY->16
-    LDY $00                                 ;$04EA46 |
-    JSR CODE_04E4A9                         ;$04EA48 |
-    JMP .CODE_04EA5A                        ;$04EA4B |
+    BEQ .write_tile_04EA4E                  ;$04EA42 |\ branch if ;;;
+    REP #$10                                ;$04EA44 || XY->16
+    LDY $00                                 ;$04EA46 ||
+    JSR CODE_04E4A9                         ;$04EA48 ||
+    JMP .continue_04EA5A                    ;$04EA4B |/
 
-.CODE_04EA4E:
+.write_tile_04EA4E
     SEP #$20                                ;$04EA4E | A->8
     REP #$10                                ;$04EA50 | XY->16
     LDX $04                                 ;$04EA52 |
     LDA $00                                 ;$04EA54 |
     STA.l Map16TilesLow_C800,X              ;$04EA56 |
-.CODE_04EA5A:
+.continue_04EA5A
     SEP #$30                                ;$04EA5A | AXY->8
     PLX                                     ;$04EA5C |
     LDA $0F                                 ;$04EA5D |
-    JMP .CODE_04E9F9                        ;$04EA5F |
+    JMP .continue_loop_04E9F9               ;$04EA5F |
 
 CODE_04EA62:
     STZ.w ColorFadeTimer_1495
@@ -7638,7 +7634,7 @@ CODE_04F513:
 .CODE_04F60E:
     INC A
     PHX                                     ;$04F60F |
-    JSL CODE_00974C                         ;$04F610 |
+    JSL hex_to_dec_00974C                   ;$04F610 |
     TXY                                     ;$04F614 |
     BNE +                                   ;$04F615 |\
     LDX #$FC                                ;$04F617 |/

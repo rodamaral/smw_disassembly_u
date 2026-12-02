@@ -5243,7 +5243,7 @@ CODE_02A611:
     LDA.b InteractionPtYPos_98
     AND.b #$0F                              ;$02A737 |
     CMP.b #$06                              ;$02A739 |
-    BCS ..return_CLC_02A729                     ;$02A73B |
+    BCS ..return_CLC_02A729                 ;$02A73B |
     LDA.w ExtSprYPosLow_1715,X              ;$02A73D |
     SEC                                     ;$02A740 |
     SBC.b #$02                              ;$02A741 |
@@ -5253,20 +5253,20 @@ CODE_02A611:
     STA.w ExtSprYPosHigh_1729,X             ;$02A74B |
     JMP CODE_02A611                         ;$02A74E |
 
-CODE_02A751:
+load_room_sprites_nearby_02A751:
     PHB
     PHK                                     ;$02A752 |
     PLB                                     ;$02A753 |
-    JSR handle_old_sprites_sprites_02ABF2   ;$02A754 |
-    JSR load_nearby_sprites_02AC5C          ;$02A757 |
+    JSR carry_sprite_and_erase_data_02ABF2  ;$02A754 | erase old sprites
+    JSR load_nearby_sprites_02AC5C          ;$02A757 | and load new ones nearby
     LDA.w IRQNMICommand_0D9B                ;$02A75A |
-    BMI +                                   ;$02A75D |\
-    JSL standard_and_cluster_sprites_01808C ;$02A75F |/
+    BMI +                                   ;$02A75D |\ skip if in a boss room
+    JSL standard_and_cluster_sprites_01808C ;$02A75F |/ handle sprites normally as in level game mode
 +   LDA.w CarryYoshiLevels_0DC1             ;$02A763 |
-    BEQ +                                   ;$02A766 |
-    LDA.w RemoveYoshiFlag_1B9B              ;$02A768 |
-    BNE +                                   ;$02A76B |\
-    JSL CODE_00FC7A                         ;$02A76D |/
+    BEQ +                                   ;$02A766 |\ skip if flag to carry Yoshi is unset
+    LDA.w RemoveYoshiFlag_1B9B              ;$02A768 ||
+    BNE +                                   ;$02A76B || skip if Yoshi should wait in the overworld
+    JSL spawn_mounted_yoshi_00FC7A          ;$02A76D |/
 +   PLB                                     ;$02A771 |
     RTL                                     ;$02A772 |
 
@@ -5889,7 +5889,7 @@ CODE_02ABDF:
     INX                                     ;$02ABEE |
     JMP LoadSpriteLoopStrt                  ;$02ABEF |
 
-handle_old_sprites_sprites_02ABF2:
+carry_sprite_and_erase_data_02ABF2:
     LDX.b #$3F
 -   STZ.w SpriteLoadStatus_1938,X           ;$02ABF4 |\ set first 96 sprites to reload in a room
     DEX                                     ;$02ABF7 ||
@@ -5936,7 +5936,7 @@ handle_old_sprites_sprites_02ABF2:
     REP #$10                                ;$02AC48 | XY->16
     LDX.w #$027A                            ;$02AC4A |
 -   STZ.w Map16_1693,X                      ;$02AC4D |\ level initialization
-    DEX                                     ;$02AC50 ||
+    DEX                                     ;$02AC50 || writes $1693-$190D = 00
     BPL -                                   ;$02AC51 |/
     SEP #$10                                ;$02AC53 | XY->8
     STZ.w Layer1ScrollCmd_143E              ;$02AC55 |

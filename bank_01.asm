@@ -12859,11 +12859,11 @@ bonus_sprite_dir_01DDA2:
 
 InitBonusGame:
     LDA.w DisableBonusSprite_1B94
-    BEQ .CODE_01DDB5                        ;$01DDAF |
-    STZ.w SpriteStatus_14C8,X               ;$01DDB1 |
-    RTS                                     ;$01DDB4 |
+    BEQ .allow_sprite_01DDB5                ;$01DDAF |\ branch if no Bonus Sprite was loaded
+    STZ.w SpriteStatus_14C8,X               ;$01DDB1 || otherwise, just erase it
+    RTS                                     ;$01DDB4 |/
 
-.CODE_01DDB5:
+.allow_sprite_01DDB5
     LDX.b #$09                              ;$01DDB7 | X: current slot
 -   LDA.b #!StatusNormal_08                 ;$01DDB7 |\
     STA.w SpriteStatus_14C8,X               ;$01DDB9 || create Bonus Game sprites for slots 9 to 0
@@ -12901,7 +12901,7 @@ InitBonusGame:
     STA.w SpriteAnimationTimer_1570+9       ;$01DE03 | NOTE: hardcoded slot 9
     LDA.b #$01                              ;$01DE06 |
     STA.b SpritePhase_C2+9                  ;$01DE08 | NOTE: hardcoded slot 9
-    INC.w DisableBonusSprite_1B94           ;$01DE0A |
+    INC.w DisableBonusSprite_1B94           ;$01DE0A | set flag to prevent running this routine again
     LDX.w CurrentSprite_15E9                ;$01DE0D |
     RTS                                     ;$01DE10 |
 
