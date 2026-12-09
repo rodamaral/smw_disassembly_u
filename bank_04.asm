@@ -5087,7 +5087,12 @@ clear_map16_high_04D770:
     INX                                     ;$04D7F0 |
     RTS                                     ;$04D7F1 |
 
-CODE_04D7F2:
+; Clear $D000-$DFFF
+; Initialize $D000-$D7FF with translevel numbers, defaulting to $00
+; Initialize $D800-$DFFF with path direction settings from path_direction_settings_04D678,
+; defaulting to $00
+; Then, for each overworld event, check level completion and open the corresponding paths
+populate_ow_tables_04D7F2:
     REP #$30                                ;$04D7F2 | AXY->16
     LDA.w #$0000                            ;$04D7F4 |
     SEP #$20                                ;$04D7F7 | A->8
@@ -5110,10 +5115,10 @@ CODE_04D7F2:
     LDA.b #!Bank_7E                         ;$04D819 || $04 = $7E:C800
     STA $06                                 ;$04D81B |/
     LDY.w #$0001                            ;$04D81D |
-    STY $00                                 ;$04D820 | Y: some counter starting at #$0001
+    STY $00                                 ;$04D820 | $00: some counter starting at #$0001
     LDY.w #$07FF                            ;$04D822 |
     LDA.b #$00                              ;$04D825 |
--   STA [$0A],Y                             ;$04D827 |\ clear $D800 - $D8FF
+-   STA [$0A],Y                             ;$04D827 |\ clear $D800 - $DFFF
     STA [$0D],Y                             ;$04D829 || clear $D000 - $D7FF
     DEY                                     ;$04D82B ||
     BPL -                                   ;$04D82C |/
@@ -5123,53 +5128,54 @@ CODE_04D7F2:
     CMP.b #$56                              ;$04D834 ||
     BCC +                                   ;$04D836 || skip if tile < 0x56
     CMP.b #$81                              ;$04D838 ||  or tile >= 0x81
-    BCS +                                   ;$04D83A || for tiles 0x56..0x80:
-    LDA $00                                 ;$04D83C || get current translevel number
-    STA [$0D],Y                             ;$04D83E || $7E:D000,Y
-    TAX                                     ;$04D840 || get current translevel number
-    LDA.l path_direction_settings_04D678,X  ;$04D841 || get direcitons for current tile
-    STA [$0A],Y                             ;$04D845 || $7E:D800,Y
-    INC $00                                 ;$04D847 || increment translevel number
+    BCS +                                   ;$04D83A ||\ for tiles 0x56..0x80:
+    LDA $00                                 ;$04D83C |||  get current translevel number
+    STA [$0D],Y                             ;$04D83E |||  set $7E:D000,Y
+    TAX                                     ;$04D840 |||  get current translevel number
+    LDA.l path_direction_settings_04D678,X  ;$04D841 |||  get direcitons for current tile
+    STA [$0A],Y                             ;$04D845 |||  set $7E:D800,Y
+    INC $00                                 ;$04D847 ||/  increment translevel number
 +   INY                                     ;$04D849 ||
     CPY.w #$0800                            ;$04D84A ||
     BNE -                                   ;$04D84D |/
-    STZ $0F                                 ;$04D84F | $0F: current event
--   JSR set_open_path_tiles_04DA49          ;$04D851 |\
+    STZ $0F                                 ;$04D84F | $0F: current event 00..6E
+-   JSR overwrite_active_event_tiles_04DA49 ;$04D851 |\
     INC $0F                                 ;$04D854 ||
     LDA $0F                                 ;$04D856 ||
     CMP.b #$6F                              ;$04D858 ||
     BNE -                                   ;$04D85A |/
     RTS                                     ;$04D85C |
 
-DATA_04D85D:
-    db $00,$00,$00,$00,$00,$00,$69,$04
-    db $4B,$04,$29,$04,$09,$04,$D3,$00
-    db $E5,$00,$A5,$00,$D1,$00,$85,$00
-    db $A9,$00,$CB,$00,$BD,$00,$9D,$00
-    db $A5,$00,$07,$02,$00,$00,$27,$02
-    db $12,$05,$08,$06,$E3,$04,$C8,$04
-    db $2A,$06,$EC,$04,$0C,$06,$1C,$06
-    db $4A,$06,$00,$00,$E0,$04,$3E,$00
-    db $30,$01,$34,$01,$36,$01,$3A,$01
-    db $00,$00,$57,$01,$84,$01,$3A,$01
-    db $00,$00,$00,$00,$AA,$06,$76,$06
-    db $C8,$06,$AC,$06,$76,$06,$00,$00
-    db $00,$00,$A4,$06,$AA,$06,$C4,$06
-    db $00,$00,$04,$03,$00,$00,$00,$00
-    db $79,$05,$77,$05,$59,$05,$74,$05
-    db $00,$00,$54,$05,$00,$00,$34,$05
-    db $00,$00,$00,$00,$00,$00,$00,$00
-    db $00,$00,$00,$00,$B3,$03,$00,$00
-    db $00,$00,$00,$00,$DF,$02,$DC,$02
-    db $00,$00,$7E,$02,$00,$00,$00,$00
-    db $00,$00,$E0,$04,$E0,$04,$00,$00
-    db $00,$00,$00,$00,$00,$00,$00,$00
-    db $00,$00,$00,$00,$34,$05,$34,$05
-    db $00,$00,$00,$00,$87,$07,$00,$00
-    db $F0,$01,$68,$03,$65,$03,$B5,$03
-    db $00,$00,$36,$07,$39,$07,$3C,$07
-    db $1C,$07,$19,$07,$16,$07,$13,$07
-    db $11,$07,$00,$00,$00,$00,$00,$00
+event_layer1_tile_index_04D85D:
+    dw $0000,$0000,$0000,$0469
+    dw $044B,$0429,$0409,$00D3
+    dw $00E5,$00A5,$00D1,$0085
+    dw $00A9,$00CB,$00BD,$009D
+    dw $00A5,$0207,$0000,$0227
+    dw $0512,$0608,$04E3,$04C8
+    dw $062A,$04EC,$060C,$061C
+    dw $064A,$0000,$04E0,$003E
+    dw $0130,$0134,$0136,$013A
+    dw $0000,$0157,$0184,$013A
+    dw $0000,$0000,$06AA,$0676
+    dw $06C8,$06AC,$0676,$0000
+    dw $0000,$06A4,$06AA,$06C4
+    dw $0000,$0304,$0000,$0000
+    dw $0579,$0577,$0559,$0574
+    dw $0000,$0554,$0000,$0534
+    dw $0000,$0000,$0000,$0000
+    dw $0000,$0000,$03B3,$0000
+    dw $0000,$0000,$02DF,$02DC
+    dw $0000,$027E,$0000,$0000
+    dw $0000,$04E0,$04E0,$0000
+    dw $0000,$0000,$0000,$0000
+    dw $0000,$0000,$0534,$0534
+    dw $0000,$0000,$0787,$0000
+    dw $01F0,$0368,$0365,$03B5
+    dw $0000,$0736,$0739,$073C
+    dw $071C,$0719,$0716,$0713
+    dw $0711,$0000,$0000,$0000
+
 DATA_04D93D:
     db $00,$00,$00,$00,$00,$00,$21,$92
     db $21,$16,$20,$92,$20,$12,$23,$46
@@ -5199,65 +5205,66 @@ DATA_04D93D:
     db $00,$00,$2C,$CC,$2C,$D2,$2C,$D8
     db $2C,$58,$2C,$52,$2C,$4C,$2C,$46
     db $2C,$42,$00,$00,$00,$00,$00,$00
-DATA_04DA1D:
+
+beaten_layer1_tiles_04DA1D:
     db $6E,$6F,$70,$71,$72,$73,$74,$75
     db $59,$53,$52,$83,$4D,$57,$5A,$76
     db $78,$7A,$7B,$7D,$7F,$54
 
-DATA_04DA33:
+open_path_layer1_tiles_04DA33:
     db $66,$67,$68,$69,$6A,$6B,$6C,$6D
     db $58,$43,$44,$45,$25,$5E,$5F,$77
     db $79,$63,$7C,$7E,$80,$23
 
-set_open_path_tiles_04DA49:
+overwrite_active_event_tiles_04DA49:
     REP #$30                                ;$04DA49 | AXY->16
     LDA $0F                                 ;$04DA4B |
     AND.w #$00F8                            ;$04DA4D |
     LSR                                     ;$04DA50 |
     LSR                                     ;$04DA51 |
     LSR                                     ;$04DA52 |
-    TAY                                     ;$04DA53 |
+    TAY                                     ;$04DA53 | Y: byte offset into activated event flags
     LDA $0F                                 ;$04DA54 | $0F: current event
     AND.w #$0007                            ;$04DA56 |
-    TAX                                     ;$04DA59 |
+    TAX                                     ;$04DA59 | X: bit index within the event flag byte
     SEP #$20                                ;$04DA5A | A->8
     LDA.w OWEventsActivated_1F02,Y          ;$04DA5C |
-    AND.l DATA_04E44B,X                     ;$04DA5F |
-    BEQ .return_04DAAC                      ;$04DA63 | return if ;;;
-    REP #$20                                ;$04DA65 | A->16
-    LDA.w #!Addr_C800                       ;$04DA67 |
-    STA $04                                 ;$04DA6A |
-    LDA $0F                                 ;$04DA6C |
-    AND.w #$00FF                            ;$04DA6E |
-    ASL                                     ;$04DA71 |
-    TAX                                     ;$04DA72 |
-    LDA.l DATA_04D85D,X                     ;$04DA73 |
-    TAY                                     ;$04DA77 |
-    LDX.w #$0015                            ;$04DA78 |
-    SEP #$20                                ;$04DA7B | A->8
-    LDA.b #!Bank_7E                         ;$04DA7D |
-    STA $06                                 ;$04DA7F |
-    LDA [$04],Y                             ;$04DA81 | $04: $7E:C800
--   CMP.l DATA_04DA1D,X                     ;$04DA83 |\
-    BEQ .replace_overworld_tile_04DA8F      ;$04DA87 ||
-    DEX                                     ;$04DA89 ||
-    BPL -                                   ;$04DA8A |/
-    JMP .process_overworld_event_04DA9D     ;$04DA8C |
+    AND.l ow_event_bit_masks_04E44B,X       ;$04DA5F |
+    BEQ .return_04DAAC                      ;$04DA63 |\ return if event has not been activated
+    REP #$20                                ;$04DA65 || A->16
+    LDA.w #!Addr_C800                       ;$04DA67 ||
+    STA $04                                 ;$04DA6A || $04: pointer to Layer 1 tilemap ($7E:C800)
+    LDA $0F                                 ;$04DA6C || $0F: current event
+    AND.w #$00FF                            ;$04DA6E ||
+    ASL                                     ;$04DA71 ||
+    TAX                                     ;$04DA72 || X: word offset into per-event tile index table
+    LDA.l event_layer1_tile_index_04D85D,X ;$04DA73 ||
+    TAY                                     ;$04DA77 || Y: offset of this event's Layer 1 tile in the tilemap
+    LDX.w #$0015                            ;$04DA78 || X: index of last entry in the beaten tile table
+    SEP #$20                                ;$04DA7B || A->8
+    LDA.b #!Bank_7E                         ;$04DA7D ||
+    STA $06                                 ;$04DA7F || $04/$06: pointer to Layer 1 tilemap ($7E:C800)
+    LDA [$04],Y                             ;$04DA81 || A: current Layer 1 tile number
+-   CMP.l beaten_layer1_tiles_04DA1D,X      ;$04DA83 ||\
+    BEQ .replace_overworld_tile_04DA8F      ;$04DA87 ||| branch if current tile matches a beaten tile
+    DEX                                     ;$04DA89 |||
+    BPL -                                   ;$04DA8A ||/ search all 22 beaten tile entries
+    JMP .process_overworld_event_04DA9D     ;$04DA8C |/
 
 .replace_overworld_tile_04DA8F
-    LDA.l DATA_04DA33,X
-    STA [$04],Y                             ;$04DA93 |
+    LDA.l open_path_layer1_tiles_04DA33,X   ;$04DA8F | A: corresponding open-path tile number
+    STA [$04],Y                             ;$04DA93 | replace Layer 1 tile
     CPX.w #$0015                            ;$04DA95 |
-    BNE .process_overworld_event_04DA9D     ;$04DA98 |
-    INY                                     ;$04DA9A |
-    STA [$04],Y                             ;$04DA9B |
+    BNE .process_overworld_event_04DA9D     ;$04DA98 |\ skip if match was not the first table entry
+    INY                                     ;$04DA9A || overwrite the adjacent tile as well
+    STA [$04],Y                             ;$04DA9B |/ 
 .process_overworld_event_04DA9D
-    LDA $0F
-    JSR render_OW_event_tiles_04E677        ;$04DA9F |
+    LDA $0F                                 ;$04DA9D | A: current event
+    JSR set_crushed_tiles_for_event_04E677  ;$04DA9F | replace tiles affected by a destroyed castle or Switch Palace
     SEP #$10                                ;$04DAA2 | XY->8
-    STZ.w OWEventProcess_1B86               ;$04DAA4 |
-    LDA $0F                                 ;$04DAA7 |
-    JSR CODE_04E9F1                         ;$04DAA9 |
+    STZ.w OWEventProcess_1B86               ;$04DAA4 | clear overworld event processing flag
+    LDA $0F                                 ;$04DAA7 | A: current event
+    JSR open_path_tiles_for_event_04E677    ;$04DAA9 | apply this event's path tile replacements
 .return_04DAAC:
     RTS
 
@@ -5501,7 +5508,7 @@ load_OW_layer1_tilemap_04DC09:
     LDY.w #!Addr_C800                       ;$04DC5D || to $C800 - $CFFF
     MVN !Bank_7E,!Bank_0C                   ;$04DC60 |/
     PLB                                     ;$04DC63 |
-    JSR CODE_04D7F2                         ;$04DC64 |
+    JSR populate_ow_tables_04D7F2           ;$04DC64 |
     SEP #$30                                ;$04DC67 | AXY->8
     RTL                                     ;$04DC69 |
 
@@ -5660,232 +5667,228 @@ CODE_04DD83:
     BNE CODE_04DD57                         ;$04DD8A |
     RTS                                     ;$04DD8C |
 
-DATA_04DD8D:
-    db $00,$09
+ow_event_sizes_04DD8D:
+    dw $0900,$23CC,$0904,$238C
+    dw $0908,$234E,$090C,$230E
+    dw $0910,$22D0,$0914,$2290
+    dw $018C,$2202,$01B0,$2202
+    dw $01D4,$2202,$0A44,$21C6
+    dw $0A48,$2044,$0A4C,$2186
+    dw $0A48,$2004,$0900,$23E4
+    dw $0938,$23A4,$0928,$2324
+    dw $0918,$2326,$091C,$2328
+    dw $0920,$22EC,$0924,$22AC
+    dw $0B0C,$222C,$0B10,$21EC
+    dw $0930,$216C,$0934,$2168
+    dw $0938,$20E4,$0938,$20A4
+    dw $093C,$1090,$0940,$104C
+    dw $0944,$100C,$0938,$078C
+    dw $0938,$070C,$0928,$068C
+    dw $0948,$1014,$094C,$0794
+    dw $0950,$0754,$0938,$060C
+    dw $0904,$058C,$0954,$050E
+    dw $09E8,$0648,$09E8,$06C8
+    dw $0998,$0688,$09EC,$0512
+    dw $09F0,$04D2,$09F4,$0492
+    dw $0000,$04D8,$0024,$0498
+    dw $0048,$03D8,$006C,$0356
+    dw $0090,$0356,$00B4,$0356
+    dw $0510,$0518,$0928,$0524
+    dw $0B38,$0714,$0960,$0528
+    dw $0964,$056A,$0968,$05AC
+    dw $096C,$062C,$0970,$0630
+    dw $0974,$05B2,$0978,$0532
+    dw $0168,$07FC,$0A50,$0FC0
+    dw $00D8,$077C,$00FC,$077C
+    dw $0120,$077C,$0144,$077C
+    dw $0950,$06D4,$094C,$0694
+    dw $097C,$0614,$0980,$0594
+    dw $0984,$0718,$0988,$071A
+    dw $0948,$079C,$098C,$101C
+    dw $0990,$1060,$0994,$1064
+    dw $0938,$10DC,$0998,$2884
+    dw $09A4,$3118,$0984,$311C
+    dw $09A8,$30E0,$094C,$3060
+    dw $09A0,$30CA,$09A0,$310E
+    dw $09B0,$3110,$09B4,$30CC
+    dw $09B8,$308C,$09BC,$300C
+    dw $09BC,$278C,$09BC,$27A0
+    dw $09BC,$2720,$09AC,$26A0
+    dw $0928,$2620,$0A00,$3064
+    dw $0A04,$30A8,$0A08,$3128
+    dw $0918,$2622,$0998,$2626
+    dw $09C0,$262A,$09C4,$266C
+    dw $09C8,$2670,$09CC,$26B0
+    dw $0928,$2730,$09D0,$2770
+    dw $0938,$27B0,$0928,$3030
+    dw $0938,$30B0,$0938,$30F0
+    dw $09D4,$31B0,$09D8,$322E
+    dw $0998,$322A,$09E0,$26CC
+    dw $09BC,$268C,$09E4,$260C
+    dw $09DC,$2704,$09DC,$26C0
+    dw $09DC,$2740,$0998,$01B4
+    dw $0B0C,$01B8,$0B30,$0988
+    dw $0B34,$09A0,$0A10,$098A
+    dw $0A10,$099E,$0A0C,$098C
+    dw $0A0C,$099C,$0A10,$098E
+    dw $0A10,$099A,$0A0C,$0990
+    dw $0A0C,$0998,$0A10,$0992
+    dw $0A10,$0996,$0A14,$09A4
+    dw $03A8,$0830,$0A18,$09AC
+    dw $0A1C,$09F0,$099C,$0A70
+    dw $0A20,$0AF0,$0A20,$0B70
+    dw $0A20,$0BF0,$0A24,$0C70
+    dw $0938,$0CF0,$0A28,$0D30
+    dw $0A2C,$0A98,$0A30,$0A9C
+    dw $0B14,$0B10,$0B18,$0B90
+    dw $0A34,$0B1C,$0A38,$0B5E
+    dw $0A3C,$0B62,$0A40,$0B66
+    dw $0A20,$0AE8,$099C,$0A68
+    dw $0A7C,$33A4,$0A7C,$33E8
+    dw $0A7C,$3468,$0918,$33A2
+    dw $09C0,$33A4,$0930,$33E8
+    dw $0A54,$3428,$0938,$34A8
+    dw $0A7C,$3398,$0A7C,$339C
+    dw $0A58,$339E,$0998,$339C
+    dw $0928,$3398,$0A7C,$3626
+    dw $0A7C,$3620,$0A5C,$3568
+    dw $0914,$35A8,$09D8,$3626
+    dw $091C,$3624,$0928,$3620
+    dw $0A7C,$352C,$0A7C,$3530
+    dw $0A60,$352A,$0998,$352C
+    dw $0998,$352E,$0998,$3530
+    dw $0A7C,$35DA,$0A7C,$3498
+    dw $0A7C,$3418,$0A58,$361E
+    dw $093C,$361C,$0A64,$35D8
+    dw $0944,$3598,$0928,$3518
+    dw $0938,$3498,$0938,$3418
+    dw $0928,$3398,$0A7C,$36A0
+    dw $0A7C,$3760,$09D0,$3660
+    dw $0938,$36E0,$0938,$3760
+    dw $0A7C,$339C,$0918,$339A
+    dw $0998,$339C,$0A7C,$3510
+    dw $0A58,$3396,$0A6C,$3392
+    dw $0A70,$33D0,$0A74,$3410
+    dw $0938,$3490,$0928,$3510
+    dw $0A7C,$351C,$0A7C,$3522
+    dw $0998,$3514,$0928,$3518
+    dw $0998,$351C,$0998,$3520
+    dw $0998,$3524,$0A7C,$3610
+    dw $09D0,$3550,$0938,$3590
+    dw $0928,$3610,$0A7C,$3690
+    dw $0A7C,$370E,$0A7C,$370A
+    dw $0A7C,$3702,$09D0,$3650
+    dw $0A78,$36D0,$091C,$370C
+    dw $0998,$3708,$0998,$3704
+    dw $0998,$3700,$0A90,$1812
+    dw $0A94,$2BAA,$0A98,$2BA8
+    dw $0A9C,$2BA4,$0A94,$2BA2
+    dw $0A98,$2BA0,$0AA0,$2B64
+    dw $0AA4,$2B9A,$0A98,$2B98
+    dw $0A98,$2B96,$0A98,$2B94
+    dw $0A9C,$2B90,$0AA0,$2B5C
+    dw $0AA0,$2B50,$0AA8,$2B10
+    dw $0A9C,$2A90,$0AAC,$2A92
+    dw $0A98,$2A94,$0A98,$2A96
+    dw $0A98,$2A98,$0AA0,$2A50
+    dw $0AA8,$2A10,$0B3C,$2990
+    dw $0B40,$2994,$0B40,$2998
+    dw $0AA0,$2A5C,$0AA8,$2A1C
+    dw $0AA8,$29DC,$0AA0,$2A64
+    dw $0AA8,$2A24,$0AA8,$29E4
+    dw $0AB0,$1D90,$09A0,$1D8C
+    dw $0AB0,$1E56,$0AB4,$1E5A
+    dw $0AB8,$1D5C,$09A0,$1D18
+    dw $0ABC,$1C90,$0ABC,$1C0C
+    dw $09A0,$1E0C,$0AC0,$1E8A
+    dw $0AC0,$1E86,$0ABC,$1E04
+    dw $09A0,$1D84,$0AB8,$1CC6
+    dw $0AB0,$1D0C,$09A0,$1D88
+    dw $09A0,$1D84,$0AB4,$1D80
+    dw $09A0,$163C,$09A0,$16BC
+    dw $09A0,$16B8,$09A0,$16B4
+    dw $09A0,$1630,$0AA8,$1570
+    dw $0AC4,$1530,$0AD8,$13B8
+    dw $094C,$14B0,$0AC8,$1432
+    dw $0ACC,$13F4,$0AD0,$13B8
+    dw $0AD4,$12B8,$01F8,$11F4
+    dw $021C,$11F4,$0240,$11F4
+    dw $0264,$11F4,$0288,$11F4
+    dw $02AC,$11F4,$02D0,$11F4
+    dw $02F4,$11F4,$0318,$11F4
+    dw $033C,$11B4,$0360,$11B4
+    dw $033C,$11B4,$0ADC,$3D10
+    dw $0AE0,$3CCE,$0AE4,$3C8C
+    dw $0AE8,$3C48,$0AEC,$3C14
+    dw $0AF0,$3BD6,$0AF4,$3B98
+    dw $0AF8,$3B5A,$0918,$3C26
+    dw $0998,$3C28,$0998,$3C2A
+    dw $0998,$3C2C,$096C,$3D28
+    dw $0AFC,$3D68,$0B00,$3DAA
+    dw $0AE4,$3DEC,$0AE4,$3E2E
+    dw $0ADC,$3EB0,$0B3C,$2990
+    dw $0B40,$2994,$0B40,$2998
+    dw $0B04,$3D9C,$0B08,$3DD8
+    dw $0B08,$3E14,$0B08,$3E50
+    dw $0B08,$3E8C,$096C,$3E88
+    dw $0144,$077C,$0938,$19E0
+    dw $0B1C,$1A20,$03CC,$1ADC
+    dw $03F0,$1ADC,$0414,$1ADC
+    dw $0438,$1B9C,$045C,$1B9C
+    dw $0480,$1B5C,$04A4,$1B1C
+    dw $04C8,$1ADC,$04EC,$1A9C
+    dw $0A58,$1B1E,$0B20,$1B1C
+    dw $0B24,$1B1A,$0B28,$1B18
+    dw $09A0,$1B94,$09A0,$1C14
+    dw $09A0,$1C94,$0AC0,$1D14
+    dw $0B2C,$1D56,$09A0,$1DD4
+    dw $0998,$3990,$0998,$3994
+    dw $0928,$3998,$0998,$399C
+    dw $0998,$39A0,$0928,$39A4
+    dw $0998,$39A8,$0998,$39AC
+    dw $0928,$39B0,$0998,$39B4
+    dw $0998,$38B4,$0928,$38B0
+    dw $0998,$38AC,$0998,$38A8
+    dw $0928,$38A4,$0998,$38A0
+    dw $0998,$389C,$0928,$3898
+    dw $0998,$3894,$0998,$3890
+    dw $0928,$388C,$0998,$3888
+    dw $0928,$3884
 
-DATA_04DD8F:
-    db $CC,$23,$04,$09,$8C,$23,$08,$09
-    db $4E,$23,$0C,$09,$0E,$23,$10,$09
-    db $D0,$22,$14,$09,$90,$22,$8C,$01
-    db $02,$22,$B0,$01,$02,$22,$D4,$01
-    db $02,$22,$44,$0A,$C6,$21,$48,$0A
-    db $44,$20,$4C,$0A,$86,$21,$48,$0A
-    db $04,$20,$00,$09,$E4,$23,$38,$09
-    db $A4,$23,$28,$09,$24,$23,$18,$09
-    db $26,$23,$1C,$09,$28,$23,$20,$09
-    db $EC,$22,$24,$09,$AC,$22,$0C,$0B
-    db $2C,$22,$10,$0B,$EC,$21,$30,$09
-    db $6C,$21,$34,$09,$68,$21,$38,$09
-    db $E4,$20,$38,$09,$A4,$20,$3C,$09
-    db $90,$10,$40,$09,$4C,$10,$44,$09
-    db $0C,$10,$38,$09,$8C,$07,$38,$09
-    db $0C,$07,$28,$09,$8C,$06,$48,$09
-    db $14,$10,$4C,$09,$94,$07,$50,$09
-    db $54,$07,$38,$09,$0C,$06,$04,$09
-    db $8C,$05,$54,$09,$0E,$05,$E8,$09
-    db $48,$06,$E8,$09,$C8,$06,$98,$09
-    db $88,$06,$EC,$09,$12,$05,$F0,$09
-    db $D2,$04,$F4,$09,$92,$04,$00,$00
-    db $D8,$04,$24,$00,$98,$04,$48,$00
-    db $D8,$03,$6C,$00,$56,$03,$90,$00
-    db $56,$03,$B4,$00,$56,$03,$10,$05
-    db $18,$05,$28,$09,$24,$05,$38,$0B
-    db $14,$07,$60,$09,$28,$05,$64,$09
-    db $6A,$05,$68,$09,$AC,$05,$6C,$09
-    db $2C,$06,$70,$09,$30,$06,$74,$09
-    db $B2,$05,$78,$09,$32,$05,$68,$01
-    db $FC,$07,$50,$0A,$C0,$0F,$D8,$00
-    db $7C,$07,$FC,$00,$7C,$07,$20,$01
-    db $7C,$07,$44,$01,$7C,$07,$50,$09
-    db $D4,$06,$4C,$09,$94,$06,$7C,$09
-    db $14,$06,$80,$09,$94,$05,$84,$09
-    db $18,$07,$88,$09,$1A,$07,$48,$09
-    db $9C,$07,$8C,$09,$1C,$10,$90,$09
-    db $60,$10,$94,$09,$64,$10,$38,$09
-    db $DC,$10,$98,$09,$84,$28,$A4,$09
-    db $18,$31,$84,$09,$1C,$31,$A8,$09
-    db $E0,$30,$4C,$09,$60,$30,$A0,$09
-    db $CA,$30,$A0,$09,$0E,$31,$B0,$09
-    db $10,$31,$B4,$09,$CC,$30,$B8,$09
-    db $8C,$30,$BC,$09,$0C,$30,$BC,$09
-    db $8C,$27,$BC,$09,$A0,$27,$BC,$09
-    db $20,$27,$AC,$09,$A0,$26,$28,$09
-    db $20,$26,$00,$0A,$64,$30,$04,$0A
-    db $A8,$30,$08,$0A,$28,$31,$18,$09
-    db $22,$26,$98,$09,$26,$26,$C0,$09
-    db $2A,$26,$C4,$09,$6C,$26,$C8,$09
-    db $70,$26,$CC,$09,$B0,$26,$28,$09
-    db $30,$27,$D0,$09,$70,$27,$38,$09
-    db $B0,$27,$28,$09,$30,$30,$38,$09
-    db $B0,$30,$38,$09,$F0,$30,$D4,$09
-    db $B0,$31,$D8,$09,$2E,$32,$98,$09
-    db $2A,$32,$E0,$09,$CC,$26,$BC,$09
-    db $8C,$26,$E4,$09,$0C,$26,$DC,$09
-    db $04,$27,$DC,$09,$C0,$26,$DC,$09
-    db $40,$27,$98,$09,$B4,$01,$0C,$0B
-    db $B8,$01,$30,$0B,$88,$09,$34,$0B
-    db $A0,$09,$10,$0A,$8A,$09,$10,$0A
-    db $9E,$09,$0C,$0A,$8C,$09,$0C,$0A
-    db $9C,$09,$10,$0A,$8E,$09,$10,$0A
-    db $9A,$09,$0C,$0A,$90,$09,$0C,$0A
-    db $98,$09,$10,$0A,$92,$09,$10,$0A
-    db $96,$09,$14,$0A,$A4,$09,$A8,$03
-    db $30,$08,$18,$0A,$AC,$09,$1C,$0A
-    db $F0,$09,$9C,$09,$70,$0A,$20,$0A
-    db $F0,$0A,$20,$0A,$70,$0B,$20,$0A
-    db $F0,$0B,$24,$0A,$70,$0C,$38,$09
-    db $F0,$0C,$28,$0A,$30,$0D,$2C,$0A
-    db $98,$0A,$30,$0A,$9C,$0A,$14,$0B
-    db $10,$0B,$18,$0B,$90,$0B,$34,$0A
-    db $1C,$0B,$38,$0A,$5E,$0B,$3C,$0A
-    db $62,$0B,$40,$0A,$66,$0B,$20,$0A
-    db $E8,$0A,$9C,$09,$68,$0A,$7C,$0A
-    db $A4,$33,$7C,$0A,$E8,$33,$7C,$0A
-    db $68,$34,$18,$09,$A2,$33,$C0,$09
-    db $A4,$33,$30,$09,$E8,$33,$54,$0A
-    db $28,$34,$38,$09,$A8,$34,$7C,$0A
-    db $98,$33,$7C,$0A,$9C,$33,$58,$0A
-    db $9E,$33,$98,$09,$9C,$33,$28,$09
-    db $98,$33,$7C,$0A,$26,$36,$7C,$0A
-    db $20,$36,$5C,$0A,$68,$35,$14,$09
-    db $A8,$35,$D8,$09,$26,$36,$1C,$09
-    db $24,$36,$28,$09,$20,$36,$7C,$0A
-    db $2C,$35,$7C,$0A,$30,$35,$60,$0A
-    db $2A,$35,$98,$09,$2C,$35,$98,$09
-    db $2E,$35,$98,$09,$30,$35,$7C,$0A
-    db $DA,$35,$7C,$0A,$98,$34,$7C,$0A
-    db $18,$34,$58,$0A,$1E,$36,$3C,$09
-    db $1C,$36,$64,$0A,$D8,$35,$44,$09
-    db $98,$35,$28,$09,$18,$35,$38,$09
-    db $98,$34,$38,$09,$18,$34,$28,$09
-    db $98,$33,$7C,$0A,$A0,$36,$7C,$0A
-    db $60,$37,$D0,$09,$60,$36,$38,$09
-    db $E0,$36,$38,$09,$60,$37,$7C,$0A
-    db $9C,$33,$18,$09,$9A,$33,$98,$09
-    db $9C,$33,$7C,$0A,$10,$35,$58,$0A
-    db $96,$33,$6C,$0A,$92,$33,$70,$0A
-    db $D0,$33,$74,$0A,$10,$34,$38,$09
-    db $90,$34,$28,$09,$10,$35,$7C,$0A
-    db $1C,$35,$7C,$0A,$22,$35,$98,$09
-    db $14,$35,$28,$09,$18,$35,$98,$09
-    db $1C,$35,$98,$09,$20,$35,$98,$09
-    db $24,$35,$7C,$0A,$10,$36,$D0,$09
-    db $50,$35,$38,$09,$90,$35,$28,$09
-    db $10,$36,$7C,$0A,$90,$36,$7C,$0A
-    db $0E,$37,$7C,$0A,$0A,$37,$7C,$0A
-    db $02,$37,$D0,$09,$50,$36,$78,$0A
-    db $D0,$36,$1C,$09,$0C,$37,$98,$09
-    db $08,$37,$98,$09,$04,$37,$98,$09
-    db $00,$37,$90,$0A,$12,$18,$94,$0A
-    db $AA,$2B,$98,$0A,$A8,$2B,$9C,$0A
-    db $A4,$2B,$94,$0A,$A2,$2B,$98,$0A
-    db $A0,$2B,$A0,$0A,$64,$2B,$A4,$0A
-    db $9A,$2B,$98,$0A,$98,$2B,$98,$0A
-    db $96,$2B,$98,$0A,$94,$2B,$9C,$0A
-    db $90,$2B,$A0,$0A,$5C,$2B,$A0,$0A
-    db $50,$2B,$A8,$0A,$10,$2B,$9C,$0A
-    db $90,$2A,$AC,$0A,$92,$2A,$98,$0A
-    db $94,$2A,$98,$0A,$96,$2A,$98,$0A
-    db $98,$2A,$A0,$0A,$50,$2A,$A8,$0A
-    db $10,$2A,$3C,$0B,$90,$29,$40,$0B
-    db $94,$29,$40,$0B,$98,$29,$A0,$0A
-    db $5C,$2A,$A8,$0A,$1C,$2A,$A8,$0A
-    db $DC,$29,$A0,$0A,$64,$2A,$A8,$0A
-    db $24,$2A,$A8,$0A,$E4,$29,$B0,$0A
-    db $90,$1D,$A0,$09,$8C,$1D,$B0,$0A
-    db $56,$1E,$B4,$0A,$5A,$1E,$B8,$0A
-    db $5C,$1D,$A0,$09,$18,$1D,$BC,$0A
-    db $90,$1C,$BC,$0A,$0C,$1C,$A0,$09
-    db $0C,$1E,$C0,$0A,$8A,$1E,$C0,$0A
-    db $86,$1E,$BC,$0A,$04,$1E,$A0,$09
-    db $84,$1D,$B8,$0A,$C6,$1C,$B0,$0A
-    db $0C,$1D,$A0,$09,$88,$1D,$A0,$09
-    db $84,$1D,$B4,$0A,$80,$1D,$A0,$09
-    db $3C,$16,$A0,$09,$BC,$16,$A0,$09
-    db $B8,$16,$A0,$09,$B4,$16,$A0,$09
-    db $30,$16,$A8,$0A,$70,$15,$C4,$0A
-    db $30,$15,$D8,$0A,$B8,$13,$4C,$09
-    db $B0,$14,$C8,$0A,$32,$14,$CC,$0A
-    db $F4,$13,$D0,$0A,$B8,$13,$D4,$0A
-    db $B8,$12,$F8,$01,$F4,$11,$1C,$02
-    db $F4,$11,$40,$02,$F4,$11,$64,$02
-    db $F4,$11,$88,$02,$F4,$11,$AC,$02
-    db $F4,$11,$D0,$02,$F4,$11,$F4,$02
-    db $F4,$11,$18,$03,$F4,$11,$3C,$03
-    db $B4,$11,$60,$03,$B4,$11,$3C,$03
-    db $B4,$11,$DC,$0A,$10,$3D,$E0,$0A
-    db $CE,$3C,$E4,$0A,$8C,$3C,$E8,$0A
-    db $48,$3C,$EC,$0A,$14,$3C,$F0,$0A
-    db $D6,$3B,$F4,$0A,$98,$3B,$F8,$0A
-    db $5A,$3B,$18,$09,$26,$3C,$98,$09
-    db $28,$3C,$98,$09,$2A,$3C,$98,$09
-    db $2C,$3C,$6C,$09,$28,$3D,$FC,$0A
-    db $68,$3D,$00,$0B,$AA,$3D,$E4,$0A
-    db $EC,$3D,$E4,$0A,$2E,$3E,$DC,$0A
-    db $B0,$3E,$3C,$0B,$90,$29,$40,$0B
-    db $94,$29,$40,$0B,$98,$29,$04,$0B
-    db $9C,$3D,$08,$0B,$D8,$3D,$08,$0B
-    db $14,$3E,$08,$0B,$50,$3E,$08,$0B
-    db $8C,$3E,$6C,$09,$88,$3E,$44,$01
-    db $7C,$07,$38,$09,$E0,$19,$1C,$0B
-    db $20,$1A,$CC,$03,$DC,$1A,$F0,$03
-    db $DC,$1A,$14,$04,$DC,$1A,$38,$04
-    db $9C,$1B,$5C,$04,$9C,$1B,$80,$04
-    db $5C,$1B,$A4,$04,$1C,$1B,$C8,$04
-    db $DC,$1A,$EC,$04,$9C,$1A,$58,$0A
-    db $1E,$1B,$20,$0B,$1C,$1B,$24,$0B
-    db $1A,$1B,$28,$0B,$18,$1B,$A0,$09
-    db $94,$1B,$A0,$09,$14,$1C,$A0,$09
-    db $94,$1C,$C0,$0A,$14,$1D,$2C,$0B
-    db $56,$1D,$A0,$09,$D4,$1D,$98,$09
-    db $90,$39,$98,$09,$94,$39,$28,$09
-    db $98,$39,$98,$09,$9C,$39,$98,$09
-    db $A0,$39,$28,$09,$A4,$39,$98,$09
-    db $A8,$39,$98,$09,$AC,$39,$28,$09
-    db $B0,$39,$98,$09,$B4,$39,$98,$09
-    db $B4,$38,$28,$09,$B0,$38,$98,$09
-    db $AC,$38,$98,$09,$A8,$38,$28,$09
-    db $A4,$38,$98,$09,$A0,$38,$98,$09
-    db $9C,$38,$28,$09,$98,$38,$98,$09
-    db $94,$38,$98,$09,$90,$38,$28,$09
-    db $8C,$38,$98,$09,$88,$38,$28,$09
-    db $84,$38
+ow_event_ids_and_sizes_04E359:
+    dw $0000,$0000,$000D,$000D
+    dw $0010,$0015,$0018,$001A
+    dw $0020,$0023,$0026,$0029
+    dw $002C,$0035,$0039,$003A
+    dw $0042,$0046,$004A,$004C
+    dw $004D,$004E,$0052,$0059
+    dw $005D,$0060,$0067,$006A
+    dw $006C,$006F,$0072,$0075
+    dw $0077,$0077,$0083,$0083
+    dw $0084,$008E,$0090,$0092
+    dw $0098,$0098,$0098,$00A0
+    dw $00A5,$00AC,$00B2,$00BD
+    dw $00C2,$00C5,$00CC,$00D3
+    dw $00D7,$00E1,$00E2,$00E2
+    dw $00E2,$00E5,$00E7,$00E8
+    dw $00ED,$00EE,$00F1,$00F5
+    dw $00FA,$00FD,$0100,$0100
+    dw $0100,$0100,$0100,$0102
+    dw $0108,$010F,$0112,$0114
+    dw $0116,$0117,$011E,$012B
+    dw $012B,$012B,$012B,$012F
+    dw $012F,$012F,$0133,$0133
+    dw $0133,$0137,$0137,$0137
+    dw $0140,$0140,$0146,$0146
+    dw $0146,$0147,$0152,$0156
+    dw $015C,$015C,$015F,$0162
+    dw $0165,$0168,$016B,$016E
+    dw $0171,$0173,$0173,$0173
+    dw $0173,$0173,$0173,$0173
+    dw $0173,$0173,$0173,$0173
+    dw $0173
 
-DATA_04E359:
-    db $00,$00
-
-DATA_04E35B:
-    db $00,$00,$0D,$00,$0D,$00,$10,$00
-    db $15,$00,$18,$00,$1A,$00,$20,$00
-    db $23,$00,$26,$00,$29,$00,$2C,$00
-    db $35,$00,$39,$00,$3A,$00,$42,$00
-    db $46,$00,$4A,$00,$4C,$00,$4D,$00
-    db $4E,$00,$52,$00,$59,$00,$5D,$00
-    db $60,$00,$67,$00,$6A,$00,$6C,$00
-    db $6F,$00,$72,$00,$75,$00,$77,$00
-    db $77,$00,$83,$00,$83,$00,$84,$00
-    db $8E,$00,$90,$00,$92,$00,$98,$00
-    db $98,$00,$98,$00,$A0,$00,$A5,$00
-    db $AC,$00,$B2,$00,$BD,$00,$C2,$00
-    db $C5,$00,$CC,$00,$D3,$00,$D7,$00
-    db $E1,$00,$E2,$00,$E2,$00,$E2,$00
-    db $E5,$00,$E7,$00,$E8,$00,$ED,$00
-    db $EE,$00,$F1,$00,$F5,$00,$FA,$00
-    db $FD,$00,$00,$01,$00,$01,$00,$01
-    db $00,$01,$00,$01,$02,$01,$08,$01
-    db $0F,$01,$12,$01,$14,$01,$16,$01
-    db $17,$01,$1E,$01,$2B,$01,$2B,$01
-    db $2B,$01,$2B,$01,$2F,$01,$2F,$01
-    db $2F,$01,$33,$01,$33,$01,$33,$01
-    db $37,$01,$37,$01,$37,$01,$40,$01
-    db $40,$01,$46,$01,$46,$01,$46,$01
-    db $47,$01,$52,$01,$56,$01,$5C,$01
-    db $5C,$01,$5F,$01,$62,$01,$65,$01
-    db $68,$01,$6B,$01,$6E,$01,$71,$01
-    db $73,$01,$73,$01,$73,$01,$73,$01
-    db $73,$01,$73,$01,$73,$01,$73,$01
-    db $73,$01,$73,$01,$73,$01,$73,$01
-DATA_04E44B:
+ow_event_bit_masks_04E44B:
     db $80,$40,$20,$10,$08,$04,$02,$01
 
 CODE_04E453:
@@ -5899,150 +5902,147 @@ CODE_04E453:
     LSR                                     ;$04E45E |
     TAY                                     ;$04E45F |
     LDA.w OWEventsActivated_1F02,Y          ;$04E460 |
-    AND.l DATA_04E44B,X                     ;$04E463 |
-    BNE .CODE_04E46A                        ;$04E467 |
-    RTS                                     ;$04E469 |
+    AND.l ow_event_bit_masks_04E44B,X       ;$04E463 |
+    BNE .opened_event_04E46A                ;$04E467 |\ return if the event was not opened
+    RTS                                     ;$04E469 |/
 
-.CODE_04E46A:
+.opened_event_04E46A
     LDA $0F
     ASL                                     ;$04E46C |
     TAX                                     ;$04E46D |
     REP #$20                                ;$04E46E | A->16
-    LDA.l DATA_04E359,X                     ;$04E470 |
+    LDA.l ow_event_ids_and_sizes_04E359,X   ;$04E470 |
     STA.w EventTileIndex_1DEB               ;$04E474 |
-    LDA.l DATA_04E35B,X                     ;$04E477 |
+    LDA.l ow_event_ids_and_sizes_04E359+2,X ;$04E477 |
     STA.w EventLength_1DED                  ;$04E47B |
     CMP.w EventTileIndex_1DEB               ;$04E47E |
-    BEQ +                                   ;$04E481 |
--   JSR CODE_04E496                         ;$04E483 |\
-    REP #$20                                ;$04E486 || A->16
-    INC.w EventTileIndex_1DEB               ;$04E488 ||
-    LDA.w EventTileIndex_1DEB               ;$04E48B ||
-    CMP.w EventLength_1DED                  ;$04E48E ||
+    BEQ +                                   ;$04E481 |\ skip if ;;;
+-   JSR CODE_04E496                         ;$04E483 ||\
+    REP #$20                                ;$04E486 ||| A->16
+    INC.w EventTileIndex_1DEB               ;$04E488 |||
+    LDA.w EventTileIndex_1DEB               ;$04E48B |||
+    CMP.w EventLength_1DED                  ;$04E48E ||/
     BNE -                                   ;$04E491 |/
 +   SEP #$30                                ;$04E493 | AXY->8
     RTS                                     ;$04E495 |
 
 CODE_04E496:
     REP #$30                                ;$04E496 | AXY->16
-    LDA.w EventTileIndex_1DEB               ;$04E498 |
+    LDA.w EventTileIndex_1DEB               ;$04E498 | A: overworld event tile index
     ASL                                     ;$04E49B |
-    ASL                                     ;$04E49C |
+    ASL                                     ;$04E49C | multiply index by 4 (size of each table entry)
     TAX                                     ;$04E49D |
-    LDA.l DATA_04DD8D,X                     ;$04E49E |
-    TAY                                     ;$04E4A2 |
-    LDA.l DATA_04DD8F,X                     ;$04E4A3 |
-    STA $04                                 ;$04E4A7 |
-CODE_04E4A9:
+    LDA.l ow_event_sizes_04DD8D,X           ;$04E49E |
+    TAY                                     ;$04E4A2 | Y: first word of the selected event size entry
+    LDA.l ow_event_sizes_04DD8D+2,X         ;$04E4A3 |
+    STA $04                                 ;$04E4A7 | $04: starting offset in the OW Layer 2 tilemap
+update_opened_layer2_04E4A9:                ;        | Input: Y: tile index to replace
+                                            ;        |   $04: starting offset in the OW Layer 2 tilemap
     SEP #$20                                ;$04E4A9 | A->8
     LDA.b #!Bank_7F                         ;$04E4AB |
-    STA $08                                 ;$04E4AD |
-    LDA.b #$0C                              ;$04E4AF |
-    STA $0B                                 ;$04E4B1 |
+    STA $08                                 ;$04E4AD | $06: 7F:0000
+    LDA.b #!Bank_0C                         ;$04E4AF |
+    STA $0B                                 ;$04E4B1 | $09: 0C:8000
     REP #$20                                ;$04E4B3 | A->16
     LDA.w #$0000                            ;$04E4B5 |
-    STA $06                                 ;$04E4B8 |
-    LDA.w #!Addr_8000                       ;$04E4BA |
-    STA $09                                 ;$04E4BD |
-    CPY.w #$0900                            ;$04E4BF |
-    BCC .CODE_04E4CA                        ;$04E4C2 |
-    JSR CODE_04E4D0                         ;$04E4C4 |
-    JMP .CODE_04E4CD                        ;$04E4C7 |
-
-.CODE_04E4CA
-    JSR CODE_04E520
-.CODE_04E4CD
-    SEP #$30                                ;$04E4CD | AXY->8
+    STA $06                                 ;$04E4B8 | $06: pointer to OW Layer 2 tilemap ($7F:0000)
+    LDA.w #ow_event_tile_num_0C8000         ;$04E4BA |
+    STA $09                                 ;$04E4BD | $09: pointer to OW event tile data ($0C:8000)
+    CPY.w #$0900                            ;$04E4BF | Y: Layer 2 tile index
+    BCC +                                   ;$04E4C2 |\ branch if Y < $0900
+    JSR update_2x2_ow_layer2_04E4D0         ;$04E4C4 || if Y >= $0900, update a 2x2 region of 8x8 tiles (one 16x16 tile)
+    JMP ++                                  ;$04E4C7 ||
++   JSR update_6x6_ow_layer2_04E520         ;$04E4CA |/ if Y < $0900, update a 6x6 region of 8x8 tiles (3x3 16x16 tiles)
+++  SEP #$30                                ;$04E4CD | AXY->8
     RTS                                     ;$04E4CF |
 
-CODE_04E4D0:
+; Update a 2x2 region of 8x8 tiles in the OW Layer 2 tilemap
+update_2x2_ow_layer2_04E4D0:
     LDA.w #$0001
-    STA $00                                 ;$04E4D3 |
-CODE_04E4D5:
-    LDX $04
-    LDA.w #$0001                            ;$04E4D7 |
-    STA $0C                                 ;$04E4DA |
-CODE_04E4DC:
-    SEP #$20                                ;$04E4DC | A->8
-    LDA [$09],Y                             ;$04E4DE |
-    STA.l OWLayer2Tilemap_7F4000,X          ;$04E4E0 |
-    INX                                     ;$04E4E4 |
-    LDA [$06],Y                             ;$04E4E5 |
-    STA.l OWLayer2Tilemap_7F4000,X          ;$04E4E7 |
-    INY                                     ;$04E4EB |
-    INX                                     ;$04E4EC |
-    REP #$20                                ;$04E4ED | A->16
-    TXA                                     ;$04E4EF |
-    AND.w #$003F                            ;$04E4F0 |
-    BNE +                                   ;$04E4F3 |\
-    DEX                                     ;$04E4F5 ||
-    TXA                                     ;$04E4F6 ||
-    AND.w #$FFC0                            ;$04E4F7 ||
-    CLC                                     ;$04E4FA ||
-    ADC.w #$0800                            ;$04E4FB ||
-    TAX                                     ;$04E4FE |/
-+   DEC $0C                                 ;$04E4FF |
-    BPL CODE_04E4DC                         ;$04E501 |
-    LDA $04                                 ;$04E503 |
-    TAX                                     ;$04E505 |
-    CLC                                     ;$04E506 |
-    ADC.w #$0040                            ;$04E507 |
-    STA $04                                 ;$04E50A |
-    AND.w #$07C0                            ;$04E50C |
-    BNE +                                   ;$04E50F |\
-    TXA                                     ;$04E511 ||
-    AND.w #$F83F                            ;$04E512 ||
-    CLC                                     ;$04E515 ||
-    ADC.w #$1000                            ;$04E516 ||
-    STA $04                                 ;$04E519 |/
-+   DEC $00                                 ;$04E51B |
-    BPL CODE_04E4D5                         ;$04E51D |
+    STA $00                                 ;$04E4D3 | $00: outer loop counter (2 rows)
+.repeat_04E4D5                              ;        |\
+    LDX $04                                 ;$04E4D5 || X: destination offset of current row
+    LDA.w #$0001                            ;$04E4D7 ||
+    STA $0C                                 ;$04E4DA || $0C: inner loop counter (2 columns)
+-   SEP #$20                                ;$04E4DC ||\ A->8
+    LDA [$09],Y                             ;$04E4DE ||| $09: pointer to layer 2 tile numbers
+    STA.l OWLayer2Tilemap_7F4000,X          ;$04E4E0 ||| write layer 2 tile number
+    INX                                     ;$04E4E4 |||
+    LDA [$06],Y                             ;$04E4E5 ||| $06: pointer to layer 2 tile properties
+    STA.l OWLayer2Tilemap_7F4000,X          ;$04E4E7 ||| write layer 2 YXPCCCTT
+    INY                                     ;$04E4EB |||
+    INX                                     ;$04E4EC ||| advance to next tile (2 bytes)
+    REP #$20                                ;$04E4ED ||| A->16
+    TXA                                     ;$04E4EF |||
+    AND.w #$003F                            ;$04E4F0 |||
+    BNE +                                   ;$04E4F3 |||\ skip if X is not at a $40-byte boundary
+    DEX                                     ;$04E4F5 ||||
+    TXA                                     ;$04E4F6 ||||
+    AND.w #$FFC0                            ;$04E4F7 ||||
+    CLC                                     ;$04E4FA ||||
+    ADC.w #$0800                            ;$04E4FB ||||
+    TAX                                     ;$04E4FE |||/ adjust destination offset at $40-byte boundary
++   DEC $0C                                 ;$04E4FF |||
+    BPL -                                   ;$04E501 ||/ repeat once
+    LDA $04                                 ;$04E503 || load current row's starting offset
+    TAX                                     ;$04E505 ||
+    CLC                                     ;$04E506 ||
+    ADC.w #$0040                            ;$04E507 ||
+    STA $04                                 ;$04E50A || advance starting offset by 32 tiles
+    AND.w #$07C0                            ;$04E50C ||
+    BNE +                                   ;$04E50F ||\ skip if new offset is not at a $800-byte boundary
+    TXA                                     ;$04E511 |||
+    AND.w #$F83F                            ;$04E512 |||
+    CLC                                     ;$04E515 |||
+    ADC.w #$1000                            ;$04E516 |||
+    STA $04                                 ;$04E519 ||/ adjust starting offset at $800-byte boundary
++   DEC $00                                 ;$04E51B || repeat once
+    BPL .repeat_04E4D5                      ;$04E51D |/
     RTS                                     ;$04E51F |
 
-CODE_04E520:
+; Update a 6x6 region of 8x8 tiles in the OW Layer 2 tilemap
+; used when opening the entrance to the Bowser World in the map
+update_6x6_ow_layer2_04E520:
     LDA.w #$0005
-    STA $00                                 ;$04E523 |
-CODE_04E525:
-    LDX $04
-    LDA.w #$0005                            ;$04E527 |
-    STA $0C                                 ;$04E52A |
-CODE_04E52C:
-    SEP #$20                                ;$04E52C | A->8
-    LDA [$09],Y                             ;$04E52E |
-    STA.l OWLayer2Tilemap_7F4000,X          ;$04E530 |
-    INX                                     ;$04E534 |
-    LDA [$06],Y                             ;$04E535 |
-    STA.l OWLayer2Tilemap_7F4000,X          ;$04E537 |
-    INY                                     ;$04E53B |
-    INX                                     ;$04E53C |
-    REP #$20                                ;$04E53D | A->16
-    TXA                                     ;$04E53F |
-    AND.w #$003F                            ;$04E540 |
-    BNE CODE_04E54F                         ;$04E543 |
-    DEX                                     ;$04E545 |
-    TXA                                     ;$04E546 |
-    AND.w #$FFC0                            ;$04E547 |
-    CLC                                     ;$04E54A |
-    ADC.w #$0800                            ;$04E54B |
-    TAX                                     ;$04E54E |
-CODE_04E54F:
-    DEC $0C
-    BPL CODE_04E52C                         ;$04E551 |
-    LDA $04                                 ;$04E553 |
-    TAX                                     ;$04E555 |
-    CLC                                     ;$04E556 |
-    ADC.w #$0040                            ;$04E557 |
-    STA $04                                 ;$04E55A |
-    AND.w #$07C0                            ;$04E55C |
-    BNE CODE_04E56B                         ;$04E55F |
-    TXA                                     ;$04E561 |
-    AND.w #$F83F                            ;$04E562 |
-    CLC                                     ;$04E565 |
-    ADC.w #$1000                            ;$04E566 |
-    STA $04                                 ;$04E569 |
-CODE_04E56B:
-    DEC $00
-    BPL CODE_04E525                         ;$04E56D |
+    STA $00                                 ;$04E523 | $00: outer loop counter (6 rows)
+.outer_loop_04E525                          ;        |\
+    LDX $04                                 ;$04E525 || X: destination offset of current row
+    LDA.w #$0005                            ;$04E527 ||
+    STA $0C                                 ;$04E52A || $0C: inner loop counter (6 columns)
+-   SEP #$20                                ;$04E52C ||\ A->8
+    LDA [$09],Y                             ;$04E52E |||
+    STA.l OWLayer2Tilemap_7F4000,X          ;$04E530 ||| write layer 2 tile number
+    INX                                     ;$04E534 |||
+    LDA [$06],Y                             ;$04E535 |||
+    STA.l OWLayer2Tilemap_7F4000,X          ;$04E537 ||| write layer 2 YXPCCCTT
+    INY                                     ;$04E53B |||
+    INX                                     ;$04E53C ||| advance to next tile (2 bytes)
+    REP #$20                                ;$04E53D ||| A->16
+    TXA                                     ;$04E53F |||
+    AND.w #$003F                            ;$04E540 |||
+    BNE +                                   ;$04E543 |||\ skip if X is not at a $40-byte boundary
+    DEX                                     ;$04E545 ||||
+    TXA                                     ;$04E546 ||||
+    AND.w #$FFC0                            ;$04E547 ||||
+    CLC                                     ;$04E54A ||||
+    ADC.w #$0800                            ;$04E54B ||||
+    TAX                                     ;$04E54E |||/ adjust destination offset at $40-byte boundary
++   DEC $0C                                 ;$04E54F |||
+    BPL -                                   ;$04E551 ||/
+    LDA $04                                 ;$04E553 || load current row's starting offset
+    TAX                                     ;$04E555 ||
+    CLC                                     ;$04E556 ||
+    ADC.w #$0040                            ;$04E557 ||
+    STA $04                                 ;$04E55A || advance starting offset by 32 tiles
+    AND.w #$07C0                            ;$04E55C ||
+    BNE +                                   ;$04E55F ||\ skip if new offset is not at a $800-byte boundary
+    TXA                                     ;$04E561 |||
+    AND.w #$F83F                            ;$04E562 |||
+    CLC                                     ;$04E565 |||
+    ADC.w #$1000                            ;$04E566 |||
+    STA $04                                 ;$04E569 ||/ adjust starting offset at $800-byte boundary
++   DEC $00                                 ;$04E56B ||
+    BPL .outer_loop_04E525                  ;$04E56D |/
     RTS                                     ;$04E56F |
 
 activate_OW_events_04E570:
@@ -6057,30 +6057,34 @@ Ptrs04E577:
     dw CODE_04EAA4                          ;$04E57F | 4 Animate the fade in for layer 2 tile
     dw CODE_04EC78                          ;$04E581 | 5 Get layer 1 event tile
     dw CODE_04EBEB                          ;$04E583 | 6 Animate the fade in for layer 1 tile
-    dw CODE_04E9EC                          ;$04E585 | 7 End of event, marks event as run
+    dw open_path_tiles_for_event_04E9EC     ;$04E585 | 7 End of event, marks event as run
 
 DATA_04E587:
     db $20,$52,$22,$DA,$28,$58,$24,$C0
     db $24,$94,$23,$42,$28,$94,$2A,$98
     db $25,$0E,$25,$52,$25,$C4,$2A,$DE
     db $2A,$98,$28,$44,$2C,$50,$2C,$0C
-DATA_04E5A7:
+
+crush_tiles_to_override_04E5A7:
     db $77,$79,$58,$4C,$A6
 
-DATA_04E5AC:
+; NOTE: the first 3 elements are unreachable
+castle_top_tile_subs_04E5AC:
     db $85,$86,$00,$10,$00
 
-DATA_04E5B1:
+crushed_tile_substitutes_04E5B1:
     db $85,$86,$81,$81,$81
 
-DATA_04E5B6:
-    db $19,$04,$BD,$00,$1C,$06,$30,$01
-    db $2A,$01,$D1,$00,$2A,$06,$AC,$06
-    db $47,$05,$59,$05,$72,$05,$BF,$02
-    db $AC,$02,$12,$02,$18,$03,$06,$03
-DATA_04E5D6:
+crushable_layer1_indexes_04E5B6:
+    dw $0419,$00BD,$061C,$0130
+    dw $012A,$00D1,$062A,$06AC
+    dw $0547,$0559,$0572,$02BF
+    dw $02AC,$0212,$0318,$0306
+
+events_with_crushing_04E5D6:
     db $06,$0F,$1C,$21,$24,$28,$29,$37
     db $40,$41,$43,$4A,$4D,$02,$61,$35
+
 DATA_04E5E6:
     db $58,$59,$5D,$63,$77,$79,$7E,$80
 
@@ -6104,7 +6108,7 @@ CODE_04E5F8:
     LSR                                     ;$04E60F |
     TAY                                     ;$04E610 |
     LDA.w OWEventsActivated_1F02,Y          ;$04E611 |
-    AND.l DATA_04E44B,X                     ;$04E614 |
+    AND.l ow_event_bit_masks_04E44B,X       ;$04E614 |
     BEQ CODE_04E640                         ;$04E618 |
 CODE_04E61A:
     LDX.b #$07
@@ -6131,7 +6135,7 @@ CODE_04E632:
 CODE_04E640:
     INC.w OWEventProcess_1B86
     LDA.w OverworldEvent_1DEA               ;$04E643 |
-    JSR render_OW_event_tiles_04E677        ;$04E646 |
+    JSR set_crushed_tiles_for_event_04E677  ;$04E646 |
     TYA                                     ;$04E649 |
     ASL                                     ;$04E64A |
     ASL                                     ;$04E64B |
@@ -6158,54 +6162,56 @@ CODE_04E674:
     SEP #$30                                ;$04E674 | AXY->8
     RTS                                     ;$04E676 |
 
-render_OW_event_tiles_04E677:
+; Input:
+; A: event number
+set_crushed_tiles_for_event_04E677:
     SEP #$30                                ;$04E677 | AXY->8
-    LDX.b #$17                              ;$04E679 | X: loop counter
--   CMP.l DATA_04E5D6,X                     ;$04E67B |\
-    BEQ .CODE_04E68A                        ;$04E67F ||
+    LDX.b #$17                              ;$04E679 | X: event list index
+-   CMP.l events_with_crushing_04E5D6,X     ;$04E67B |\ loop through list of OW events that crush a tile
+    BEQ .process_event_crush_04E68A         ;$04E67F || branch if event is found
     DEX                                     ;$04E681 ||
     BPL -                                   ;$04E682 |/
-.CODE_04E684
-    LDA.b #$02
+.finish_event_04E684
+    LDA.b #!OwEventSetup_02
     STA.w OWEventProcess_1B86               ;$04E686 |
     RTS                                     ;$04E689 |
 
-.CODE_04E68A
-    STX.w StructureCrushIndex_13D1
+.process_event_crush_04E68A
+    STX.w StructureCrushIndex_13D1          ;$04E68A | X: matched event index
     TXA                                     ;$04E68D |
-    ASL                                     ;$04E68E |
-    TAX                                     ;$04E68F |
+    ASL                                     ;$04E68E | double it for indexing
+    TAX                                     ;$04E68F | X: byte offset into the tile index table
     LDA.b #!Bank_7E                         ;$04E690 |
     STA $0C                                 ;$04E692 |
     REP #$30                                ;$04E694 | AXY->16
     LDA.w #!Addr_C800                       ;$04E696 |
-    STA $0A                                 ;$04E699 |
-    LDA.l DATA_04E5B6,X                     ;$04E69B |
-    TAY                                     ;$04E69F |
+    STA $0A                                 ;$04E699 | $0A: 7E:C800
+    LDA.l crushable_layer1_indexes_04E5B6,X ;$04E69B |
+    TAY                                     ;$04E69F | Y: Layer 1 tilemap index
     SEP #$20                                ;$04E6A0 | A->8
-    LDX.w #$0004                            ;$04E6A2 |
-    LDA [$0A],Y                             ;$04E6A5 |
--   CMP.l DATA_04E5A7,X                     ;$04E6A7 |\
-    BEQ .CODE_04E6B3                        ;$04E6AB ||
+    LDX.w #$0004                            ;$04E6A2 | X: crushable tile list index
+    LDA [$0A],Y                             ;$04E6A5 | A: current Layer 1 tile
+-   CMP.l crush_tiles_to_override_04E5A7,X  ;$04E6A7 |\ search the list of crushable Layer 1 tiles
+    BEQ ..write_crushed_tile_04E6B3         ;$04E6AB || branch if a match is found
     DEX                                     ;$04E6AD ||
     BPL -                                   ;$04E6AE |/
-    JMP .CODE_04E684                        ;$04E6B0 |
+    JMP .finish_event_04E684                ;$04E6B0 | if no match, finish the event process
 
-.CODE_04E6B3
-    TXA
+..write_crushed_tile_04E6B3
+    TXA                                     ;$04E6B3 | A,X: matched crushable tile index
     STA.w StructureCrushTile_13D0           ;$04E6B4 |
     CPX.w #$0003                            ;$04E6B7 |
-    BMI +                                   ;$04E6BA |\
-    LDA.l DATA_04E5AC,X                     ;$04E6BC ||
-    STA [$0A],Y                             ;$04E6C0 ||
+    BMI +                                   ;$04E6BA |\ skip the Castle top-tile replacement for X < 3
+    LDA.l castle_top_tile_subs_04E5AC,X     ;$04E6BC || if X = 3 or 4:
+    STA [$0A],Y                             ;$04E6C0 || replace the Castle top tile
     REP #$20                                ;$04E6C2 || A->16
     TYA                                     ;$04E6C4 ||
     CLC                                     ;$04E6C5 ||
-    ADC.w #$0010                            ;$04E6C6 ||
-    TAY                                     ;$04E6C9 |/
+    ADC.w #$0010                            ;$04E6C6 || point to the Layer 1 tile below
+    TAY                                     ;$04E6C9 |/  (Castle body)
 +   SEP #$20                                ;$04E6CA | A->8
-    LDA.l DATA_04E5B1,X                     ;$04E6CC |
-    STA [$0A],Y                             ;$04E6D0 |
+    LDA.l crushed_tile_substitutes_04E5B1,X ;$04E6CC |
+    STA [$0A],Y                             ;$04E6D0 | replace the original tile with its crushed version
     RTS                                     ;$04E6D2 |
 
 CODE_04E6D3:
@@ -6214,9 +6220,9 @@ CODE_04E6D3:
     ASL                                     ;$04E6D9 |
     TAX                                     ;$04E6DA |
     REP #$20                                ;$04E6DB | A->16
-    LDA.l DATA_04E359,X                     ;$04E6DD |
+    LDA.l ow_event_ids_and_sizes_04E359,X   ;$04E6DD |
     STA.w EventTileIndex_1DEB               ;$04E6E1 |
-    LDA.l DATA_04E35B,X                     ;$04E6E4 |
+    LDA.l ow_event_ids_and_sizes_04E359+2,X ;$04E6E4 |
     STA.w EventLength_1DED                  ;$04E6E8 |
     CMP.w EventTileIndex_1DEB               ;$04E6EB |
     SEP #$20                                ;$04E6EE | A->8
@@ -6235,9 +6241,9 @@ CODE_04E6F9:
     ASL                                     ;$04E705 |
     ASL                                     ;$04E706 |
     TAX                                     ;$04E707 |
-    LDA.l DATA_04DD8D,X                     ;$04E708 |
+    LDA.l ow_event_sizes_04DD8D,X           ;$04E708 |
     STA.w OWEventSize_1B84                  ;$04E70C |
-    LDA.l DATA_04DD8F,X                     ;$04E70F |
+    LDA.l ow_event_sizes_04DD8D+2,X         ;$04E70F |
     STA $00                                 ;$04E713 |
     AND.w #$1FFF                            ;$04E715 |
     LSR                                     ;$04E718 |
@@ -6498,7 +6504,7 @@ CODE_04E8DC:
 Return04E8E3:
     RTS
 
-DATA_04E8E4:
+replacement_events_04E8E4:
     db $06,$06,$06,$06,$06,$06,$06,$06
     db $14,$14,$14,$14,$14,$1D,$1D,$1D
     db $1D,$12,$12,$12,$1C,$2F,$2F,$2F
@@ -6506,7 +6512,7 @@ DATA_04E8E4:
     db $01,$0F,$24,$24,$6C,$0F,$0F,$54
     db $55,$57,$58,$5D
 
-DATA_04E910:
+update_layer2_flag_04E910:
     db $00,$00,$00,$00,$00,$00,$01,$01
     db $00,$01,$01,$01,$01,$01,$01,$01
     db $00,$01,$01,$00,$00,$01,$01,$01
@@ -6514,43 +6520,44 @@ DATA_04E910:
     db $00,$01,$01,$01,$01,$01,$00,$00
     db $00,$00,$00,$00
 
-DATA_04E93C:
-    db $15,$02,$35,$02,$45,$02,$55,$02
-    db $65,$02,$75,$02,$14,$11,$94,$10
-    db $A9,$00,$A4,$05,$24,$05,$28,$07
-    db $A4,$06,$A8,$01,$AC,$01,$B0,$01
-    db $3C,$00,$00,$29,$80,$28,$10,$05
-    db $54,$01,$30,$18,$B0,$18,$2E,$19
-    db $2A,$19,$26,$19,$24,$18,$20,$18
-    db $1C,$18,$97,$05,$EC,$2A,$7B,$05
-    db $12,$02,$94,$31,$A0,$32,$20,$33
-    db $16,$1D,$14,$31,$25,$06,$F0,$01
-    db $F0,$01,$04,$03,$04,$03,$27,$02
-DATA_04E994:
-    db $68,$00,$24,$00,$24,$00,$25,$00
-    db $00,$00,$81,$00,$38,$09,$28,$09
-    db $66,$00,$9C,$09,$28,$09,$F8,$09
-    db $FC,$09,$98,$09,$98,$09,$28,$09
-    db $66,$00,$38,$09,$28,$09,$66,$00
-    db $68,$00,$80,$0A,$84,$0A,$88,$0A
-    db $98,$09,$98,$09,$94,$09,$98,$09
-    db $8C,$0A,$66,$00,$84,$03,$66,$00
-    db $79,$00,$A8,$0A,$38,$09,$38,$09
-    db $A0,$09,$30,$0A,$69,$00,$5F,$00
-    db $5F,$00,$5F,$00,$5F,$00,$5F,$00
+layer2_tilemap_offsets_04E93C:
+    dw $0215,$0235,$0245,$0255
+    dw $0265,$0275,$1114,$1094
+    dw $00A9,$05A4,$0524,$0728
+    dw $06A4,$01A8,$01AC,$01B0
+    dw $003C,$2900,$2880,$0510
+    dw $0154,$1830,$18B0,$192E
+    dw $192A,$1926,$1824,$1820
+    dw $181C,$0597,$2AEC,$057B
+    dw $0212,$3194,$32A0,$3320
+    dw $1D16,$3114,$0625,$01F0
+    dw $01F0,$0304,$0304,$0227
 
-CODE_04E9EC:
+layer2_tile_indexes_04E994:
+    dw $0068,$0024,$0024,$0025
+    dw $0000,$0081,$0938,$0928
+    dw $0066,$099C,$0928,$09F8
+    dw $09FC,$0998,$0998,$0928
+    dw $0066,$0938,$0928,$0066
+    dw $0068,$0A80,$0A84,$0A88
+    dw $0998,$0998,$0994,$0998
+    dw $0A8C,$0066,$0384,$0066
+    dw $0079,$0AA8,$0938,$0938
+    dw $09A0,$0A30,$0069,$005F
+    dw $005F,$005F,$005F,$005F
+
+open_path_tiles_for_event_04E9EC:
     LDA.w OverworldEvent_1DEA
-    STA $0F                                 ;$04E9EF |
-CODE_04E9F1:
-    LDX.b #$2B                              ;$04E9F1 | X: loop counter
--   CMP.l DATA_04E8E4,X                     ;$04E9F3 |\
+    STA $0F                                 ;$04E9EF | $0F: overworld event
+open_path_tiles_for_event_04E677:           ;        | Input: A/$0F: overworld event
+    LDX.b #$2B                              ;$04E9F1 | X: replacement record index ($2B..$00)
+-   CMP.l replacement_events_04E8E4,X       ;$04E9F3 |\
     BEQ .apply_overworld_event_tile_04EA25  ;$04E9F7 ||
-.continue_loop_04E9F9:                      ;        ||
-    DEX                                     ;$04E9F9 ||
+.continue_loop_04E9F9:                      ;$04E9F9 ||
+    DEX                                     ;$04E9F9 || search records in descending order
     BPL -                                   ;$04E9FA |/
     LDA.w OWEventProcess_1B86               ;$04E9FC |
-    BEQ +                                   ;$04E9FF |\ return if ;;;
+    BEQ +                                   ;$04E9FF |\ return if no overworld event is being processed
     STZ.w OWEventProcess_1B86               ;$04EA01 ||
     INC.w OWProcess_13D9                    ;$04EA04 ||
     LDA.w OverworldEvent_1DEA               ;$04EA07 ||
@@ -6562,43 +6569,43 @@ CODE_04E9F1:
     LSR                                     ;$04EA12 ||
     TAY                                     ;$04EA13 ||
     LDA.w OWEventsActivated_1F02,Y          ;$04EA14 ||
-    ORA.l DATA_04E44B,X                     ;$04EA17 ||
-    STA.w OWEventsActivated_1F02,Y          ;$04EA1B ||
+    ORA.l ow_event_bit_masks_04E44B,X       ;$04EA17 ||
+    STA.w OWEventsActivated_1F02,Y          ;$04EA1B || set the bit for this activated overworld event
     INC.w ExitsCompleted_1F2E               ;$04EA1E ||
     STZ.w OWLoadEventFlag_1DE9              ;$04EA21 |/
 +   RTS                                     ;$04EA24 |
 
 .apply_overworld_event_tile_04EA25
     PHX
-    LDA.l DATA_04E910,X                     ;$04EA26 |
-    STA $02                                 ;$04EA2A |
+    LDA.l update_layer2_flag_04E910,X       ;$04EA26 | X: replacement record index
+    STA $02                                 ;$04EA2A | $02: update Layer 2 as well?
     TXA                                     ;$04EA2C |
     ASL                                     ;$04EA2D |
-    TAX                                     ;$04EA2E |
+    TAX                                     ;$04EA2E | X: word offset into the replacement record tables
     REP #$20                                ;$04EA2F | A->16
-    LDA.l DATA_04E994,X                     ;$04EA31 |
-    STA $00                                 ;$04EA35 |
-    LDA.l DATA_04E93C,X                     ;$04EA37 |
-    STA $04                                 ;$04EA3B |
-    LDA $02                                 ;$04EA3D |
+    LDA.l layer2_tile_indexes_04E994,X      ;$04EA31 |
+    STA $00                                 ;$04EA35 | $00: source offset into overworld event tile data ($0C:8000)
+    LDA.l layer2_tilemap_offsets_04E93C,X   ;$04EA37 |
+    STA $04                                 ;$04EA3B | $04: destination offset in Layer 2 tilemap ($7F:4000)
+    LDA $02                                 ;$04EA3D | retrieve Layer 2 update flag
     AND.w #$0001                            ;$04EA3F |
-    BEQ .write_tile_04EA4E                  ;$04EA42 |\ branch if ;;;
+    BEQ .write_layer1_tile_04EA4E           ;$04EA42 |\ skip Layer 2 update if bit 0 is clear
     REP #$10                                ;$04EA44 || XY->16
-    LDY $00                                 ;$04EA46 ||
-    JSR CODE_04E4A9                         ;$04EA48 ||
-    JMP .continue_04EA5A                    ;$04EA4B |/
+    LDY $00                                 ;$04EA46 || Y: source offset into event tile data
+    JSR update_opened_layer2_04E4A9         ;$04EA48 || update the corresponding Layer 2 tilemap region
+    JMP .continue_04EA5A                    ;$04EA4B |/ continue with the next replacement record
 
-.write_tile_04EA4E
+.write_layer1_tile_04EA4E
     SEP #$20                                ;$04EA4E | A->8
     REP #$10                                ;$04EA50 | XY->16
-    LDX $04                                 ;$04EA52 |
-    LDA $00                                 ;$04EA54 |
-    STA.l Map16TilesLow_C800,X              ;$04EA56 |
+    LDX $04                                 ;$04EA52 | X: destination offset in Layer 1 tilemap
+    LDA $00                                 ;$04EA54 | A: tile number to write
+    STA.l Map16TilesLow_C800,X              ;$04EA56 | update Layer 1 tile
 .continue_04EA5A
     SEP #$30                                ;$04EA5A | AXY->8
-    PLX                                     ;$04EA5C |
-    LDA $0F                                 ;$04EA5D |
-    JMP .continue_loop_04E9F9               ;$04EA5F |
+    PLX                                     ;$04EA5C | restore replacement record index
+    LDA $0F                                 ;$04EA5D | A: overworld event
+    JMP .continue_loop_04E9F9               ;$04EA5F | continue searching for other records matching this event
 
 CODE_04EA62:
     STZ.w ColorFadeTimer_1495
@@ -6639,7 +6646,7 @@ CODE_04EA8B:
 CODE_04EAA4:
     LDA.w ColorFadeTimer_1495
     CMP.b #$40                              ;$04EAA7 |
-    BCC CODE_04EAC9                         ;$04EAA9 |
+    BCC .CODE_04EAC9                        ;$04EAA9 |
     INC.w OWEventProcess_1B86               ;$04EAAB |
     JSR CODE_04EE30                         ;$04EAAE |
     JSR CODE_04E496                         ;$04EAB1 |
@@ -6648,81 +6655,75 @@ CODE_04EAA4:
     LDA.w EventTileIndex_1DEB               ;$04EAB9 |
     CMP.w EventLength_1DED                  ;$04EABC |
     SEP #$20                                ;$04EABF | A->8
-    BCS Return04EAC8                        ;$04EAC1 |
-    LDA.b #$03                              ;$04EAC3 |
-    STA.w OWEventProcess_1B86               ;$04EAC5 |
-Return04EAC8:
-    RTS
+    BCS +                                   ;$04EAC1 |\ skip if ;;;
+    LDA.b #$03                              ;$04EAC3 ||
+    STA.w OWEventProcess_1B86               ;$04EAC5 |/
++   RTS                                     ;$04EAC8 |
 
-CODE_04EAC9:
+.CODE_04EAC9
     JSR CODE_04EC67
     REP #$30                                ;$04EACC | AXY->16
     LDY.w #$008C                            ;$04EACE |
     LDX.w #$0006                            ;$04EAD1 |
     LDA.w OWEventSize_1B84                  ;$04EAD4 |
     CMP.w #$0900                            ;$04EAD7 |
-    BCC CODE_04EAE2                         ;$04EADA |
-    LDY.w #$000C                            ;$04EADC |
-    LDX.w #$0002                            ;$04EADF |
-CODE_04EAE2:
-    STX $05
+    BCC +                                   ;$04EADA |\ skip if ;;;
+    LDY.w #$000C                            ;$04EADC ||
+    LDX.w #$0002                            ;$04EADF |/
++   STX $05                                 ;$04EAE2 |
     TAX                                     ;$04EAE4 |
     SEP #$20                                ;$04EAE5 | A->8
-CODE_04EAE7:
-    LDA $05
-    STA $03                                 ;$04EAE9 |
-    LDA $00                                 ;$04EAEB |
-CODE_04EAED:
-    STA $02
-    LDA $01                                 ;$04EAEF |
-    STA.w $0351,Y                           ;$04EAF1 |
-    LDA.l DATA_0C8000,X                     ;$04EAF4 |
-    STA.w $0352,Y                           ;$04EAF8 |
-    LDA.l OWEventTilemap_7F0000,X           ;$04EAFB |
-    AND.b #$C0                              ;$04EAFF |
-    STA $04                                 ;$04EB01 |
-    LDA.l OWEventTilemap_7F0000,X           ;$04EB03 |
-    AND.b #$1C                              ;$04EB07 |
-    LSR                                     ;$04EB09 |
-    ORA $04                                 ;$04EB0A |
-    ORA.b #$11                              ;$04EB0C |
-    STA.w $0353,Y                           ;$04EB0E |
-    LDA $02                                 ;$04EB11 |
-    STA.w $0350,Y                           ;$04EB13 |
-    CLC                                     ;$04EB16 |
-    ADC.b #$08                              ;$04EB17 |
-    INX                                     ;$04EB19 |
-    DEY                                     ;$04EB1A |
-    DEY                                     ;$04EB1B |
-    DEY                                     ;$04EB1C |
-    DEY                                     ;$04EB1D |
-    DEC $03                                 ;$04EB1E |
-    BNE CODE_04EAED                         ;$04EB20 |
-    LDA $01                                 ;$04EB22 |
-    CLC                                     ;$04EB24 |
-    ADC.b #$08                              ;$04EB25 |
-    STA $01                                 ;$04EB27 |
-    CPY.w #$FFFC                            ;$04EB29 |
-    BNE CODE_04EAE7                         ;$04EB2C |
+.outer_loop_04EAE7                          ;        | Y: loop counter
+    LDA $05                                 ;$04EAE7 |\
+    STA $03                                 ;$04EAE9 ||
+    LDA $00                                 ;$04EAEB ||
+-   STA $02                                 ;$04EAED ||\
+    LDA $01                                 ;$04EAEF |||
+    STA.w $0351,Y                           ;$04EAF1 |||
+    LDA.l ow_event_tile_num_0C8000,X        ;$04EAF4 |||
+    STA.w $0352,Y                           ;$04EAF8 |||
+    LDA.l OWEventTilemap_7F0000,X           ;$04EAFB |||
+    AND.b #$C0                              ;$04EAFF |||
+    STA $04                                 ;$04EB01 |||
+    LDA.l OWEventTilemap_7F0000,X           ;$04EB03 |||
+    AND.b #$1C                              ;$04EB07 |||
+    LSR                                     ;$04EB09 |||
+    ORA $04                                 ;$04EB0A |||
+    ORA.b #$11                              ;$04EB0C |||
+    STA.w $0353,Y                           ;$04EB0E |||
+    LDA $02                                 ;$04EB11 |||
+    STA.w $0350,Y                           ;$04EB13 |||
+    CLC                                     ;$04EB16 |||
+    ADC.b #$08                              ;$04EB17 |||
+    INX                                     ;$04EB19 |||
+    DEY                                     ;$04EB1A |||
+    DEY                                     ;$04EB1B |||
+    DEY                                     ;$04EB1C |||
+    DEY                                     ;$04EB1D |||
+    DEC $03                                 ;$04EB1E |||
+    BNE -                                   ;$04EB20 ||/
+    LDA $01                                 ;$04EB22 ||
+    CLC                                     ;$04EB24 ||
+    ADC.b #$08                              ;$04EB25 ||
+    STA $01                                 ;$04EB27 ||
+    CPY.w #$FFFC                            ;$04EB29 ||
+    BNE .outer_loop_04EAE7                  ;$04EB2C |/
     SEP #$10                                ;$04EB2E | XY->8
-    LDX.b #$23                              ;$04EB30 |
-CODE_04EB32:
-    STZ.w $0474,X
-    DEX                                     ;$04EB35 |
-    BPL CODE_04EB32                         ;$04EB36 |
+    LDX.b #$23                              ;$04EB30 | X: loop counter
+-   STZ.w $0474,X                           ;$04EB32 |\
+    DEX                                     ;$04EB35 ||
+    BPL -                                   ;$04EB36 |/
     LDY.b #$08                              ;$04EB38 |
     LDX.w CurrentPlayer_0DB3                ;$04EB3A |
     LDA.w OWPlayerSubmap_1F11,X             ;$04EB3D |
     CMP.b #$03                              ;$04EB40 |
-    BNE CODE_04EB46                         ;$04EB42 |
-    LDY.b #$01                              ;$04EB44 |
-CODE_04EB46:
-    STY $8A
-CODE_04EB48:
-    LDA.w ColorFadeTimer_1495
-    JSL CODE_00B006                         ;$04EB4B |
-    DEC $8A                                 ;$04EB4F |
-    BNE CODE_04EB48                         ;$04EB51 |
+    BNE +                                   ;$04EB42 |\
+    LDY.b #$01                              ;$04EB44 |/
++   STY $8A                                 ;$04EB46 |
+-   LDA.w ColorFadeTimer_1495               ;$04EB48 |\
+    JSL CODE_00B006                         ;$04EB4B ||
+    DEC $8A                                 ;$04EB4F ||
+    BNE -                                   ;$04EB51 |/
     JMP CODE_04EA8B                         ;$04EB53 |
 
 DATA_04EB56:
@@ -6848,13 +6849,13 @@ CODE_04EC78:
     AND.w #$00FF                            ;$04EC86 |
     ASL                                     ;$04EC89 |
     TAX                                     ;$04EC8A |
-    LDA.l DATA_04D85D,X                     ;$04EC8B |
+    LDA.l event_layer1_tile_index_04D85D,X  ;$04EC8B |
     TAY                                     ;$04EC8F |
     LDX.w #$0015                            ;$04EC90 |
     SEP #$20                                ;$04EC93 | A->8
     LDA [$0D],Y                             ;$04EC95 |
 CODE_04EC97:
-    CMP.l DATA_04DA1D,X
+    CMP.l beaten_layer1_tiles_04DA1D,X
     BEQ CODE_04ECA8                         ;$04EC9B |
     DEX                                     ;$04EC9D |
     BPL CODE_04EC97                         ;$04EC9E |
@@ -6872,13 +6873,13 @@ CODE_04ECA8:
     AND.b #$FF                              ;$04ECB5 |
     ASL                                     ;$04ECB7 |
     TAX                                     ;$04ECB8 |
-    LDA.l DATA_04D85D,X                     ;$04ECB9 |
+    LDA.l event_layer1_tile_index_04D85D,X  ;$04ECB9 |
     ASL                                     ;$04ECBD |
     ASL                                     ;$04ECBE |
     ASL                                     ;$04ECBF |
     ASL                                     ;$04ECC0 |
     STA.w OWEventXPos_1B82                  ;$04ECC1 |
-    LDA.l DATA_04D85D,X                     ;$04ECC4 |
+    LDA.l event_layer1_tile_index_04D85D,X  ;$04ECC4 |
     AND.b #$F0                              ;$04ECC8 |
     STA.w OWEventYPos_1B83                  ;$04ECCA |
     LDA.b #$1C                              ;$04ECCD |
@@ -6919,12 +6920,12 @@ CODE_04ED83:
     AND.w #$00FF                            ;$04ED91 |
     ASL                                     ;$04ED94 |
     TAX                                     ;$04ED95 |
-    LDA.l DATA_04D85D,X                     ;$04ED96 |
+    LDA.l event_layer1_tile_index_04D85D,X  ;$04ED96 |
     TAY                                     ;$04ED9A |
     LDX.w #$0015                            ;$04ED9B |
     SEP #$20                                ;$04ED9E | A->8
     LDA [$0D],Y                             ;$04EDA0 |
--   CMP.l DATA_04DA1D,X                     ;$04EDA2 |\
+-   CMP.l beaten_layer1_tiles_04DA1D,X      ;$04EDA2 |\
     BEQ +                                   ;$04EDA6 ||
     DEX                                     ;$04EDA8 ||
     BNE -                                   ;$04EDA9 |/
@@ -6936,12 +6937,12 @@ CODE_04ED83:
     TAX                                     ;$04EDB6 |
     LDA.l DATA_04D93D,X                     ;$04EDB7 |
     STA $00                                 ;$04EDBB |
-    LDA.l DATA_04D85D,X                     ;$04EDBD |
+    LDA.l event_layer1_tile_index_04D85D,X  ;$04EDBD |
     TAX                                     ;$04EDC1 |
     PHX                                     ;$04EDC2 |
     LDX $0E                                 ;$04EDC3 |
     SEP #$20                                ;$04EDC5 | A->8
-    LDA.l DATA_04DA33,X                     ;$04EDC7 |
+    LDA.l open_path_layer1_tiles_04DA33,X   ;$04EDC7 |
     PLX                                     ;$04EDCB |
     STA.l Map16TilesLow_C800,X              ;$04EDCC |
     LDA.b #$04                              ;$04EDD0 |
@@ -6997,7 +6998,7 @@ CODE_04EE30:
     ASL                                     ;$04EE3B |
     ASL                                     ;$04EE3C |
     TAX                                     ;$04EE3D |
-    LDA.l DATA_04DD8F,X                     ;$04EE3E |
+    LDA.l ow_event_sizes_04DD8D+2,X         ;$04EE3E |
     STA $00                                 ;$04EE42 |
     AND.w #$1FFF                            ;$04EE44 |
     LSR                                     ;$04EE47 |
@@ -7009,7 +7010,7 @@ CODE_04EE30:
     STA $0C                                 ;$04EE52 |
     LDA.w #$FFFF                            ;$04EE54 |
     STA $0A                                 ;$04EE57 |
-    LDA.l DATA_04DD8D,X                     ;$04EE59 |
+    LDA.l ow_event_sizes_04DD8D,X           ;$04EE59 |
     CMP.w #$0900                            ;$04EE5D |
     BCC .CODE_04EE68                        ;$04EE60 |
     JSR CODE_04E76C                         ;$04EE62 |

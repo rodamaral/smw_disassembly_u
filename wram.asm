@@ -2298,6 +2298,16 @@ OWEventXPos_1B82: skip 1 ;done
 OWEventYPos_1B83: skip 1 ;done
 OWEventSize_1B84: skip 2 ;done
 OWEventProcess_1B86: skip 1 ;done
+; Valid values
+!OwEventCheckNeeded_00 = $00
+!OwEventExplosion_01 = $01
+!OwEventSetup_02 = $02
+!OwEventGetLayer2_03 = $03
+!OwEventFadeLayer2_04 = $04
+!OwEventGetLayer1_05 = $05
+!OwEventFadeLayer1_06 = $06
+!OwEventEnd_07 = $07
+
 OWPromptProcess_1B87: skip 1 ; done
 MessageBoxExpand_1B88: skip 1 ;done
 MessageBoxTimer_1B89: skip 1 ;done
