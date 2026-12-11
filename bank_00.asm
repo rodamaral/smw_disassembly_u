@@ -7876,7 +7876,7 @@ beat_level_00C9FE:
     BEQ .set_cutscene_00CA20                ;$00CA14 |
 -   CMP.w levels_with_cutscene_00C9A7-1,X   ;$00CA16 |\ loop through list of level numbers
     BEQ .set_cutscene_00CA20                ;$00CA19 ||
-    DEX                                     ;$00CA1B || decremente cutscene
+    DEX                                     ;$00CA1B || decrement cutscene
     BNE -                                   ;$00CA1C |/
     BRA .not_a_cutscene_00CA25              ;$00CA1E |
 

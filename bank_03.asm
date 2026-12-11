@@ -44,7 +44,7 @@ CODE_038048:
     LDA.w SpriteYXPPCCCT_15F6,X             ;$038054 |
     EOR.b #$40                              ;$038057 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$038059 |
-    JSL GetRand                             ;$03805C |
+    JSL get_RNG_01ACF7                      ;$03805C |
     AND.b #$03                              ;$038060 |
     TAY                                     ;$038062 |
     LDA.w DATA_03800E,Y                     ;$038063 |
@@ -3042,7 +3042,7 @@ Fishbone:
     ADC.b Frame_13                          ;$03970D |
     AND.b #$7F                              ;$03970F |
     BNE CODE_039720                         ;$039711 |
-    JSL GetRand                             ;$039713 |
+    JSL get_RNG_01ACF7                      ;$039713 |
     AND.b #$01                              ;$039717 |
     BNE CODE_039720                         ;$039719 |
     LDA.b #$0C                              ;$03971B |
@@ -3270,7 +3270,7 @@ ReznorInit:
     STA.b SpritePhase_C2,X                  ;$039878 |
     JSL CODE_03DD7D                         ;$03987A |
 CODE_03987E:
-    JSL GetRand
+    JSL get_RNG_01ACF7
     STA.w SpriteAnimationTimer_1570,X       ;$039882 |
     RTL                                     ;$039885 |
 
@@ -3842,7 +3842,7 @@ CODE_039CA8:
     BEQ CODE_039CC8                         ;$039CB8 |
     LDA.b #$FF                              ;$039CBA |
     STA.w SpriteStun_1540,X                 ;$039CBC |
-    JSL GetRand                             ;$039CBF |
+    JSL get_RNG_01ACF7                      ;$039CBF |
     AND.b #$01                              ;$039CC3 |
     INC A                                   ;$039CC5 |
     STA.b SpritePhase_C2,X                  ;$039CC6 |
@@ -4763,7 +4763,7 @@ CODE_03A2F2:
     LDA.b Frame_13
     AND.b #$7F                              ;$03A2F4 |
     BNE CODE_03A305                         ;$03A2F6 |
-    JSL GetRand                             ;$03A2F8 |
+    JSL get_RNG_01ACF7                      ;$03A2F8 |
     AND.b #$01                              ;$03A2FC |
     BNE CODE_03A305                         ;$03A2FE |
     LDA.b #$0C                              ;$03A300 |
@@ -5331,7 +5331,7 @@ CODE_03A794:
     STA.w Sprite_151C,X                     ;$03A796 |
     LDA.b #$80                              ;$03A799 |
     STA.w BowserWaitTimer_14B0              ;$03A79B |
-    JSL GetRand                             ;$03A79E |
+    JSL get_RNG_01ACF7                      ;$03A79E |
     AND.b #$F0                              ;$03A7A2 |
     STA.w BowserFireXPos_14B7               ;$03A7A4 |
     LDA.b #$1D                              ;$03A7A7 |
@@ -5922,7 +5922,7 @@ PrincessPeach:
     LDA.b Frame_13                          ;$03ACA5 |
     AND.b #$7F                              ;$03ACA7 |
     BNE CODE_03ACB8                         ;$03ACA9 |
-    JSL GetRand                             ;$03ACAB |
+    JSL get_RNG_01ACF7                      ;$03ACAB |
     AND.b #$07                              ;$03ACAF |
     BNE CODE_03ACB8                         ;$03ACB1 |
     LDA.b #$0C                              ;$03ACB3 |
@@ -6035,7 +6035,7 @@ Return03AD73:
 CODE_03AD74:
     LDA.b #$05
     STA.w MinorSprNumber_17F0,Y             ;$03AD76 |
-    JSL GetRand                             ;$03AD79 |
+    JSL get_RNG_01ACF7                      ;$03AD79 |
     STZ $00                                 ;$03AD7D |
     AND.b #$1F                              ;$03AD7F |
     CLC                                     ;$03AD81 |
@@ -8051,7 +8051,7 @@ DATA_03C25F:
 DATA_03C261:
     db $33,$B3
 
-CODE_03C263:
+draw_chainsaw_03C263:
     PHB
     PHK                                     ;$03C264 |
     PLB                                     ;$03C265 |
@@ -9306,7 +9306,7 @@ CODE_03CC8A:
     BNE Return03CCDF                        ;$03CC8D |
     LDA.w SpriteAnimationTimer_1570,X       ;$03CC8F |
     BNE CODE_03CC9D                         ;$03CC92 |
-    JSL GetRand                             ;$03CC94 |
+    JSL get_RNG_01ACF7                      ;$03CC94 |
     AND.b #$0F                              ;$03CC98 |
     STA.w Sprite_160E,X                     ;$03CC9A |
 CODE_03CC9D:
@@ -9328,7 +9328,7 @@ CODE_03CCB8:
     LDY.w SpriteAnimationTimer_1570,X       ;$03CCBC |
     BNE CODE_03CCCC                         ;$03CCBF |
     JSR CODE_03CCE2                         ;$03CCC1 |
-    JSL GetRand                             ;$03CCC4 |
+    JSL get_RNG_01ACF7                      ;$03CCC4 |
     LSR                                     ;$03CCC8 |
     LSR                                     ;$03CCC9 |
     AND.b #$07                              ;$03CCCA |

@@ -396,7 +396,7 @@ CODE_0283A0:
     LDX $00
     LDA.l DATA_0283C8,X                     ;$0283A2 |
     TAY                                     ;$0283A6 |
-    JSL GetRand                             ;$0283A7 |
+    JSL get_RNG_01ACF7                      ;$0283A7 |
     AND.b #$01                              ;$0283AB |
     BNE CODE_0283B7                         ;$0283AD |
     LDA.w $020E,Y                           ;$0283AF |
@@ -651,7 +651,7 @@ CODE_028528:
     LDA.w SpriteXPosHigh_14E0,X             ;$028557 |
     ADC.b #$00                              ;$02855A |
     STA.w ExtSprXPosHigh_1733,Y             ;$02855C |
-    JSL GetRand                             ;$02855F |
+    JSL get_RNG_01ACF7                      ;$02855F |
     PHX                                     ;$028563 |
     AND.b #$07                              ;$028564 |
     TAX                                     ;$028566 |
@@ -662,7 +662,7 @@ CODE_028528:
     TAX                                     ;$028573 |
     LDA.l DATA_028518,X                     ;$028574 |
     STA.w ExtSprYSpeed_173D,Y               ;$028578 |
-    JSL GetRand                             ;$02857B |
+    JSL get_RNG_01ACF7                      ;$02857B |
     AND.b #$07                              ;$02857F |
     TAX                                     ;$028581 |
     LDA.l DATA_028520,X                     ;$028582 |
@@ -681,7 +681,7 @@ spawn_star_sparkles_02858F:
     LDY.b #$0F                              ;$028597 |
     LDX.b #$10                              ;$028599 |
 +   STX $01                                 ;$02859B |
-    JSL GetRand                             ;$02859D |
+    JSL get_RNG_01ACF7                      ;$02859D |
     TYA                                     ;$0285A1 |
     AND.w RandomNumber_148D                 ;$0285A2 |
     CLC                                     ;$0285A5 |
@@ -730,7 +730,7 @@ Return0285EE:
     RTL
 
 CODE_0285EF:
-    JSL GetRand
+    JSL get_RNG_01ACF7
     LDA.b #$04                              ;$0285F3 |
     STA.w MinorSprNumber_17F0,Y             ;$0285F5 |
     LDA.b #$00                              ;$0285F8 |
@@ -5655,7 +5655,7 @@ ADDR_02AA35:
     STZ.w ClusterSprMisc_0F86,X             ;$02AA38 |
     LDA.b #$08                              ;$02AA3B |
     STA.w ClusterSprNumber_1892,X           ;$02AA3D |
-    JSL GetRand                             ;$02AA40 |
+    JSL get_RNG_01ACF7                      ;$02AA40 |
     CLC                                     ;$02AA44 |
     ADC.b Layer1XPos_1A                     ;$02AA45 |
     STA.w ClusterSprXPosLow_1E16,X          ;$02AA47 |
@@ -5747,7 +5747,7 @@ CODE_02AAD7:
     STZ.w ClusterSprMisc_0F86,X             ;$02AADA |
     LDA.b #$03                              ;$02AADD |
     STA.w ClusterSprNumber_1892,X           ;$02AADF |
-    JSL GetRand                             ;$02AAE2 |
+    JSL get_RNG_01ACF7                      ;$02AAE2 |
     CLC                                     ;$02AAE6 |
     ADC.b Layer1XPos_1A                     ;$02AAE7 |
     STA.w ClusterSprXPosLow_1E16,X          ;$02AAE9 |
@@ -6476,7 +6476,7 @@ GenerateFire:
     LDA.b #!StatueFireball_B3               ;$02B04D |
     STA.b SpriteNumber_9E,X                 ;$02B04F |
     JSL InitSpriteTables                    ;$02B051 |
-    JSL GetRand                             ;$02B055 |
+    JSL get_RNG_01ACF7                      ;$02B055 |
     AND.b #$7F                              ;$02B059 |
     ADC.b #$20                              ;$02B05B |
     ADC.b Layer1YPos_1C                     ;$02B05D |
@@ -6510,7 +6510,7 @@ GenerateBullet:
     LDA.b #!BulletBill_1C                   ;$02B093 |
     STA.b SpriteNumber_9E,X                 ;$02B095 |
     JSL InitSpriteTables                    ;$02B097 |
-    JSL GetRand                             ;$02B09B |
+    JSL get_RNG_01ACF7                      ;$02B09B |
     PHA                                     ;$02B09F |
     AND.b #$7F                              ;$02B0A0 |
     ADC.b #$20                              ;$02B0A2 |
@@ -6631,7 +6631,7 @@ GenerateFish:
     LDA.b Layer1YPos_1C+1                   ;$02B17C |
     ADC.b #$00                              ;$02B17E |
     STA.w SpriteYPosHigh_14D4,X             ;$02B180 |
-    JSL GetRand                             ;$02B183 |
+    JSL get_RNG_01ACF7                      ;$02B183 |
     CMP.b #$00                              ;$02B187 |
     PHP                                     ;$02B189 |
     PHP                                     ;$02B18A |
@@ -6681,7 +6681,7 @@ GenSuperKoopa:
     LDA.b #!SuperKoopaRed_71                ;$02B1CE |
     STA.b SpriteNumber_9E,X                 ;$02B1D0 |
     JSL InitSpriteTables                    ;$02B1D2 |
-    JSL GetRand                             ;$02B1D6 |
+    JSL get_RNG_01ACF7                      ;$02B1D6 |
     PHA                                     ;$02B1DA |
     AND.b #$3F                              ;$02B1DB |
     ADC.b #$20                              ;$02B1DD |
@@ -6719,7 +6719,7 @@ GenerateBubble:
     LDA.b #!Bubble_9D                       ;$02B219 |
     STA.b SpriteNumber_9E,X                 ;$02B21B |
     JSL InitSpriteTables                    ;$02B21D |
-    JSL GetRand                             ;$02B221 |
+    JSL get_RNG_01ACF7                      ;$02B221 |
     PHA                                     ;$02B225 |
     AND.b #$3F                              ;$02B226 |
     ADC.b #$20                              ;$02B228 |
@@ -6740,7 +6740,7 @@ GenerateBubble:
     STA.w SpriteXPosHigh_14E0,X             ;$02B246 |
     TYA                                     ;$02B249 |
     STA.w SpriteDir_157C,X                  ;$02B24A |
-    JSL GetRand                             ;$02B24D |
+    JSL get_RNG_01ACF7                      ;$02B24D |
     AND.b #$03                              ;$02B251 |
     TAY                                     ;$02B253 |
     LDA.w DATA_02B25A,Y                     ;$02B254 |
@@ -6788,7 +6788,7 @@ CODE_02B288:
     LDA.b #!DolphinLong_41                  ;$02B28D |
     STA.b SpriteNumber_9E,X                 ;$02B28F |
     JSL InitSpriteTables                    ;$02B291 |
-    JSL GetRand                             ;$02B295 |
+    JSL get_RNG_01ACF7                      ;$02B295 |
     AND.b #$7F                              ;$02B299 |
     ADC.b #$40                              ;$02B29B |
     ADC.b Layer1YPos_1C                     ;$02B29D |
@@ -6796,7 +6796,7 @@ CODE_02B288:
     LDA.b Layer1YPos_1C+1                   ;$02B2A1 |
     ADC.b #$00                              ;$02B2A3 |
     STA.w SpriteYPosHigh_14D4,X             ;$02B2A5 |
-    JSL GetRand                             ;$02B2A8 |
+    JSL get_RNG_01ACF7                      ;$02B2A8 |
     AND.b #$03                              ;$02B2AC |
     TAY                                     ;$02B2AE |
     LDA.w DATA_02B264,Y                     ;$02B2AF |
@@ -6836,7 +6836,7 @@ GenerateEerie:
     LDA.b #!EerieStraight_38                ;$02B2E8 |
     STA.b SpriteNumber_9E,X                 ;$02B2EA |
     JSL InitSpriteTables                    ;$02B2EC |
-    JSL GetRand                             ;$02B2F0 |
+    JSL get_RNG_01ACF7                      ;$02B2F0 |
     AND.b #$7F                              ;$02B2F4 |
     ADC.b #$40                              ;$02B2F6 |
     ADC.b Layer1YPos_1C                     ;$02B2F8 |
@@ -6879,7 +6879,7 @@ GenParaEnemy:
     TYX                                     ;$02B335 |
     LDA.b #!StatusNormal_08                 ;$02B336 |
     STA.w SpriteStatus_14C8,X               ;$02B338 |
-    JSL GetRand                             ;$02B33B |
+    JSL get_RNG_01ACF7                      ;$02B33B |
     LSR                                     ;$02B33F |
     LDY.w CurrentGenerator_18B9             ;$02B340 |
     BCC +                                   ;$02B343 |
@@ -8210,7 +8210,7 @@ DATA_02BCD7:
 
 WallFollowersMain:
     JSL sprite_sprite_interact_018032
-    JSL GetRand                             ;$02BCDF |
+    JSL get_RNG_01ACF7                      ;$02BCDF |
     AND.b #$FF                              ;$02BCE3 |
     ORA.b SpriteLock_9D                     ;$02BCE5 |
     BNE +                                   ;$02BCE7 |
@@ -9616,7 +9616,7 @@ CODE_02C6D7:
     BNE CODE_02C6EC                         ;$02C6DA |
     STZ.b SpritePhase_C2,X                  ;$02C6DC |
     JSR CODE_02C628                         ;$02C6DE |
-    JSL GetRand                             ;$02C6E1 |
+    JSL get_RNG_01ACF7                      ;$02C6E1 |
     AND.b #$3F                              ;$02C6E5 |
     ORA.b #$40                              ;$02C6E7 |
     STA.w SpriteStun_1540,X                 ;$02C6E9 |
@@ -11392,7 +11392,7 @@ layer3_smash_waiting_up_02D419:
     INC.b SpritePhase_C2,X                  ;$02D427 ||
     LDA.b #$80                              ;$02D429 ||
     STA.w SpriteStun_1540,X                 ;$02D42B ||
-    JSL GetRand                             ;$02D42E ||
+    JSL get_RNG_01ACF7                      ;$02D42E ||
     AND.b #$3F                              ;$02D432 ||
     ORA.b #$80                              ;$02D434 ||
     STA.b SpriteXPosLow_E4,X                ;$02D436 ||
@@ -15640,7 +15640,7 @@ CODE_02F317:
 
 ..CODE_02F371:
     INC.b SpritePhase_C2,X
-    JSL GetRand                             ;$02F373 |
+    JSL get_RNG_01ACF7                      ;$02F373 |
     AND.b #$03                              ;$02F377 |
     TAY                                     ;$02F379 |
     LDA.w .DATA_02F33C,Y                    ;$02F37A |
@@ -15670,7 +15670,7 @@ CODE_02F317:
     LDA.w SpriteAnimationTimer_1570,X
     BEQ ..CODE_02F3B7                       ;$02F3A6 |
     DEC.w SpriteAnimationTimer_1570,X       ;$02F3A8 |
-    JSL GetRand                             ;$02F3AB |
+    JSL get_RNG_01ACF7                      ;$02F3AB |
     AND.b #$1F                              ;$02F3AF |
     ORA.b #$0A                              ;$02F3B1 |
     STA.w SpriteStun_1540,X                 ;$02F3B3 |
@@ -15678,7 +15678,7 @@ CODE_02F317:
 
 ..CODE_02F3B7:
     STZ.b SpritePhase_C2,X
-    JSL GetRand                             ;$02F3B9 |
+    JSL get_RNG_01ACF7                      ;$02F3B9 |
     AND.b #$01                              ;$02F3BD |
     BNE .CODE_02F3CE                        ;$02F3BF |
 .CODE_02F3C1:
@@ -15688,7 +15688,7 @@ CODE_02F317:
     LDA.b #$0A                              ;$02F3C9 |
     STA.w SpriteTurnTimer_15AC,X            ;$02F3CB |
 .CODE_02F3CE:
-    JSL GetRand
+    JSL get_RNG_01ACF7
     AND.b #$03                              ;$02F3D2 |
     CLC                                     ;$02F3D4 |
     ADC.b #$02                              ;$02F3D5 |
@@ -15867,7 +15867,7 @@ CODE_02F4EB:
     AND.b #$03                              ;$02F506 |
     BNE CODE_02F516                         ;$02F508 |
     PHY                                     ;$02F50A |
-    JSL GetRand                             ;$02F50B |
+    JSL get_RNG_01ACF7                      ;$02F50B |
     PLY                                     ;$02F50F |
     AND.b #$03                              ;$02F510 |
     BNE CODE_02F516                         ;$02F512 |
@@ -16562,7 +16562,7 @@ CastleFlameGfxProp:
 CODE_02FA16:
     LDA.b SpriteLock_9D
     BNE CODE_02FA2B                         ;$02FA18 |
-    JSL GetRand                             ;$02FA1A |
+    JSL get_RNG_01ACF7                      ;$02FA1A |
     AND.b #$07                              ;$02FA1E |
     TAY                                     ;$02FA20 |
     LDA.b Frame_13                          ;$02FA21 |
@@ -16789,7 +16789,7 @@ CODE_02FBCE:
     AND.b #$07                              ;$02FBD0 |
     ORA.b SpriteLock_9D                     ;$02FBD2 |
     BNE CODE_02FC3E                         ;$02FBD4 |
-    JSL GetRand                             ;$02FBD6 |
+    JSL get_RNG_01ACF7                      ;$02FBD6 |
     AND.b #$1F                              ;$02FBDA |
     CMP.b #$14                              ;$02FBDC |
     BCC CODE_02FBE2                         ;$02FBDE |

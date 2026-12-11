@@ -82,20 +82,19 @@ CODE_01804E:
     STA $00                                 ;$01805D |
     LDA.b #$0A                              ;$01805F |
     STA $01                                 ;$018061 |
-CODE_018063:
-    JSR IsSprOffScreen
+try_create_smoke_018063:
+    JSR is_spr_offscreen_0180CB
     BNE Return018072                        ;$018066 |
-    LDY.b #$03                              ;$018068 |
-CODE_01806A:
-    LDA.w SmokeSprNumber_17C0,Y
-    BEQ CODE_018073                         ;$01806D |
-    DEY                                     ;$01806F |
-    BPL CODE_01806A                         ;$018070 |
+    LDY.b #$03                              ;$018068 | Y: smoke sprite slot
+-   LDA.w SmokeSprNumber_17C0,Y             ;$01806A |\
+    BEQ create_feet_smoke_018073            ;$01806D ||
+    DEY                                     ;$01806F ||
+    BPL -                                   ;$018070 |/
 Return018072:
     RTS
 
-CODE_018073:
-    LDA.b #$03
+create_feet_smoke_018073:
+    LDA.b #!FeetSmoke_03
     STA.w SmokeSprNumber_17C0,Y             ;$018075 |
     LDA.b SpriteXPosLow_E4,X                ;$018078 |
     ADC $00                                 ;$01807A |
@@ -135,7 +134,9 @@ standard_and_cluster_sprites_01808C:
 +   PLB                                     ;$0180C9 |
     RTL                                     ;$0180CA |
 
-IsSprOffScreen:
+; Returns Z flag: set if sprite is on-screen, clear if offscreen
+; A: combined horizontal and vertical offscreen flags
+is_spr_offscreen_0180CB:
     LDA.w SpriteOffscreenX_15A0,X
     ORA.w SpriteOffscreenVert_186C,X        ;$0180CE |
     RTS                                     ;$0180D1 |
@@ -329,8 +330,8 @@ initialize_sprite_018172:
     dw Return01AE90                         ;$01823D | 60 Flat switch palace switch
     dw InitFloatingSkull                    ;$01823F | 61 Floating skulls
     dw InitLineBrwnPlat                     ;$018241 | 62 Brown line-guided platform
-    dw InitLinePlat                         ;$018243 | 63 Brown/checkered line-guided platform
-    dw InitLineRope                         ;$018245 | 64 Line-guided rope mechanism
+    dw init_brown_check_line_plat_01D6D2    ;$018243 | 63 Brown/checkered line-guided platform
+    dw init_line_rope_01D6C4                ;$018245 | 64 Line-guided rope mechanism
     dw InitLineGuidedSpr                    ;$018247 | 65 Chainsaw (line-guided)
     dw InitLineGuidedSpr                    ;$018249 | 66 Upside-down chainsaw (line-guided)
     dw InitLineGuidedSpr                    ;$01824B | 67 Grinder, line-guided
@@ -523,7 +524,7 @@ InitBanzai:
     JSR SubHorizPos
     TYA                                     ;$01838A |
     BNE CODE_018390                         ;$01838B |
-    JMP OffScrEraseSprite                   ;$01838D |
+    JMP erase_sprite_offscreen_01AC80       ;$01838D |
 
 CODE_018390:
     LDA.b #$09
@@ -681,7 +682,7 @@ PSwitchPal:
     db $06,$02
 
 erase_lakitu_018468:
-    JMP OffScrEraseSprite
+    JMP erase_sprite_offscreen_01AC80
 
 InitLakitu:
     LDY.b #$09
@@ -840,7 +841,7 @@ InitGrnBounceKoopa:
     AND.b #$10                              ;$018570 |
     STA.w Sprite_160E,X                     ;$018572 |
 InitStandardSprite:
-    JSL GetRand
+    JSL get_RNG_01ACF7
     STA.w SpriteAnimationTimer_1570,X       ;$018579 |
 face_mario_01857C:
     JSR SubHorizPos
@@ -859,7 +860,7 @@ InitPowerUp:
     RTS                                     ;$01858D |
 
 InitFishbone:
-    JSL GetRand
+    JSL get_RNG_01ACF7
     AND.b #$1F                              ;$018592 |
     STA.w SpriteStun_1540,X                 ;$018594 |
     JMP face_mario_01857C                   ;$018597 |
@@ -905,7 +906,7 @@ call_sprite_main_0185C3:
     dw GreenParaKoopa                       ;$0185DC | 08 Green Koopa Troopa flying left
     dw GreenParaKoopa                       ;$0185DE | 09 Green Koopa Troopa bouncing
     dw RedVertParaKoopa                     ;$0185E0 | 0A Red Koopa Troopa flying vertically
-    dw RedHorzParaKoopa                     ;$0185E2 | 0B Red Koopa Troopa flying horizontally
+    dw red_parakoopa_horz_main_018CBE       ;$0185E2 | 0B Red Koopa Troopa flying horizontally
     dw Spr0to13Start                        ;$0185E4 | 0C Yellow Koopa Troopa with wings
     dw Bobomb                               ;$0185E6 | 0D Bob-Omb
     dw keyhole_01E1C8                       ;$0185E8 | 0E Keyhole
@@ -979,10 +980,10 @@ call_sprite_main_0185C3:
     dw MovingLedge                          ;$018670 | 52 Moving hole in ghost house ledge
     dw return_0185C2                        ;$018672 | 53 Throw block sprite
     dw ClimbingDoor                         ;$018674 | 54 Revolving door for climbing net
-    dw Platforms                            ;$018676 | 55 Checkerboard platform, horizontal
-    dw Platforms                            ;$018678 | 56 Flying rock platform, horizontal
-    dw Platforms                            ;$01867A | 57 Checkerboard platform, vertical
-    dw Platforms                            ;$01867C | 58 Flying rock platform, vertical
+    dw moving_platforms_main_01B26C         ;$018676 | 55 Checkerboard platform, horizontal
+    dw moving_platforms_main_01B26C         ;$018678 | 56 Flying rock platform, horizontal
+    dw moving_platforms_main_01B26C         ;$01867A | 57 Checkerboard platform, vertical
+    dw moving_platforms_main_01B26C         ;$01867C | 58 Flying rock platform, vertical
     dw TurnBlockBridge                      ;$01867E | 59 Turn block bridge, horizontal and vertical
     dw HorzTurnBlkBridge                    ;$018680 | 5A Turn block bridge, horizontal
     dw Platforms2                           ;$018682 | 5B Floating brown platform
@@ -992,13 +993,13 @@ call_sprite_main_0185C3:
     dw brown_chained_plat_01C773            ;$01868A | 5F Swinging brown platform
     dw PalaceSwitch                         ;$01868C | 60 Flat switch palace switch
     dw FloatingSkulls                       ;$01868E | 61 Floating skulls
-    dw LineFuzzyPPlats                      ;$018690 | 62 Brown line-guided platform
-    dw LineFuzzyPPlats                      ;$018692 | 63 Brown/checkered line-guided platform
-    dw LineRopePChainsaw                    ;$018694 | 64 Line-guided rope mechanism
-    dw LineRopePChainsaw                    ;$018696 | 65 Chainsaw (line-guided)
-    dw LineRopePChainsaw                    ;$018698 | 66 Upside-down chainsaw (line-guided)
-    dw LineGrinder                          ;$01869A | 67 Grinder, line-guided
-    dw LineFuzzyPPlats                      ;$01869C | 68 Fuzzy, line-guided
+    dw line_platforms_fuzzy_main_01D74A     ;$018690 | 62 Brown line-guided platform
+    dw line_platforms_fuzzy_main_01D74A     ;$018692 | 63 Brown/checkered line-guided platform
+    dw line_rope_chainsaw_main_01D719       ;$018694 | 64 Line-guided rope mechanism
+    dw line_rope_chainsaw_main_01D719       ;$018696 | 65 Chainsaw (line-guided)
+    dw line_rope_chainsaw_main_01D719       ;$018698 | 66 Upside-down chainsaw (line-guided)
+    dw line_grinder_main_01D73A             ;$01869A | 67 Grinder, line-guided
+    dw line_platforms_fuzzy_main_01D74A     ;$01869C | 68 Fuzzy, line-guided
     dw Return01D6C3                         ;$01869E | 69 Unused
     dw CoinCloud                            ;$0186A0 | 6A Coin game cloud
     dw PeaBouncer                           ;$0186A2 | 6B Wall springboard (left wall)
@@ -1622,7 +1623,7 @@ animated_shelless_koopa_018952:
     PLX                                     ;$018AC2 |
     JSL CheckForContact                     ;$018AC3 |
     BCC +                                   ;$018AC7 |
-    JSR OffScrEraseSprite                   ;$018AC9 |
+    JSR erase_sprite_offscreen_01AC80       ;$018AC9 |
     LDY.w Sprite_1594,X                     ;$018ACC |
     LDA.b #$10                              ;$018ACF |
     STA.w SpriteLava_1558,Y                 ;$018AD1 |
@@ -1884,8 +1885,8 @@ DATA_018CBA:
 DATA_018CBC:
     db $F0,$10
 
-RedHorzParaKoopa:
-    JSR SubOffscreen1Bnk1
+red_parakoopa_horz_main_018CBE:
+    JSR handle_special_spr_offscreen_01AC2B
     BRA CODE_018CC6                         ;$018CC1 |
 
 RedVertParaKoopa:
@@ -1991,7 +1992,7 @@ WingedGoomba:
     CMP.b #$04                              ;$018D8F |
     BNE +                                   ;$018D91 |
     STZ.w Sprite_151C,X                     ;$018D93 |
-    JSL GetRand                             ;$018D96 |
+    JSL get_RNG_01ACF7                      ;$018D96 |
     AND.b #$3F                              ;$018D9A |
     ORA.b #$50                              ;$018D9C |
     STA.w SpriteStun_1540,X                 ;$018D9E |
@@ -2217,7 +2218,7 @@ HoppingFlame:
     BRA .CODE_018F43                        ;$018F36 |
 
 .CODE_018F38:
-    JSL GetRand
+    JSL get_RNG_01ACF7
     AND.b #$1F                              ;$018F3C |
     ORA.b #$20                              ;$018F3E |
     STA.w SpriteStun_1540,X                 ;$018F40 |
@@ -2230,7 +2231,7 @@ HoppingFlame:
     RTS                                     ;$018F4F |
 
 CODE_018F50:
-    JSL GetRand
+    JSL get_RNG_01ACF7
     AND.b #$0F                              ;$018F54 |
     ORA.b #$D0                              ;$018F56 |
     STA.b SpriteYSpeed_AA,X                 ;$018F58 |
@@ -2238,7 +2239,7 @@ CODE_018F50:
     AND.b #$03                              ;$018F5D |
     BNE +                                   ;$018F5F |
     JSR face_mario_01857C                   ;$018F61 |
-+   JSR IsSprOffScreen                      ;$018F64 |
++   JSR is_spr_offscreen_0180CB             ;$018F64 |
     BNE +                                   ;$018F67 |
     JSR CODE_018EEF                         ;$018F69 |
     LDA.b SpriteXPosLow_E4,X                ;$018F6C |
@@ -3354,7 +3355,7 @@ CODE_01980F:
 +   LDA.b SpriteNumber_9E,X                 ;$01984D |
     CMP.b #!BuzzyBeetle_11                  ;$01984F |
     BEQ return_0198A6                       ;$019851 |
-    JSR IsSprOffScreen                      ;$019853 |
+    JSR is_spr_offscreen_0180CB             ;$019853 |
     BNE return_0198A6                       ;$019856 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$019858 |
     ASL                                     ;$01985B |
@@ -3573,7 +3574,7 @@ BreakThrowBlock:
     STZ.w SpriteStatus_14C8,X
     LDY.b #$FF                              ;$0199DF |
 CODE_0199E1:
-    JSR IsSprOffScreen
+    JSR is_spr_offscreen_0180CB
     BNE +                                   ;$0199E4 |
     LDA.b SpriteXPosLow_E4,X                ;$0199E6 |
     STA.b InteractionPtXPos_9A              ;$0199E8 |
@@ -3660,7 +3661,7 @@ handle_spin_killed_sprite_019A52:
     RTS                                     ;$019A76 |
 
 SpinJumpEraseSpr:
-    JSR OffScrEraseSprite
+    JSR erase_sprite_offscreen_01AC80
     RTS                                     ;$019A7A |
 
 handle_lava_killed_sprite_019A7B:
@@ -4275,7 +4276,7 @@ handle_carryable_sprite_019F9B:
     BCC .handle_pballoon_019FCA             ;$019FC2 |
 .erase_balloon_019FC4:
     STZ.w PBalloonFlag_13F3
-    JMP OffScrEraseSprite                   ;$019FC7 |
+    JMP erase_sprite_offscreen_01AC80       ;$019FC7 |
 
 .handle_pballoon_019FCA:
     PHB
@@ -4782,6 +4783,9 @@ DATA_01A363:
     db $01,$02
 
 ; sets offscreen flags and more than 4 tiles horizontally offscreen flag
+; Returns:
+;  $00: sprite X position relative to Layer 1
+;  $01: sprite Y position relative to Layer 1
 get_draw_info_bnk1_01A365:
     STZ.w SpriteOffscreenVert_186C,X
     STZ.w SpriteOffscreenX_15A0,X           ;$01A368 | reset offscreen flags
@@ -5909,7 +5913,7 @@ DATA_01AB6A:
 kick_sfx_smoke_effect_01AB6F:
     JSR PlayKickSfx
 try_create_contact_smoke_01AB72:
-    JSR IsSprOffScreen
+    JSR is_spr_offscreen_0180CB
     BNE .return_01AB98                      ;$01AB75 |
     PHY                                     ;$01AB77 |
     LDY.b #$03                              ;$01AB78 |
@@ -5931,7 +5935,7 @@ try_create_contact_smoke_01AB72:
     RTL
 
 DisplayContactGfx:
-    JSR IsSprOffScreen
+    JSR is_spr_offscreen_0180CB
     BNE Return01ABCB                        ;$01AB9C |
     PHY                                     ;$01AB9E |
     LDY.b #$03                              ;$01AB9F |
@@ -6018,108 +6022,106 @@ SpriteOffScreen3:
 SpriteOffScreen4:
     db $01,$FF,$01,$FF,$01,$FF,$01,$FF
 
-SubOffscreen3Bnk1:
+handle_eerie_offscreen_01AC21:
     LDA.b #$06
     STA $03                                 ;$01AC23 |
-    BRA CODE_01AC2D                         ;$01AC25 |
+    BRA set_parameter_01AC2D                ;$01AC25 |
 
-SubOffscreen2Bnk1:
+handle_brown_plat_offscreen_01AC27:
     LDA.b #$04
-    BRA CODE_01AC2D                         ;$01AC29 |
+    BRA set_parameter_01AC2D                ;$01AC29 |
 
-SubOffscreen1Bnk1:
+handle_special_spr_offscreen_01AC2B:
     LDA.b #$02
-CODE_01AC2D:
+set_parameter_01AC2D:
     STA $03
-    BRA CODE_01AC33                         ;$01AC2F |
+    BRA handle_sprite_offscreen_01AC33      ;$01AC2F |
 
 SubOffscreen0Bnk1:
     STZ $03
-CODE_01AC33:
-    JSR IsSprOffScreen
-    BEQ Return01ACA4                        ;$01AC36 |
+; Input: $03: offscreen boundary preset (0–3, multiplied by 2)
+handle_sprite_offscreen_01AC33:
+    JSR is_spr_offscreen_0180CB             ;$01AC33 |\
+    BEQ return_01ACA4                       ;$01AC36 |/ return if sprite is on screen
     LDA.b ScreenMode_5B                     ;$01AC38 |
-    AND.b #!Layer1Vert_01                   ;$01AC3A |
-    BNE VerticalLevel                       ;$01AC3C |
-    LDA.b SpriteYPosLow_D8,X                ;$01AC3E |
+    AND.b #!Layer1Vert_01                   ;$01AC3A |\
+    BNE vertical_level_01ACA5               ;$01AC3C |/ branch if vertical level
+    LDA.b SpriteYPosLow_D8,X                ;$01AC3E | horizontal level:
     CLC                                     ;$01AC40 |
     ADC.b #$50                              ;$01AC41 |
     LDA.w SpriteYPosHigh_14D4,X             ;$01AC43 |
     ADC.b #$00                              ;$01AC46 |
     CMP.b #$02                              ;$01AC48 |
-    BPL OffScrEraseSprite                   ;$01AC4A |
-    LDA.w dpmksPiS_167A,X                   ;$01AC4C |
-    AND.b #$04                              ;$01AC4F |
-    BNE Return01ACA4                        ;$01AC51 |
-    LDA.b Frame_13                          ;$01AC53 |
-    AND.b #$01                              ;$01AC55 |
-    ORA $03                                 ;$01AC57 |
-    STA $01                                 ;$01AC59 |
-    TAY                                     ;$01AC5B |
-    LDA.b Layer1XPos_1A                     ;$01AC5C |
-    CLC                                     ;$01AC5E |
-    ADC.w SpriteOffScreen3,Y                ;$01AC5F |
-    ROL $00                                 ;$01AC62 |
-    CMP.b SpriteXPosLow_E4,X                ;$01AC64 |
-    PHP                                     ;$01AC66 |
-    LDA.b Layer1XPos_1A+1                   ;$01AC67 |
-    LSR $00                                 ;$01AC69 |
-    ADC.w SpriteOffScreen4,Y                ;$01AC6B |
-    PLP                                     ;$01AC6E |
-    SBC.w SpriteXPosHigh_14E0,X             ;$01AC6F |
-    STA $00                                 ;$01AC72 |
-    LSR $01                                 ;$01AC74 |
-    BCC CODE_01AC7C                         ;$01AC76 |
-    EOR.b #$80                              ;$01AC78 |
-    STA $00                                 ;$01AC7A |
-CODE_01AC7C:
-    LDA $00
-    BPL Return01ACA4                        ;$01AC7E |
-OffScrEraseSprite:
+    BPL erase_sprite_offscreen_01AC80       ;$01AC4A |\ skip if sprite is below the death threshold
+    LDA.w dpmksPiS_167A,X                   ;$01AC4C || sprite is above death threshold:
+    AND.b #$04                              ;$01AC4F ||\ get Process while off screen tweaker
+    BNE return_01ACA4                       ;$01AC51 ||/ return if tweaker is set
+    LDA.b Frame_13                          ;$01AC53 ||
+    AND.b #$01                              ;$01AC55 || TODO: A: 00, 01
+    ORA $03                                 ;$01AC57 || TODO: A: 00..07
+    STA $01                                 ;$01AC59 || $01: index for horizontal offscreen boundary tables
+    TAY                                     ;$01AC5B || Y: horizontal offscreen boundary table index
+    LDA.b Layer1XPos_1A                     ;$01AC5C ||
+    CLC                                     ;$01AC5E ||
+    ADC.w SpriteOffScreen3,Y                ;$01AC5F ||
+    ROL $00                                 ;$01AC62 ||
+    CMP.b SpriteXPosLow_E4,X                ;$01AC64 ||
+    PHP                                     ;$01AC66 ||
+    LDA.b Layer1XPos_1A+1                   ;$01AC67 ||
+    LSR $00                                 ;$01AC69 ||
+    ADC.w SpriteOffScreen4,Y                ;$01AC6B ||
+    PLP                                     ;$01AC6E ||
+    SBC.w SpriteXPosHigh_14E0,X             ;$01AC6F ||
+    STA $00                                 ;$01AC72 ||
+    LSR $01                                 ;$01AC74 ||
+    BCC +                                   ;$01AC76 ||\ skip if using the first boundary in the pair
+    EOR.b #$80                              ;$01AC78 |||
+    STA $00                                 ;$01AC7A ||/
++   LDA $00                                 ;$01AC7C ||\
+    BPL return_01ACA4                       ;$01AC7E |// return if sprite is within the horizontal offscreen boundary
+erase_sprite_offscreen_01AC80:
     LDA.b SpriteNumber_9E,X
     CMP.b #!Magikoopa_1F                    ;$01AC82 |
-    BNE CODE_01AC8E                         ;$01AC84 |
-    STA.w SpriteRespawnNumber_18C1          ;$01AC86 |
-    LDA.b #$FF                              ;$01AC89 |
-    STA.w SpriteRespawnTimer_18C0           ;$01AC8B |
-CODE_01AC8E:
-    LDA.w SpriteStatus_14C8,X
+    BNE +                                   ;$01AC84 |\ skip if not a Magikoopa
+    STA.w SpriteRespawnNumber_18C1          ;$01AC86 || set Magikoopa to respawn
+    LDA.b #$FF                              ;$01AC89 ||
+    STA.w SpriteRespawnTimer_18C0           ;$01AC8B |/
++   LDA.w SpriteStatus_14C8,X               ;$01AC8E |
     CMP.b #!StatusNormal_08                 ;$01AC91 |
-    BCC OffScrKillSprite                    ;$01AC93 |
-    LDY.w SpriteLoadIndex_161A,X            ;$01AC95 |
-    CPY.b #!NoRespawn_FF                    ;$01AC98 |
-    BEQ OffScrKillSprite                    ;$01AC9A |
-    LDA.b #!Respawn_00                      ;$01AC9C | make sprite able to respawn
-    STA.w SpriteLoadStatus_1938,Y           ;$01AC9E |
-OffScrKillSprite:
-    STZ.w SpriteStatus_14C8,X
-Return01ACA4:
+    BCC +                                   ;$01AC93 |\ skip if status < 8
+    LDY.w SpriteLoadIndex_161A,X            ;$01AC95 ||
+    CPY.b #!NoRespawn_FF                    ;$01AC98 ||
+    BEQ +                                   ;$01AC9A || if sprite was loaded from the level
+    LDA.b #!Respawn_00                      ;$01AC9C ||  make it able to respawn
+    STA.w SpriteLoadStatus_1938,Y           ;$01AC9E |/
++   STZ.w SpriteStatus_14C8,X               ;$01ACA1 | erase sprite
+return_01ACA4:
     RTS
 
-VerticalLevel:
+vertical_level_01ACA5:
     LDA.w dpmksPiS_167A,X
-    AND.b #$04                              ;$01ACA8 |
-    BNE Return01ACA4                        ;$01ACAA |
+    AND.b #$04                              ;$01ACA8 |\ get Process while off screen tweaker
+    BNE return_01ACA4                       ;$01ACAA |/ return if flag is set
     LDA.b Frame_13                          ;$01ACAC |
-    LSR                                     ;$01ACAE |
-    BCS Return01ACA4                        ;$01ACAF |
+    LSR                                     ;$01ACAE |\
+    BCS return_01ACA4                       ;$01ACAF |/ return if frame is odd
     LDA.b SpriteXPosLow_E4,X                ;$01ACB1 |
     CMP.b #$00                              ;$01ACB3 |
     LDA.w SpriteXPosHigh_14E0,X             ;$01ACB5 |
     SBC.b #$00                              ;$01ACB8 |
     CMP.b #$02                              ;$01ACBA |
-    BCS OffScrEraseSprite                   ;$01ACBC |
+    BCS erase_sprite_offscreen_01AC80       ;$01ACBC | branch if ;;;
     LDA.b Frame_13                          ;$01ACBE |
     LSR                                     ;$01ACC0 |
-    AND.b #$01                              ;$01ACC1 |
-    STA $01                                 ;$01ACC3 |
-    TAY                                     ;$01ACC5 |
-    BEQ +                                   ;$01ACC6 |\
+    AND.b #$01                              ;$01ACC1 | TODO: A: 00, 01
+    STA $01                                 ;$01ACC3 | $01 ;;;
+    TAY                                     ;$01ACC5 | Y: ;;;
+    BEQ +                                   ;$01ACC6 |\ skip if using the first vertical boundary
     LDA.b SpriteNumber_9E,X                 ;$01ACC8 ||
     CMP.b #!GreenVNetKoopa_22               ;$01ACCA ||
-    BEQ Return01ACA4                        ;$01ACCC ||
+    BEQ return_01ACA4                       ;$01ACCC || return if sprite is a green net Koopa
     CMP.b #!GreenHNetKoopa_24               ;$01ACCE ||
-    BEQ Return01ACA4                        ;$01ACD0 |/
+    BEQ return_01ACA4                       ;$01ACD0 |/
 +   LDA.b Layer1YPos_1C                     ;$01ACD2 |
     CLC                                     ;$01ACD4 |
     ADC.w SpriteOffScreen1,Y                ;$01ACD5 |
@@ -6133,13 +6135,13 @@ VerticalLevel:
     SBC.w SpriteYPosHigh_14D4,X             ;$01ACE6 |
     STA $00                                 ;$01ACE9 |
     LDY $01                                 ;$01ACEB |
-    BEQ +                                   ;$01ACED |\
+    BEQ +                                   ;$01ACED |\ skip if using the first vertical boundary
     EOR.b #$80                              ;$01ACEF ||
     STA $00                                 ;$01ACF1 |/
 +   LDA $00                                 ;$01ACF3 |
-    BPL Return01ACA4                        ;$01ACF5 |
-    BMI OffScrEraseSprite                   ;$01ACF7 |
-GetRand:
+    BPL return_01ACA4                       ;$01ACF5 |\ return if sprite is within the vertical offscreen boundary
+    BMI erase_sprite_offscreen_01AC80       ;$01ACF7 |/ branch if sprite is outside the vertical offscreen boundary
+get_RNG_01ACF7:
     PHY
     LDY.b #$01                              ;$01ACFA |
     JSL .set_rng_01AD07                     ;$01ACFC |
@@ -6631,13 +6633,13 @@ CODE_01B054:
     BEQ CODE_01B062                         ;$01B05C |
     JSL CODE_0284BC                         ;$01B05E |
 CODE_01B062:
-    JSL GetRand
+    JSL get_RNG_01ACF7
     ADC.b Frame_13                          ;$01B066 |
     AND.b #$07                              ;$01B068 |
     TAY                                     ;$01B06A |
     LDA.w DATA_01B029,Y                     ;$01B06B |
     STA.b SpriteXSpeed_B6,X                 ;$01B06E |
-    JSL GetRand                             ;$01B070 |
+    JSL get_RNG_01ACF7                      ;$01B070 |
     LDA.w RandomNumber_148D+1               ;$01B074 |
     AND.b #$03                              ;$01B077 |
     TAY                                     ;$01B079 |
@@ -6650,7 +6652,7 @@ CODE_01B062:
     EOR.b #$80                              ;$01B089 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$01B08B |
 CODE_01B08E:
-    JSL GetRand
+    JSL get_RNG_01ACF7
     LDA.w RandomNumber_148D                 ;$01B092 |
     AND.b #$80                              ;$01B095 |
     BNE CODE_01B09C                         ;$01B097 |
@@ -6749,7 +6751,7 @@ try_create_sparkle_01B152:
     ORA.w SpriteOffscreenVert_186C,X
     ORA.b SpriteLock_9D                     ;$01B155 |
     BNE .return_01B191                      ;$01B157 |
-    JSL GetRand                             ;$01B159 |
+    JSL get_RNG_01ACF7                      ;$01B159 |
     AND.b #$0F                              ;$01B15D |
     CLC                                     ;$01B15F |
     LDY.b #$00                              ;$01B160 |
@@ -6913,50 +6915,50 @@ DATA_01B268:
 DATA_01B26A:
     db $F0,$10
 
-Platforms:
+; Sprites 55..58
+moving_platforms_main_01B26C:
     JSR CODE_01B2D1
-    LDA.b SpriteLock_9D                     ;$01B26F |
-    BNE Return01B2C2                        ;$01B271 |
-    LDA.w SpriteStun_1540,X                 ;$01B273 |
-    BNE CODE_01B2A5                         ;$01B276 |
-    INC.b SpritePhase_C2,X                  ;$01B278 |
-    LDA.b SpritePhase_C2,X                  ;$01B27A |
-    AND.b #$03                              ;$01B27C |
-    BNE CODE_01B2A5                         ;$01B27E |
-    LDA.w Sprite_151C,X                     ;$01B280 |
-    AND.b #$01                              ;$01B283 |
-    TAY                                     ;$01B285 |
-    LDA.b SpriteYSpeed_AA,X                 ;$01B286 |
-    CLC                                     ;$01B288 |
-    ADC.w DATA_01B268,Y                     ;$01B289 |
-    STA.b SpriteYSpeed_AA,X                 ;$01B28C |
-    STA.b SpriteXSpeed_B6,X                 ;$01B28E |
-    CMP.w DATA_01B26A,Y                     ;$01B290 |
-    BNE CODE_01B2A5                         ;$01B293 |
-    INC.w Sprite_151C,X                     ;$01B295 |
-    LDA.b #$18                              ;$01B298 |
-    LDY.b SpriteNumber_9E,X                 ;$01B29A |
-    CPY.b #!CheckerboardPlatH_55            ;$01B29C |
-    BNE CODE_01B2A2                         ;$01B29E |
-    LDA.b #$08                              ;$01B2A0 |
-CODE_01B2A2:
-    STA.w SpriteStun_1540,X
-CODE_01B2A5:
+    LDA.b SpriteLock_9D                     ;$01B26F |\
+    BNE .return_01B2C2                      ;$01B271 |/ return if sprites are locked
+    LDA.w SpriteStun_1540,X                 ;$01B273 | timer to pause before applying acceleration again
+    BNE .CODE_01B2A5                        ;$01B276 |\ skip if has timer
+    INC.b SpritePhase_C2,X                  ;$01B278 ||
+    LDA.b SpritePhase_C2,X                  ;$01B27A ||
+    AND.b #$03                              ;$01B27C ||
+    BNE .CODE_01B2A5                        ;$01B27E ||
+    LDA.w Sprite_151C,X                     ;$01B280 ||
+    AND.b #$01                              ;$01B283 ||
+    TAY                                     ;$01B285 ||
+    LDA.b SpriteYSpeed_AA,X                 ;$01B286 ||
+    CLC                                     ;$01B288 ||
+    ADC.w DATA_01B268,Y                     ;$01B289 ||
+    STA.b SpriteYSpeed_AA,X                 ;$01B28C ||
+    STA.b SpriteXSpeed_B6,X                 ;$01B28E ||
+    CMP.w DATA_01B26A,Y                     ;$01B290 ||
+    BNE .CODE_01B2A5                        ;$01B293 ||
+    INC.w Sprite_151C,X                     ;$01B295 ||
+    LDA.b #$18                              ;$01B298 ||
+    LDY.b SpriteNumber_9E,X                 ;$01B29A ||
+    CPY.b #!CheckerboardPlatH_55            ;$01B29C ||
+    BNE +                                   ;$01B29E ||\
+    LDA.b #$08                              ;$01B2A0 ||/
++   STA.w SpriteStun_1540,X                 ;$01B2A2 |/
+.CODE_01B2A5
     LDA.b SpriteNumber_9E,X
     CMP.b #!CheckerboardPlatV_57            ;$01B2A7 |
-    BCS CODE_01B2B0                         ;$01B2A9 |
-    JSR SubSprXPosNoGrvty                   ;$01B2AB |
-    BRA CODE_01B2B6                         ;$01B2AE |
+    BCS .CODE_01B2B0                        ;$01B2A9 |\
+    JSR SubSprXPosNoGrvty                   ;$01B2AB ||
+    BRA .CODE_01B2B6                        ;$01B2AE |/
 
-CODE_01B2B0:
+.CODE_01B2B0
     JSR SubSprYPosNoGrvty
     STZ.w SpriteXMovement_1491              ;$01B2B3 |
-CODE_01B2B6:
+.CODE_01B2B6
     LDA.w SpriteXMovement_1491
     STA.w Sprite_1528,X                     ;$01B2B9 |
     JSR CODE_01B457                         ;$01B2BC |
-    JSR SubOffscreen1Bnk1                   ;$01B2BF |
-Return01B2C2:
+    JSR handle_special_spr_offscreen_01AC2B ;$01B2BF |
+.return_01B2C2
     RTS
 
 DATA_01B2C3:
@@ -8336,7 +8338,7 @@ MagikoopasMagic:
     SBC.b #$11                              ;$01BC6B |
     CMP.b #$1D                              ;$01BC6D |
     BCS ..skip_spawn_sprite_01BCB9          ;$01BC6F |\ transform tile into sprite:
-    JSL GetRand                             ;$01BC71 ||
+    JSL get_RNG_01ACF7                      ;$01BC71 ||
     ADC.w RandomNumber_148D+1               ;$01BC75 ||
     ADC.b PlayerXSpeed_7B                   ;$01BC78 ||
     ADC.b Frame_13                          ;$01BC7A ||
@@ -8547,7 +8549,7 @@ magikoopa_find_spot_01BDF2:
     STY.b ColorSettings_40                  ;$01BE01 |
     LDA.w SpriteStun_1540,X                 ;$01BE03 |
     BNE ..return_01BE5E                     ;$01BE06 |
-    JSL GetRand                             ;$01BE08 |
+    JSL get_RNG_01ACF7                      ;$01BE08 |
     CMP.b #$D1                              ;$01BE0C |
     BCS ..return_01BE5E                     ;$01BE0E |
     CLC                                     ;$01BE10 |
@@ -8557,7 +8559,7 @@ magikoopa_find_spot_01BDF2:
     LDA.b Layer1YPos_1C+1                   ;$01BE17 |
     ADC.b #$00                              ;$01BE19 |
     STA.w SpriteYPosHigh_14D4,X             ;$01BE1B |
-    JSL GetRand                             ;$01BE1E |
+    JSL get_RNG_01ACF7                      ;$01BE1E |
     CLC                                     ;$01BE22 |
     ADC.b Layer1XPos_1A                     ;$01BE23 |
     AND.b #$F0                              ;$01BE25 |
@@ -9061,7 +9063,7 @@ CODE_01C1A3:
     LDA.w SpriteYPosHigh_14D4,X             ;$01C1C3 |
     BPL CODE_01C1CB                         ;$01C1C6 |
 CODE_01C1C8:
-    JMP OffScrEraseSprite
+    JMP erase_sprite_offscreen_01AC80
 
 CODE_01C1CB:
     LDA.b SpriteYPosLow_D8,X
@@ -9851,7 +9853,7 @@ InitBrwnChainPlat:
     RTS                                     ;$01C772 |
 
 brown_chained_plat_01C773:
-    JSR SubOffscreen2Bnk1
+    JSR handle_brown_plat_offscreen_01AC27
     LDA.b SpriteLock_9D                     ;$01C776 |
     BNE .CODE_01C795                        ;$01C778 |
     LDA.b Frame_13                          ;$01C77A |
@@ -11929,27 +11931,27 @@ CODE_01D6B5:
 Return01D6C3:
     RTS
 
-InitLineRope:
-    CPX.b #$06
-    BCC CODE_01D6E0                         ;$01D6C6 |
-    LDA.w SpriteMemorySetting_1692          ;$01D6C8 |
-    BEQ CODE_01D6E0                         ;$01D6CB |
-    INC.w dscccccc_1662,X                   ;$01D6CD |
-    BRA CODE_01D6E0                         ;$01D6D0 |
+init_line_rope_01D6C4:
+    CPX.b #$06                              ;$01D6C6 |
+    BCC CODE_01D6E0                         ;$01D6C6 |\
+    LDA.w SpriteMemorySetting_1692          ;$01D6C8 ||
+    BEQ CODE_01D6E0                         ;$01D6CB ||
+    INC.w dscccccc_1662,X                   ;$01D6CD ||
+    BRA CODE_01D6E0                         ;$01D6D0 |/
 
-InitLinePlat:
+init_brown_check_line_plat_01D6D2:
     LDA.b SpriteXPosLow_E4,X
     AND.b #$10                              ;$01D6D4 |
     EOR.b #$10                              ;$01D6D6 |
     STA.w SpriteAnimation_1602,X            ;$01D6D8 |
-    BEQ CODE_01D6E0                         ;$01D6DB |
-    INC.w dscccccc_1662,X                   ;$01D6DD |
+    BEQ CODE_01D6E0                         ;$01D6DB |\
+    INC.w dscccccc_1662,X                   ;$01D6DD |/
 CODE_01D6E0:
     INC.w SpriteStun_1540,X
-    JSR LineFuzzyPPlats                     ;$01D6E3 |
-    JSR LineFuzzyPPlats                     ;$01D6E6 |
+    JSR line_platforms_fuzzy_main_01D74A    ;$01D6E3 |
+    JSR line_platforms_fuzzy_main_01D74A    ;$01D6E6 |
     INC.w SpriteKill_1626,X                 ;$01D6E9 |
-Return01D6EC:
+return_01D6EC:
     RTS
 
 InitLineGuidedSpr:
@@ -11980,7 +11982,8 @@ InitLineBrwnPlat:
 DATA_01D717:
     db $F8,$00
 
-LineRopePChainsaw:
+; Sprites: 64..66
+line_rope_chainsaw_main_01D719:
     TXA
     ASL                                     ;$01D71A |
     ASL                                     ;$01D71B |
@@ -11988,85 +11991,90 @@ LineRopePChainsaw:
     STA $02                                 ;$01D71E |
     AND.b #$07                              ;$01D720 |
     ORA.b SpriteLock_9D                     ;$01D722 |
-    BNE LineGrinder                         ;$01D724 |
-    LDA $02                                 ;$01D726 |
-    LSR                                     ;$01D728 |
-    LSR                                     ;$01D729 |
-    LSR                                     ;$01D72A |
-    AND.b #$01                              ;$01D72B |
-    TAY                                     ;$01D72D |
-    LDA.w DATA_01D717,Y                     ;$01D72E |
-    STA $00                                 ;$01D731 |
-    LDA.b #$F2                              ;$01D733 |
-    STA $01                                 ;$01D735 |
-    JSR CODE_018063                         ;$01D737 |
-LineGrinder:
+    BNE line_grinder_main_01D73A            ;$01D724 |\
+    LDA $02                                 ;$01D726 ||
+    LSR                                     ;$01D728 ||
+    LSR                                     ;$01D729 ||
+    LSR                                     ;$01D72A ||
+    AND.b #$01                              ;$01D72B ||
+    TAY                                     ;$01D72D ||
+    LDA.w DATA_01D717,Y                     ;$01D72E ||
+    STA $00                                 ;$01D731 ||
+    LDA.b #$F2                              ;$01D733 ||
+    STA $01                                 ;$01D735 ||
+    JSR try_create_smoke_018063             ;$01D737 |/
+line_grinder_main_01D73A:                   ;        | Sprite 67
     LDA.b Frame_13
     AND.b #$07                              ;$01D73C |
     ORA.w SpriteKill_1626,X                 ;$01D73E |
     ORA.b SpriteLock_9D                     ;$01D741 |
-    BNE LineFuzzyPPlats                     ;$01D743 |
-    LDA.b #$04                              ;$01D745 |
-    STA.w SPCIO1_1DFA                       ;$01D747 |
-LineFuzzyPPlats:
-    JMP CODE_01D9A7
+    BNE line_platforms_fuzzy_main_01D74A    ;$01D743 |\
+    LDA.b #$04                              ;$01D745 || play Grinder SFX
+    STA.w SPCIO1_1DFA                       ;$01D747 |/
+line_platforms_fuzzy_main_01D74A:           ;        | Sprites: 62, 63, 68
+    JMP handle_line_guided_sprite_01D9A7
 
-CODE_01D74D:
-    JSR SubOffscreen1Bnk1
+; Sprites: 64..68
+; Line-guided rope mechanism
+; Chainsaw (line-guided)
+; Upside-down chainsaw (line-guided)
+; Grinder, line-guided
+; Fuzzy, line-guided
+rope_chainsaw_grinder_fuzzy_01D74D:
+    JSR handle_special_spr_offscreen_01AC2B
     LDA.w SpriteStun_1540,X                 ;$01D750 |
     BNE +                                   ;$01D753 |\
     LDA.b SpriteLock_9D                     ;$01D755 ||
     ORA.w SpriteKill_1626,X                 ;$01D757 ||
-    BNE Return01D6EC                        ;$01D75A |/
+    BNE return_01D6EC                       ;$01D75A |/
 +   LDA.b SpritePhase_C2,X                  ;$01D75C |
     JSL execute_pointer_0086DF              ;$01D75E |
 
-.Ptrs01D762:
-    dw CODE_01D7F4                          ;$01D762 | 0 at end of tile
-    dw CODE_01D768                          ;$01D764 | 1 on rope
-    dw CODE_01DB44                          ;$01D766 | 2 falling
+.pointers_01D762:
+    dw line_guided_end_tile_phase_01D7F4    ;$01D762 | 0 at end of tile
+    dw line_guided_on_rope_phase_01D768     ;$01D764 | 1 on rope
+    dw line_guided_falling_phase_01DB44     ;$01D766 | 2 falling
 
-CODE_01D768:
+line_guided_on_rope_phase_01D768:
     LDA.b SpriteLock_9D
-    BNE Return01D791                        ;$01D76A |
+    BNE .return_01D791                      ;$01D76A | return if sprite is locked
     LDA.w SpriteDir_157C,X                  ;$01D76C |
-    BNE CODE_01D792                         ;$01D76F |
+    BNE .CODE_01D792                        ;$01D76F |
     LDY.w Sprite_1534,X                     ;$01D771 |
-    JSR CODE_01D7B0                         ;$01D774 |
+    JSR update_low_positions_01D7B0         ;$01D774 |
     INC.w Sprite_1534,X                     ;$01D777 |
     LDA.w SpriteMisc_187B,X                 ;$01D77A |
-    BEQ CODE_01D787                         ;$01D77D |
-    LDA.b Frame_13                          ;$01D77F |
-    LSR                                     ;$01D781 |
-    BCC CODE_01D787                         ;$01D782 |
-    INC.w Sprite_1534,X                     ;$01D784 |
-CODE_01D787:
-    LDA.w Sprite_1534,X
+    BEQ +                                   ;$01D77D |\ skip if ;;;
+    LDA.b Frame_13                          ;$01D77F ||
+    LSR                                     ;$01D781 ||
+    BCC +                                   ;$01D782 || skip if ;;;
+    INC.w Sprite_1534,X                     ;$01D784 |/
++   LDA.w Sprite_1534,X                     ;$01D787 |
     CMP.w SpriteAnimationTimer_1570,X       ;$01D78A |
-    BCC Return01D791                        ;$01D78D |
-    STZ.b SpritePhase_C2,X                  ;$01D78F |
-Return01D791:
+    BCC .return_01D791                      ;$01D78D |\ return if ;;;
+    STZ.b SpritePhase_C2,X                  ;$01D78F |/
+.return_01D791
     RTS
 
-CODE_01D792:
+.CODE_01D792
     LDY.w SpriteAnimationTimer_1570,X
     DEY                                     ;$01D795 |
-    JSR CODE_01D7B0                         ;$01D796 |
+    JSR update_low_positions_01D7B0         ;$01D796 |
     DEC.w SpriteAnimationTimer_1570,X       ;$01D799 |
-    BEQ CODE_01D7AD                         ;$01D79C |
-    LDA.w SpriteMisc_187B,X                 ;$01D79E |
-    BEQ Return01D7AF                        ;$01D7A1 |
-    LDA.b Frame_13                          ;$01D7A3 |
-    LSR                                     ;$01D7A5 |
-    BCC Return01D7AF                        ;$01D7A6 |
-    DEC.w SpriteAnimationTimer_1570,X       ;$01D7A8 |
-    BNE Return01D7AF                        ;$01D7AB |
-CODE_01D7AD:
-    STZ.b SpritePhase_C2,X
-Return01D7AF:
+    BEQ +                                   ;$01D79C |\
+    LDA.w SpriteMisc_187B,X                 ;$01D79E ||
+    BEQ ..return_01D7AF                     ;$01D7A1 || return if ;;;
+    LDA.b Frame_13                          ;$01D7A3 ||
+    LSR                                     ;$01D7A5 ||
+    BCC ..return_01D7AF                     ;$01D7A6 || return if ;;;
+    DEC.w SpriteAnimationTimer_1570,X       ;$01D7A8 ||
+    BNE ..return_01D7AF                     ;$01D7AB |/ return if ;;;
++   STZ.b SpritePhase_C2,X                  ;$01D7AD | go to end of tile phase
+..return_01D7AF
     RTS
 
-CODE_01D7B0:
+; TODO: improve name
+update_low_positions_01D7B0:
     PHB
     LDA.b #$07                              ;$01D7B1 |
     PHA                                     ;$01D7B3 |
@@ -12112,9 +12120,9 @@ DATA_01D7ED:
 CODE_01D7F1:
     JMP CODE_01D89F
 
-CODE_01D7F4:
+line_guided_end_tile_phase_01D7F4:
     LDY.b #$03
-CODE_01D7F6:
+loop_01D7F6:
     STY.w SpriteInterIndex_1695
     LDA.b SpriteXPosLow_E4,X                ;$01D7F9 |
     CLC                                     ;$01D7FB |
@@ -12131,69 +12139,67 @@ CODE_01D7F6:
     ADC.w DATA_01D7ED,Y                     ;$01D814 |
     STA $01                                 ;$01D817 |
     LDA.w SpriteStun_1540,X                 ;$01D819 |
-    BNE .CODE_01D83A                        ;$01D81C |
-    LDA $00                                 ;$01D81E |
-    AND.b #$F0                              ;$01D820 |
-    STA $04                                 ;$01D822 |
-    LDA.b SpriteYPosLow_D8,X                ;$01D824 |
-    AND.b #$F0                              ;$01D826 |
-    CMP $04                                 ;$01D828 |
-    BNE .CODE_01D83A                        ;$01D82A |
-    LDA $02                                 ;$01D82C |
-    AND.b #$F0                              ;$01D82E |
-    STA $05                                 ;$01D830 |
-    LDA.b SpriteXPosLow_E4,X                ;$01D832 |
-    AND.b #$F0                              ;$01D834 |
-    CMP $05                                 ;$01D836 |
-    BEQ CODE_01D861                         ;$01D838 |
-.CODE_01D83A
-    JSR lookup_map16_01D94D
-    BNE CODE_01D7F1                         ;$01D83D |
+    BNE +                                   ;$01D81C |\ skip if ;;;
+    LDA $00                                 ;$01D81E ||
+    AND.b #$F0                              ;$01D820 ||
+    STA $04                                 ;$01D822 ||
+    LDA.b SpriteYPosLow_D8,X                ;$01D824 ||
+    AND.b #$F0                              ;$01D826 ||
+    CMP $04                                 ;$01D828 ||
+    BNE +                                   ;$01D82A || skip if ;;;
+    LDA $02                                 ;$01D82C ||
+    AND.b #$F0                              ;$01D82E ||
+    STA $05                                 ;$01D830 ||
+    LDA.b SpriteXPosLow_E4,X                ;$01D832 ||
+    AND.b #$F0                              ;$01D834 ||
+    CMP $05                                 ;$01D836 ||
+    BEQ CODE_01D861                         ;$01D838 |/
++   JSR lookup_map16_01D94D                 ;$01D83A |
+    BNE CODE_01D7F1                         ;$01D83D | branch if ;;;
     LDA.w Map16_1693                        ;$01D83F |
     CMP.b #!Map16LineGuideSpecificLow_94    ;$01D842 |
-    BEQ .CODE_01D851                        ;$01D844 |
-    CMP.b #!Map16LineGuideSpecificLow_95    ;$01D846 |
-    BNE .CODE_01D856                        ;$01D848 |
-    LDA.w OnOffSwitch_14AF                  ;$01D84A |
-    BEQ CODE_01D861                         ;$01D84D |
-    BNE .CODE_01D856                        ;$01D84F |
-.CODE_01D851
-    LDA.w OnOffSwitch_14AF
-    BNE CODE_01D861                         ;$01D854 |
+    BEQ +                                   ;$01D844 |\
+    CMP.b #!Map16LineGuideSpecificLow_95    ;$01D846 ||
+    BNE .CODE_01D856                        ;$01D848 ||
+    LDA.w OnOffSwitch_14AF                  ;$01D84A ||
+    BEQ CODE_01D861                         ;$01D84D || branch if ;;;
+    BNE .CODE_01D856                        ;$01D84F |/ branch if ;;;
++   LDA.w OnOffSwitch_14AF                  ;$01D851 |
+    BNE CODE_01D861                         ;$01D854 | branch if ;;;
 .CODE_01D856
     LDA.w Map16_1693
     CMP.b #$76                              ;$01D859 |
-    BCC CODE_01D861                         ;$01D85B |
-    CMP.b #$9A                              ;$01D85D |
-    BCC CODE_01D895                         ;$01D85F |
+    BCC CODE_01D861                         ;$01D85B |\ skip if ;;;
+    CMP.b #$9A                              ;$01D85D ||
+    BCC CODE_01D895                         ;$01D85F |/
 CODE_01D861:
     LDY.w SpriteInterIndex_1695
     DEY                                     ;$01D864 |
-    BPL CODE_01D7F6                         ;$01D865 |
+    BPL loop_01D7F6                         ;$01D865 | branch if ;;;
     LDA.b SpritePhase_C2,X                  ;$01D867 |
     CMP.b #$02                              ;$01D869 |
-    BEQ .return_01D894                      ;$01D86B |
-    LDA.b #$02                              ;$01D86D |
-    STA.b SpritePhase_C2,X                  ;$01D86F |
-    LDY.w Sprite_160E,X                     ;$01D871 |
-    LDA.w SpriteDir_157C,X                  ;$01D874 |
-    BEQ +                                   ;$01D877 |\
-    TYA                                     ;$01D879 ||
-    CLC                                     ;$01D87A ||
-    ADC.b #$20                              ;$01D87B ||
-    TAY                                     ;$01D87D |/
-+   LDA.w DATA_01DD11,Y                     ;$01D87E |
-    BPL +                                   ;$01D881 |\
-    ASL                                     ;$01D883 |/
-+   PHY                                     ;$01D884 |
-    ASL                                     ;$01D885 |
-    STA.b SpriteYSpeed_AA,X                 ;$01D886 |
-    PLY                                     ;$01D888 |
-    LDA.w DATA_01DD51,Y                     ;$01D889 |
-    ASL                                     ;$01D88C |
-    STA.b SpriteXSpeed_B6,X                 ;$01D88D |
-    LDA.b #$10                              ;$01D88F |
-    STA.w SpriteStun_1540,X                 ;$01D891 |
+    BEQ .return_01D894                      ;$01D86B |\ return if ;;;
+    LDA.b #$02                              ;$01D86D ||
+    STA.b SpritePhase_C2,X                  ;$01D86F || go to falling phase
+    LDY.w Sprite_160E,X                     ;$01D871 ||
+    LDA.w SpriteDir_157C,X                  ;$01D874 ||
+    BEQ +                                   ;$01D877 ||\
+    TYA                                     ;$01D879 |||
+    CLC                                     ;$01D87A |||
+    ADC.b #$20                              ;$01D87B |||
+    TAY                                     ;$01D87D ||/
++   LDA.w DATA_01DD11,Y                     ;$01D87E ||
+    BPL +                                   ;$01D881 ||\
+    ASL                                     ;$01D883 ||/
++   PHY                                     ;$01D884 ||
+    ASL                                     ;$01D885 ||
+    STA.b SpriteYSpeed_AA,X                 ;$01D886 ||
+    PLY                                     ;$01D888 ||
+    LDA.w DATA_01DD51,Y                     ;$01D889 ||
+    ASL                                     ;$01D88C ||
+    STA.b SpriteXSpeed_B6,X                 ;$01D88D ||
+    LDA.b #$10                              ;$01D88F ||
+    STA.w SpriteStun_1540,X                 ;$01D891 |/
 .return_01D894
     RTS
 
@@ -12242,52 +12248,52 @@ CODE_01D8C8:
     TYA                                     ;$01D8E3 |
     STA.w Sprite_160E,X                     ;$01D8E4 |
     LDA.w SpriteStun_1540,X                 ;$01D8E7 |
-    BNE CODE_01D933                         ;$01D8EA |
-    STZ.w SpriteDir_157C,X                  ;$01D8EC |
-    LDA.w DATA_01DCF1,Y                     ;$01D8EF |
-    BEQ .CODE_01D8FF                        ;$01D8F2 |
-    TAY                                     ;$01D8F4 |
-    LDA.b SpriteYPosLow_D8,X                ;$01D8F5 |
-    CPY.b #$01                              ;$01D8F7 |
-    BNE +                                   ;$01D8F9 |\
-    EOR.b #$0F                              ;$01D8FB |/
-+   BRA .CODE_01D901                        ;$01D8FD |
+    BNE .goto_on_rope_phase_01D933          ;$01D8EA |\ branch if ;;;
+    STZ.w SpriteDir_157C,X                  ;$01D8EC ||
+    LDA.w DATA_01DCF1,Y                     ;$01D8EF ||
+    BEQ .CODE_01D8FF                        ;$01D8F2 || branch if ;;;
+    TAY                                     ;$01D8F4 ||
+    LDA.b SpriteYPosLow_D8,X                ;$01D8F5 ||
+    CPY.b #$01                              ;$01D8F7 ||
+    BNE +                                   ;$01D8F9 ||\ skip if ;;;
+    EOR.b #$0F                              ;$01D8FB ||/
++   BRA .CODE_01D901                        ;$01D8FD |/
 
 .CODE_01D8FF
     LDA.b SpriteXPosLow_E4,X
 .CODE_01D901
     AND.b #$0F
     CMP.b #$0A                              ;$01D903 |
-    BCC +                                   ;$01D905 |\
+    BCC +                                   ;$01D905 |\ skip if ;;;
     LDA.b SpritePhase_C2,X                  ;$01D907 ||
     CMP.b #$02                              ;$01D909 ||
-    BEQ +                                   ;$01D90B ||
+    BEQ +                                   ;$01D90B || skip if ;;;
     INC.w SpriteDir_157C,X                  ;$01D90D |/
 +   LDA.b SpriteYPosLow_D8,X                ;$01D910 |
     STA $0C                                 ;$01D912 |
     LDA.b SpriteXPosLow_E4,X                ;$01D914 |
     STA $0D                                 ;$01D916 |
-    JSR CODE_01D768                         ;$01D918 |
+    JSR line_guided_on_rope_phase_01D768    ;$01D918 |
     LDA $0C                                 ;$01D91B |
     SEC                                     ;$01D91D |
     SBC.b SpriteYPosLow_D8,X                ;$01D91E |
     CLC                                     ;$01D920 |
     ADC.b #$08                              ;$01D921 |
     CMP.b #$10                              ;$01D923 |
-    BCS CODE_01D938                         ;$01D925 |
-    LDA $0D                                 ;$01D927 |
-    SEC                                     ;$01D929 |
-    SBC.b SpriteXPosLow_E4,X                ;$01D92A |
-    CLC                                     ;$01D92C |
-    ADC.b #$08                              ;$01D92D |
-    CMP.b #$10                              ;$01D92F |
-    BCS CODE_01D938                         ;$01D931 |
-CODE_01D933:
+    BCS adjust_positions_01D938             ;$01D925 |\ branch if ;;;
+    LDA $0D                                 ;$01D927 ||
+    SEC                                     ;$01D929 ||
+    SBC.b SpriteXPosLow_E4,X                ;$01D92A ||
+    CLC                                     ;$01D92C ||
+    ADC.b #$08                              ;$01D92D ||
+    CMP.b #$10                              ;$01D92F ||
+    BCS adjust_positions_01D938             ;$01D931 |/ branch if ;;;
+.goto_on_rope_phase_01D933
     LDA.b #$01
     STA.b SpritePhase_C2,X                  ;$01D935 |
     RTS                                     ;$01D937 |
 
-CODE_01D938:
+adjust_positions_01D938:
     LDA $08
     STA.b SpriteYPosLow_D8,X                ;$01D93A |
     LDA $09                                 ;$01D93C |
@@ -12297,6 +12303,12 @@ CODE_01D938:
     LDA $0B                                 ;$01D945 |
     STA.w SpriteXPosHigh_14E0,X             ;$01D947 |
     JMP CODE_01D861                         ;$01D94A |
+
+;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 lookup_map16_01D94D:
     LDA $00
@@ -12350,41 +12362,41 @@ lookup_map16_01D94D:
     AND.w DATA_018000,Y                     ;$01D9A3 |
     RTS                                     ;$01D9A6 |
 
-CODE_01D9A7:
+handle_line_guided_sprite_01D9A7:
     LDA.b SpriteNumber_9E,X 
     CMP.b #!Rope_64                         ;$01D9A9 |
-    BEQ rope_mechanism_01D9D3               ;$01D9AB |
-    CMP.b #!ChainsawUp_65                   ;$01D9AD |
-    BCC CODE_01D9D0                         ;$01D9AF |
-    CMP.b #!FuzzyLine_68                    ;$01D9B1 |
-    BNE CODE_01D9BA                         ;$01D9B3 |
-    JSR CODE_01DBD4                         ;$01D9B5 |
-    BRA CODE_01D9C1                         ;$01D9B8 |
+    BEQ rope_mechanism_01D9D3               ;$01D9AB |\ branch if Rope Mechanism (64)
+    CMP.b #!ChainsawUp_65                   ;$01D9AD ||
+    BCC .platforms_01D9D0                   ;$01D9AF || branch if Platforms (62, 63)
+    CMP.b #!FuzzyLine_68                    ;$01D9B1 ||
+    BNE .chainsaws_grinder_01D9BA           ;$01D9B3 || branch if Chainsaws or Grinder (65..67)
+    JSR CODE_01DBD4                         ;$01D9B5 || Fuzzy, line-guided (68):
+    BRA .player_interact_01D9C1             ;$01D9B8 |/
 
-CODE_01D9BA:
+.chainsaws_grinder_01D9BA
     CMP.b #!Grinder_67
-    BNE CODE_01D9C6                         ;$01D9BC |
-    JSR CODE_01DC0B                         ;$01D9BE |
-CODE_01D9C1:
+    BNE .chainsaws_01D9C6                   ;$01D9BC | branch if chainsaws
+    JSR CODE_01DC0B                         ;$01D9BE | if grinder:
+.player_interact_01D9C1
     JSR MarioSprInteractRt
-    BRA CODE_01D9CD                         ;$01D9C4 |
+    BRA .CODE_01D9CD                        ;$01D9C4 |
 
-CODE_01D9C6:
+.chainsaws_01D9C6
     JSR MarioSprInteractRt
-    JSL CODE_03C263                         ;$01D9C9 |
-CODE_01D9CD:
-    JMP CODE_01D74D
+    JSL draw_chainsaw_03C263                ;$01D9C9 |
+.CODE_01D9CD
+    JMP rope_chainsaw_grinder_fuzzy_01D74D
 
-CODE_01D9D0:
-    JMP CODE_01DAA2
+.platforms_01D9D0
+    JMP line_guided_platforms_01DAA2
 
 rope_mechanism_01D9D3:
-    JSR CODE_01DC54
+    JSR draw_rope_mechanism_01DC54
     LDA.b SpriteXPosLow_E4,X                ;$01D9D6 |
     PHA                                     ;$01D9D8 |
     LDA.b SpriteYPosLow_D8,X                ;$01D9D9 |
     PHA                                     ;$01D9DB |
-    JSR CODE_01D74D                         ;$01D9DC |
+    JSR rope_chainsaw_grinder_fuzzy_01D74D  ;$01D9DC |
     PLA                                     ;$01D9DF |
     SEC                                     ;$01D9E0 |
     SBC.b SpriteYPosLow_D8,X                ;$01D9E1 |
@@ -12396,52 +12408,50 @@ rope_mechanism_01D9D3:
     SBC.b SpriteXPosLow_E4,X                ;$01D9EB |
     EOR.b #$FF                              ;$01D9ED |
     INC A                                   ;$01D9EF |
-    STA.w TileGenerateTrackB_18B6           ;$01D9F0 |
+    STA.w TileGenerateTrackB_18B6           ;$01D9F0 | FIXME: address name for this context
     LDA.b PlayerBlocked_77                  ;$01D9F3 |
     AND.b #!Block_Sides_03                  ;$01D9F5 |
-    BNE .return_01DA09                      ;$01D9F7 |
-    JSR CODE_01A80F                         ;$01D9F9 |
-    BCS .CODE_01DA0A                        ;$01D9FC |
-.CODE_01D9FE:
-    LDA.w Sprite_163E,X
-    BEQ .return_01DA09                      ;$01DA01 |
-    STZ.w Sprite_163E,X                     ;$01DA03 |
-    STZ.w PlayerClimbFlag_18BE              ;$01DA06 |
+    BNE .return_01DA09                      ;$01D9F7 |\ return if ;;;
+    JSR CODE_01A80F                         ;$01D9F9 ||
+    BCS .CODE_01DA0A                        ;$01D9FC || branch if ;;;
+.CODE_01D9FE                                ;        ||
+    LDA.w Sprite_163E,X                     ;$01D9FE ||
+    BEQ .return_01DA09                      ;$01DA01 ||\ return if there is no contact with player
+    STZ.w Sprite_163E,X                     ;$01DA03 ||/ otherwise reset contact flag
+    STZ.w PlayerClimbFlag_18BE              ;$01DA06 |/   and clibing flag
 .return_01DA09:
     RTS
 
 .CODE_01DA0A:
-    LDA.w SpriteStatus_14C8,X
-    BEQ .CODE_01DA37                        ;$01DA0D |
-    LDA.w CarryingFlag_1470                 ;$01DA0F |
-    ORA.w RidingYoshi_187A                  ;$01DA12 |
-    BNE .CODE_01D9FE                        ;$01DA15 |
-    LDA.b #$03                              ;$01DA17 |
-    STA.w Sprite_163E,X                     ;$01DA19 |
-    LDA.w SpritePlayerContact_154C,X        ;$01DA1C |
-    BNE Return01DA8F                        ;$01DA1F |
-    LDA.w PlayerClimbFlag_18BE              ;$01DA21 |
-    BNE .CODE_01DA2F                        ;$01DA24 |
-    LDA.b byetudlrHold_15                   ;$01DA26 |
-    AND.b #!HeldUp_08                       ;$01DA28 |
-    BEQ Return01DA8F                        ;$01DA2A |
-    STA.w PlayerClimbFlag_18BE              ;$01DA2C |
-.CODE_01DA2F:
-    BIT.b byetudlrPress_16
-    BPL .CODE_01DA3F                        ;$01DA31 |
-    LDA.b #$B0                              ;$01DA33 |
-    STA.b PlayerYSpeed_7D                   ;$01DA35 |
-.CODE_01DA37:
+    LDA.w SpriteStatus_14C8,X               ;$01DA0A | detect if sprite erased itself during its normal execution
+    BEQ ..release_rope_01DA37               ;$01DA0D |\ skip if sprite is erased
+    LDA.w CarryingFlag_1470                 ;$01DA0F ||
+    ORA.w RidingYoshi_187A                  ;$01DA12 || branch if carrying something
+    BNE .CODE_01D9FE                        ;$01DA15 ||  or riding Yoshi
+    LDA.b #$03                              ;$01DA17 ||
+    STA.w Sprite_163E,X                     ;$01DA19 ||
+    LDA.w SpritePlayerContact_154C,X        ;$01DA1C ||
+    BNE ..return_01DA8F                     ;$01DA1F ||
+    LDA.w PlayerClimbFlag_18BE              ;$01DA21 ||
+    BNE +                                   ;$01DA24 ||\ skip if ;;;
+    LDA.b byetudlrHold_15                   ;$01DA26 |||
+    AND.b #!HeldUp_08                       ;$01DA28 |||
+    BEQ ..return_01DA8F                     ;$01DA2A |||
+    STA.w PlayerClimbFlag_18BE              ;$01DA2C ||/
++   BIT.b byetudlrPress_16                  ;$01DA2F ||
+    BPL ..skip_release_rope_01DA3F          ;$01DA31 ||
+    LDA.b #$B0                              ;$01DA33 ||
+    STA.b PlayerYSpeed_7D                   ;$01DA35 |/
+..release_rope_01DA37
     STZ.w PlayerClimbFlag_18BE
     LDA.b #$10                              ;$01DA3A |
     STA.w SpritePlayerContact_154C,X        ;$01DA3C |
-.CODE_01DA3F:
+..skip_release_rope_01DA3F
     LDY.b #$00
     LDA.w PlayerYPosLine_185E               ;$01DA41 |
-    BPL .CODE_01DA47                        ;$01DA44 |
-    DEY                                     ;$01DA46 |
-.CODE_01DA47:
-    CLC
+    BPL +                                   ;$01DA44 |\ skip if ;;;
+    DEY                                     ;$01DA46 |/
++   CLC                                     ;$01DA47 |
     ADC.b PlayerYPos_96                     ;$01DA48 |
     STA.b PlayerYPos_96                     ;$01DA4A |
     TYA                                     ;$01DA4C |
@@ -12456,40 +12466,38 @@ rope_mechanism_01D9D3:
     SEC                                     ;$01DA5E |
     SBC $00                                 ;$01DA5F |
     CMP.w #$0000                            ;$01DA61 |
-    BPL .CODE_01DA68                        ;$01DA64 |
-    INC.b PlayerYPos_96                     ;$01DA66 |
-.CODE_01DA68:
-    SEP #$20                                ;$01DA68 | A->8
+    BPL +                                   ;$01DA64 |\ skip if ;;;
+    INC.b PlayerYPos_96                     ;$01DA66 |/
++   SEP #$20                                ;$01DA68 | A->8
     LDA.w TileGenerateTrackB_18B6           ;$01DA6A |
-    JSR CODE_01DA90                         ;$01DA6D |
+    JSR scroll_player_X_pos_01DA90          ;$01DA6D |
     LDA.b SpriteXPosLow_E4,X                ;$01DA70 |
     SEC                                     ;$01DA72 |
     SBC.b #$08                              ;$01DA73 |
     CMP.b PlayerXPos_94                     ;$01DA75 |
-    BEQ CODE_01DA84                         ;$01DA77 |
-    BPL CODE_01DA7F                         ;$01DA79 |
+    BEQ ..CODE_01DA84                       ;$01DA77 |
+    BPL ..readjust_TODO_01DA7F              ;$01DA79 |
     LDA.b #$FF                              ;$01DA7B |
-    BRA CODE_01DA81                         ;$01DA7D |
+    BRA ..readjust_player_X_pos_01DA81      ;$01DA7D |
 
-CODE_01DA7F:
+..readjust_TODO_01DA7F
     LDA.b #$01
-CODE_01DA81:
-    JSR CODE_01DA90
-CODE_01DA84:
+..readjust_player_X_pos_01DA81
+    JSR scroll_player_X_pos_01DA90
+..CODE_01DA84
     LDA.w SpriteKill_1626,X
-    BEQ Return01DA8F                        ;$01DA87 |
-    STZ.w SpriteKill_1626,X                 ;$01DA89 |
-    STZ.w SpriteStun_1540,X                 ;$01DA8C |
-Return01DA8F:
+    BEQ ..return_01DA8F                     ;$01DA87 |\ return if stationary
+    STZ.w SpriteKill_1626,X                 ;$01DA89 || make rope stationary
+    STZ.w SpriteStun_1540,X                 ;$01DA8C |/ reset timer to disable latching onto a rope
+..return_01DA8F
     RTS
 
-CODE_01DA90:
+scroll_player_X_pos_01DA90:
     LDY.b #$00
     CMP.b #$00                              ;$01DA92 |
-    BPL CODE_01DA97                         ;$01DA94 |
-    DEY                                     ;$01DA96 |
-CODE_01DA97:
-    CLC
+    BPL +                                   ;$01DA94 |\ skip if ;;;
+    DEY                                     ;$01DA96 |/
++   CLC                                     ;$01DA97 |
     ADC.b PlayerXPos_94                     ;$01DA98 |
     STA.b PlayerXPos_94                     ;$01DA9A |
     TYA                                     ;$01DA9C |
@@ -12497,13 +12505,12 @@ CODE_01DA97:
     STA.b PlayerXPos_94+1                   ;$01DA9F |
     RTS                                     ;$01DAA1 |
 
-CODE_01DAA2:
+line_guided_platforms_01DAA2:
     LDY.b #$18
     LDA.w SpriteAnimation_1602,X            ;$01DAA4 |
-    BEQ CODE_01DAAB                         ;$01DAA7 |
-    LDY.b #$28                              ;$01DAA9 |
-CODE_01DAAB:
-    STY $00
+    BEQ +                                   ;$01DAA7 |\
+    LDY.b #$28                              ;$01DAA9 |/
++   STY $00                                 ;$01DAAB |
     LDA.b SpriteXPosLow_E4,X                ;$01DAAD |
     PHA                                     ;$01DAAF |
     SEC                                     ;$01DAB0 |
@@ -12533,7 +12540,7 @@ CODE_01DAAB:
     STA.b SpriteXPosLow_E4,X                ;$01DADE |
     LDA.b SpriteXPosLow_E4,X                ;$01DAE0 |
     PHA                                     ;$01DAE2 |
-    JSR CODE_01D74D                         ;$01DAE3 |
+    JSR rope_chainsaw_grinder_fuzzy_01D74D  ;$01DAE3 |
     PLA                                     ;$01DAE6 |
     SEC                                     ;$01DAE7 |
     SBC.b SpriteXPosLow_E4,X                ;$01DAE8 |
@@ -12544,10 +12551,9 @@ CODE_01DAAB:
     STA.w Sprite_1528,X                     ;$01DAF1 |
     LDY.b #$18                              ;$01DAF4 |
     LDA.w SpriteAnimation_1602,X            ;$01DAF6 |
-    BEQ CODE_01DAFD                         ;$01DAF9 |
-    LDY.b #$28                              ;$01DAFB |
-CODE_01DAFD:
-    STY $00
+    BEQ +                                   ;$01DAF9 |\
+    LDY.b #$28                              ;$01DAFB |/
++   STY $00                                 ;$01DAFD |
     LDA.b SpriteXPosLow_E4,X                ;$01DAFF |
     PHA                                     ;$01DB01 |
     SEC                                     ;$01DB02 |
@@ -12567,13 +12573,12 @@ CODE_01DAFD:
     SBC.b #$00                              ;$01DB1C |
     STA.w SpriteYPosHigh_14D4,X             ;$01DB1E |
     JSR CODE_01B457                         ;$01DB21 |
-    BCC CODE_01DB31                         ;$01DB24 |
-    LDA.w SpriteKill_1626,X                 ;$01DB26 |
-    BEQ CODE_01DB31                         ;$01DB29 |
-    STZ.w SpriteKill_1626,X                 ;$01DB2B |
-    STZ.w SpriteStun_1540,X                 ;$01DB2E |
-CODE_01DB31:
-    PLA
+    BCC +                                   ;$01DB24 |\
+    LDA.w SpriteKill_1626,X                 ;$01DB26 ||
+    BEQ +                                   ;$01DB29 ||
+    STZ.w SpriteKill_1626,X                 ;$01DB2B ||
+    STZ.w SpriteStun_1540,X                 ;$01DB2E |/
++   PLA                                     ;$01DB31 |
     STA.w SpriteYPosHigh_14D4,X             ;$01DB32 |
     PLA                                     ;$01DB35 |
     STA.b SpriteYPosLow_D8,X                ;$01DB36 |
@@ -12585,18 +12590,17 @@ CODE_01DB31:
     STA.w Sprite_1528,X                     ;$01DB40 |
     RTS                                     ;$01DB43 |
 
-CODE_01DB44:
-    LDA.b SpriteLock_9D
-    BNE Return01DB59                        ;$01DB46 |
-    JSR update_sprite_pos_019032            ;$01DB48 |
-    LDA.w SpriteStun_1540,X                 ;$01DB4B |
-    BNE Return01DB59                        ;$01DB4E |
-    LDA.b SpriteYSpeed_AA,X                 ;$01DB50 |
-    CMP.b #$20                              ;$01DB52 |
-    BMI Return01DB59                        ;$01DB54 |
-    JSR CODE_01D7F4                         ;$01DB56 |
-Return01DB59:
-    RTS
+line_guided_falling_phase_01DB44:
+    LDA.b SpriteLock_9D                     ;$01DB44 |
+    BNE +                                   ;$01DB46 |\ return if sprites locked
+    JSR update_sprite_pos_019032            ;$01DB48 ||
+    LDA.w SpriteStun_1540,X                 ;$01DB4B ||
+    BNE +                                   ;$01DB4E || return if 
+    LDA.b SpriteYSpeed_AA,X                 ;$01DB50 ||
+    CMP.b #$20                              ;$01DB52 ||
+    BMI +                                   ;$01DB54 || return if Y speed < $20
+    JSR line_guided_end_tile_phase_01D7F4   ;$01DB56 |/
++   RTS                                     ;$01DB59 |
 
 DATA_01DB5A:
     db $18,$E8
@@ -12693,7 +12697,7 @@ CODE_01DBD4:
     LDA.b #$00                              ;$01DC01 |
 CODE_01DC03:
     PLX
-CODE_01DC04:
+finish_OAM_write_01DC04:
     LDY.b #$02
     JMP FinishOAMWriteRt                    ;$01DC06 |
 
@@ -12743,16 +12747,16 @@ LineGuideRopeTiles:
     db $C0,$CE,$CE,$CE,$CE,$CE,$CE,$CE
     db $CE
 
-CODE_01DC54:
-    JSR get_draw_info_bnk1_01A365
-    LDA $00                                 ;$01DC57 |
+draw_rope_mechanism_01DC54:
+    JSR get_draw_info_bnk1_01A365           ;$01DC54 | set offscreen tables
+    LDA $00                                 ;$01DC57 | get sprite X position relative to Layer 1
     SEC                                     ;$01DC59 |
     SBC.b #$08                              ;$01DC5A |
-    STA $00                                 ;$01DC5C |
-    LDA $01                                 ;$01DC5E |
+    STA $00                                 ;$01DC5C | $00: sprite X position relative to Layer 1 minus 8
+    LDA $01                                 ;$01DC5E | get sprite Y position relative to Layer 1
     SEC                                     ;$01DC60 |
     SBC.b #$08                              ;$01DC61 |
-    STA $01                                 ;$01DC63 |
+    STA $01                                 ;$01DC63 | $01: sprite Y position relative to Layer 1 minus 8
     TXA                                     ;$01DC65 |
     ASL                                     ;$01DC66 |
     ASL                                     ;$01DC67 |
@@ -12761,58 +12765,53 @@ CODE_01DC54:
     LSR                                     ;$01DC6B |
     LSR                                     ;$01DC6C |
     AND.b #$03                              ;$01DC6D |
-    STA $02                                 ;$01DC6F |
+    STA $02                                 ;$01DC6F | $02: ;;;
     LDA.b #$05                              ;$01DC71 |
     CPX.b #$06                              ;$01DC73 |
-    BCC CODE_01DC7E                         ;$01DC75 |
-    LDY.w SpriteMemorySetting_1692          ;$01DC77 |
-    BEQ CODE_01DC7E                         ;$01DC7A |
-    LDA.b #$09                              ;$01DC7C |
-CODE_01DC7E:
-    STA $03
+    BCC +                                   ;$01DC75 |\
+    LDY.w SpriteMemorySetting_1692          ;$01DC77 ||
+    BEQ +                                   ;$01DC7A ||
+    LDA.b #$09                              ;$01DC7C |/
++   STA $03                                 ;$01DC7E | $03: ;;;
     LDY.w SpriteOAMIndex_15EA,X             ;$01DC80 |
-    LDX.b #$00                              ;$01DC83 |
-CODE_01DC85:
-    LDA $00
-    STA.w $0300,Y                           ;$01DC87 |
-    LDA $01                                 ;$01DC8A |
-    STA.w $0301,Y                           ;$01DC8C |
-    CLC                                     ;$01DC8F |
-    ADC.b #$10                              ;$01DC90 |
-    STA $01                                 ;$01DC92 |
-    LDA.w LineGuideRopeTiles,X              ;$01DC94 |
-    CPX.b #$00                              ;$01DC97 |
-    BNE CODE_01DCA2                         ;$01DC99 |
-    PHX                                     ;$01DC9B |
-    LDX $02                                 ;$01DC9C |
-    LDA.w RopeMotorTiles,X                  ;$01DC9E |
-    PLX                                     ;$01DCA1 |
-CODE_01DCA2:
-    STA.w $0302,Y
-    LDA.b #$37                              ;$01DCA5 |
-    CPX.b #$01                              ;$01DCA7 |
-    BCC CODE_01DCAD                         ;$01DCA9 |
-    LDA.b #$31                              ;$01DCAB |
-CODE_01DCAD:
-    STA.w $0303,Y
-    INY                                     ;$01DCB0 |
-    INY                                     ;$01DCB1 |
-    INY                                     ;$01DCB2 |
-    INY                                     ;$01DCB3 |
-    INX                                     ;$01DCB4 |
-    CPX $03                                 ;$01DCB5 |
-    BNE CODE_01DC85                         ;$01DCB7 |
+    LDX.b #$00                              ;$01DC83 | X: loop counter
+-   LDA $00                                 ;$01DC85 |\
+    STA.w $0300,Y                           ;$01DC87 ||
+    LDA $01                                 ;$01DC8A ||
+    STA.w $0301,Y                           ;$01DC8C ||
+    CLC                                     ;$01DC8F ||
+    ADC.b #$10                              ;$01DC90 ||
+    STA $01                                 ;$01DC92 ||
+    LDA.w LineGuideRopeTiles,X              ;$01DC94 ||
+    CPX.b #$00                              ;$01DC97 ||
+    BNE +                                   ;$01DC99 ||\
+    PHX                                     ;$01DC9B |||
+    LDX $02                                 ;$01DC9C |||
+    LDA.w RopeMotorTiles,X                  ;$01DC9E |||
+    PLX                                     ;$01DCA1 ||/
++   STA.w $0302,Y                           ;$01DCA2 ||
+    LDA.b #$37                              ;$01DCA5 ||
+    CPX.b #$01                              ;$01DCA7 ||
+    BCC +                                   ;$01DCA9 ||\
+    LDA.b #$31                              ;$01DCAB ||/
++   STA.w $0303,Y                           ;$01DCAD ||
+    INY                                     ;$01DCB0 ||
+    INY                                     ;$01DCB1 ||
+    INY                                     ;$01DCB2 ||
+    INY                                     ;$01DCB3 ||
+    INX                                     ;$01DCB4 ||
+    CPX $03                                 ;$01DCB5 ||
+    BNE -                                   ;$01DCB7 |/
     LDA.b #$DE                              ;$01DCB9 |
     STA.w $02FE,Y                           ;$01DCBB |
     LDX.w CurrentSprite_15E9                ;$01DCBE |
     LDA.b #$04                              ;$01DCC1 |
     CPX.b #$06                              ;$01DCC3 |
-    BCC CODE_01DCCE                         ;$01DCC5 |
-    LDY.w SpriteMemorySetting_1692          ;$01DCC7 |
-    BEQ CODE_01DCCE                         ;$01DCCA |
-    LDA.b #$08                              ;$01DCCC |
-CODE_01DCCE:
-    JMP CODE_01DC04
+    BCC +                                   ;$01DCC5 |\ skip if sprite slot < 6
+    LDY.w SpriteMemorySetting_1692          ;$01DCC7 || or if sprite memory settings is zero
+    BEQ +                                   ;$01DCCA ||
+    LDA.b #$08                              ;$01DCCC |/
++   JMP finish_OAM_write_01DC04             ;$01DCCE |
 
 DATA_01DCD1:
     db $15,$15,$15,$15,$0C,$10,$10,$10
@@ -12892,7 +12891,7 @@ InitBonusGame:
     BNE -                                   ;$01DDED |/
     STZ.w BonusGameComplete_188F            ;$01DDEF |
     STZ.w BonusGame1UpCount_1890            ;$01DDF2 |
-    JSL GetRand                             ;$01DDF5 |
+    JSL get_RNG_01ACF7                      ;$01DDF5 |
     EOR.b Frame_13                          ;$01DDF9 |
     ADC.b Frame_14                          ;$01DDFB |
     AND.b #$07                              ;$01DDFD |
@@ -13263,7 +13262,7 @@ CODE_01E0A7:
     BEQ CODE_01E106                         ;$01E0D1 |
     LDA.b SpriteYSpeed_AA,X                 ;$01E0D3 |
     BMI CODE_01E106                         ;$01E0D5 |
-    JSL GetRand                             ;$01E0D7 |
+    JSL get_RNG_01ACF7                      ;$01E0D7 |
     AND.b #$3F                              ;$01E0DB |
     ADC.b #$60                              ;$01E0DD |
     STA.w SpriteStun_1540,X                 ;$01E0DF |
@@ -13564,7 +13563,7 @@ CODE_01E309:
     INC.b SpritePhase_C2,X                  ;$01E311 |
     LDA.b #$B0                              ;$01E313 |
     STA.b SpriteYSpeed_AA,X                 ;$01E315 |
-    JSR IsSprOffScreen                      ;$01E317 |
+    JSR is_spr_offscreen_0180CB             ;$01E317 |
     BNE CODE_01E320                         ;$01E31A |
     TAY                                     ;$01E31C |
     JSR CODE_0199E1                         ;$01E31D |
@@ -13644,7 +13643,7 @@ CODE_01E393:
     BNE CODE_01E3C7                         ;$01E399 |
     JSR SetAnimationFrame                   ;$01E39B |
     JSR SetAnimationFrame                   ;$01E39E |
-    JSL GetRand                             ;$01E3A1 |
+    JSL get_RNG_01ACF7                      ;$01E3A1 |
     AND.b #$01                              ;$01E3A5 |
     BNE Return01E3C6                        ;$01E3A7 |
     JSR face_mario_01857C                   ;$01E3A9 |
@@ -14107,7 +14106,7 @@ DATA_01E6FD:
 
 SmushedGfxRt:
     JSR get_draw_info_bnk1_01A365
-    JSR IsSprOffScreen                      ;$01E703 |
+    JSR is_spr_offscreen_0180CB             ;$01E703 |
     BNE Return01E75A                        ;$01E706 |
     LDA $00                                 ;$01E708 |
     STA.w $0300,Y                           ;$01E70A |
@@ -15325,7 +15324,7 @@ process_yoshi_head_01EF18:
     CLC                                     ;$01F05B |
     ADC.b #$14                              ;$01F05C |
 +   STA $02                                 ;$01F05E |
-    JSR IsSprOffScreen                      ;$01F060 |
+    JSR is_spr_offscreen_0180CB             ;$01F060 |
     BNE .return_01F0A0                      ;$01F063 |
     LDA.b SpriteXPosLow_E4,X                ;$01F065 | set remaining OAM
     SEC                                     ;$01F067 |
@@ -16254,7 +16253,7 @@ YoshiEggTiles:
 YoshiEgg:
     LDA.w SpriteMisc_187B,X                 ;$01F764 | Flag to prevent hatching until Mario gets close
     BEQ .try_hatch_egg_01F799               ;$01F767 | branch if this flag is off
-    JSR IsSprOffScreen                      ;$01F769 | otherwise, try to unset it by checking proximity
+    JSR is_spr_offscreen_0180CB             ;$01F769 | otherwise, try to unset it by checking proximity
     BNE .offscreen_01F78D                   ;$01F76C | if sprite is offscreen, skip
     JSR SubHorizPos                         ;$01F76E |\
     LDA $0F                                 ;$01F771 ||
@@ -16262,12 +16261,12 @@ YoshiEgg:
     ADC.b #$20                              ;$01F774 || test X position proximity
     CMP.b #$40                              ;$01F776 ||
     BCS .offscreen_01F78D                   ;$01F778 |\
-    STZ.w SpriteMisc_187B,X                 ;$01F77A | | unset flag
-    JSL stun_yoshi_egg_01F751               ;$01F77D | |
-    LDA.b #!BabyYoshi_2D                    ;$01F781 | | set egg to hatch a Baby Yoshi if no adult Yoshi exists
-    LDY.w YoshiSlotMirror_18E2              ;$01F783 | |  or a 1-up otherwise
-    BEQ +                                   ;$01F786 | |
-    LDA.b #!1Up_78                          ;$01F788 | |
+    STZ.w SpriteMisc_187B,X                 ;$01F77A || unset flag
+    JSL stun_yoshi_egg_01F751               ;$01F77D ||
+    LDA.b #!BabyYoshi_2D                    ;$01F781 || set egg to hatch a Baby Yoshi if no adult Yoshi exists
+    LDY.w YoshiSlotMirror_18E2              ;$01F783 ||  or a 1-up otherwise
+    BEQ +                                   ;$01F786 ||
+    LDA.b #!1Up_78                          ;$01F788 ||
 +   STA.w Sprite_151C,X                     ;$01F78A |/
 .offscreen_01F78D:
     JSR SubSprGfx2Entry1
@@ -16304,7 +16303,7 @@ YoshiEgg:
     JMP egg_to_sprite_01F83D                ;$01F7C5 |
 
 egg_shards_01F7C8:
-    JSR IsSprOffScreen
+    JSR is_spr_offscreen_0180CB
     BNE .return_01F82C                      ;$01F7CB |
     LDA.b SpriteXPosLow_E4,X                ;$01F7CD |
     STA $00                                 ;$01F7CF |
@@ -16414,7 +16413,7 @@ InitEerie:
     LDA.w EerieSpeedX,Y                     ;$01F87F |
     STA.b SpriteXSpeed_B6,X                 ;$01F882 |
 InitBigBoo:
-    JSL GetRand
+    JSL get_RNG_01ACF7
     STA.w SpriteAnimationTimer_1570,X       ;$01F888 |
     RTS                                     ;$01F88B |
 
@@ -16442,11 +16441,10 @@ Eerie:
     ADC.w DATA_01EBB4,Y                     ;$01F8AC |
     STA.b SpriteYSpeed_AA,X                 ;$01F8AF |
     CMP.w EerieSpeedY,Y                     ;$01F8B1 |
-    BNE CODE_01F8B8                         ;$01F8B4 |
-    INC.b SpritePhase_C2,X                  ;$01F8B6 |
-CODE_01F8B8:
-    JSR SubSprYPosNoGrvty
-    JSR SubOffscreen3Bnk1                   ;$01F8BB |
+    BNE +                                   ;$01F8B4 |\
+    INC.b SpritePhase_C2,X                  ;$01F8B6 |/
++   JSR SubSprYPosNoGrvty                   ;$01F8B8 |
+    JSR handle_eerie_offscreen_01AC21       ;$01F8BB |
     BRA CODE_01F8C3                         ;$01F8BE |
 
 CODE_01F8C0:
@@ -16465,7 +16463,7 @@ DATA_01F8D1:
     db $01,$02,$02,$01
 
 BigBoo:
-    JSR SubOffscreen1Bnk1
+    JSR handle_special_spr_offscreen_01AC2B
     LDA.b #$20                              ;$01F8D8 |
     BRA CODE_01F8E1                         ;$01F8DA |
 
