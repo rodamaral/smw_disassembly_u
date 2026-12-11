@@ -766,12 +766,12 @@ spawn_throw_block_if_free_02862F:
     LDA.b #!StatusCarried_0B                ;$028636 |
     STA.w SpriteStatus_14C8,X               ;$028638 | Set the throw block as being carried.
     LDA.b PlayerYPos_96                     ;$02863B |\
-    STA.b SpriteYPosLow_D8,X                ;$02863D | | Set the sprite's Y position to the player's Y position.
-    LDA.b PlayerYPos_96+1                   ;$02863F | |
+    STA.b SpriteYPosLow_D8,X                ;$02863D || Set the sprite's Y position to the player's Y position.
+    LDA.b PlayerYPos_96+1                   ;$02863F ||
     STA.w SpriteYPosHigh_14D4,X             ;$028641 |/
     LDA.b PlayerXPos_94                     ;$028644 |\
-    STA.b SpriteXPosLow_E4,X                ;$028646 | | Set the sprite's X position to the player's X position.
-    LDA.b PlayerXPos_94+1,X                 ;$028648 | | GLITCH: the "LDA $95,X" is likely a typo on Nintendo's part
+    STA.b SpriteXPosLow_E4,X                ;$028646 || Set the sprite's X position to the player's X position.
+    LDA.b PlayerXPos_94+1,X                 ;$028648 || GLITCH: the "LDA $95,X" is likely a typo on Nintendo's part
     STA.w SpriteXPosHigh_14E0,X             ;$02864A |/
     LDA.b #!Throwblock_53                   ;$02864D |\ Set the sprite to be a throw block.
     STA.b SpriteNumber_9E,X                 ;$02864F |/

@@ -6,8 +6,8 @@ reset_start_008000:
     STZ.w $420C                             ;$008004 | Disable HDMA
     STZ.w DMAEnable_420B                    ;$008007 | Disable DMA
     STZ.w $2140                             ;$00800A |\ Clear SPC I/O ports
-    STZ.w $2141                             ;$00800D | |
-    STZ.w $2142                             ;$008010 | |
+    STZ.w $2141                             ;$00800D ||
+    STZ.w $2142                             ;$008010 ||
     STZ.w $2143                             ;$008013 |/
     LDA.b #$80                              ;$008016 |\ Enable F-blank
     STA.w $2100                             ;$008018 |/
@@ -59,31 +59,31 @@ SPC_upload_loop_008079:
     REP #$30                                ;$00807A | AXY->16
     LDY.w #$0000                            ;$00807C |
     LDA.w #$BBAA                            ;$00807F |\ Value to check if the SPC is ready
--   CMP.w $2140                             ;$008082 | | Wait for the SPC to be ready
+-   CMP.w $2140                             ;$008082 || Wait for the SPC to be ready
     BNE -                                   ;$008085 |/
     SEP #$20                                ;$008087 | A->8
     LDA.b #$CC                              ;$008089 |\ Byte used to enable SPC block upload
     BRA .send_SPC_block                     ;$00808B |/
 
 .SPC_transfer_bytes:                        ;        |\
-    LDA [$00],Y                             ;$00808D | | Load the Byte into the low byte
-    INY                                     ;$00808F | | Increase the index
-    XBA                                     ;$008090 | | Move it to the high byte
+    LDA [$00],Y                             ;$00808D || Load the Byte into the low byte
+    INY                                     ;$00808F || Increase the index
+    XBA                                     ;$008090 || Move it to the high byte
     LDA.b #$00                              ;$008091 |/ Set the validation byte to the low byte
     BRA .start_block_upload                 ;$008093 |
 
 .next_byte:                                 ;        |\
-    XBA                                     ;$008095 | | Switch the high and low byte
-    LDA [$00],Y                             ;$008096 | | Load a new low byte
-    INY                                     ;$008098 | | Increase the index
+    XBA                                     ;$008095 || Switch the high and low byte
+    LDA [$00],Y                             ;$008096 || Load a new low byte
+    INY                                     ;$008098 || Increase the index
     XBA                                     ;$008099 |/ Switch the new low byte to the high byte
 -   CMP.w $2140                             ;$00809A |\ Wait till $2140 matches the validation byte
     BNE -                                   ;$00809D |/
     INC A                                   ;$00809F | Increment the validation byte
 .start_block_upload:                        ;        |\
-    REP #$20                                ;$0080A0 | | A->16
-    STA.w $2140                             ;$0080A2 | | Store to $2140/$2141
-    SEP #$20                                ;$0080A5 | | A->8
+    REP #$20                                ;$0080A0 || A->16
+    STA.w $2140                             ;$0080A2 || Store to $2140/$2141
+    SEP #$20                                ;$0080A5 || A->8
     DEX                                     ;$0080A7 |/ Decrement byte counter
     BNE .next_byte                          ;$0080A8 |
 -   CMP.w $2140                             ;$0080AA |\ SPC wait loop
@@ -94,17 +94,17 @@ SPC_upload_loop_008079:
     PHA                                     ;$0080B3 | Preserve A to store to $2140 later
     REP #$20                                ;$0080B4 | A->16
     LDA [$00],Y                             ;$0080B6 |\ Get data length
-    INY                                     ;$0080B8 | |
-    INY                                     ;$0080B9 | |
+    INY                                     ;$0080B8 ||
+    INY                                     ;$0080B9 ||
     TAX                                     ;$0080BA |/
     LDA [$00],Y                             ;$0080BB |\ Get address to write to in SPC RAM
-    INY                                     ;$0080BD | |
+    INY                                     ;$0080BD ||
     INY                                     ;$0080BE |/
     STA.w $2142                             ;$0080BF | Store the address of SPC RAM to write to
     SEP #$20                                ;$0080C2 | A->8
     CPX.w #$0001                            ;$0080C4 |
     LDA.b #$00                              ;$0080C7 |\ Store the carry flag in $2141
-    ROL                                     ;$0080C9 | |
+    ROL                                     ;$0080C9 ||
     STA.w $2141                             ;$0080CA |/
     ADC.b #$7F                              ;$0080CD | if A is one this sets the overflow flag
     PLA                                     ;$0080CF |\ Store the A pushed earlier
@@ -113,8 +113,8 @@ SPC_upload_loop_008079:
     BNE -                                   ;$0080D6 |/
     BVS .SPC_transfer_bytes                 ;$0080D8 | If the overflow is not set, keep uploading
     STZ.w $2140                             ;$0080DA |\ Clear SPC I/O ports
-    STZ.w $2141                             ;$0080DD | |
-    STZ.w $2142                             ;$0080E0 | |
+    STZ.w $2141                             ;$0080DD ||
+    STZ.w $2142                             ;$0080E0 ||
     STZ.w $2143                             ;$0080E3 |/
     PLP                                     ;$0080E6 | Restore processor flag
     RTS                                     ;$0080E7 /
@@ -153,10 +153,10 @@ start_SPC_upload_00811D:                    ;        \
     STA.w $2141                             ;$00811F |/
     JSR upload_data_to_SPC_0080F7           ;$008122 | Enter the SNES side SPC upload
     LDX.b #$03                              ;$008125 |\ 
--   STZ.w $2140,X                           ;$008127 | | Clear out all SPC I/O ports and mirrors
-    STZ.w SPCIO0_1DF9,X                     ;$00812A | |
-    STZ.w LastUsedMusic_1DFF-2,X            ;$00812D | |
-    DEX                                     ;$008130 | |
+-   STZ.w $2140,X                           ;$008127 || Clear out all SPC I/O ports and mirrors
+    STZ.w SPCIO0_1DF9,X                     ;$00812A ||
+    STZ.w LastUsedMusic_1DFF-2,X            ;$00812D ||
+    DEX                                     ;$008130 ||
     BPL -                                   ;$008131 |/
 SPC_upload_return:                          ;        |
     RTS                                     ;$008133 /
@@ -487,16 +487,16 @@ mode_7_IRQ_0083DA:                          ;        \
     INC.b IRQType_11                        ;$0083D0 | Set first IRQ as triggered
     LDA.w $4211                             ;$0083D2 | Reread the IRQ flag, this is unneeded
     LDA.b #$AE                              ;$0083D5 |\ Offset the V timer based on the layer 1 relative
-    SEC                                     ;$0083D7 | | Y position.
-    SBC.w ScreenShakeYOffset_1888           ;$0083D8 | |
-    STA.w $4209                             ;$0083DB | |
+    SEC                                     ;$0083D7 || Y position.
+    SBC.w ScreenShakeYOffset_1888           ;$0083D8 ||
+    STA.w $4209                             ;$0083DB ||
     STZ.w $420A                             ;$0083DE |/
     LDA.b #$A1                              ;$0083E1 | Load NMI, IRQ, and autojoy enabled
 .platform_bosses                            ;        |
     LDY.w EndLevelTimer_1493                ;$0083E3 |\ if the level isn't ending, run mode 7 scrolling
     BEQ mode_7_scroll_0083F3                ;$0083E6 |/
     LDY.w ColorFadeTimer_1495               ;$0083E8 |\ Also, if the fade timer is less than #$40
-    CPY.b #$40                              ;$0083EB | | keep on setting the mode 7 scroll
+    CPY.b #$40                              ;$0083EB || keep on setting the mode 7 scroll
     BCC mode_7_scroll_0083F3                ;$0083ED |/
     LDA.b #$81                              ;$0083EF | Load NMI and autojoy enabled
     BRA IRQ_NMI_finish_00838C               ;$0083F1 /
@@ -606,7 +606,7 @@ CODE_008496:
 
 load_stripe_image_0084C8:                          ;        \
     PHB                                     ;$0084C8 |\ Set data bank to $00
-    PHK                                     ;$0084C9 | |
+    PHK                                     ;$0084C9 ||
     PLB                                     ;$0084CA |/
     JSR load_stripe_image_0085D2            ;$0084CB | Upload the stripe image
     PLB                                     ;$0084CE | Restore bank
@@ -757,48 +757,48 @@ clear_out_layer3_0085FA:
 
 update_controllers_008650:                  ;        \ 
     LDA.w $4218                             ;$008650 |\ Load controller 1 low byte data
-    AND.b #$F0                              ;$008653 | | Filter out potentially invalid bits
-    STA.w axlr0000P1Hold_0DA4               ;$008655 | | Store the filtered value in $0DA4 and Y
-    TAY                                     ;$008658 | |
-    EOR.w axlr0000P1Mask_0DAC               ;$008659 | | Flip any disabled bits off
-    AND.w axlr0000P1Hold_0DA4               ;$00865C | | Reset any disabled bits turned on
-    STA.w axlr0000P1Frame_0DA8              ;$00865F | | Store controller data
+    AND.b #$F0                              ;$008653 || Filter out potentially invalid bits
+    STA.w axlr0000P1Hold_0DA4               ;$008655 || Store the filtered value in $0DA4 and Y
+    TAY                                     ;$008658 ||
+    EOR.w axlr0000P1Mask_0DAC               ;$008659 || Flip any disabled bits off
+    AND.w axlr0000P1Hold_0DA4               ;$00865C || Reset any disabled bits turned on
+    STA.w axlr0000P1Frame_0DA8              ;$00865F || Store controller data
     STY.w axlr0000P1Mask_0DAC               ;$008662 |/
     LDA.w $4219                             ;$008665 |\ Load controller 1 high byte data
-    STA.w byetudlrP1Hold_0DA2               ;$008668 | | Store the raw value in $0DA2 and Y
-    TAY                                     ;$00866B | |
-    EOR.w byetudlrP1Mask_0DAA               ;$00866C | | Flip any disabled bits off
-    AND.w byetudlrP1Hold_0DA2               ;$00866F | | Reset any disabled bits turned on
-    STA.w byetudlrP1Frame_0DA6              ;$008672 | | Store controller data
+    STA.w byetudlrP1Hold_0DA2               ;$008668 || Store the raw value in $0DA2 and Y
+    TAY                                     ;$00866B ||
+    EOR.w byetudlrP1Mask_0DAA               ;$00866C || Flip any disabled bits off
+    AND.w byetudlrP1Hold_0DA2               ;$00866F || Reset any disabled bits turned on
+    STA.w byetudlrP1Frame_0DA6              ;$008672 || Store controller data
     STY.w byetudlrP1Mask_0DAA               ;$008675 |/
     LDA.w $421A                             ;$008678 |\ Load controller 2 low byte data
-    AND.b #$F0                              ;$00867B | | Filter out potentially invalid bits
-    STA.w axlr0000P2Hold_0DA5               ;$00867D | | Store the filtered value in $0DA5 and Y
-    TAY                                     ;$008680 | |
-    EOR.w axlr0000P2Mask_0DAD               ;$008681 | | Flip any disabled bits off
-    AND.w axlr0000P2Hold_0DA5               ;$008684 | | Reset any disabled bits turned on
-    STA.w axlr0000P2Frame_0DA9              ;$008687 | | Store controller data
+    AND.b #$F0                              ;$00867B || Filter out potentially invalid bits
+    STA.w axlr0000P2Hold_0DA5               ;$00867D || Store the filtered value in $0DA5 and Y
+    TAY                                     ;$008680 ||
+    EOR.w axlr0000P2Mask_0DAD               ;$008681 || Flip any disabled bits off
+    AND.w axlr0000P2Hold_0DA5               ;$008684 || Reset any disabled bits turned on
+    STA.w axlr0000P2Frame_0DA9              ;$008687 || Store controller data
     STY.w axlr0000P2Mask_0DAD               ;$00868A |/
     LDA.w $421B                             ;$00868D |\ Load controller 2 high byte data
-    STA.w byetudlrP2Hold_0DA3               ;$008690 | | Store the raw value in $0DA3 and Y
-    TAY                                     ;$008693 | |
-    EOR.w byetudlrP2Mask_0DAB               ;$008694 | | Flip any disabled bits off
-    AND.w byetudlrP2Hold_0DA3               ;$008697 | | Reset any disabled bits turned on
-    STA.w byetudlrP2Frame_0DA7              ;$00869A | | Store controller data
+    STA.w byetudlrP2Hold_0DA3               ;$008690 || Store the raw value in $0DA3 and Y
+    TAY                                     ;$008693 ||
+    EOR.w byetudlrP2Mask_0DAB               ;$008694 || Flip any disabled bits off
+    AND.w byetudlrP2Hold_0DA3               ;$008697 || Reset any disabled bits turned on
+    STA.w byetudlrP2Frame_0DA7              ;$00869A || Store controller data
     STY.w byetudlrP2Mask_0DAB               ;$00869D |/
     LDX.w ControllersPresent_0DA0           ;$0086A0 |\ Check for the second controller
     BPL .single_controller                  ;$0086A3 |/
     LDX.w CurrentPlayer_0DB3                ;$0086A5 | Load current player
 .single_controller                          ;        |
     LDA.w axlr0000P1Hold_0DA4,X             ;$0086A8 |\ Update $15 t0 current button press high byte
-    AND.b #$C0                              ;$0086AB | | Share bit 6 with X/Y
-    ORA.w byetudlrP1Hold_0DA2,X             ;$0086AD | | 
+    AND.b #$C0                              ;$0086AB || Share bit 6 with X/Y
+    ORA.w byetudlrP1Hold_0DA2,X             ;$0086AD || 
     STA.b byetudlrHold_15                   ;$0086B0 |/
     LDA.w axlr0000P1Hold_0DA4,X             ;$0086B2 |\ Update $17 to current button press low byte
     STA.b axlr0000Hold_17                   ;$0086B5 |/
     LDA.w axlr0000P1Frame_0DA8,X            ;$0086B7 |\ Update $16 t0 current frame press high byte
-    AND.b #$40                              ;$0086BA | | Share bit 6 with X/Y
-    ORA.w byetudlrP1Frame_0DA6,X            ;$0086BC | | 
+    AND.b #$40                              ;$0086BA || Share bit 6 with X/Y
+    ORA.w byetudlrP1Frame_0DA6,X            ;$0086BC || 
     STA.b byetudlrPress_16                  ;$0086BF |/
     LDA.w axlr0000P1Frame_0DA8,X            ;$0086C1 |\ Update $18 to current frame press low byte
     STA.b axlr0000Press_18                  ;$0086C4 |/
@@ -842,8 +842,8 @@ execute_pointer_long_0086FA:                ;        \
     REP #$30                                ;$0086FF | AXY->16
     AND.w #$00FF                            ;$008701 | Allow for a maximum of 256 pointers
     STA $03                                 ;$008704 |\ Multiply the pointer by three
-    ASL                                     ;$008706 | |
-    ADC $03                                 ;$008707 | |
+    ASL                                     ;$008706 ||
+    ADC $03                                 ;$008707 ||
     TAY                                     ;$008709 |/
     PLA                                     ;$00870A |\ Pull the high byte and bank byte and store it in $03
     STA $03                                 ;$00870B |/ to create a pointer to the pointer table 
@@ -2051,8 +2051,8 @@ upload_palettes_to_CGRAM_00922F:
 setup_window_HDMA_009250:
     LDX.b #$04                              ;$009250 \ Index for DMA set up
 -   LDA.w window_HDMA_settings_009277,X     ;$009252 |\ Upload to $4374 to $4370
-    STA.w $4370,X                           ;$009255 | |
-    DEX                                     ;$009258 | |
+    STA.w $4370,X                           ;$009255 ||
+    DEX                                     ;$009258 ||
     BPL -                                   ;$009259 |/
     LDA.b #$00                              ;$00925B |\ HDMA Data bank $00
     STA.w $4377                             ;$00925D |/
@@ -2061,11 +2061,11 @@ disable_HDMA_009260:                        ;        |
 clear_window_HDMA:                          ;        |
     REP #$10                                ;$009263 | XY->16
     LDX.w #$01BE                            ;$009265 |\
-    LDA.b #$FF                              ;$009268 | | Initialize the HDMA table to FF00
--   STA.w $04A0,X                           ;$00926A | |
-    STZ.w $04A1,X                           ;$00926D | |
-    DEX                                     ;$009270 | |
-    DEX                                     ;$009271 | |
+    LDA.b #$FF                              ;$009268 || Initialize the HDMA table to FF00
+-   STA.w $04A0,X                           ;$00926A ||
+    STZ.w $04A1,X                           ;$00926D ||
+    DEX                                     ;$009270 ||
+    DEX                                     ;$009271 ||
     BPL -                                   ;$009272 |/
     SEP #$10                                ;$009274 | XY->8
     RTS                                     ;$009276 /
@@ -5497,9 +5497,9 @@ set_BG_color:                               ;        \
     LDA.w $0701                             ;$00AE4B | Load the current BG color
     LDY.w RGB_offsets,X                     ;$00AE4E | Get the number of bits to shift
 .loop                                       ;        |\ Get the current channel to the last 5 bits of A
-    DEY                                     ;$00AE51 | |
-    BMI .set_channel_intensity              ;$00AE52 | |
-    LSR                                     ;$00AE54 | |
+    DEY                                     ;$00AE51 ||
+    BMI .set_channel_intensity              ;$00AE52 ||
+    LSR                                     ;$00AE54 ||
     BRA .loop                               ;$00AE55 |/
 .set_channel_intensity                      ;        |
     SEP #$20                                ;$00AE57 |\ A->8, isolate color channel bits
@@ -8196,12 +8196,12 @@ not_frozen_physics_00CCD3:                  ;        \
     SEP #$20                                ;$00CCFD | A->8
     JSR calculate_player_positions_00DC2D   ;$00CCFF | Apply the player's speeds.
     REP #$20                                ;$00CD02 |\
-    LDA.b PlayerXPos_94                     ;$00CD04 | |
-    STA.w KeyholeXPos_1436                  ;$00CD06 | | Update the platform X position,
-    STA.w IggyLarryPlatIntXPos_14B4         ;$00CD09 | |
-    LDA.b PlayerYPos_96                     ;$00CD0C | | and update the platform Y position.
-    AND.w #$FFF0                            ;$00CD0E | |
-    STA.w KeyholeYPos_1438                  ;$00CD11 | |
+    LDA.b PlayerXPos_94                     ;$00CD04 ||
+    STA.w KeyholeXPos_1436                  ;$00CD06 || Update the platform X position,
+    STA.w IggyLarryPlatIntXPos_14B4         ;$00CD09 ||
+    LDA.b PlayerYPos_96                     ;$00CD0C || and update the platform Y position.
+    AND.w #$FFF0                            ;$00CD0E ||
+    STA.w KeyholeYPos_1438                  ;$00CD11 ||
     STA.w IggyLarryPlatIntYPos_14B6         ;$00CD14 |/
     JSR boss_platform_collision             ;$00CD17 | Apply the platform collision.
     BRA .apply_boss_room_collision          ;$00CD1A /
@@ -8710,17 +8710,17 @@ death_animation:
     LDA.b #$3E                              ;$00D0B8 |\ Set the death pose.
     STA.w PlayerPose_13E0                   ;$00D0BA |/
     LDA.b Frame_13                          ;$00D0BD |\
-    AND.b #$03                              ;$00D0BF | | Every four frames,
-    BNE .no_decrement                       ;$00D0C1 | |
-    DEC.w PlayerAniTimer_1496               ;$00D0C3 | | decrease the player animation timer.
+    AND.b #$03                              ;$00D0BF || Every four frames,
+    BNE .no_decrement                       ;$00D0C1 ||
+    DEC.w PlayerAniTimer_1496               ;$00D0C3 || decrease the player animation timer.
 .no_decrement                               ;        |/
     LDA.w PlayerAniTimer_1496               ;$00D0C6 |\ If it's not zero,
     BNE .not_done                           ;$00D0C9 |/ keep letting the player fall.
     LDA.b #!ExitDeath_80                    ;$00D0CB |\ Exit the level without events occuring.
     STA.w LevelExitMode_0DD5                ;$00D0CD |/
     LDA.w RemoveYoshiFlag_1B9B              ;$00D0D0 |\ If yoshi has not been left behind,
-    BNE .keep_yoshi                         ;$00D0D3 | |
-    STZ.w CarryYoshiLevels_0DC1             ;$00D0D5 | | get rid of him.
+    BNE .keep_yoshi                         ;$00D0D3 ||
+    STZ.w CarryYoshiLevels_0DC1             ;$00D0D5 || get rid of him.
 .keep_yoshi                                 ;        |/
     DEC.w PlayerLives_0DBE                  ;$00D0D8 |\ Decrease the player's lives.
     BPL .not_game_over                      ;$00D0DB |/ If it's negative, show "GAME OVER"
@@ -8732,10 +8732,10 @@ death_animation:
 .not_game_over
     LDY.b #!FadeToOverworld_0B              ;$00D0E6 \ Load the fade to OW game mode.
     LDA.w InGameTimerHundreds_0F31          ;$00D0E8 |\ If the hundreds place of the time,
-    ORA.w InGameTimerTens_0F32              ;$00D0EB | | the tens place,
-    ORA.w InGameTimerOnes_0F33              ;$00D0EE | | and the ones place are zero,
-    BNE .not_time_up                        ;$00D0F1 | |
-    LDX.b #$1D                              ;$00D0F3 | | show the "TIME UP" message.
+    ORA.w InGameTimerTens_0F32              ;$00D0EB || the tens place,
+    ORA.w InGameTimerOnes_0F33              ;$00D0EE || and the ones place are zero,
+    BNE .not_time_up                        ;$00D0F1 ||
+    LDX.b #$1D                              ;$00D0F3 || show the "TIME UP" message.
 .show_message                               ;        |/
     STX.w DeathMessage_143B                 ;$00D0F5 | Set the death message.
     LDA.b #$C0                              ;$00D0F8 |\ Set the death message timer.
@@ -8754,9 +8754,9 @@ death_animation:
     JSR calculate_player_positions_00DC2D   ;$00D10E | apply the player's X and Y speeds,
     JSR update_y_speed_no_AB_00D92E         ;$00D111 | update the player's gravity,
     LDA.b Frame_13                          ;$00D114 |\
-    LSR                                     ;$00D116 | |
-    LSR                                     ;$00D117 | | and flip the player's direction every four frames.
-    AND.b #$01                              ;$00D118 | |
+    LSR                                     ;$00D116 ||
+    LSR                                     ;$00D117 || and flip the player's direction every four frames.
+    AND.b #$01                              ;$00D118 ||
     STA.b PlayerDir_76                      ;$00D11A |/
 .return                                     ;        |
     RTS                                     ;$00D11C /
@@ -8769,14 +8769,14 @@ hurt_animation:
     LDA.w PlayerAniTimer_1496               ;$00D129 \ If the animation timer has ended,
     BEQ set_invincibility                   ;$00D12C | set temporary invincibility.
     LSR                                     ;$00D12E |\
-    LSR                                     ;$00D12F | | Divide the timer by four,
-set_growing_poses:                          ;        | |
-    TAY                                     ;$00D130 | |
-    LDA.w growing_hurt_poses,Y              ;$00D131 | | and set the player's pose based on the timer
+    LSR                                     ;$00D12F || Divide the timer by four,
+set_growing_poses:                          ;        ||
+    TAY                                     ;$00D130 ||
+    LDA.w growing_hurt_poses,Y              ;$00D131 || and set the player's pose based on the timer
     STA.w PlayerPose_13E0                   ;$00D134 |/ and the sequence of hurt poses.
 decrement_animation_timer:                  ;        |
     LDA.w PlayerAniTimer_1496               ;$00D137 |\ If the animation timer is nonzero,
-    BEQ .return                             ;$00D13A | |
+    BEQ .return                             ;$00D13A ||
     DEC.w PlayerAniTimer_1496               ;$00D13C |/ decrement it.
 .return                                     ;        |
     RTS                                     ;$00D13F /
@@ -8790,10 +8790,10 @@ mushroom_animation:
     LDA.w PlayerAniTimer_1496               ;$00D147 \ If the animation timer has ended,
     BEQ .set_powerup                        ;$00D14A | set the player's powerup.
     LSR                                     ;$00D14C |\
-    LSR                                     ;$00D14D | | Divide the timer by four,
-    EOR.b #$FF                              ;$00D14E | |
-    INC A                                   ;$00D150 | |
-    CLC                                     ;$00D151 | |
+    LSR                                     ;$00D14D || Divide the timer by four,
+    EOR.b #$FF                              ;$00D14E ||
+    INC A                                   ;$00D150 ||
+    CLC                                     ;$00D151 ||
     ADC.b #$0B                              ;$00D152 |/ and set the player's pose based on the timer
     BRA set_growing_poses                   ;$00D154 / and the reversed sequence of hurt poses.
 
@@ -10064,22 +10064,22 @@ calculate_player_positions_00DC2D:          ;        \
 .apply_speed
     LDA.b PlayerXSpeed_7B,X                 ;$00DC4F \ Load the player's speed,
     ASL                                     ;$00DC51 |\ get the lower nybble and multiply by 16,
-    ASL                                     ;$00DC52 | |
-    ASL                                     ;$00DC53 | |
+    ASL                                     ;$00DC52 ||
+    ASL                                     ;$00DC53 ||
     ASL                                     ;$00DC54 |/
     CLC                                     ;$00DC55 |\ and add to the player's fractional position.
-    ADC.w PlayerXPosSpx_13DA,X              ;$00DC56 | | If the fractional overflows, then the carry bit is set.
+    ADC.w PlayerXPosSpx_13DA,X              ;$00DC56 || If the fractional overflows, then the carry bit is set.
     STA.w PlayerXPosSpx_13DA,X              ;$00DC59 |/
     REP #$20                                ;$00DC5C | A->16
     PHP                                     ;$00DC5E | Preserve the carry bit.
     LDA.b PlayerXSpeed_7B,X                 ;$00DC5F | Load the player's speed,
     LSR                                     ;$00DC61 |\ divide by 16,
-    LSR                                     ;$00DC62 | |
-    LSR                                     ;$00DC63 | |
+    LSR                                     ;$00DC62 ||
+    LSR                                     ;$00DC63 ||
     LSR                                     ;$00DC64 |/
     AND.w #$000F                            ;$00DC65 | remove garbage bits,
     CMP.w #$0008                            ;$00DC68 |\ flip the speed if it's negative,
-    BCC +                                   ;$00DC6B | |
+    BCC +                                   ;$00DC6B ||
     ORA.w #$FFF0                            ;$00DC6D |/
 +   PLP                                     ;$00DC70 | restore the carry bit,
     ADC.b PlayerXPos_94,X                   ;$00DC71 |\ and add the fractional bit and speed
@@ -12263,9 +12263,9 @@ process_page_0_tiles_no_swim:
     JSR trigger_midway_00CA2B               ;$00F2DD | trigger the midway point,
 .no_trigger                                 ;        |
     LDA.b Powerup_19                        ;$00F2E0 |\
-    BNE .already_big                        ;$00F2E2 | |
-    LDA.b #$01                              ;$00F2E4 | |
-    STA.b Powerup_19                        ;$00F2E6 | | make the player big if he isn't already,
+    BNE .already_big                        ;$00F2E2 ||
+    LDA.b #$01                              ;$00F2E4 ||
+    STA.b Powerup_19                        ;$00F2E6 || make the player big if he isn't already,
 .already_big                                ;        |/
     LDA.b #$05                              ;$00F2E8 |\
     STA.w SPCIO0_1DF9                       ;$00F2EA |/ and play the midway point sound.
@@ -12561,18 +12561,18 @@ lookup_map16_at_position_00F465:
     CPX.b LevelScreens_5D                   ;$00F4AE | If collision Y > end of level,
     BCS .outside_level_air_tile_2           ;$00F4B0 | act like air.
     LDA.b InteractionPtYPos_98              ;$00F4B2 |\
-    AND.b #$F0                              ;$00F4B4 | |
-    STA $00                                 ;$00F4B6 | | Set the upper nybble of map16 table index.
-    LDA.b InteractionPtXPos_9A              ;$00F4B8 | | Get collision X,
-    LSR                                     ;$00F4BA | |
-    LSR                                     ;$00F4BB | |
-    LSR                                     ;$00F4BC | |
-    LSR                                     ;$00F4BD | | divide by 16,
-    ORA $00                                 ;$00F4BE | | and set the lower nybble of map16 table index.
-    CLC                                     ;$00F4C0 | |
-    ADC.l DATA_00BA80,X                     ;$00F4C1 | |
-    STA $00                                 ;$00F4C5 | |
-    LDA.b InteractionPtXPos_9A+1            ;$00F4C7 | |
+    AND.b #$F0                              ;$00F4B4 ||
+    STA $00                                 ;$00F4B6 || Set the upper nybble of map16 table index.
+    LDA.b InteractionPtXPos_9A              ;$00F4B8 || Get collision X,
+    LSR                                     ;$00F4BA ||
+    LSR                                     ;$00F4BB ||
+    LSR                                     ;$00F4BC ||
+    LSR                                     ;$00F4BD || divide by 16,
+    ORA $00                                 ;$00F4BE || and set the lower nybble of map16 table index.
+    CLC                                     ;$00F4C0 ||
+    ADC.l DATA_00BA80,X                     ;$00F4C1 ||
+    STA $00                                 ;$00F4C5 ||
+    LDA.b InteractionPtXPos_9A+1            ;$00F4C7 ||
     ADC.l DATA_00BABC,X                     ;$00F4C9 |/ Add by $C800 + $0200 * screen number for map16 pointer.
 .process_map16                              ;        |
     STA $01                                 ;$00F4CD | Set pointer to map16 low byte table,
@@ -12774,8 +12774,8 @@ kill_player_no_speed_00F60A:                ;        |
     STA.b PlayerAnimation_71                ;$00F616 |/
     STZ.w SpinJumpFlag_140D                 ;$00F618 | Disable spin jumping.
     LDA.b #$30                              ;$00F61B |\
-set_invencibility_00F61D:                   ;        | | Set the player animation timer
-    STA.w PlayerAniTimer_1496               ;$00F61D | | and the sprite lock timer.
+set_invencibility_00F61D:                   ;        || Set the player animation timer
+    STA.w PlayerAniTimer_1496               ;$00F61D || and the sprite lock timer.
     STA.b SpriteLock_9D                     ;$00F620 |/
 cancel_flight_00F622:                       ;        |
     STZ.w FlightPhase_1407                  ;$00F622 | Stop flying.
@@ -13931,7 +13931,7 @@ shoot_fireball:
     LDA.w ExtSprNumber_170B,X               ;$00FEAA |\ If the extended sprite slot is free,
     BEQ .spawn_fireball                     ;$00FEAD |/ spawn a fireball.
     DEX                                     ;$00FEAF |\ Otherwise,
-    CPX.b #$07                              ;$00FEB0 | | check extended sprite slot $08 before quitting.
+    CPX.b #$07                              ;$00FEB0 || check extended sprite slot $08 before quitting.
     BNE .loop                               ;$00FEB2 |/
     RTS                                     ;$00FEB4 /
 
@@ -13945,30 +13945,30 @@ shoot_fireball:
     LDA.b #$30                              ;$00FEC4 |\ Set the fireball's Y speed.
     STA.w ExtSprYSpeed_173D,X               ;$00FEC6 |/
     LDY.b PlayerDir_76                      ;$00FEC9 |\ Set the fireball's X speed
-    LDA.w fireball_x_speeds,Y               ;$00FECB | | depending on the player's direction.
+    LDA.w fireball_x_speeds,Y               ;$00FECB || depending on the player's direction.
     STA.w ExtSprXSpeed_1747,X               ;$00FECE |/
     LDA.w RidingYoshi_187A                  ;$00FED1 |\ If on Yoshi,
-    BEQ .not_on_yoshi                       ;$00FED4 | | use the next two position offsets.
-    INY                                     ;$00FED6 | |
+    BEQ .not_on_yoshi                       ;$00FED4 || use the next two position offsets.
+    INY                                     ;$00FED6 ||
     INY                                     ;$00FED7 |/
     LDA.w DuckingYoshi_18DC                 ;$00FED8 |\ If also ducking while on Yoshi,
-    BEQ .not_on_yoshi                       ;$00FEDB | | use the next two position offsets.
-    INY                                     ;$00FEDD | |
+    BEQ .not_on_yoshi                       ;$00FEDB || use the next two position offsets.
+    INY                                     ;$00FEDD ||
     INY                                     ;$00FEDE |/
 .not_on_yoshi                               ;        |
     LDA.b PlayerXPos_94                     ;$00FEDF |\ Offset the fireball's X position
-    CLC                                     ;$00FEE1 | | based on the player's current X position,
-    ADC.w fireball_x_offsets,Y              ;$00FEE2 | |
+    CLC                                     ;$00FEE1 || based on the player's current X position,
+    ADC.w fireball_x_offsets,Y              ;$00FEE2 ||
     STA.w ExtSprXPosLow_171F,X              ;$00FEE5 |/
     LDA.b PlayerXPos_94+1                   ;$00FEE8 |\ and offset the fireball's X position high byte.
-    ADC.w fireball_x_high_offsets,Y         ;$00FEEA | |
+    ADC.w fireball_x_high_offsets,Y         ;$00FEEA ||
     STA.w ExtSprXPosHigh_1733,X             ;$00FEED |/
     LDA.b PlayerYPos_96                     ;$00FEF0 |\ Offset the fireball's Y position
-    CLC                                     ;$00FEF2 | | based on the player's current Y position,
-    ADC.w fireball_y_offsets,Y              ;$00FEF3 | |
+    CLC                                     ;$00FEF2 || based on the player's current Y position,
+    ADC.w fireball_y_offsets,Y              ;$00FEF3 ||
     STA.w ExtSprYPosLow_1715,X              ;$00FEF6 |/
     LDA.b PlayerYPos_96+1                   ;$00FEF9 |\ and offset the fireball's Y position high byte.
-    ADC.b #$00                              ;$00FEFB | |
+    ADC.b #$00                              ;$00FEFB ||
     STA.w ExtSprYPosHigh_1729,X             ;$00FEFD |/
     LDA.w PlayerBehindNet_13F9              ;$00FF00 |\ Set the fireball's layer.
     STA.w ExtSprPriority_1779,X             ;$00FF03 |/

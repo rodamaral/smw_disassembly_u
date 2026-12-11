@@ -13,32 +13,32 @@ base $0500
     mov x, #$CF                             ;$0501 |\ Initialize the stack pointer to $01CF
     mov sp, x                               ;$0503 |/
     mov a, #$00                             ;$0504 |\
-    mov $0386, a                            ;$0506 | |
-    mov $0387, a                            ;$0509 | |
-    mov $0388, a                            ;$050C | |
+    mov $0386, a                            ;$0506 ||
+    mov $0387, a                            ;$0509 ||
+    mov $0388, a                            ;$050C ||
     mov $0389, a                            ;$050F |/
     mov x, a                                ;$0512 |\ Clear the $0000-$00E8 range of ARAM
-.clear_first_page                           ;      | |
-    mov (x+), a                             ;$0513 | | X is a pointer to the current address being cleared
-    cmp x, #$E8                             ;$0514 | |
+.clear_first_page                           ;      ||
+    mov (x+), a                             ;$0513 || X is a pointer to the current address being cleared
+    cmp x, #$E8                             ;$0514 ||
     bne .clear_first_page                   ;$0516 |/
     mov a, #$00                             ;$0518 |\ Clear the $0200-$02FF range
-    mov x, a                                ;$051A | |
-.clear_02XX                                 ;      | |
-    mov $0200+x, a                          ;$051B | |
-    inc x                                   ;$051E | |
+    mov x, a                                ;$051A ||
+.clear_02XX                                 ;      ||
+    mov $0200+x, a                          ;$051B ||
+    inc x                                   ;$051E ||
     bne .clear_02XX                         ;$051F |/
 .clear_03XX                                 ;      |\ Clear the $0300-$03FF range
-    mov $0300+x, a                          ;$0521 | |
-    inc x                                   ;$0524 | |
+    mov $0300+x, a                          ;$0521 ||
+    inc x                                   ;$0524 ||
     bne .clear_03XX                         ;$0525 |/
     mov x, #$0B                             ;$0527 |\ Initialize various DSP registers
-.initialize_DSP                             ;      | |
-    mov a, initial_DSP_registers+x          ;$0529 | |
-    mov y, a                                ;$052C | | Y gets the register to write to
-    mov a, initial_DSP_data+x               ;$052D | | A gets the value to write
-    call write_DSP                          ;$0530 | |
-    dec x                                   ;$0533 | |
+.initialize_DSP                             ;      ||
+    mov a, initial_DSP_registers+x          ;$0529 ||
+    mov y, a                                ;$052C || Y gets the register to write to
+    mov a, initial_DSP_data+x               ;$052D || A gets the value to write
+    call write_DSP                          ;$0530 ||
+    dec x                                   ;$0533 ||
     bpl .initialize_DSP                     ;$0534 |/
     mov a, #$F0                             ;$0536 |\ Clear the I/O ports
     mov $00F1, a                            ;$0538 |/
@@ -54,9 +54,9 @@ main_loop:                                  ;               \
     beq main_loop                           ;$054C |/
     push y                                  ;$054E |
     mov a, #$38                             ;$054F |\ Increase the "sub-ticks" for each counter 0 tick passed
-    mul ya                                  ;$0551 | |
-    clrc                                    ;$0552 | |
-    adc a, $44                              ;$0553 | |
+    mul ya                                  ;$0551 ||
+    clrc                                    ;$0552 ||
+    adc a, $44                              ;$0553 ||
     mov $44, a                              ;$0555 |/
     bcc CODE_0573                           ;$0557 | Check if didn't reach $100 sub-ticks
     inc $45                                 ;$0559 | Otherwise, increase the tick counter
@@ -107,11 +107,11 @@ read_write_IO:                              ;               \
     mov $00F4+x, a                          ;$05A9 |/
 .read                                       ;        |
     mov a, $00F4+x                          ;$05AC |\ Read input
-    cmp a, $00F4+x                          ;$05AF | | Keep reading, until it's stable
+    cmp a, $00F4+x                          ;$05AF || Keep reading, until it's stable
     bne .read                               ;$05B2 |/
     mov y, a                                ;$05B4 |\ Update the last value read from the port
-    mov a, $08+x                            ;$05B5 | | and check if it's not the same as the previous read
-    mov $08+x, y                            ;$05B7 | |
+    mov a, $08+x                            ;$05B5 || and check if it's not the same as the previous read
+    mov $08+x, y                            ;$05B7 ||
     cbne $08+x, .new_input                  ;$05B9 |/
     mov y, #$00                             ;$05BC |\ Otherwise, there's no new input to process
     mov $00+x, y                            ;$05BE |/
@@ -237,8 +237,8 @@ CODE_064A:
 write_DSP_safe:
     push a                                  ;$068F \ Preserve value to write
     mov a, $48                              ;$0690 |\ If a sound effect is playing in the current channel
-    and a, $1D                              ;$0692 | | Don't write to the DSP
-    pop a                                   ;$0694 | |
+    and a, $1D                              ;$0692 || Don't write to the DSP
+    pop a                                   ;$0694 ||
     bne write_DSP_return                    ;$0695 |/
 write_DSP:                                  ;        |
     mov $00F2, y                            ;$0697 |\ Write A to DSP register Y

@@ -3607,9 +3607,9 @@ UpdateDirection:
     LDA.b #$00
     LDY.b SpriteXSpeed_B6,X                 ;$019A17 |
     BEQ ++                                  ;$019A19 |\
-    BPL +                                   ;$019A1B | \
-    INC A                                   ;$019A1D | |
-+   STA.w SpriteDir_157C,X                  ;$019A1E | /
+    BPL +                                   ;$019A1B ||\
+    INC A                                   ;$019A1D |||
++   STA.w SpriteDir_157C,X                  ;$019A1E ||/
 ++  RTS                                     ;$019A21 |/
 
 ShellAniTiles:
