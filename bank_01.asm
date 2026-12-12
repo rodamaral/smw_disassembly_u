@@ -211,7 +211,7 @@ handle_sprite_018126:
 
 handle_goal_powerup_018157:
     JSR call_sprite_main_0185C3
-    JSR SubOffscreen0Bnk1                   ;$01815A |
+    JSR handle_sprite_offscreen_01AC31      ;$01815A |
     JSR update_sprite_pos_019032            ;$01815D |
     DEC.b SpriteYSpeed_AA,X                 ;$018160 |
     DEC.b SpriteYSpeed_AA,X                 ;$018162 |
@@ -1691,7 +1691,7 @@ Spr0to13Main:
     BEQ CODE_018B43                         ;$018B3F |
     STZ.b SpriteYSpeed_AA,X                 ;$018B41 |
 CODE_018B43:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     JSR update_sprite_pos_019032            ;$018B46 |
     JSR SetAnimationFrame                   ;$018B49 |
     JSR is_on_ground_01800E                 ;$018B4C |
@@ -1819,7 +1819,7 @@ SpinyEgg:
 +   JSR FlipIfTouchingObj                   ;$018C3E |
     JSR sprite_vs_sprite_or_mario_018FC1    ;$018C41 |
 .CODE_018C44:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     LDA.b #$02                              ;$018C47 |
     JSR SubSprGfx0Entry0                    ;$018C49 |
     RTS                                     ;$018C4C |
@@ -1875,7 +1875,7 @@ GreenParaKoopa:
 .CODE_018CAE:
     JSR FlipIfTouchingObj
     JSR SetAnimationFrame                   ;$018CB1 |
-    JSR SubOffscreen0Bnk1                   ;$018CB4 |
+    JSR handle_sprite_offscreen_01AC31      ;$018CB4 |
 CODE_018CB7:
     JMP Spr0to13Gfx
 
@@ -1890,7 +1890,7 @@ red_parakoopa_horz_main_018CBE:
     BRA CODE_018CC6                         ;$018CC1 |
 
 RedVertParaKoopa:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
 CODE_018CC6:
     LDA.b SpriteLock_9D
     BNE .CODE_018D2A                        ;$018CC8 |
@@ -1946,7 +1946,7 @@ CODE_018CC6:
     RTS                                     ;$018D2D |
 
 WingedGoomba:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     LDA.b SpriteLock_9D                     ;$018D31 |
     BEQ .CODE_018D39                        ;$018D33 |
     JSR CODE_018DAC                         ;$018D35 |
@@ -2134,7 +2134,7 @@ ClassicPiranhas:
     PLA                                     ;$018E97 |
     STA.b SpriteYXPPCCCT_64                 ;$018E98 |
 .CODE_018E9A:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     LDA.b SpriteLock_9D                     ;$018E9D |
     BNE return_018EC7                       ;$018E9F |
     JSR SetAnimationFrame                   ;$018EA1 |
@@ -2226,7 +2226,7 @@ HoppingFlame:
     JSR FlipIfTouchingObj
     JSR MarioSprInteractRt                  ;$018F46 |
 .CODE_018F49:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     JSR SubSprGfx2Entry1                    ;$018F4C |
     RTS                                     ;$018F4F |
 
@@ -2311,7 +2311,7 @@ BulletBill:
     JSR SubSprYPosNoGrvty                   ;$01900B |
     JSR sprite_layers_interaction_019140    ;$01900E |
     JSR sprite_vs_sprite_or_mario_018FC1    ;$019011 |
-+   JSR SubOffscreen0Bnk1                   ;$019014 |
++   JSR handle_sprite_offscreen_01AC31      ;$019014 |
     LDA.b SpriteYPosLow_D8,X                ;$019017 |
     SEC                                     ;$019019 |
     SBC.b Layer1YPos_1C                     ;$01901A |
@@ -3072,7 +3072,7 @@ most_carryable_sprites_01956A:
     JSR sprite_vs_sprite_or_mario_018FC1
 .CODE_0195F5:
     JSR specific_carryable_sprite_01A187
-    JSR SubOffscreen0Bnk1                   ;$0195F8 |
+    JSR handle_sprite_offscreen_01AC31      ;$0195F8 |
     RTS                                     ;$0195FB |
 
 .Unused0195FC:
@@ -3530,7 +3530,7 @@ handle_kicked_sprite_019913:
 CODE_01998C:
     JSR sprite_vs_sprite_or_mario_018FC1
 CODE_01998F:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     LDA.b SpriteNumber_9E,X                 ;$019992 |
     CMP.b #!Throwblock_53                   ;$019994 |
     BEQ .CODE_01999B                        ;$019996 |
@@ -3722,7 +3722,7 @@ CODE_019AD6:
     BNE CODE_019ADD                         ;$019AD8 |
     JSR update_sprite_pos_019032            ;$019ADA |
 CODE_019ADD:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     JSR HandleSpriteDeath                   ;$019AE0 |
     RTS                                     ;$019AE3 |
 
@@ -6011,70 +6011,74 @@ CODE_01AC09:
     STA.w SpriteXMovement_1491
     RTS                                     ;$01AC0C |
 
-SpriteOffScreen1:
+vert_offscreen_Y_low_01AC0D:
     db $40,$B0
 
-SpriteOffScreen2:
+vert_offscreen_Y_high_01AC0F:
     db $01,$FF
 
-SpriteOffScreen3:
+horiz_offscreen_X_low_01AC11:
     db $30,$C0,$A0,$C0,$A0,$F0,$60,$90
-SpriteOffScreen4:
+
+horiz_offscreen_X_high_01AC19:
     db $01,$FF,$01,$FF,$01,$FF,$01,$FF
 
 handle_eerie_offscreen_01AC21:
     LDA.b #$06
     STA $03                                 ;$01AC23 |
-    BRA set_parameter_01AC2D                ;$01AC25 |
+    BRA set_boundary_preset_01AC2D          ;$01AC25 |
 
 handle_brown_plat_offscreen_01AC27:
     LDA.b #$04
-    BRA set_parameter_01AC2D                ;$01AC29 |
+    BRA set_boundary_preset_01AC2D          ;$01AC29 |
 
+; Special boundary configuration for sprites that must despawn farther off-screen
 handle_special_spr_offscreen_01AC2B:
     LDA.b #$02
-set_parameter_01AC2D:
+set_boundary_preset_01AC2D:
     STA $03
-    BRA handle_sprite_offscreen_01AC33      ;$01AC2F |
+    BRA handle_sprite_offscreen_sub_01AC33  ;$01AC2F |
 
-SubOffscreen0Bnk1:
-    STZ $03
-; Input: $03: offscreen boundary preset (0–3, multiplied by 2)
-handle_sprite_offscreen_01AC33:
+; Input:
+;     X: Sprite index
+;   $03: Horizontal off-screen boundary preset (0, 2, 4, or 6)
+handle_sprite_offscreen_01AC31:
+    STZ $03                                 ;$01AC31 | select preset 0
+handle_sprite_offscreen_sub_01AC33:
     JSR is_spr_offscreen_0180CB             ;$01AC33 |\
     BEQ return_01ACA4                       ;$01AC36 |/ return if sprite is on screen
     LDA.b ScreenMode_5B                     ;$01AC38 |
     AND.b #!Layer1Vert_01                   ;$01AC3A |\
     BNE vertical_level_01ACA5               ;$01AC3C |/ branch if vertical level
     LDA.b SpriteYPosLow_D8,X                ;$01AC3E | horizontal level:
-    CLC                                     ;$01AC40 |
+    CLC                                     ;$01AC40 | check if sprite at or below 432 (0x1B0)
     ADC.b #$50                              ;$01AC41 |
     LDA.w SpriteYPosHigh_14D4,X             ;$01AC43 |
     ADC.b #$00                              ;$01AC46 |
     CMP.b #$02                              ;$01AC48 |
-    BPL erase_sprite_offscreen_01AC80       ;$01AC4A |\ skip if sprite is below the death threshold
+    BPL erase_sprite_offscreen_01AC80       ;$01AC4A |\ erase if sprite is below vertical despawn threshold
     LDA.w dpmksPiS_167A,X                   ;$01AC4C || sprite is above death threshold:
     AND.b #$04                              ;$01AC4F ||\ get Process while off screen tweaker
     BNE return_01ACA4                       ;$01AC51 ||/ return if tweaker is set
     LDA.b Frame_13                          ;$01AC53 ||
-    AND.b #$01                              ;$01AC55 || TODO: A: 00, 01
-    ORA $03                                 ;$01AC57 || TODO: A: 00..07
-    STA $01                                 ;$01AC59 || $01: index for horizontal offscreen boundary tables
-    TAY                                     ;$01AC5B || Y: horizontal offscreen boundary table index
+    AND.b #$01                              ;$01AC55 || A: 00 (even), 01 (odd)
+    ORA $03                                 ;$01AC57 || A: selected horizontal boundary index (0–7)
+    STA $01                                 ;$01AC59 || $01: horizontal boundary index
+    TAY                                     ;$01AC5B || Y: horizontal boundary index
     LDA.b Layer1XPos_1A                     ;$01AC5C ||
     CLC                                     ;$01AC5E ||
-    ADC.w SpriteOffScreen3,Y                ;$01AC5F ||
-    ROL $00                                 ;$01AC62 ||
+    ADC.w horiz_offscreen_X_low_01AC11,Y    ;$01AC5F ||
+    ROL $00                                 ;$01AC62 || $00: saves low-byte addition carry
     CMP.b SpriteXPosLow_E4,X                ;$01AC64 ||
     PHP                                     ;$01AC66 ||
     LDA.b Layer1XPos_1A+1                   ;$01AC67 ||
     LSR $00                                 ;$01AC69 ||
-    ADC.w SpriteOffScreen4,Y                ;$01AC6B ||
+    ADC.w horiz_offscreen_X_high_01AC19,Y   ;$01AC6B ||
     PLP                                     ;$01AC6E ||
     SBC.w SpriteXPosHigh_14E0,X             ;$01AC6F ||
-    STA $00                                 ;$01AC72 ||
+    STA $00                                 ;$01AC72 || $00: high byte of positional difference
     LSR $01                                 ;$01AC74 ||
-    BCC +                                   ;$01AC76 ||\ skip if using the first boundary in the pair
+    BCC +                                   ;$01AC76 ||\ skip if checking the right boundary
     EOR.b #$80                              ;$01AC78 |||
     STA $00                                 ;$01AC7A ||/
 +   LDA $00                                 ;$01AC7C ||\
@@ -6105,42 +6109,43 @@ vertical_level_01ACA5:
     LDA.b Frame_13                          ;$01ACAC |
     LSR                                     ;$01ACAE |\
     BCS return_01ACA4                       ;$01ACAF |/ return if frame is odd
-    LDA.b SpriteXPosLow_E4,X                ;$01ACB1 |
+    LDA.b SpriteXPosLow_E4,X                ;$01ACB1 | check if sprite is horizontally on screen
     CMP.b #$00                              ;$01ACB3 |
     LDA.w SpriteXPosHigh_14E0,X             ;$01ACB5 |
     SBC.b #$00                              ;$01ACB8 |
     CMP.b #$02                              ;$01ACBA |
-    BCS erase_sprite_offscreen_01AC80       ;$01ACBC | branch if ;;;
+    BCS erase_sprite_offscreen_01AC80       ;$01ACBC | branch if sprite X position is not in 0..1FF
     LDA.b Frame_13                          ;$01ACBE |
     LSR                                     ;$01ACC0 |
-    AND.b #$01                              ;$01ACC1 | TODO: A: 00, 01
-    STA $01                                 ;$01ACC3 | $01 ;;;
-    TAY                                     ;$01ACC5 | Y: ;;;
-    BEQ +                                   ;$01ACC6 |\ skip if using the first vertical boundary
+    AND.b #$01                              ;$01ACC1 | A: 00 or 01 (vertical boundary index)
+    STA $01                                 ;$01ACC3 | $01: selected vertical boundary index
+    TAY                                     ;$01ACC5 | Y: vertical boundary index
+    BEQ +                                   ;$01ACC6 |\ skip if checking the lower boundary
     LDA.b SpriteNumber_9E,X                 ;$01ACC8 ||
     CMP.b #!GreenVNetKoopa_22               ;$01ACCA ||
-    BEQ return_01ACA4                       ;$01ACCC || return if sprite is a green net Koopa
+    BEQ return_01ACA4                       ;$01ACCC || return if sprite is a green vertical net Koopa
     CMP.b #!GreenHNetKoopa_24               ;$01ACCE ||
-    BEQ return_01ACA4                       ;$01ACD0 |/
+    BEQ return_01ACA4                       ;$01ACD0 |/ return if sprite is a green horizontal net Koopa
 +   LDA.b Layer1YPos_1C                     ;$01ACD2 |
     CLC                                     ;$01ACD4 |
-    ADC.w SpriteOffScreen1,Y                ;$01ACD5 |
-    ROL $00                                 ;$01ACD8 |
+    ADC.w vert_offscreen_Y_low_01AC0D,Y     ;$01ACD5 |
+    ROL $00                                 ;$01ACD8 | $00: saves low-byte addition carry
     CMP.b SpriteYPosLow_D8,X                ;$01ACDA |
     PHP                                     ;$01ACDC |
     LDA.w Layer1YPos_1C+1                   ;$01ACDD |
     LSR $00                                 ;$01ACE0 |
-    ADC.w SpriteOffScreen2,Y                ;$01ACE2 |
+    ADC.w vert_offscreen_Y_high_01AC0F,Y    ;$01ACE2 |
     PLP                                     ;$01ACE5 |
     SBC.w SpriteYPosHigh_14D4,X             ;$01ACE6 |
-    STA $00                                 ;$01ACE9 |
+    STA $00                                 ;$01ACE9 | $00: high byte of positional difference
     LDY $01                                 ;$01ACEB |
-    BEQ +                                   ;$01ACED |\ skip if using the first vertical boundary
+    BEQ +                                   ;$01ACED |\ skip if checking the lower boundary
     EOR.b #$80                              ;$01ACEF ||
     STA $00                                 ;$01ACF1 |/
 +   LDA $00                                 ;$01ACF3 |
     BPL return_01ACA4                       ;$01ACF5 |\ return if sprite is within the vertical offscreen boundary
-    BMI erase_sprite_offscreen_01AC80       ;$01ACF7 |/ branch if sprite is outside the vertical offscreen boundary
+    BMI erase_sprite_offscreen_01AC80       ;$01ACF7 |/ erase sprite otherwise, no fallthrough
+
 get_RNG_01ACF7:
     PHY
     LDY.b #$01                              ;$01ACFA |
@@ -6285,7 +6290,7 @@ FlyingQBlock:
 .CODE_01ADF8:
     JSR subsprite_sprite_interact_01A40D
     JSR CODE_01B457                         ;$01ADFB |
-    JSR SubOffscreen0Bnk1                   ;$01ADFE |
+    JSR handle_sprite_offscreen_01AC31      ;$01ADFE |
     LDA.w SpriteLava_1558,X                 ;$01AE01 |
     CMP.b #$08                              ;$01AE04 |
     BNE .skip_spawning_item_01AE5E          ;$01AE06 |\ branch if timer set when hit from below is not 8
@@ -6388,7 +6393,7 @@ Thwomp:
     BNE Return01AEA2                        ;$01AEAB |
     LDA.b SpriteLock_9D                     ;$01AEAD |
     BNE Return01AEA2                        ;$01AEAF |
-    JSR SubOffscreen0Bnk1                   ;$01AEB1 |
+    JSR handle_sprite_offscreen_01AC31      ;$01AEB1 |
     JSR MarioSprInteractRt                  ;$01AEB4 |
     LDA.b SpritePhase_C2,X                  ;$01AEB7 |
     JSL execute_pointer_0086DF              ;$01AEB9 |
@@ -6526,7 +6531,7 @@ Thwimp:
     BNE .CODE_01B006                        ;$01AFA4 |
     LDA.b SpriteLock_9D                     ;$01AFA6 |
     BNE .CODE_01B006                        ;$01AFA8 |
-    JSR SubOffscreen0Bnk1                   ;$01AFAA |
+    JSR handle_sprite_offscreen_01AC31      ;$01AFAA |
     JSR MarioSprInteractRt                  ;$01AFAD |
     JSR SubSprXPosNoGrvty                   ;$01AFB0 |
     JSR SubSprYPosNoGrvty                   ;$01AFB3 |
@@ -6721,7 +6726,7 @@ CODE_01B10A:
     ORA $00                                 ;$01B117 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$01B119 |
     JSR SubSprGfx2Entry1                    ;$01B11C |
-    JSR SubOffscreen0Bnk1                   ;$01B11F |
+    JSR handle_sprite_offscreen_01AC31      ;$01B11F |
     LSR.w SpriteYXPPCCCT_15F6,X             ;$01B122 |
     SEC                                     ;$01B125 |
     ROL.w SpriteYXPPCCCT_15F6,X             ;$01B126 |
@@ -7464,7 +7469,7 @@ CODE_01B631:
     PLA                                     ;$01B64B |
     STA.b SpriteYPosLow_D8,X                ;$01B64C |
 CODE_01B64E:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     LDA.b SpriteNumber_9E,X                 ;$01B651 |
     CMP.b #!SpikeBall_A4                    ;$01B653 |
     BEQ CODE_01B666                         ;$01B655 |
@@ -7522,7 +7527,7 @@ BlkBridgeTiming:
     db $40,$40
 
 TurnBlockBridge:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     JSR CODE_01B710                         ;$01B6A8 |
     JSR CODE_01B852                         ;$01B6AB |
     JSR CODE_01B6B2                         ;$01B6AE |
@@ -7552,7 +7557,7 @@ CODE_01B6D1:
     RTS                                     ;$01B6D9 |
 
 HorzTurnBlkBridge:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     JSR CODE_01B710                         ;$01B6DD |
     JSR CODE_01B852                         ;$01B6E0 |
     JSR CODE_01B6E7                         ;$01B6E3 |
@@ -8063,7 +8068,7 @@ CODE_01BA4A:
     JSR SubSprYPosNoGrvty
 CODE_01BA4D:
     JSR MarioSprInteractRt
-    JSR SubOffscreen0Bnk1                   ;$01BA50 |
+    JSR handle_sprite_offscreen_01AC31      ;$01BA50 |
 CODE_01BA53:
     LDA.w SpriteDir_157C,X
     PHA                                     ;$01BA56 |
@@ -8124,7 +8129,7 @@ Return01BACC:
     RTS
 
 ClimbingDoor:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     LDA.w SpritePlayerContact_154C,X        ;$01BAD0 |
     CMP.b #$01                              ;$01BAD3 |
     BNE CODE_01BAF5                         ;$01BAD5 |
@@ -8383,7 +8388,7 @@ MagikoopasMagic:
     LDA.w MagiKoopasMagicPals,Y             ;$01BCC7 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$01BCCA |
     JSR MagiKoopasMagicGfx                  ;$01BCCD |
-    JSR SubOffscreen0Bnk1                   ;$01BCD0 |
+    JSR handle_sprite_offscreen_01AC31      ;$01BCD0 |
     LDA.b SpriteYPosLow_D8,X                ;$01BCD3 |
     SEC                                     ;$01BCD5 |
     SBC.b Layer1YPos_1C                     ;$01BCD6 |
@@ -9139,7 +9144,7 @@ balloon_key_fly_spr_01C1F2:
     JSR SubSprYPosNoGrvty                   ;$01C249 |
     PLA                                     ;$01C24C |
     STA.b SpriteYSpeed_AA,X                 ;$01C24D |
-    JSR SubOffscreen0Bnk1                   ;$01C24F |
+    JSR handle_sprite_offscreen_01AC31      ;$01C24F |
     INC.w SpriteAnimationTimer_1570,X       ;$01C252 |
 .frozen_sprite_01C255:
     LDA.b SpriteNumber_9E,X
@@ -9406,7 +9411,7 @@ CODE_01C42F:
     BEQ CODE_01C437                         ;$01C433 |
     DEC.b SpriteYSpeed_AA,X                 ;$01C435 |
 CODE_01C437:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     JSR is_touching_ceiling_018014          ;$01C43A |
     BEQ CODE_01C443                         ;$01C43D |
     LDA.b #$00                              ;$01C43F |
@@ -9822,7 +9827,7 @@ CODE_01C730:
     CLC                                     ;$01C733 |
     ADC.b #$06                              ;$01C734 |
     STA.b SpriteYSpeed_AA,X                 ;$01C736 |
-    JSR SubOffscreen0Bnk1                   ;$01C738 |
+    JSR handle_sprite_offscreen_01AC31      ;$01C738 |
     JSR SubSprXPosNoGrvty                   ;$01C73B |
     JSR SubSprYPosNoGrvty                   ;$01C73E |
 CODE_01C741:
@@ -11767,7 +11772,7 @@ ParachuteSprites:
     BRA .CODE_01D558                        ;$01D556 |
 
 .CODE_01D558:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     JMP CODE_01D5B3                         ;$01D55B |
 
 DATA_01D55E:
@@ -12154,7 +12159,7 @@ loop_01D7F6:
     AND.b #$F0                              ;$01D834 ||
     CMP $05                                 ;$01D836 ||
     BEQ CODE_01D861                         ;$01D838 |/
-+   JSR lookup_map16_01D94D                 ;$01D83A |
++   JSR lookup_line_guided_map16_01D94D     ;$01D83A |
     BNE CODE_01D7F1                         ;$01D83D | branch if ;;;
     LDA.w Map16_1693                        ;$01D83F |
     CMP.b #!Map16LineGuideSpecificLow_94    ;$01D842 |
@@ -12310,7 +12315,7 @@ adjust_positions_01D938:
 ;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-lookup_map16_01D94D:
+lookup_line_guided_map16_01D94D:
     LDA $00
     AND.b #$F0                              ;$01D94F |
     STA $06                                 ;$01D951 |
@@ -12618,7 +12623,7 @@ Grinder:
     LDA.b #$04                              ;$01DB70 |
     STA.w SPCIO1_1DFA                       ;$01DB72 |
 CODE_01DB75:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     JSR MarioSprInteractRt                  ;$01DB78 |
     LDY.w SpriteDir_157C,X                  ;$01DB7B |
     LDA.w DATA_01DB5A,Y                     ;$01DB7E |
@@ -13307,7 +13312,7 @@ CODE_01E106:
     ADC.b #$02                              ;$01E126 |
     STA.b SpriteYSpeed_AA,X                 ;$01E128 |
 .CODE_01E12A:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
 CODE_01E12D:
     LDA.b SpritePhase_C2,X
     BEQ CODE_01E198                         ;$01E12F |
@@ -13523,7 +13528,7 @@ DATA_01E2B0:
     db $13,$14,$15,$16,$17,$18,$19
 
 MontyMole:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     LDA.b SpritePhase_C2,X                  ;$01E2D2 |
     JSL execute_pointer_0086DF              ;$01E2D4 |
 
@@ -13827,7 +13832,7 @@ CODE_01E4EF:
     BEQ CODE_01E4F6                         ;$01E4F2 |
     STZ.b SpriteYSpeed_AA,X                 ;$01E4F4 |
 CODE_01E4F6:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     JSR update_sprite_pos_019032            ;$01E4F9 |
     LDA.b SpriteNumber_9E,X                 ;$01E4FC |
     CMP.b #!BonyBeetle_31                   ;$01E4FE |
@@ -13992,7 +13997,7 @@ SpringBoard:
     JMP draw_springboard_01E6F0             ;$01E627 |
 
 .springboard_physics_01E62A:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     JSR update_sprite_pos_019032            ;$01E62D |
     JSR is_on_ground_01800E                 ;$01E630 |
     BEQ +                                   ;$01E633 |\
@@ -14445,7 +14450,7 @@ CODE_01E98D:
     PHX                                     ;$01E9A5 |
     LDA.w Sprite_160E,X                     ;$01E9A6 |
     TAX                                     ;$01E9A9 |
-    JSR SubOffscreen0Bnk1                   ;$01E9AA |
+    JSR handle_sprite_offscreen_01AC31      ;$01E9AA |
     LDA.w SpriteStatus_14C8,X               ;$01E9AD | If sprite D2 is active and the Lakitu despawned offscreen,
     PLX                                     ;$01E9B0 |  despawn the cloud too
     CMP.b #!StatusEmpty_00                  ;$01E9B1 |
@@ -14756,7 +14761,7 @@ yoshi_01EBCA:
     STA.w YoshiSlot_18DF                    ;$01EBEB |
     LDA.w RidingYoshi_187A                  ;$01EBEE |
     BNE .check_hatch_yoshi_01EC04           ;$01EBF1 |
-    JSR SubOffscreen0Bnk1                   ;$01EBF3 |
+    JSR handle_sprite_offscreen_01AC31      ;$01EBF3 |
     LDA.w SpriteStatus_14C8,X               ;$01EBF6 |
     BNE .check_hatch_yoshi_01EC04           ;$01EBF9 |
     LDA.w YoshiHeavenFlag_1B95              ;$01EBFB |
@@ -16448,7 +16453,7 @@ Eerie:
     BRA CODE_01F8C3                         ;$01F8BE |
 
 CODE_01F8C0:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
 CODE_01F8C3:
     JSR MarioSprInteractRt
     JSR SetAnimationFrame                   ;$01F8C6 |
@@ -16468,7 +16473,7 @@ BigBoo:
     BRA CODE_01F8E1                         ;$01F8DA |
 
 BooPBooBlock:
-    JSR SubOffscreen0Bnk1
+    JSR handle_sprite_offscreen_01AC31
     LDA.b #$10                              ;$01F8DF |
 CODE_01F8E1:
     STA.w TileGenerateTrackB_18B6
