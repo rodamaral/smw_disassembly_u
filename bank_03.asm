@@ -2277,7 +2277,7 @@ CODE_0390F3:
     LDA.w SpriteYPosHigh_14D4,X             ;$039118 |
     ADC.b #$00                              ;$03911B |
     STA $0B                                 ;$03911D |
-    JSL GetMarioClipping                    ;$03911F |
+    JSL get_mario_hitbox_03B664         ;$03911F |
     JSL CheckForContact                     ;$039123 |
     BCC Return03912D                        ;$039127 |
     JSL hurt_mario_00F5B7                   ;$039129 |
@@ -3934,7 +3934,7 @@ CODE_039D66:
     AND.b #$03                              ;$039D83 |
     BNE Return039D9D                        ;$039D85 |
     JSR DinoFlameClipping                   ;$039D87 |
-    JSL GetMarioClipping                    ;$039D8A |
+    JSL get_mario_hitbox_03B664         ;$039D8A |
     JSL CheckForContact                     ;$039D8E |
     BCC Return039D9D                        ;$039D92 |
     LDA.w StarTimer_1490                    ;$039D94 |
@@ -6078,7 +6078,7 @@ CODE_03ADC2:
 
 CODE_03ADCC:
     JSL GetSpriteClippingA
-    JSL GetMarioClipping                    ;$03ADD0 |
+    JSL get_mario_hitbox_03B664         ;$03ADD0 |
     JSL CheckForContact                     ;$03ADD4 |
     RTS                                     ;$03ADD8 |
 
@@ -7121,13 +7121,20 @@ SprClippingHeight:
     db $1C,$12,$12,$12,$08,$20,$2E,$14
     db $28,$0A,$10,$0D
 
-MairoClipDispY:
+mario_hitbox_y_offset_03B65C:
     db $06,$14,$10,$18
 
-MarioClippingHeight:
+mario_hitbox_height_03B660:
     db $1A,$0C,$20,$18
 
-GetMarioClipping:
+; Output:
+; $00: player hitbox left X position (low byte)
+; $08: player hitbox left X position (high byte)
+; $01: player hitbox top Y position (low byte)
+; $09: player hitbox top Y position (high byte)
+; $02: player hitbox width
+; $03: player hitbox height
+get_mario_hitbox_03B664:
     PHX
     LDA.b PlayerXPos_94                     ;$03B665 |
     CLC                                     ;$03B667 |
@@ -7138,24 +7145,21 @@ GetMarioClipping:
     STA $08                                 ;$03B670 |
     LDA.b #$0C                              ;$03B672 |
     STA $02                                 ;$03B674 |
-    LDX.b #$00                              ;$03B676 |
-    LDA.b PlayerIsDucking_73                ;$03B678 |
-    BNE CODE_03B680                         ;$03B67A |
-    LDA.b Powerup_19                        ;$03B67C |
-    BNE CODE_03B681                         ;$03B67E |
-CODE_03B680:
-    INX
-CODE_03B681:
-    LDA.w RidingYoshi_187A
-    BEQ CODE_03B688                         ;$03B684 |
-    INX                                     ;$03B686 |
-    INX                                     ;$03B687 |
-CODE_03B688:
-    LDA.l MarioClippingHeight,X
+    LDX.b #$00                              ;$03B676 | X: hitbox preset
+    LDA.b PlayerIsDucking_73                ;$03B678 | calculate preset:
+    BNE +                                   ;$03B67A |\ branch if ducking
+    LDA.b Powerup_19                        ;$03B67C ||
+    BNE ++                                  ;$03B67E || branch if big Mario
++   INX                                     ;$03B680 |/
+++  LDA.w RidingYoshi_187A                  ;$03B681 |
+    BEQ +                                   ;$03B684 |\ skip if riding Yoshi
+    INX                                     ;$03B686 ||
+    INX                                     ;$03B687 |/
++   LDA.l mario_hitbox_height_03B660,X      ;$03B688 |
     STA $03                                 ;$03B68C |
     LDA.b PlayerYPos_96                     ;$03B68E |
     CLC                                     ;$03B690 |
-    ADC.l MairoClipDispY,X                  ;$03B691 |
+    ADC.l mario_hitbox_y_offset_03B65C,X    ;$03B691 |
     STA $01                                 ;$03B695 |
     LDA.b PlayerYPos_96+1                   ;$03B697 |
     ADC.b #$00                              ;$03B699 |
