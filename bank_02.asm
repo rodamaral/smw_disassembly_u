@@ -1710,7 +1710,7 @@ CODE_028CC4:
     LDA.b #$08                              ;$028CE6 |
     STA $06                                 ;$028CE8 |
     STA $07                                 ;$028CEA |
-    JSL get_mario_hitbox_03B664         ;$028CEC |
+    JSL get_mario_hitbox_03B664             ;$028CEC |
     JSL CheckForContact                     ;$028CF0 |
     BCC CODE_028CFA                         ;$028CF4 |
     JSL hurt_mario_00F5B7                   ;$028CF6 |
@@ -4837,7 +4837,7 @@ player_extspr_interaction_02A3F6:
     LDA.w PlayerBehindNet_13F9
     EOR.w ExtSprPriority_1779,X             ;$02A3F9 |
     BNE .return_02A468                      ;$02A3FC |\
-    JSL get_mario_hitbox_03B664         ;$02A3FE ||
+    JSL get_mario_hitbox_03B664             ;$02A3FE ||
     JSR get_ext_sprite_clipping_02A519      ;$02A402 ||
     JSL CheckForContact                     ;$02A405 ||
     BCC .return_02A468                      ;$02A409 ||\
@@ -16533,7 +16533,7 @@ sumo_bro_flame_pillar_02F91C:
     LDA.w ClusterSprYPosHigh_1E2A,X         ;$02F9DF ||
     ADC.b #$00                              ;$02F9E2 ||
     STA $0B                                 ;$02F9E4 ||
-    JSL get_mario_hitbox_03B664         ;$02F9E6 ||
+    JSL get_mario_hitbox_03B664             ;$02F9E6 ||
     JSL CheckForContact                     ;$02F9EA ||
     BCC return_02F9FE                       ;$02F9EE ||\ return if there is no contact
     LDA.w StarTimer_1490                    ;$02F9F0 |||

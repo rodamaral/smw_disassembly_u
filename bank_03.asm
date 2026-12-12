@@ -2277,7 +2277,7 @@ CODE_0390F3:
     LDA.w SpriteYPosHigh_14D4,X             ;$039118 |
     ADC.b #$00                              ;$03911B |
     STA $0B                                 ;$03911D |
-    JSL get_mario_hitbox_03B664         ;$03911F |
+    JSL get_mario_hitbox_03B664             ;$03911F |
     JSL CheckForContact                     ;$039123 |
     BCC Return03912D                        ;$039127 |
     JSL hurt_mario_00F5B7                   ;$039129 |
@@ -3934,7 +3934,7 @@ CODE_039D66:
     AND.b #$03                              ;$039D83 |
     BNE Return039D9D                        ;$039D85 |
     JSR DinoFlameClipping                   ;$039D87 |
-    JSL get_mario_hitbox_03B664         ;$039D8A |
+    JSL get_mario_hitbox_03B664             ;$039D8A |
     JSL CheckForContact                     ;$039D8E |
     BCC Return039D9D                        ;$039D92 |
     LDA.w StarTimer_1490                    ;$039D94 |
@@ -6078,7 +6078,7 @@ CODE_03ADC2:
 
 CODE_03ADCC:
     JSL GetSpriteClippingA
-    JSL get_mario_hitbox_03B664         ;$03ADD0 |
+    JSL get_mario_hitbox_03B664             ;$03ADD0 |
     JSL CheckForContact                     ;$03ADD4 |
     RTS                                     ;$03ADD8 |
 

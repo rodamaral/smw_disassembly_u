@@ -5465,7 +5465,7 @@ CODE_01A80F: ;; TODO: name
     LDA.w PlayerBehindNet_13F9              ;$01A81C ||
     EOR.w SpriteBehindScene_1632,X          ;$01A81F |/
 +   BNE return_no_contact_01A87C            ;$01A822 | return if sprite is not in the player's scene
-    JSL get_mario_hitbox_03B664         ;$01A824 |
+    JSL get_mario_hitbox_03B664             ;$01A824 |
     JSL GetSpriteClippingA                  ;$01A828 |
     JSL CheckForContact                     ;$01A82C | check for contact
     BCC return_no_contact_01A87C            ;$01A830 |\ return if there is no contact
@@ -7910,7 +7910,7 @@ CODE_01B8FF:
     CLC                                     ;$01B92E |
     ADC.b #$10                              ;$01B92F |
     STA $07                                 ;$01B931 |
-    JSL get_mario_hitbox_03B664         ;$01B933 |
+    JSL get_mario_hitbox_03B664             ;$01B933 |
     JSL CheckForContact                     ;$01B937 |
     RTS                                     ;$01B93B |
 
@@ -10306,7 +10306,7 @@ check_contact_brown_plat_01CA9C:            ;        | returns Carry set if ther
     STA $0B                                 ;$01CABC |
     LDA.b #$13                              ;$01CABE |
     STA $07                                 ;$01CAC0 |
-    JSL get_mario_hitbox_03B664         ;$01CAC2 |
+    JSL get_mario_hitbox_03B664             ;$01CAC2 |
     JSL CheckForContact                     ;$01CAC6 |
     RTS                                     ;$01CACA |
 
@@ -14926,7 +14926,7 @@ main_yoshi_01EBCA:
     LDA.b #$08                              ;$01ED28 |
     STA $07                                 ;$01ED2A |
     STA $06                                 ;$01ED2C |
-    JSL get_mario_hitbox_03B664         ;$01ED2E |
+    JSL get_mario_hitbox_03B664             ;$01ED2E |
     JSL CheckForContact                     ;$01ED32 |
     BCC .mounted_physics_01ED70             ;$01ED36 |\ branch if:
     LDA.b PlayerInAir_72                    ;$01ED38 || - player is not in air
