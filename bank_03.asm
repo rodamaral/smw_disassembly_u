@@ -7252,12 +7252,8 @@ get_2nd_sprite_hitbox_03B6E5:
     RTL                                     ;$03B72A |
 
 ; Inputs:
-; $00-$01: X/Y low position of 1st hitbox
-; $02-$03: Width/height of 1st hitbox
-; $04-$05: X/Y low position of 2nd hitbox
-; $06-$07: Width/height of 2nd hitbox
-; $08-$09: X/Y high position of 1st hitbox
-; $0A-$0B: X/Y high position of 2nd hitbox
+; $00-$0B: Hitbox data populated by get_1st_sprite_hitbox_03B69F
+;          and get_2nd_sprite_hitbox_03B6E5
 ; Writes: $0C and $0F
 ; Returns: carry set if contact, clear if not
 check_for_contact_03B72B:

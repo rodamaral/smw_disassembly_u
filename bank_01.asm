@@ -5444,30 +5444,30 @@ return_no_contact_01A7F5:
 
 ProcessInteract:
     JSR get_player_spr_relative_x_01AD30
-    LDA $0F                                 ;$01A7FA |
+    LDA $0F                                 ;$01A7FA | $0F: Low byte of player-sprite X difference
     CLC                                     ;$01A7FC |
-    ADC.b #$50                              ;$01A7FD |
-    CMP.b #$A0                              ;$01A7FF |
+    ADC.b #$50                              ;$01A7FD |\
+    CMP.b #$A0                              ;$01A7FF |/ return if horizontal distance is outside -80..79 pixels
     BCS return_no_contact_01A7F5            ;$01A801 |
     JSR CODE_01AD42                         ;$01A803 |
-    LDA $0E                                 ;$01A806 |
+    LDA $0E                                 ;$01A806 | $0E: Low byte of player-sprite Y difference
     CLC                                     ;$01A808 |
-    ADC.b #$60                              ;$01A809 |
-    CMP.b #$C0                              ;$01A80B |
+    ADC.b #$60                              ;$01A809 |\
+    CMP.b #$C0                              ;$01A80B |/ return if vertical distance is outside -96..95 pixels
     BCS return_no_contact_01A7F5            ;$01A80D |
-CODE_01A80F: ;; TODO: name
+check_player_spr_interaction_01A80F:
     LDA.b PlayerAnimation_71
     CMP.b #!AniHurt_01                      ;$01A811 |\
     BCS return_no_contact_01A7F5            ;$01A813 |/ return if not default animation
     LDA.b #!IRQNMIStandard_00               ;$01A815 |
     BIT.w IRQNMICommand_0D9B                ;$01A817 |
-    BVS +                                   ;$01A81A |\
+    BVS +                                   ;$01A81A |\ skip if in Reznor, Morton, Roy or Bowser fight
     LDA.w PlayerBehindNet_13F9              ;$01A81C ||
     EOR.w SpriteBehindScene_1632,X          ;$01A81F |/
-+   BNE return_no_contact_01A87C            ;$01A822 | return if sprite is not in the player's scene
-    JSL get_mario_hitbox_03B664             ;$01A824 |
++   BNE return_no_contact_01A87C            ;$01A822 |\ return if sprite is not in the player's scene
+    JSL get_mario_hitbox_03B664             ;$01A824 |/  AND not in Reznor, Morton, Roy or Bowser fight
     JSL get_1st_sprite_hitbox_03B69F        ;$01A828 |
-    JSL check_for_contact_03B72B            ;$01A82C | check for contact
+    JSL check_for_contact_03B72B            ;$01A82C |
     BCC return_no_contact_01A87C            ;$01A830 |\ return if there is no contact
     LDA.w dpmksPiS_167A,X                   ;$01A832 || get Don't use default interaction with player tweaker
     BPL process_default_interact            ;$01A835 ||\ branch if tweaker is clear
@@ -5525,17 +5525,17 @@ interaction_without_star_01A87E:
 
 .not_carryable_01A897:
     LDA.b #$14
-    STA $01                                 ;$01A899 |
-    LDA $05                                 ;$01A89B |
+    STA $01                                 ;$01A899 | $01: Y offset
+    LDA $05                                 ;$01A89B | $05: Hitbox top Y position (low byte)
     SEC                                     ;$01A89D |
-    SBC $01                                 ;$01A89E |
-    ROL $00                                 ;$01A8A0 |
+    SBC $01                                 ;$01A89E | Subtract Y offset
+    ROL $00                                 ;$01A8A0 | $00: Preserve subtraction carry
     CMP.b PlayerYPosMirror_D3               ;$01A8A2 |
     PHP                                     ;$01A8A4 |
-    LSR $00                                 ;$01A8A5 |
-    LDA $0B                                 ;$01A8A7 | $0B: ;;;
-    SBC.b #$00                              ;$01A8A9 |
-    PLP                                     ;$01A8AB |
+    LSR $00                                 ;$01A8A5 | Restore subtraction carry
+    LDA $0B                                 ;$01A8A7 | $0B: Hitbox top Y position (high byte)
+    SBC.b #$00                              ;$01A8A9 | Subtract borrow from high byte
+    PLP                                     ;$01A8AB | Restore comparison flags
     SBC.b PlayerYPosMirror_D3+1             ;$01A8AC |\ compare the relative vertical positions between player and sprite
     BMI lateral_contact_01A8E6              ;$01A8AE |/ branch if player is below enough
     LDA.b PlayerYSpeed_7D                   ;$01A8B0 | player is high enough:
@@ -5610,16 +5610,16 @@ spin_kill_sprite_effects_01A924:
 normal_jump_on_sprite_01A947:
     JSR bounce_off_enemy_01A8D8
     LDA.w SpriteMisc_187B,X                 ;$01A94A | get stomp immunity flag
-    BEQ .CODE_01A95D                        ;$01A94D |\ branch if does not act like a Disco Shell
+    BEQ .vulnerable_sprite_01A95D           ;$01A94D |\ branch if does not act like a Disco Shell
     JSR get_player_spr_relative_x_01AD30    ;$01A94F || act like a Disco Shell:
     LDA.b #$18                              ;$01A952 ||
     CPY.b #$00                              ;$01A954 ||
-    BEQ +                                   ;$01A956 ||\ branch if player is 
+    BEQ +                                   ;$01A956 ||\ player is at or to the right of the sprite
     LDA.b #$E8                              ;$01A958 ||/
-+   STA.b PlayerXSpeed_7B                   ;$01A95A ||
++   STA.b PlayerXSpeed_7B                   ;$01A95A || give speed -32 or 32
     RTS                                     ;$01A95C |/
 
-.CODE_01A95D:
+.vulnerable_sprite_01A95D
     JSR CODE_01AB46
     LDY.b SpriteNumber_9E,X                 ;$01A960 |
     LDA.w dnctswye_1686,X                   ;$01A962 |
@@ -6186,7 +6186,7 @@ get_player_spr_relative_x_01AD30:
     LDA.b PlayerXPosMirror_D1               ;$01AD32 |
     SEC                                     ;$01AD34 |
     SBC.b SpriteXPosLow_E4,X                ;$01AD35 |
-    STA $0F                                 ;$01AD37 |
+    STA $0F                                 ;$01AD37 | $0F: Low byte of player-sprite X difference
     LDA.b PlayerXPosMirror_D1+1             ;$01AD39 |
     SBC.w SpriteXPosHigh_14E0,X             ;$01AD3B |
     BPL +                                   ;$01AD3E |\ skip if horizontal difference is nonnegative
@@ -9487,7 +9487,7 @@ Return01C4AB:
     RTS
 
 CODE_01C4AC:
-    JSR CODE_01A80F
+    JSR check_player_spr_interaction_01A80F
     BCC Return01C4AB                        ;$01C4AF |
     LDA.w Sprite_151C,X                     ;$01C4B1 |
     BEQ +                                   ;$01C4B4 |
@@ -12419,7 +12419,7 @@ rope_mechanism_physics_01D9D3:
     LDA.b PlayerBlocked_77                  ;$01D9F3 |
     AND.b #!Block_Sides_03                  ;$01D9F5 |
     BNE .return_01DA09                      ;$01D9F7 |\ return if player collided with a wall
-    JSR CODE_01A80F                         ;$01D9F9 ||
+    JSR check_player_spr_interaction_01A80F ;$01D9F9 ||
     BCS .CODE_01DA0A                        ;$01D9FC || branch if ;;;
 .CODE_01D9FE                                ;        ||
     LDA.w Sprite_163E,X                     ;$01D9FE ||
