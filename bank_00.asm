@@ -13555,7 +13555,7 @@ LvlEndSprCoinsRt:
     LDA.b SpriteYSpeed_AA,X                 ;$00FBFB |
     CMP.b #$20                              ;$00FBFD |
     BMI .CODE_00FC1E                        ;$00FBFF |
-    JSL collect_1_coin_05B34A                         ;$00FC01 |
+    JSL collect_1_coin_05B34A               ;$00FC01 |
     LDA.w SilverCoinsCollected_18DD         ;$00FC05 |
     CMP.b #$0D                              ;$00FC08 |
     BCC .CODE_00FC0E                        ;$00FC0A |
@@ -13571,14 +13571,15 @@ LvlEndSprCoinsRt:
     JSL CoinSprGfx
     RTS                                     ;$00FC22 |
 
-    LDY.b #$0B                              ;$00FC23 | TODO: how is this line possible?
-.ADDR_00FC25:
+..unreachable_00FC23:
+    LDY.b #$0B                              ;$00FC23 |
+..unreachable_00FC25:
     LDA.w SpriteStatus_14C8,Y
     CMP.b #!StatusNormal_08                 ;$00FC28 |
-    BNE .ADDR_00FC73                        ;$00FC2A |
+    BNE ...unreachable_00FC73               ;$00FC2A |
     LDA.w SpriteNumber_9E,Y                 ;$00FC2C |
     CMP.b #$35                              ;$00FC2F |
-    BNE .ADDR_00FC73                        ;$00FC31 |
+    BNE ...unreachable_00FC73               ;$00FC31 |
     LDA.b #$01                              ;$00FC33 |
     STA.w CarryYoshiLevels_0DC1             ;$00FC35 |
     STZ.w YoshiHasWings_141E                ;$00FC38 |
@@ -13587,30 +13588,29 @@ LvlEndSprCoinsRt:
     ORA.b #$0A                              ;$00FC40 |
     STA.w SpriteYXPPCCCT_15F6,Y             ;$00FC42 |
     LDA.w RidingYoshi_187A                  ;$00FC45 |
-    BNE .Return00FC72                       ;$00FC48 |
-    LDA.b Layer1XPos_1A                     ;$00FC4A |
-    SEC                                     ;$00FC4C |
-    SBC.b #$10                              ;$00FC4D |
-    STA.w SpriteXPosLow_E4,y                ;$00FC4F |
-    LDA.b Layer1XPos_1A+1                   ;$00FC52 |
-    SBC.b #$00                              ;$00FC54 |
-    STA.w SpriteXPosHigh_14E0,Y             ;$00FC56 |
-    LDA.b PlayerYPos_96                     ;$00FC59 |
-    STA.w SpriteYPosLow_D8,Y                ;$00FC5B |
-    LDA.b PlayerYPos_96+1                   ;$00FC5E |
-    STA.w SpriteYPosHigh_14D4,Y             ;$00FC60 |
-    LDA.b #$03                              ;$00FC63 |
-    STA.w SpritePhase_C2,Y                  ;$00FC65 |
-    LDA.b #$00                              ;$00FC68 |
-    STA.w SpriteDir_157C,Y                  ;$00FC6A |
-    LDA.b #$10                              ;$00FC6D |
-    STA.w SpriteXSpeed_B6,Y                 ;$00FC6F |
-.Return00FC72:
-    RTL
+    BNE +                                   ;$00FC48 |\ return if riding Yoshi
+    LDA.b Layer1XPos_1A                     ;$00FC4A ||
+    SEC                                     ;$00FC4C ||
+    SBC.b #$10                              ;$00FC4D ||
+    STA.w SpriteXPosLow_E4,y                ;$00FC4F ||
+    LDA.b Layer1XPos_1A+1                   ;$00FC52 ||
+    SBC.b #$00                              ;$00FC54 ||
+    STA.w SpriteXPosHigh_14E0,Y             ;$00FC56 ||
+    LDA.b PlayerYPos_96                     ;$00FC59 ||
+    STA.w SpriteYPosLow_D8,Y                ;$00FC5B ||
+    LDA.b PlayerYPos_96+1                   ;$00FC5E ||
+    STA.w SpriteYPosHigh_14D4,Y             ;$00FC60 ||
+    LDA.b #$03                              ;$00FC63 ||
+    STA.w SpritePhase_C2,Y                  ;$00FC65 ||
+    LDA.b #$00                              ;$00FC68 ||
+    STA.w SpriteDir_157C,Y                  ;$00FC6A ||
+    LDA.b #$10                              ;$00FC6D ||
+    STA.w SpriteXSpeed_B6,Y                 ;$00FC6F |/
++   RTL                                     ;$00FC72 |
 
-.ADDR_00FC73:
+...unreachable_00FC73:
     DEY
-    BPL .ADDR_00FC25                        ;$00FC74 |
+    BPL ..unreachable_00FC25                ;$00FC74 |
     STZ.w CarryYoshiLevels_0DC1             ;$00FC76 |
     RTL                                     ;$00FC79 |
 

@@ -231,69 +231,69 @@ initialize_sprite_018172:
     JSL execute_pointer_0086DF              ;$018179 |
 
 .sprite_init_pointers:
-    dw InitStandardSprite                   ;$01817D | 00 Green Koopa Troopa without shell
-    dw InitStandardSprite                   ;$01817F | 01 Red Koopa Troopa without shell
-    dw InitStandardSprite                   ;$018181 | 02 Blue Koopa Troopa without shell
-    dw InitStandardSprite                   ;$018183 | 03 Yellow Koopa Troopa without shell
-    dw InitStandardSprite                   ;$018185 | 04 Green Koopa Troopa
-    dw InitStandardSprite                   ;$018187 | 05 Red Koopa Troopa
-    dw InitStandardSprite                   ;$018189 | 06 Blue Koopa Troopa
-    dw InitStandardSprite                   ;$01818B | 07 Yellow Koopa Troopa
-    dw InitStandardSprite                   ;$01818D | 08 Green Koopa Troopa flying left
-    dw InitGrnBounceKoopa                   ;$01818F | 09 Green Koopa Troopa bouncing
-    dw InitStandardSprite                   ;$018191 | 0A Red Koopa Troopa flying vertically
-    dw InitStandardSprite                   ;$018193 | 0B Red Koopa Troopa flying horizontally
-    dw InitStandardSprite                   ;$018195 | 0C Yellow Koopa Troopa with wings
-    dw InitBomb                             ;$018197 | 0D Bob-Omb
-    dw InitKeyHole                          ;$018199 | 0E Keyhole
-    dw InitStandardSprite                   ;$01819B | 0F Goomba
-    dw InitStandardSprite                   ;$01819D | 10 Bouncing Goomba with wings
-    dw InitStandardSprite                   ;$01819F | 11 Buzzy Beetle
-    dw UnusedInit                           ;$0181A1 | 12 Unused
-    dw InitStandardSprite                   ;$0181A3 | 13 Spiny
-    dw InitStandardSprite                   ;$0181A5 | 14 Spiny falling
-    dw Return01B011                         ;$0181A7 | 15 Cheep Cheep swimming horizontally
-    dw InitVerticalFish                     ;$0181A9 | 16 Cheep Cheep swimming vertically
-    dw InitFish                             ;$0181AB | 17 Cheep Cheep flying
-    dw InitFish                             ;$0181AD | 18 Cheep Cheep jumping to surface
-    dw InitMsgPSideExit                     ;$0181AF | 19 Display text from level message 1
-    dw InitPiranha                          ;$0181B1 | 1A Classic Piranha Plant
+    dw init_standard_sprite_018575          ;$01817D | 00 Green Koopa Troopa without shell
+    dw init_standard_sprite_018575          ;$01817F | 01 Red Koopa Troopa without shell
+    dw init_standard_sprite_018575          ;$018181 | 02 Blue Koopa Troopa without shell
+    dw init_standard_sprite_018575          ;$018183 | 03 Yellow Koopa Troopa without shell
+    dw init_standard_sprite_018575          ;$018185 | 04 Green Koopa Troopa
+    dw init_standard_sprite_018575          ;$018187 | 05 Red Koopa Troopa
+    dw init_standard_sprite_018575          ;$018189 | 06 Blue Koopa Troopa
+    dw init_standard_sprite_018575          ;$01818B | 07 Yellow Koopa Troopa
+    dw init_standard_sprite_018575          ;$01818D | 08 Green Koopa Troopa flying left
+    dw init_green_bounce_koopa_01856E       ;$01818F | 09 Green Koopa Troopa bouncing
+    dw init_standard_sprite_018575          ;$018191 | 0A Red Koopa Troopa flying vertically
+    dw init_standard_sprite_018575          ;$018193 | 0B Red Koopa Troopa flying horizontally
+    dw init_standard_sprite_018575          ;$018195 | 0C Yellow Koopa Troopa with wings
+    dw init_bomb_01855D                     ;$018197 | 0D Bob-Omb
+    dw init_keyhole_01E1B8                  ;$018199 | 0E Keyhole
+    dw init_standard_sprite_018575          ;$01819B | 0F Goomba
+    dw init_standard_sprite_018575          ;$01819D | 10 Bouncing Goomba with wings
+    dw init_standard_sprite_018575          ;$01819F | 11 Buzzy Beetle
+    dw init_unused_01F875                   ;$0181A1 | 12 Unused
+    dw init_standard_sprite_018575          ;$0181A3 | 13 Spiny
+    dw init_standard_sprite_018575          ;$0181A5 | 14 Spiny falling
+    dw return_01B011                        ;$0181A7 | 15 Cheep Cheep swimming horizontally
+    dw init_vertical_fish_01B00B            ;$0181A9 | 16 Cheep Cheep swimming vertically
+    dw init_fish_01B014                     ;$0181AB | 17 Cheep Cheep flying
+    dw init_fish_01B014                     ;$0181AD | 18 Cheep Cheep jumping to surface
+    dw init_message_side_exit_0183D9        ;$0181AF | 19 Display text from level message 1
+    dw init_piranha_0185B0                  ;$0181B1 | 1A Classic Piranha Plant
     dw return_0185C2                        ;$0181B3 | 1B Bouncing Football in place.
-    dw InitBulletBill                       ;$0181B5 | 1C Bullet Bill
-    dw InitStandardSprite                   ;$0181B7 | 1D Hopping flame
-    dw InitLakitu                           ;$0181B9 | 1E Lakitu
-    dw InitMagikoopa                        ;$0181BB | 1F Magikoopa
+    dw init_bullet_bill_0184DD              ;$0181B5 | 1C Bullet Bill
+    dw init_standard_sprite_018575          ;$0181B7 | 1D Hopping flame
+    dw init_lakitu_01846B                   ;$0181B9 | 1E Lakitu
+    dw init_magikoopa_01BDB8                ;$0181BB | 1F Magikoopa
     dw return_018583                        ;$0181BD | 20 Magikoopa's magic
     dw face_mario_01857C                    ;$0181BF | 21 Moving coin
-    dw InitVertNetKoopa                     ;$0181C1 | 22 Green vertical net Koopa
-    dw InitVertNetKoopa                     ;$0181C3 | 23 Red vertical net Koopa
-    dw InitHorzNetKoopa                     ;$0181C5 | 24 Green horizontal net Koopa
-    dw InitHorzNetKoopa                     ;$0181C7 | 25 Red horizontal net Koopa
-    dw InitThwomp                           ;$0181C9 | 26 Thwomp
-    dw Return01AEA2                         ;$0181CB | 27 Thwimp
-    dw InitBigBoo                           ;$0181CD | 28 Big Boo
-    dw InitKoopaKid                         ;$0181CF | 29 Koopa Kid
-    dw InitDownPiranha                      ;$0181D1 | 2A Upside-down Piranha Plant
+    dw init_vertical_net_koopa_01B948       ;$0181C1 | 22 Green vertical net Koopa
+    dw init_vertical_net_koopa_01B948       ;$0181C3 | 23 Red vertical net Koopa
+    dw init_horizontal_net_koopa_01B93A     ;$0181C5 | 24 Green horizontal net Koopa
+    dw init_horizontal_net_koopa_01B93A     ;$0181C7 | 25 Red horizontal net Koopa
+    dw init_thwomp_01AE96                   ;$0181C9 | 26 Thwomp
+    dw return_01AEA2                        ;$0181CB | 27 Thwimp
+    dw init_boo_big_boo_01F884              ;$0181CD | 28 Big Boo
+    dw init_koopa_kid_01CD2F                ;$0181CF | 29 Koopa Kid
+    dw init_down_piranha_01859A             ;$0181D1 | 2A Upside-down Piranha Plant
     dw return_0185C2                        ;$0181D3 | 2B Sumo Brother's lightning
-    dw InitYoshiEgg                         ;$0181D5 | 2C Yoshi egg
-    dw InitKeyPBabyYoshi                    ;$0181D7 | 2D Baby Yoshi
-    dw InitSpikeTop                         ;$0181D9 | 2E Spike Top
+    dw init_yoshi_egg_018339                ;$0181D5 | 2C Yoshi egg
+    dw init_key_baby_yoshi_018434           ;$0181D7 | 2D Baby Yoshi
+    dw init_spike_top_0183F2                ;$0181D9 | 2E Spike Top
     dw return_0185C2                        ;$0181DB | 2F Portable springboard
     dw face_mario_01857C                    ;$0181DD | 30 Dry Bones that throws bones
     dw face_mario_01857C                    ;$0181DF | 31 Bony Beetle
     dw face_mario_01857C                    ;$0181E1 | 32 Dry Bones that stays on ledges
-    dw InitFireball                         ;$0181E3 | 33 Podoboo/vertical fireball
+    dw init_podoboo_01E04F                  ;$0181E3 | 33 Podoboo/vertical fireball
     dw return_0185C2                        ;$0181E5 | 34 Boss fireball
-    dw InitYoshi                            ;$0181E7 | 35 Yoshi
+    dw init_yoshi_0183DF                    ;$0181E7 | 35 Yoshi
     dw return_0185C2                        ;$0181E9 | 36 Unused
-    dw InitBigBoo                           ;$0181EB | 37 Boo
-    dw InitEerie                            ;$0181ED | 38 Eerie that moves straight
-    dw InitEerie                            ;$0181EF | 39 Eerie that moves in a wave
-    dw InitUrchin                           ;$0181F1 | 3A Urchin that moves a fixed distance
-    dw InitUrchin                           ;$0181F3 | 3B Urchin that moves between walls
-    dw InitUrchinWallFllw                   ;$0181F5 | 3C Urchin that follows walls
-    dw InitRipVanFish                       ;$0181F7 | 3D Rip Van Fish
-    dw InitPSwitch                          ;$0181F9 | 3E P-switch
+    dw init_boo_big_boo_01F884              ;$0181EB | 37 Boo
+    dw init_eerie_01F87C                    ;$0181ED | 38 Eerie that moves straight
+    dw init_eerie_01F87C                    ;$0181EF | 39 Eerie that moves in a wave
+    dw init_urchin_01841A                   ;$0181F1 | 3A Urchin that moves a fixed distance
+    dw init_urchin_01841A                   ;$0181F3 | 3B Urchin that moves between walls
+    dw init_urchin_follows_walls_018404     ;$0181F5 | 3C Urchin that follows walls
+    dw init_rip_van_fish_018431             ;$0181F7 | 3D Rip Van Fish
+    dw init_pswitch_01844D                  ;$0181F9 | 3E P-switch
     dw return_0185C2                        ;$0181FB | 3F Para-Goomba
     dw return_0185C2                        ;$0181FD | 40 Para-Bomb
     dw return_01843D                        ;$0181FF | 41 Dolphin that swims and jumps in one direction
@@ -301,130 +301,130 @@ initialize_sprite_018172:
     dw return_01843D                        ;$018203 | 43 Dolphin that swims and jumps up and down
     dw return_01843D                        ;$018205 | 44 Torpedo Ted
     dw return_0185C2                        ;$018207 | 45 Directional coins
-    dw InitDigginChuck                      ;$018209 | 46 Diggin' Chuck
-    dw Return0183EE                         ;$01820B | 47 Swimming/jumping fish
-    dw Return0183EE                         ;$01820D | 48 Diggin' Chuck's rock
-    dw InitGrowingPipe                      ;$01820F | 49 Growing/shrinking pipe
-    dw Return0183EE                         ;$018211 | 4A Goal Point Question Sphere
-    dw InitPiranha                          ;$018213 | 4B Pipe-dwelling Lakitu
-    dw InitExplodingBlk                     ;$018215 | 4C Exploding block
-    dw InitMontyMole                        ;$018217 | 4D Monty Mole, ground-dwelling
-    dw InitMontyMole                        ;$018219 | 4E Monty Mole, ledge-dwelling
-    dw InitPiranha                          ;$01821B | 4F Jumping Piranha Plant
-    dw InitPiranha                          ;$01821D | 50 Jumping Piranha Plant that spits fireballs
+    dw init_diggin_chuck_018508             ;$018209 | 46 Diggin' Chuck
+    dw return_0183EE                        ;$01820B | 47 Swimming/jumping fish
+    dw return_0183EE                        ;$01820D | 48 Diggin' Chuck's rock
+    dw init_growing_pipe_018381             ;$01820F | 49 Growing/shrinking pipe
+    dw return_0183EE                        ;$018211 | 4A Goal Point Question Sphere
+    dw init_piranha_0185B0                  ;$018213 | 4B Pipe-dwelling Lakitu
+    dw init_exploding_block_0183A4          ;$018215 | 4C Exploding block
+    dw init_monty_mole_0184CE               ;$018217 | 4D Monty Mole, ground-dwelling
+    dw init_monty_mole_0184CE               ;$018219 | 4E Monty Mole, ledge-dwelling
+    dw init_piranha_0185B0                  ;$01821B | 4F Jumping Piranha Plant
+    dw init_piranha_0185B0                  ;$01821D | 50 Jumping Piranha Plant that spits fireballs
     dw face_mario_01857C                    ;$01821F | 51 Ninji
-    dw InitMovingLedge                      ;$018221 | 52 Moving hole in ghost house ledge
+    dw init_moving_ledge_018890             ;$018221 | 52 Moving hole in ghost house ledge
     dw return_0185C2                        ;$018223 | 53 Throw block sprite
-    dw InitClimbingDoor                     ;$018225 | 54 Revolving door for climbing net
-    dw InitChckbrdPlat                      ;$018227 | 55 Checkerboard platform, horizontal
-    dw Return01B25D                         ;$018229 | 56 Flying rock platform, horizontal
-    dw InitChckbrdPlat                      ;$01822B | 57 Checkerboard platform, vertical
-    dw Return01B25D                         ;$01822D | 58 Flying rock platform, vertical
-    dw Return01B267                         ;$01822F | 59 Turn block bridge, horizontal and vertical
-    dw Return01B267                         ;$018231 | 5A Turn block bridge, horizontal
-    dw InitFloatingPlat                     ;$018233 | 5B Floating brown platform
-    dw InitFallingPlat                      ;$018235 | 5C Floating checkerboard platform
-    dw InitFloatingPlat                     ;$018237 | 5D Small orange floating platform
-    dw InitOrangePlat                       ;$018239 | 5E Large orange floating platform
-    dw InitBrwnChainPlat                    ;$01823B | 5F Swinging brown platform
-    dw Return01AE90                         ;$01823D | 60 Flat switch palace switch
-    dw InitFloatingSkull                    ;$01823F | 61 Floating skulls
-    dw InitLineBrwnPlat                     ;$018241 | 62 Brown line-guided platform
+    dw init_climbing_door_01BA87            ;$018225 | 54 Revolving door for climbing net
+    dw init_checkerboard_plat_01B25E        ;$018227 | 55 Checkerboard platform, horizontal
+    dw return_01B25D                        ;$018229 | 56 Flying rock platform, horizontal
+    dw init_checkerboard_plat_01B25E        ;$01822B | 57 Checkerboard platform, vertical
+    dw return_01B25D                        ;$01822D | 58 Flying rock platform, vertical
+    dw return_01B267                        ;$01822F | 59 Turn block bridge, horizontal and vertical
+    dw return_01B267                        ;$018231 | 5A Turn block bridge, horizontal
+    dw init_floating_plat_01B236            ;$018233 | 5B Floating brown platform
+    dw init_falling_plat_01B22B             ;$018235 | 5C Floating checkerboard platform
+    dw init_floating_plat_01B236            ;$018237 | 5D Small orange floating platform
+    dw init_orange_plat_01B22E              ;$018239 | 5E Large orange floating platform
+    dw init_brown_chain_plat_01C74A         ;$01823B | 5F Swinging brown platform
+    dw return_01AE90                        ;$01823D | 60 Flat switch palace switch
+    dw init_floating_skull_0187D9           ;$01823F | 61 Floating skulls
+    dw init_line_brown_plat_01D711          ;$018241 | 62 Brown line-guided platform
     dw init_brown_check_line_plat_01D6D2    ;$018243 | 63 Brown/checkered line-guided platform
     dw init_line_rope_01D6C4                ;$018245 | 64 Line-guided rope mechanism
-    dw InitLineGuidedSpr                    ;$018247 | 65 Chainsaw (line-guided)
-    dw InitLineGuidedSpr                    ;$018249 | 66 Upside-down chainsaw (line-guided)
-    dw InitLineGuidedSpr                    ;$01824B | 67 Grinder, line-guided
-    dw InitLineGuidedSpr                    ;$01824D | 68 Fuzzy, line-guided
-    dw Return01D6C3                         ;$01824F | 69 Unused
+    dw init_line_guided_sprite_01D6ED       ;$018247 | 65 Chainsaw (line-guided)
+    dw init_line_guided_sprite_01D6ED       ;$018249 | 66 Upside-down chainsaw (line-guided)
+    dw init_line_guided_sprite_01D6ED       ;$01824B | 67 Grinder, line-guided
+    dw init_line_guided_sprite_01D6ED       ;$01824D | 68 Fuzzy, line-guided
+    dw return_01D6C3                        ;$01824F | 69 Unused
     dw return_0185C2                        ;$018251 | 6A Coin game cloud
     dw return_01843D                        ;$018253 | 6B Wall springboard (left wall)
-    dw InitPeaBouncer                       ;$018255 | 6C Wall springboard (right wall)
+    dw init_right_wall_springboard_01843E   ;$018255 | 6C Wall springboard (right wall)
     dw return_0185C2                        ;$018257 | 6D Invisible solid block
-    dw InitDinos                            ;$018259 | 6E Dino-Rhino
-    dw InitDinos                            ;$01825B | 6F Dino-Torch
-    dw InitPokey                            ;$01825D | 70 Pokey
-    dw InitSuperKoopa                       ;$01825F | 71 Super Koopa with red cape
-    dw InitSuperKoopa                       ;$018261 | 72 Super Koopa with yellow cape
-    dw InitSuperKoopaFthr                   ;$018263 | 73 Super Koopa on the ground
-    dw InitPowerUp                          ;$018265 | 74 Mushroom
-    dw InitPowerUp                          ;$018267 | 75 Flower
-    dw InitPowerUp                          ;$018269 | 76 Star
-    dw InitPowerUp                          ;$01826B | 77 Feather
-    dw InitPowerUp                          ;$01826D | 78 1-Up mushroom
+    dw init_dinos_018558                    ;$018259 | 6E Dino-Rhino
+    dw init_dinos_018558                    ;$01825B | 6F Dino-Torch
+    dw init_pokey_01854A                    ;$01825D | 70 Pokey
+    dw init_super_koopa_018528              ;$01825F | 71 Super Koopa with red cape
+    dw init_super_koopa_018528              ;$018261 | 72 Super Koopa with yellow cape
+    dw init_super_koopa_feather_01852E      ;$018263 | 73 Super Koopa on the ground
+    dw init_powerup_01858B                  ;$018265 | 74 Mushroom
+    dw init_powerup_01858B                  ;$018267 | 75 Flower
+    dw init_powerup_01858B                  ;$018269 | 76 Star
+    dw init_powerup_01858B                  ;$01826B | 77 Feather
+    dw init_powerup_01858B                  ;$01826D | 78 1-Up mushroom
     dw return_018583                        ;$01826F | 79 Growing vine
     dw return_018583                        ;$018271 | 7A Firework
-    dw InitGoalTape                         ;$018273 | 7B Goal tape
+    dw init_goal_tape_01C075                ;$018273 | 7B Goal tape
     dw return_0185C2                        ;$018275 | 7C Peach (after Bowser fight)
     dw return_0185C2                        ;$018277 | 7D P-Balloon
     dw return_0185C2                        ;$018279 | 7E Flying red coin / Yoshi Wings
     dw return_0185C2                        ;$01827B | 7F Flying golden mushroom
-    dw InitKeyPBabyYoshi                    ;$01827D | 80 Key
-    dw InitChangingItem                     ;$01827F | 81 Changing item
-    dw InitBonusGame                        ;$018281 | 82 Bonus game sprite
-    dw InitFlyingQBlock                     ;$018283 | 83 Flying question block that flies left
-    dw InitFlyingQBlock                     ;$018285 | 84 Flying question block that flies back and forth
+    dw init_key_baby_yoshi_018434           ;$01827D | 80 Key
+    dw init_changing_item_01843B            ;$01827F | 81 Changing item
+    dw init_bonus_game_01DDAC               ;$018281 | 82 Bonus game sprite
+    dw init_flying_block_01AD59             ;$018283 | 83 Flying question block that flies left
+    dw init_flying_block_01AD59             ;$018285 | 84 Flying question block that flies back and forth
     dw return_0185C2                        ;$018287 | 85 Unused
-    dw InitWiggler                          ;$018289 | 86 Wiggler
+    dw init_wiggler_018829                  ;$018289 | 86 Wiggler
     dw return_0185C2                        ;$01828B | 87 Lakitu's cloud
-    dw InitWingedCage                       ;$01828D | 88 Winged cage (unused)
+    dw init_winged_cage_01886F              ;$01828D | 88 Winged cage (unused)
     dw return_01843D                        ;$01828F | 89 Layer 3 Smash
     dw return_0185C2                        ;$018291 | 8A Yoshi's House bird
     dw return_0185C2                        ;$018293 | 8B Puff of smoke from Yoshi's House
-    dw InitMsgPSideExit                     ;$018295 | 8C Side exit enabler
+    dw init_message_side_exit_0183D9        ;$018295 | 8C Side exit enabler
     dw return_0185C2                        ;$018297 | 8D Ghost house exit sign and door
     dw return_0185C2                        ;$018299 | 8E Invisible "Warp Hole"
-    dw InitScalePlats                       ;$01829B | 8F Scale platforms
+    dw init_scale_plats_0183B5              ;$01829B | 8F Scale platforms
     dw face_mario_01857C                    ;$01829D | 90 Large green gas bubble
-    dw Return018869                         ;$01829F | 91 Chargin' Chuck
-    dw InitChuck                            ;$0182A1 | 92 Splittin' Chuck
-    dw InitChuck                            ;$0182A3 | 93 Bouncin' Chuck
-    dw InitWhistlinChuck                    ;$0182A5 | 94 Whistlin' Chuck
-    dw InitClappinChuck                     ;$0182A7 | 95 Clappin' Chuck
-    dw Return018869                         ;$0182A9 | 96 Unused
-    dw InitPuntinChuck                      ;$0182AB | 97 Puntin' Chuck
-    dw InitPitchinChuck                     ;$0182AD | 98 Pitchin' Chuck
-    dw Return0183EE                         ;$0182AF | 99 Volcano Lotus
-    dw InitSumoBrother                      ;$0182B1 | 9A Sumo Brother
-    dw InitHammerBrother                    ;$0182B3 | 9B Amazing Flying Hammer Brother
+    dw return_018869                        ;$01829F | 91 Chargin' Chuck
+    dw init_chuck_018504                    ;$0182A1 | 92 Splittin' Chuck
+    dw init_chuck_018504                    ;$0182A3 | 93 Bouncin' Chuck
+    dw init_whistlin_chuck_018500           ;$0182A5 | 94 Whistlin' Chuck
+    dw init_clappin_chuck_0184E9            ;$0182A7 | 95 Clappin' Chuck
+    dw return_018869                        ;$0182A9 | 96 Unused
+    dw init_puntin_chuck_0184FC             ;$0182AB | 97 Puntin' Chuck
+    dw init_pitchin_chuck_0184ED            ;$0182AD | 98 Pitchin' Chuck
+    dw return_0183EE                        ;$0182AF | 99 Volcano Lotus
+    dw init_sumo_brother_018373             ;$0182B1 | 9A Sumo Brother
+    dw init_hammer_brother_0187A7           ;$0182B3 | 9B Amazing Flying Hammer Brother
     dw return_0185C2                        ;$0182B5 | 9C Flying gray blocks for Hammer Brother
-    dw InitBubbleSpr                        ;$0182B7 | 9D Sprite in a bubble
-    dw InitBallNChain                       ;$0182B9 | 9E Ball 'n' Chain
-    dw InitBanzai                           ;$0182BB | 9F Banzai Bill
-    dw InitBowserScene                      ;$0182BD | A0 Bowser battle activator
+    dw init_bubble_spr_018564               ;$0182B7 | 9D Sprite in a bubble
+    dw init_ball_n_chain_018396             ;$0182B9 | 9E Ball 'n' Chain
+    dw init_banzai_018387                   ;$0182BB | 9F Banzai Bill
+    dw init_bowser_scene_01836E             ;$0182BD | A0 Bowser battle activator
     dw return_0185C2                        ;$0182BF | A1 Bowser's "bowling ball"
     dw return_0185C2                        ;$0182C1 | A2 Mecha-Koopa
-    dw InitGreyChainPlat                    ;$0182C3 | A3 Rotating gray platform
-    dw InitFloatSpkBall                     ;$0182C5 | A4 Floating spike ball
-    dw InitFuzzBallPSpark                   ;$0182C7 | A5 Wall-following Sparky/Fuzzy
-    dw InitFuzzBallPSpark                   ;$0182C9 | A6 Hothead
+    dw init_grey_chain_plat_01839A          ;$0182C3 | A3 Rotating gray platform
+    dw init_float_spk_ball_01B216           ;$0182C5 | A4 Floating spike ball
+    dw init_fuzzy_sparky_hothead_01840B     ;$0182C7 | A5 Wall-following Sparky/Fuzzy
+    dw init_fuzzy_sparky_hothead_01840B     ;$0182C9 | A6 Hothead
     dw return_0185C2                        ;$0182CB | A7 Iggy's ball projectile
     dw return_0185C2                        ;$0182CD | A8 Blargg
-    dw InitReznor                           ;$0182CF | A9 Reznor
-    dw InitFishbone                         ;$0182D1 | AA Fishbone
+    dw init_reznor_018789                   ;$0182CF | A9 Reznor
+    dw init_fishbone_01858E                 ;$0182D1 | AA Fishbone
     dw face_mario_01857C                    ;$0182D3 | AB Rex
-    dw InitWoodSpike                        ;$0182D5 | AC Wooden spike pointing down
-    dw InitWoodSpike2                       ;$0182D7 | AD Wooden spike pointing up
+    dw init_wood_spike_down_01835B          ;$0182D5 | AC Wooden spike pointing down
+    dw init_wood_spike_up_01836B            ;$0182D7 | AD Wooden spike pointing up
     dw return_0185C2                        ;$0182D9 | AE Fishin' Boo
     dw return_0185C2                        ;$0182DB | AF Boo Block
-    dw InitDiagBouncer                      ;$0182DD | B0 Reflecting stream of Boo Buddies
-    dw InitCreateEatBlk                     ;$0182DF | B1 Creating/eating block
+    dw init_reflecting_spr_01834E           ;$0182DD | B0 Reflecting stream of Boo Buddies
+    dw init_create_eat_block_0184D6         ;$0182DF | B1 Creating/eating block
     dw return_0185C2                        ;$0182E1 | B2 Falling spike
-    dw InitBowsersFire                      ;$0182E3 | B3 Bowser statue fireball
+    dw init_bowsers_fire_018584             ;$0182E3 | B3 Bowser statue fireball
     dw face_mario_01857C                    ;$0182E5 | B4 Grinder that moves on the ground
     dw return_0185C2                        ;$0182E7 | B5 Unused
-    dw InitDiagBouncer                      ;$0182E9 | B6 Reflecting fireball
+    dw init_reflecting_spr_01834E           ;$0182E9 | B6 Reflecting fireball
     dw return_0185C2                        ;$0182EB | B7 Carrot Top Lift, upper right
     dw return_0185C2                        ;$0182ED | B8 Carrot Top Lift, upper left
     dw return_0185C2                        ;$0182EF | B9 Info Box
-    dw InitTimedPlat                        ;$0182F1 | BA Timed Lift
+    dw init_timed_lift_018326               ;$0182F1 | BA Timed Lift
     dw return_0185C2                        ;$0182F3 | BB Moving castle block
-    dw InitBowserStatue                     ;$0182F5 | BC Bowser statue
-    dw InitSlidingKoopa                     ;$0182F7 | BD Sliding Koopa
+    dw init_bowser_statue_018314            ;$0182F5 | BC Bowser statue
+    dw init_sliding_koopa_01837D            ;$0182F7 | BD Sliding Koopa
     dw return_0185C2                        ;$0182F9 | BE Swooper
     dw face_mario_01857C                    ;$0182FB | BF Mega Mole
-    dw InitGreyLavaPlat                     ;$0182FD | C0 Sinking gray platform on lava
-    dw InitMontyMole                        ;$0182FF | C1 Flying gray turn blocks
+    dw init_grey_lava_plat_01830F           ;$0182FD | C0 Sinking gray platform on lava
+    dw init_monty_mole_0184CE               ;$0182FF | C1 Flying gray turn blocks
     dw face_mario_01857C                    ;$018301 | C2 Blurp
     dw face_mario_01857C                    ;$018303 | C3 Porcu-Puffer
     dw return_0185C2                        ;$018305 | C4 Gray platform that falls
@@ -433,15 +433,15 @@ initialize_sprite_018172:
     dw return_0185C2                        ;$01830B | C7 Invisible mushroom
     dw return_0185C2                        ;$01830D | C8 Light switch for dark room
 
-InitGreyLavaPlat:
+init_grey_lava_plat_01830F:
     INC.b SpriteYPosLow_D8,X
     INC.b SpriteYPosLow_D8,X                ;$018311 |
 return_018313:
     RTS
 
-InitBowserStatue:
+init_bowser_statue_018314:
     INC.w SpriteDir_157C,X
-    JSR InitExplodingBlk                    ;$018317 |
+    JSR init_exploding_block_0183A4         ;$018317 |
     STY.b SpritePhase_C2,X                  ;$01831A |
     CPY.b #$02                              ;$01831C |
     BNE +                                   ;$01831E |
@@ -449,7 +449,7 @@ InitBowserStatue:
     STA.w SpriteYXPPCCCT_15F6,X             ;$018322 |
 +   RTS                                     ;$018325 |
 
-InitTimedPlat:
+init_timed_lift_018326:
     LDY.b #$3F
     LDA.b SpriteXPosLow_E4,X                ;$018328 |
     AND.b #$10                              ;$01832A |
@@ -462,7 +462,7 @@ InitTimedPlat:
 YoshiPal:
     db $09,$07,$05,$07
 
-InitYoshiEgg:
+init_yoshi_egg_018339:
     LDA.b SpriteXPosLow_E4,X
     LSR                                     ;$01833B |
     LSR                                     ;$01833C |
@@ -478,7 +478,7 @@ InitYoshiEgg:
 DATA_01834C:
     db $10,$F0
 
-InitDiagBouncer:
+init_reflecting_spr_01834E:
     JSR face_mario_01857C
     LDA.w DATA_01834C,Y                     ;$018351 |
     STA.b SpriteXSpeed_B6,X                 ;$018354 |
@@ -486,7 +486,7 @@ InitDiagBouncer:
     STA.b SpriteYSpeed_AA,X                 ;$018358 |
     RTS                                     ;$01835A |
 
-InitWoodSpike:
+init_wood_spike_down_01835B:
     LDA.b SpriteYPosLow_D8,X
     SEC                                     ;$01835D |
     SBC.b #$40                              ;$01835E |
@@ -496,14 +496,14 @@ InitWoodSpike:
     STA.w SpriteYPosHigh_14D4,X             ;$018367 |
     RTS                                     ;$01836A |
 
-InitWoodSpike2:
-    JMP InitMontyMole
+init_wood_spike_up_01836B:
+    JMP init_monty_mole_0184CE
 
-InitBowserScene:
+init_bowser_scene_01836E:
     JSL CODE_03A0F1
     RTS                                     ;$018372 |
 
-InitSumoBrother:
+init_sumo_brother_018373:
     LDA.b #$03
     STA.b SpritePhase_C2,X                  ;$018375 |
     LDA.b #$70                              ;$018377 |
@@ -511,16 +511,16 @@ CODE_018379:
     STA.w SpriteStun_1540,X
     RTS                                     ;$01837C |
 
-InitSlidingKoopa:
+init_sliding_koopa_01837D:
     LDA.b #$04
     BRA CODE_018379                         ;$01837F |
 
-InitGrowingPipe:
+init_growing_pipe_018381:
     LDA.b #$40
     STA.w Sprite_1534,X                     ;$018383 |
     RTS                                     ;$018386 |
 
-InitBanzai:
+init_banzai_018387:
     JSR SubHorizPos
     TYA                                     ;$01838A |
     BNE CODE_018390                         ;$01838B |
@@ -531,11 +531,11 @@ CODE_018390:
     STA.w SPCIO3_1DFC                       ;$018392 |
     RTS                                     ;$018395 |
 
-InitBallNChain:
+init_ball_n_chain_018396:
     LDA.b #$38
     BRA CODE_01839C                         ;$018398 |
 
-InitGreyChainPlat:
+init_grey_chain_plat_01839A:
     LDA.b #$30
 CODE_01839C:
     STA.w SpriteMisc_187B,X
@@ -544,7 +544,7 @@ CODE_01839C:
 ExplodingBlkSpr:
     db $15,$0F,$00,$04
 
-InitExplodingBlk:
+init_exploding_block_0183A4:
     LDA.b SpriteXPosLow_E4,X
     LSR                                     ;$0183A6 |
     LSR                                     ;$0183A7 |
@@ -559,7 +559,7 @@ InitExplodingBlk:
 DATA_0183B3:
     db $80,$40
 
-InitScalePlats:
+init_scale_plats_0183B5:
     LDA.b SpriteYPosLow_D8,X
     STA.w Sprite_1534,X                     ;$0183B7 |
     LDA.w SpriteYPosHigh_14D4,X             ;$0183BA |
@@ -580,18 +580,18 @@ InitScalePlats:
     STA.w SpriteAnimation_1602,X            ;$0183D6 |
     RTS                                     ;$0183D9 |
 
-InitMsgPSideExit:
+init_message_side_exit_0183D9:
     LDA.b #$28
     STA.w SpriteSprContact_1564,X           ;$0183DC |
     RTS                                     ;$0183DF |
 
-InitYoshi:
+init_yoshi_0183DF:
     DEC.w Sprite_160E,X
     INC.w SpriteDir_157C,X                  ;$0183E3 |
     LDA.w CarryYoshiLevels_0DC1             ;$0183E6 |
-    BEQ Return0183EE                        ;$0183E9 |
-    STZ.w SpriteStatus_14C8,X               ;$0183EB |
-Return0183EE:
+    BEQ return_0183EE                       ;$0183E9 |\ return if Yoshi waits in the next room or OW
+    STZ.w SpriteStatus_14C8,X               ;$0183EB |/
+return_0183EE:
     RTS
 
 DATA_0183EF:
@@ -600,7 +600,7 @@ DATA_0183EF:
 DATA_0183F0:
     db $00,$08
 
-InitSpikeTop:
+init_spike_top_0183F2:
     JSR SubHorizPos
     TYA                                     ;$0183F5 |
     EOR.b #$01                              ;$0183F6 |
@@ -612,12 +612,12 @@ InitSpikeTop:
     STZ.w SpriteInLiquid_164A,X             ;$0183FF |
     BRA CODE_01840E                         ;$018402 |
 
-InitUrchinWallFllw:
+init_urchin_follows_walls_018404:
     INC.b SpriteYPosLow_D8,X
-    BNE InitFuzzBallPSpark                  ;$018406 |
-    INC.w SpriteYPosHigh_14D4,X             ;$018408 |
-InitFuzzBallPSpark:
-    JSR InitUrchin
+    BNE init_fuzzy_sparky_hothead_01840B    ;$018406 |\
+    INC.w SpriteYPosHigh_14D4,X             ;$018408 |/
+init_fuzzy_sparky_hothead_01840B:
+    JSR init_urchin_01841A
 CODE_01840E:
     LDA.w Sprite_151C,X
     EOR.b #$10                              ;$018411 |
@@ -627,7 +627,7 @@ CODE_01840E:
     STA.b SpritePhase_C2,X                  ;$018418 |
     RTS                                     ;$01841A |
 
-InitUrchin:
+init_urchin_01841A:
     LDA.b SpriteXPosLow_E4,X
 CODE_01841D:
     LDY.b #$00
@@ -639,21 +639,21 @@ CODE_01841D:
     STA.b SpriteXSpeed_B6,X                 ;$01842A |
     LDA.w DATA_0183F0,Y                     ;$01842C |
     STA.b SpriteYSpeed_AA,X                 ;$01842F |
-InitRipVanFish:
+init_rip_van_fish_018431:
     INC.w SpriteInLiquid_164A,X
     RTS                                     ;$018434 |
 
-InitKeyPBabyYoshi:
+init_key_baby_yoshi_018434:
     LDA.b #!StatusCarryable_09
     STA.w SpriteStatus_14C8,X               ;$018437 |
     RTS                                     ;$01843A |
 
-InitChangingItem:
+init_changing_item_01843B:
     INC.b SpritePhase_C2,X
 return_01843D:
     RTS
 
-InitPeaBouncer:
+init_right_wall_springboard_01843E:
     LDA.b SpriteXPosLow_E4,X
     SEC                                     ;$018440 |
     SBC.b #$08                              ;$018441 |
@@ -663,7 +663,7 @@ InitPeaBouncer:
     STA.w SpriteXPosHigh_14E0,X             ;$01844A |
     RTS                                     ;$01844D |
 
-InitPSwitch:
+init_pswitch_01844D:
     LDA.b SpriteXPosLow_E4,X
     LSR                                     ;$018450 |
     LSR                                     ;$018451 |
@@ -684,7 +684,7 @@ PSwitchPal:
 erase_lakitu_018468:
     JMP erase_sprite_offscreen_01AC80
 
-InitLakitu:
+init_lakitu_01846B:
     LDY.b #$09
 -   CPY.w CurrentSprite_15E9                ;$01846D |\
     BEQ +                                   ;$018470 || If a Lakitu or Lakitu cloud already exists, don't allow a second one to spawn
@@ -706,7 +706,7 @@ InitLakitu:
     LDA.w SpriteYPosHigh_14D4,X             ;$018495 |
     STA.w SpriteRespawnYPos_18C3+1          ;$018498 |
     JSL FindFreeSprSlot                     ;$01849B |
-    BMI InitMontyMole                       ;$01849F |\ Find an empty slot for Lakitu's cloud
+    BMI init_monty_mole_0184CE              ;$01849F |\ Find an empty slot for Lakitu's cloud
     STY.w LakituCloudSlot_18E1              ;$0184A1 || If there isn't one, let the Lakitu spawn anyway
     LDA.b #!LakituCloud_87                  ;$0184A4 ||
     STA.w SpriteNumber_9E,Y                 ;$0184A6 ||
@@ -725,18 +725,18 @@ InitLakitu:
     JSL InitSpriteTables                    ;$0184C6 ||
     PLX                                     ;$0184CA ||
     STZ.w LakituCloudTimer_18E0             ;$0184CB |/
-InitMontyMole:
+init_monty_mole_0184CE:
     LDA.b SpriteXPosLow_E4,X
     AND.b #$10                              ;$0184D0 |
     STA.w Sprite_151C,X                     ;$0184D2 |
     RTS                                     ;$0184D5 |
 
-InitCreateEatBlk:
+init_create_eat_block_0184D6:
     LDA.b #$FF
     STA.w BlockSnakeActive_1909             ;$0184D8 |
-    BRA InitMontyMole                       ;$0184DB |
+    BRA init_monty_mole_0184CE              ;$0184DB |
 
-InitBulletBill:
+init_bullet_bill_0184DD:
     JSR SubHorizPos
     TYA                                     ;$0184E0 |
     STA.b SpritePhase_C2,X                  ;$0184E1 |
@@ -744,11 +744,11 @@ InitBulletBill:
     STA.w SpriteStun_1540,X                 ;$0184E5 |
     RTS                                     ;$0184E8 |
 
-InitClappinChuck:
+init_clappin_chuck_0184E9:
     LDA.b #$08
     BRA CODE_01851A                         ;$0184EB |
 
-InitPitchinChuck:
+init_pitchin_chuck_0184ED:
     LDA.b SpriteXPosLow_E4,X
     AND.b #$30                              ;$0184EF |
     LSR                                     ;$0184F1 |
@@ -759,19 +759,19 @@ InitPitchinChuck:
     LDA.b #$0A                              ;$0184F8 |
     BRA CODE_01851A                         ;$0184FA |
 
-InitPuntinChuck:
+init_puntin_chuck_0184FC:
     LDA.b #$09
     BRA CODE_01851A                         ;$0184FE |
 
-InitWhistlinChuck:
+init_whistlin_chuck_018500:
     LDA.b #$0B
     BRA CODE_01851A                         ;$018502 |
 
-InitChuck:
+init_chuck_018504:
     LDA.b #$05
     BRA CODE_01851A                         ;$018506 |
 
-InitDigginChuck:
+init_diggin_chuck_018508:
     LDA.b #$30
     STA.w SpriteStun_1540,X                 ;$01850A |
     LDA.b SpriteXPosLow_E4,X                ;$01850D |
@@ -792,12 +792,12 @@ CODE_01851A:
 .DATA_018526:
     db $00,$04
 
-InitSuperKoopa:
+init_super_koopa_018528:
     LDA.b #$28
     STA.b SpriteYSpeed_AA,X                 ;$01852A |
     BRA face_mario_01857C                   ;$01852C |
 
-InitSuperKoopaFthr:
+init_super_koopa_feather_01852E:
     JSR face_mario_01857C
     LDA.b SpriteXPosLow_E4,X                ;$018531 |
     AND.b #$10                              ;$018533 |
@@ -814,7 +814,7 @@ CODE_018547:
     INC.w Sprite_1534,X
     RTS                                     ;$01854A |
 
-InitPokey:
+init_pokey_01854A:
     LDA.b #$1F
     LDY.w RidingYoshi_187A                  ;$01854D |
     BNE +                                   ;$018550 |
@@ -822,25 +822,25 @@ InitPokey:
 +   STA.b SpritePhase_C2,X                  ;$018554 |
     BRA face_mario_01857C                   ;$018556 |
 
-InitDinos:
+init_dinos_018558:
     LDA.b #$04
     STA.w Sprite_151C,X                     ;$01855A |
-InitBomb:
+init_bomb_01855D:
     LDA.b #$FF
     STA.w SpriteStun_1540,X                 ;$01855F |
     BRA face_mario_01857C                   ;$018562 |
 
-InitBubbleSpr:
-    JSR InitExplodingBlk
+init_bubble_spr_018564:
+    JSR init_exploding_block_0183A4
     STY.b SpritePhase_C2,X                  ;$018567 |
     DEC.w Sprite_1534,X                     ;$018569 |
     BRA face_mario_01857C                   ;$01856C |
 
-InitGrnBounceKoopa:
+init_green_bounce_koopa_01856E:
     LDA.b SpriteYPosLow_D8,X
     AND.b #$10                              ;$018570 |
     STA.w Sprite_160E,X                     ;$018572 |
-InitStandardSprite:
+init_standard_sprite_018575:
     JSL get_RNG_01ACF7
     STA.w SpriteAnimationTimer_1570,X       ;$018579 |
 face_mario_01857C:
@@ -850,22 +850,22 @@ face_mario_01857C:
 return_018583:
     RTS
 
-InitBowsersFire:
+init_bowsers_fire_018584:
     LDA.b #$17
     STA.w SPCIO3_1DFC                       ;$018586 |
     BRA face_mario_01857C                   ;$018589 |
 
-InitPowerUp:
+init_powerup_01858B:
     INC.b SpritePhase_C2,X
     RTS                                     ;$01858D |
 
-InitFishbone:
+init_fishbone_01858E:
     JSL get_RNG_01ACF7
     AND.b #$1F                              ;$018592 |
     STA.w SpriteStun_1540,X                 ;$018594 |
     JMP face_mario_01857C                   ;$018597 |
 
-InitDownPiranha:
+init_down_piranha_01859A:
     ASL.w SpriteYXPPCCCT_15F6,X
     SEC                                     ;$01859D |
     ROR.w SpriteYXPPCCCT_15F6,X             ;$01859E |
@@ -876,7 +876,7 @@ InitDownPiranha:
     LDA.w SpriteYPosHigh_14D4,X             ;$0185A8 |
     SBC.b #$00                              ;$0185AB |
     STA.w SpriteYPosHigh_14D4,X             ;$0185AD |
-InitPiranha:
+init_piranha_0185B0:
     LDA.b SpriteXPosLow_E4,X
     CLC                                     ;$0185B2 |
     ADC.b #$08                              ;$0185B3 |
@@ -1000,7 +1000,7 @@ call_sprite_main_0185C3:
     dw line_rope_chainsaw_main_01D719       ;$018698 | 66 Upside-down chainsaw (line-guided)
     dw line_grinder_main_01D73A             ;$01869A | 67 Grinder, line-guided
     dw line_platforms_fuzzy_main_01D74A     ;$01869C | 68 Fuzzy, line-guided
-    dw Return01D6C3                         ;$01869E | 69 Unused
+    dw return_01D6C3                        ;$01869E | 69 Unused
     dw CoinCloud                            ;$0186A0 | 6A Coin game cloud
     dw PeaBouncer                           ;$0186A2 | 6B Wall springboard (left wall)
     dw PeaBouncer                           ;$0186A4 | 6C Wall springboard (right wall)
@@ -1028,7 +1028,7 @@ call_sprite_main_0185C3:
     dw BonusGame                            ;$0186D0 | 82 Bonus game sprite
     dw FlyingQBlock                         ;$0186D2 | 83 Flying question block that flies left
     dw FlyingQBlock                         ;$0186D4 | 84 Flying question block that flies back and forth
-    dw InitFlyingQBlock                     ;$0186D6 | 85 Unused
+    dw init_flying_block_01AD59             ;$0186D6 | 85 Unused
     dw Wiggler                              ;$0186D8 | 86 Wiggler
     dw LakituCloud                          ;$0186DA | 87 Lakitu's cloud
     dw WingedCage                           ;$0186DC | 88 Winged cage (unused)
@@ -1119,7 +1119,7 @@ GoalSphere:
     STA.w SPCIO2_1DFB                       ;$018785 ||
 +   RTS                                     ;$018788 |/
 
-InitReznor:
+init_reznor_018789:
     JSL ReznorInit
     RTS                                     ;$01878D |
 
@@ -1143,7 +1143,7 @@ FlyingPlatform:
     JSL FlyingPlatformMain
     RTS                                     ;$0187A6 |
 
-InitHammerBrother:
+init_hammer_brother_0187A7:
     JSL Return02DA59
     RTS                                     ;$0187AB |
 
@@ -1183,7 +1183,7 @@ ScalePlatforms:
     JSL ScalePlatformMain
     RTS                                     ;$0187D8 |
 
-InitFloatingSkull:
+init_floating_skull_0187D9:
     JSL FloatingSkullInit
     RTS                                     ;$0187DD |
 
@@ -1247,7 +1247,7 @@ SideExit:
     JSL SideExitMain
     RTS                                     ;$018828 |
 
-InitWiggler:
+init_wiggler_018829:
     JSL WigglerInit
     RTS                                     ;$01882D |
 
@@ -1299,14 +1299,14 @@ WallFollowers:
     PLB                                     ;$018867 |
     RTS                                     ;$018868 |
 
-Return018869:
+return_018869:
     RTS
 
 Chucks:
     JSL ChucksMain
     RTS                                     ;$01886E |
 
-InitWingedCage:
+init_winged_cage_01886F:
     PHB
     LDA.b #$02                              ;$018870 |
     PHA                                     ;$018872 |
@@ -1333,7 +1333,7 @@ Dolphin:
     PLB                                     ;$01888E |
     RTS                                     ;$01888F |
 
-InitMovingLedge:
+init_moving_ledge_018890:
     DEC.b SpriteYPosLow_D8,X
     RTS                                     ;$018892 |
 
@@ -6204,7 +6204,7 @@ Return01AD53:
 DATA_01AD54:
     db $FF,$FF,$FF,$FF,$FF
 
-InitFlyingQBlock:
+init_flying_block_01AD59:
     LDA.b SpriteXPosLow_E4,X
     LSR                                     ;$01AD5B |
     LSR                                     ;$01AD5C |
@@ -6369,30 +6369,30 @@ FlyingQBlock:
     db !BlockObjMushroom_01                 ;$01AE8E | 6
     db !BlockObj1Up_05                      ;$01AE8F | 7
 
-Return01AE90:
+return_01AE90:
     RTS
 
 PalaceSwitch:
     JSL CODE_02CD2D
     RTS                                     ;$01AE95 |
 
-InitThwomp:
+init_thwomp_01AE96:
     LDA.b SpriteYPosLow_D8,X
     STA.w Sprite_151C,X                     ;$01AE98 |
     LDA.b SpriteXPosLow_E4,X                ;$01AE9B |
     CLC                                     ;$01AE9D |
     ADC.b #$08                              ;$01AE9E |
     STA.b SpriteXPosLow_E4,X                ;$01AEA0 |
-Return01AEA2:
+return_01AEA2:
     RTS
 
 Thwomp:
     JSR ThwompGfx
     LDA.w SpriteStatus_14C8,X               ;$01AEA6 |
     CMP.b #!StatusNormal_08                 ;$01AEA9 |
-    BNE Return01AEA2                        ;$01AEAB |
+    BNE return_01AEA2                       ;$01AEAB |
     LDA.b SpriteLock_9D                     ;$01AEAD |
-    BNE Return01AEA2                        ;$01AEAF |
+    BNE return_01AEA2                       ;$01AEAF |
     JSR handle_sprite_offscreen_01AC31      ;$01AEB1 |
     JSR MarioSprInteractRt                  ;$01AEB4 |
     LDA.b SpritePhase_C2,X                  ;$01AEB7 |
@@ -6582,16 +6582,16 @@ Thwimp:
     LDA.b #$01
     JMP SubSprGfx0Entry0                    ;$01B008 |
 
-InitVerticalFish:
+init_vertical_fish_01B00B:
     JSR face_mario_01857C
     INC.w Sprite_151C,X                     ;$01B00E |
-Return01B011:
+return_01B011:
     RTS
 
 DATA_01B012:
     db $10,$F0
 
-InitFish:
+init_fish_01B014:
     JSR SubHorizPos
     LDA.w DATA_01B012,Y                     ;$01B017 |
     STA.b SpriteXSpeed_B6,X                 ;$01B01A |
@@ -6860,7 +6860,7 @@ CODE_01B209:
 DATA_01B212:
     db $08,$F8,$10,$F0
 
-InitFloatSpkBall:
+init_float_spk_ball_01B216:
     JSR face_mario_01857C
     LDY.w SpriteDir_157C,X                  ;$01B219 |
     LDA.b SpriteXPosLow_E4,X                ;$01B21C |
@@ -6871,23 +6871,23 @@ InitFloatSpkBall:
 CODE_01B224:
     LDA.w DATA_01B212,Y
     STA.b SpriteXSpeed_B6,X                 ;$01B227 |
-    BRA InitFloatingPlat                    ;$01B229 |
+    BRA init_floating_plat_01B236           ;$01B229 |
 
-InitFallingPlat:
+init_falling_plat_01B22B:
     INC.w SpriteAnimation_1602,X
-InitOrangePlat:
+init_orange_plat_01B22E:
     LDA.w SpriteBuoyancy_190E
-    BNE InitFloatingPlat                    ;$01B231 |
+    BNE init_floating_plat_01B236           ;$01B231 |
     INC.b SpritePhase_C2,X                  ;$01B233 |
     RTS                                     ;$01B235 |
 
-InitFloatingPlat:
+init_floating_plat_01B236:
     LDA.b #$03
     STA.w Sprite_151C,X                     ;$01B238 |
 CODE_01B23B:
     JSR sprite_layers_interaction_019140
     LDA.w SpriteInLiquid_164A,X             ;$01B23E |
-    BNE Return01B25D                        ;$01B241 |
+    BNE return_01B25D                       ;$01B241 |
     DEC.w Sprite_151C,X                     ;$01B243 |
     BMI CODE_01B262                         ;$01B246 |
     LDA.b SpriteYPosLow_D8,X                ;$01B248 |
@@ -6898,20 +6898,20 @@ CODE_01B23B:
     ADC.b #$00                              ;$01B252 |
     STA.w SpriteYPosHigh_14D4,X             ;$01B254 |
     CMP.b #$02                              ;$01B257 |
-    BCS Return01B25D                        ;$01B259 |
+    BCS return_01B25D                       ;$01B259 |
     BRA CODE_01B23B                         ;$01B25B |
 
-Return01B25D:
+return_01B25D:
     RTS
 
-InitChckbrdPlat:
+init_checkerboard_plat_01B25E:
     INC.w SpriteAnimation_1602,X
     RTS                                     ;$01B261 |
 
 CODE_01B262:
     LDA.b #!StatusInit_01
     STA.w SpriteStatus_14C8,X               ;$01B264 |
-Return01B267:
+return_01B267:
     RTS
 
 DATA_01B268:
@@ -7912,13 +7912,13 @@ CODE_01B8FF:
 HorzNetKoopaSpeed:
     db $08,$F8
 
-InitHorzNetKoopa:
+init_horizontal_net_koopa_01B93A:
     JSR SubHorizPos
     LDA.w HorzNetKoopaSpeed,Y               ;$01B941 |
     STA.b SpriteXSpeed_B6,X                 ;$01B944 |
     BRA CODE_01B950                         ;$01B946 |
 
-InitVertNetKoopa:
+init_vertical_net_koopa_01B948:
     INC.b SpritePhase_C2,X
     INC.b SpriteXSpeed_B6,X                 ;$01B94A |
     LDA.b #$F8                              ;$01B94C |
@@ -8101,7 +8101,7 @@ CODE_01BA7F:
     STA.b SpriteYSpeed_AA,X                 ;$01BA84 |
     RTS                                     ;$01BA86 |
 
-InitClimbingDoor:
+init_climbing_door_01BA87:
     LDA.b SpriteXPosLow_E4,X
     CLC                                     ;$01BA89 |
     ADC.b #$08                              ;$01BA8A |
@@ -8505,7 +8505,7 @@ CODE_01BDA3:
     STA.w SmokeSprTimer_17CC,Y              ;$01BDB4 |
     RTS                                     ;$01BDB7 |
 
-InitMagikoopa:
+init_magikoopa_01BDB8:
     LDY.b #$09
 CODE_01BDBA:
     CPY.w CurrentSprite_15E9
@@ -8888,7 +8888,8 @@ CODE_01C05E:
     LDX.w CurrentSprite_15E9
     RTS                                     ;$01C061 |
 
-    JSR InitGoalTape                        ;$01C062 |
+.unreachable:
+    JSR init_goal_tape_01C075               ;$01C062 |
     LDA.b SpriteYPosLow_D8,X                ;$01C065 |
     SEC                                     ;$01C067 |
     SBC.b #$4C                              ;$01C068 |
@@ -8898,7 +8899,7 @@ CODE_01C05E:
     STA.w SpriteYPosHigh_14D4,X             ;$01C071 |
     RTS                                     ;$01C074 |
 
-InitGoalTape:
+init_goal_tape_01C075:
     LDA.b SpriteXPosLow_E4,X
     SEC                                     ;$01C077 |
     SBC.b #$08                              ;$01C078 |
@@ -9836,7 +9837,7 @@ CODE_01C744:
     JSR CODE_01C4AC
     JMP CODE_01C61A                         ;$01C747 |
 
-InitBrwnChainPlat:
+init_brown_chain_plat_01C74A:
     LDA.b #$80
     STA.w Sprite_151C,X                     ;$01C74C |
     LDA.b #$01                              ;$01C74F |
@@ -10614,7 +10615,7 @@ PipeKoopaKids:
     JSL CODE_03CC09
     RTS                                     ;$01CD2E |
 
-InitKoopaKid:
+init_koopa_kid_01CD2F:
     LDA.b SpriteYPosLow_D8,X
     LSR                                     ;$01CD31 |
     LSR                                     ;$01CD32 |
@@ -11933,7 +11934,7 @@ CODE_01D6B5:
     STA.w SpriteYPosHigh_14D4,X             ;$01D6BD |
     PLA                                     ;$01D6C0 |
     STA.b SpriteYPosLow_D8,X                ;$01D6C1 |
-Return01D6C3:
+return_01D6C3:
     RTS
 
 init_line_rope_01D6C4:
@@ -11959,7 +11960,7 @@ CODE_01D6E0:
 return_01D6EC:
     RTS
 
-InitLineGuidedSpr:
+init_line_guided_sprite_01D6ED:
     INC.w SpriteMisc_187B,X
     LDA.b SpriteXPosLow_E4,X                ;$01D6F0 |
     AND.b #$10                              ;$01D6F2 |
@@ -11971,7 +11972,7 @@ InitLineGuidedSpr:
     LDA.w SpriteXPosHigh_14E0,X             ;$01D6FD |
     SBC.b #$01                              ;$01D700 |
     STA.w SpriteXPosHigh_14E0,X             ;$01D702 |
-    BRA InitLineBrwnPlat                    ;$01D705 |
+    BRA init_line_brown_plat_01D711         ;$01D705 |
 
 CODE_01D707:
     INC.w SpriteDir_157C,X
@@ -11979,7 +11980,7 @@ CODE_01D707:
     CLC                                     ;$01D70C |
     ADC.b #$0F                              ;$01D70D |
     STA.b SpriteXPosLow_E4,X                ;$01D70F |
-InitLineBrwnPlat:
+init_line_brown_plat_01D711:
     LDA.b #$02
     STA.w SpriteStun_1540,X                 ;$01D713 |
     RTS                                     ;$01D716 |
@@ -12861,7 +12862,7 @@ bonus_sprite_dir_01DDA2:
     db $18,$03,$00,$00,$01,$01,$02,$02
     db $03,$FF
 
-InitBonusGame:
+init_bonus_game_01DDAC:
     LDA.w DisableBonusSprite_1B94
     BEQ .allow_sprite_01DDB5                ;$01DDAF |\ branch if no Bonus Sprite was loaded
     STZ.w SpriteStatus_14C8,X               ;$01DDB1 || otherwise, just erase it
@@ -13204,7 +13205,7 @@ CODE_01E04C:
     STY.w SPCIO3_1DFC
     RTS                                     ;$01E04F |
 
-InitFireball:
+init_podoboo_01E04F:
     LDA.b SpriteYPosLow_D8,X
     STA.w Sprite_1528,X                     ;$01E052 |
     LDA.w SpriteYPosHigh_14D4,X             ;$01E055 |
@@ -13396,7 +13397,7 @@ CODE_01E198:
     SEP #$20                                ;$01E1B5 | A->8
     RTS                                     ;$01E1B7 |
 
-InitKeyHole:
+init_keyhole_01E1B8:
     LDA.b SpriteXPosLow_E4,X
     CLC                                     ;$01E1BA |
     ADC.b #$08                              ;$01E1BB |
@@ -16407,17 +16408,17 @@ egg_to_sprite_01F83D:
 DATA_01F873:
     db $08,$F8
 
-UnusedInit:
+init_unused_01F875:
     JSR face_mario_01857C
     STA.w Sprite_1534,X                     ;$01F878 |
 Return01F87B:
     RTS
 
-InitEerie:
+init_eerie_01F87C:
     JSR SubHorizPos
     LDA.w EerieSpeedX,Y                     ;$01F87F |
     STA.b SpriteXSpeed_B6,X                 ;$01F882 |
-InitBigBoo:
+init_boo_big_boo_01F884:
     JSL get_RNG_01ACF7
     STA.w SpriteAnimationTimer_1570,X       ;$01F888 |
     RTS                                     ;$01F88B |
