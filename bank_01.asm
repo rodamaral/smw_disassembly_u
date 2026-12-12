@@ -895,213 +895,213 @@ call_sprite_main_0185C3:
     JSL execute_pointer_0086DF              ;$0185C8 |
 
 .sprite_main_pointers:
-    dw ShellessKoopas                       ;$0185CC | 00 Green Koopa Troopa without shell
-    dw ShellessKoopas                       ;$0185CE | 01 Red Koopa Troopa without shell
-    dw ShellessKoopas                       ;$0185D0 | 02 Blue Koopa Troopa without shell
-    dw ShellessKoopas                       ;$0185D2 | 03 Yellow Koopa Troopa without shell
-    dw Spr0to13Start                        ;$0185D4 | 04 Green Koopa Troopa
-    dw Spr0to13Start                        ;$0185D6 | 05 Red Koopa Troopa
-    dw Spr0to13Start                        ;$0185D8 | 06 Blue Koopa Troopa
-    dw Spr0to13Start                        ;$0185DA | 07 Yellow Koopa Troopa
-    dw GreenParaKoopa                       ;$0185DC | 08 Green Koopa Troopa flying left
-    dw GreenParaKoopa                       ;$0185DE | 09 Green Koopa Troopa bouncing
-    dw RedVertParaKoopa                     ;$0185E0 | 0A Red Koopa Troopa flying vertically
-    dw red_parakoopa_horz_main_018CBE       ;$0185E2 | 0B Red Koopa Troopa flying horizontally
-    dw Spr0to13Start                        ;$0185E4 | 0C Yellow Koopa Troopa with wings
-    dw Bobomb                               ;$0185E6 | 0D Bob-Omb
-    dw keyhole_01E1C8                       ;$0185E8 | 0E Keyhole
-    dw Spr0to13Start                        ;$0185EA | 0F Goomba
-    dw WingedGoomba                         ;$0185EC | 10 Bouncing Goomba with wings
-    dw Spr0to13Start                        ;$0185EE | 11 Buzzy Beetle
-    dw Return01F87B                         ;$0185F0 | 12 Unused
-    dw Spr0to13Start                        ;$0185F2 | 13 Spiny
-    dw SpinyEgg                             ;$0185F4 | 14 Spiny falling
-    dw Fish                                 ;$0185F6 | 15 Cheep Cheep swimming horizontally
-    dw Fish                                 ;$0185F8 | 16 Cheep Cheep swimming vertically
-    dw GeneratedFish                        ;$0185FA | 17 Cheep Cheep flying
-    dw JumpingFish                          ;$0185FC | 18 Cheep Cheep jumping to surface
-    dw LevelMessage_01E75B                  ;$0185FE | 19 Display text from level message 1
-    dw ClassicPiranhas                      ;$018600 | 1A Classic Piranha Plant
-    dw Bank3SprHandler                      ;$018602 | 1B Bouncing Football in place.
-    dw BulletBill                           ;$018604 | 1C Bullet Bill
-    dw HoppingFlame                         ;$018606 | 1D Hopping flame
-    dw Lakitu                               ;$018608 | 1E Lakitu
-    dw Magikoopa                            ;$01860A | 1F Magikoopa
-    dw MagikoopasMagic                      ;$01860C | 20 Magikoopa's magic
-    dw PowerUpRt                            ;$01860E | 21 Moving coin
-    dw ClimbingKoopa                        ;$018610 | 22 Green vertical net Koopa
-    dw ClimbingKoopa                        ;$018612 | 23 Red vertical net Koopa
-    dw ClimbingKoopa                        ;$018614 | 24 Green horizontal net Koopa
-    dw ClimbingKoopa                        ;$018616 | 25 Red horizontal net Koopa
-    dw Thwomp                               ;$018618 | 26 Thwomp
-    dw Thwimp                               ;$01861A | 27 Thwimp
-    dw BigBoo                               ;$01861C | 28 Big Boo
-    dw KoopaKid                             ;$01861E | 29 Koopa Kid
-    dw ClassicPiranhas                      ;$018620 | 2A Upside-down Piranha Plant
-    dw SumosLightning                       ;$018622 | 2B Sumo Brother's lightning
-    dw YoshiEgg                             ;$018624 | 2C Yoshi egg
+    dw main_shelless_koopas_018904          ;$0185CC | 00 Green Koopa Troopa without shell
+    dw main_shelless_koopas_018904          ;$0185CE | 01 Red Koopa Troopa without shell
+    dw main_shelless_koopas_018904          ;$0185D0 | 02 Blue Koopa Troopa without shell
+    dw main_shelless_koopas_018904          ;$0185D2 | 03 Yellow Koopa Troopa without shell
+    dw main_spr_0to13_start_018AFC          ;$0185D4 | 04 Green Koopa Troopa
+    dw main_spr_0to13_start_018AFC          ;$0185D6 | 05 Red Koopa Troopa
+    dw main_spr_0to13_start_018AFC          ;$0185D8 | 06 Blue Koopa Troopa
+    dw main_spr_0to13_start_018AFC          ;$0185DA | 07 Yellow Koopa Troopa
+    dw main_green_parakoopa_018C4D          ;$0185DC | 08 Green Koopa Troopa flying left
+    dw main_green_parakoopa_018C4D          ;$0185DE | 09 Green Koopa Troopa bouncing
+    dw main_red_vert_parakoopa_018CC3       ;$0185E0 | 0A Red Koopa Troopa flying vertically
+    dw main_red_parakoopa_horz_018CBE       ;$0185E2 | 0B Red Koopa Troopa flying horizontally
+    dw main_spr_0to13_start_018AFC          ;$0185E4 | 0C Yellow Koopa Troopa with wings
+    dw main_bobomb_018AE5                   ;$0185E6 | 0D Bob-Omb
+    dw main_keyhole_01E1C8                  ;$0185E8 | 0E Keyhole
+    dw main_spr_0to13_start_018AFC          ;$0185EA | 0F Goomba
+    dw main_winged_goomba_018D2D            ;$0185EC | 10 Bouncing Goomba with wings
+    dw main_spr_0to13_start_018AFC          ;$0185EE | 11 Buzzy Beetle
+    dw return_01F87B                        ;$0185F0 | 12 Unused
+    dw main_spr_0to13_start_018AFC          ;$0185F2 | 13 Spiny
+    dw main_spiny_egg_018C18                ;$0185F4 | 14 Spiny falling
+    dw main_fish_01B033                     ;$0185F6 | 15 Cheep Cheep swimming horizontally
+    dw main_fish_01B033                     ;$0185F8 | 16 Cheep Cheep swimming vertically
+    dw main_generated_fish_01B192           ;$0185FA | 17 Cheep Cheep flying
+    dw main_jumping_fish_01B1B3             ;$0185FC | 18 Cheep Cheep jumping to surface
+    dw main_pswitch_level_message_01E75B    ;$0185FE | 19 Display text from level message 1
+    dw main_classic_piranhas_018E76         ;$018600 | 1A Classic Piranha Plant
+    dw bank3_spr_handler_01878E             ;$018602 | 1B Bouncing Football in place.
+    dw main_bullet_bill_018FE7              ;$018604 | 1C Bullet Bill
+    dw main_hopping_flame_018F0D            ;$018606 | 1D Hopping flame
+    dw main_lakitu_018F97                   ;$018608 | 1E Lakitu
+    dw main_magikoopa_01BDD6                ;$01860A | 1F Magikoopa
+    dw main_magikoopas_magic_01BC38         ;$01860C | 20 Magikoopa's magic
+    dw main_powerup_01C353                  ;$01860E | 21 Moving coin
+    dw main_climbing_koopa_01B97F           ;$018610 | 22 Green vertical net Koopa
+    dw main_climbing_koopa_01B97F           ;$018612 | 23 Red vertical net Koopa
+    dw main_climbing_koopa_01B97F           ;$018614 | 24 Green horizontal net Koopa
+    dw main_climbing_koopa_01B97F           ;$018616 | 25 Red horizontal net Koopa
+    dw main_thwomp_01AEA3                   ;$018618 | 26 Thwomp
+    dw main_thwimp_01AF9F                   ;$01861A | 27 Thwimp
+    dw main_big_boo_01F8D5                  ;$01861C | 28 Big Boo
+    dw main_koopa_kid_01FAC1                ;$01861E | 29 Koopa Kid
+    dw main_classic_piranhas_018E76         ;$018620 | 2A Upside-down Piranha Plant
+    dw main_sumo_lightning_0187B6           ;$018622 | 2B Sumo Brother's lightning
+    dw main_yoshi_egg_01F764                ;$018624 | 2C Yoshi egg
     dw return_0185C2                        ;$018626 | 2D Baby Yoshi
-    dw WallFollowers                        ;$018628 | 2E Spike Top
-    dw SpringBoard                          ;$01862A | 2F Portable springboard
-    dw DryBonesAndBeetle                    ;$01862C | 30 Dry Bones that throws bones
-    dw DryBonesAndBeetle                    ;$01862E | 31 Bony Beetle
-    dw DryBonesAndBeetle                    ;$018630 | 32 Dry Bones that stays on ledges
-    dw Fireballs                            ;$018632 | 33 Podoboo/vertical fireball
-    dw BossFireball                         ;$018634 | 34 Boss fireball
-    dw yoshi_01EBCA                         ;$018636 | 35 Yoshi
-    dw DATA_01E41F                          ;$018638 | 36 Unused
-    dw BooPBooBlock                         ;$01863A | 37 Boo
-    dw Eerie                                ;$01863C | 38 Eerie that moves straight
-    dw Eerie                                ;$01863E | 39 Eerie that moves in a wave
-    dw WallFollowers                        ;$018640 | 3A Urchin that moves a fixed distance
-    dw WallFollowers                        ;$018642 | 3B Urchin that moves between walls
-    dw WallFollowers                        ;$018644 | 3C Urchin that follows walls
-    dw RipVanFish                           ;$018646 | 3D Rip Van Fish
-    dw LevelMessage_01E75B                  ;$018648 | 3E P-switch
-    dw ParachuteSprites                     ;$01864A | 3F Para-Goomba
-    dw ParachuteSprites                     ;$01864C | 40 Para-Bomb
-    dw Dolphin                              ;$01864E | 41 Dolphin that swims and jumps in one direction
-    dw Dolphin                              ;$018650 | 42 Dolphin that swims and jumps back and forth
-    dw Dolphin                              ;$018652 | 43 Dolphin that swims and jumps up and down
-    dw TorpedoTed                           ;$018654 | 44 Torpedo Ted
-    dw DirectionalCoins                     ;$018656 | 45 Directional coins
-    dw DigginChuck                          ;$018658 | 46 Diggin' Chuck
-    dw SwimJumpFish                         ;$01865A | 47 Swimming/jumping fish
-    dw DigginChucksRock                     ;$01865C | 48 Diggin' Chuck's rock
-    dw GrowingPipe                          ;$01865E | 49 Growing/shrinking pipe
-    dw GoalSphere                           ;$018660 | 4A Goal Point Question Sphere
-    dw PipeLakitu                           ;$018662 | 4B Pipe-dwelling Lakitu
-    dw ExplodingBlock                       ;$018664 | 4C Exploding block
-    dw MontyMole                            ;$018666 | 4D Monty Mole, ground-dwelling
-    dw MontyMole                            ;$018668 | 4E Monty Mole, ledge-dwelling
-    dw JumpingPiranha                       ;$01866A | 4F Jumping Piranha Plant
-    dw JumpingPiranha                       ;$01866C | 50 Jumping Piranha Plant that spits fireballs
-    dw Bank3SprHandler                      ;$01866E | 51 Ninji
-    dw MovingLedge                          ;$018670 | 52 Moving hole in ghost house ledge
+    dw main_wall_followers_01885E           ;$018628 | 2E Spike Top
+    dw main_springboard_01E623              ;$01862A | 2F Portable springboard
+    dw main_dry_bones_and_beetle_01E42B     ;$01862C | 30 Dry Bones that throws bones
+    dw main_dry_bones_and_beetle_01E42B     ;$01862E | 31 Bony Beetle
+    dw main_dry_bones_and_beetle_01E42B     ;$018630 | 32 Dry Bones that stays on ledges
+    dw main_podoboo_01E091                  ;$018632 | 33 Podoboo/vertical fireball
+    dw main_boss_fireball_01D44E            ;$018634 | 34 Boss fireball
+    dw main_yoshi_01EBCA                    ;$018636 | 35 Yoshi
+    dw DATA_01E41F                          ;$018638 | 36 Unused / data
+    dw main_boo_p_boo_block_01F8DC          ;$01863A | 37 Boo
+    dw main_eerie_01F890                    ;$01863C | 38 Eerie that moves straight
+    dw main_eerie_01F890                    ;$01863E | 39 Eerie that moves in a wave
+    dw main_wall_followers_01885E           ;$018640 | 3A Urchin that moves a fixed distance
+    dw main_wall_followers_01885E           ;$018642 | 3B Urchin that moves between walls
+    dw main_wall_followers_01885E           ;$018644 | 3C Urchin that follows walls
+    dw main_rip_van_fish_018853             ;$018646 | 3D Rip Van Fish
+    dw main_pswitch_level_message_01E75B    ;$018648 | 3E P-switch
+    dw main_parachute_sprites_01D4FB        ;$01864A | 3F Para-Goomba
+    dw main_parachute_sprites_01D4FB        ;$01864C | 40 Para-Bomb
+    dw main_dolphins_018885                 ;$01864E | 41 Dolphin that swims and jumps in one direction
+    dw main_dolphins_018885                 ;$018650 | 42 Dolphin that swims and jumps back and forth
+    dw main_dolphins_018885                 ;$018652 | 43 Dolphin that swims and jumps up and down
+    dw main_torpedo_ted_018838              ;$018654 | 44 Torpedo Ted
+    dw main_directional_coins_0187CA        ;$018656 | 45 Directional coins
+    dw main_diggin_chuck_018806             ;$018658 | 46 Diggin' Chuck
+    dw main_swim_jump_fish_01880B           ;$01865A | 47 Swimming/jumping fish
+    dw main_diggin_chucks_rock_018810       ;$01865C | 48 Diggin' Chuck's rock
+    dw main_growing_pipe_018815             ;$01865E | 49 Growing/shrinking pipe
+    dw main_goal_sphere_018763              ;$018660 | 4A Goal Point Question Sphere
+    dw main_pipe_lakitu_018801              ;$018662 | 4B Pipe-dwelling Lakitu
+    dw main_exploding_block_0187CF          ;$018664 | 4C Exploding block
+    dw main_monty_mole_01E2CF               ;$018666 | 4D Monty Mole, ground-dwelling
+    dw main_monty_mole_01E2CF               ;$018668 | 4E Monty Mole, ledge-dwelling
+    dw main_jumping_piranha_0187BA          ;$01866A | 4F Jumping Piranha Plant
+    dw main_jumping_piranha_0187BA          ;$01866C | 50 Jumping Piranha Plant that spits fireballs
+    dw bank3_spr_handler_01878E             ;$01866E | 51 Ninji
+    dw main_moving_ledge_018893             ;$018670 | 52 Moving hole in ghost house ledge
     dw return_0185C2                        ;$018672 | 53 Throw block sprite
-    dw ClimbingDoor                         ;$018674 | 54 Revolving door for climbing net
-    dw moving_platforms_main_01B26C         ;$018676 | 55 Checkerboard platform, horizontal
-    dw moving_platforms_main_01B26C         ;$018678 | 56 Flying rock platform, horizontal
-    dw moving_platforms_main_01B26C         ;$01867A | 57 Checkerboard platform, vertical
-    dw moving_platforms_main_01B26C         ;$01867C | 58 Flying rock platform, vertical
-    dw TurnBlockBridge                      ;$01867E | 59 Turn block bridge, horizontal and vertical
-    dw HorzTurnBlkBridge                    ;$018680 | 5A Turn block bridge, horizontal
-    dw Platforms2                           ;$018682 | 5B Floating brown platform
-    dw Platforms2                           ;$018684 | 5C Floating checkerboard platform
-    dw Platforms2                           ;$018686 | 5D Small orange floating platform
-    dw OrangePlatform                       ;$018688 | 5E Large orange floating platform
-    dw brown_chained_plat_01C773            ;$01868A | 5F Swinging brown platform
-    dw PalaceSwitch                         ;$01868C | 60 Flat switch palace switch
-    dw FloatingSkulls                       ;$01868E | 61 Floating skulls
-    dw line_platforms_fuzzy_main_01D74A     ;$018690 | 62 Brown line-guided platform
-    dw line_platforms_fuzzy_main_01D74A     ;$018692 | 63 Brown/checkered line-guided platform
-    dw line_rope_chainsaw_main_01D719       ;$018694 | 64 Line-guided rope mechanism
-    dw line_rope_chainsaw_main_01D719       ;$018696 | 65 Chainsaw (line-guided)
-    dw line_rope_chainsaw_main_01D719       ;$018698 | 66 Upside-down chainsaw (line-guided)
-    dw line_grinder_main_01D73A             ;$01869A | 67 Grinder, line-guided
-    dw line_platforms_fuzzy_main_01D74A     ;$01869C | 68 Fuzzy, line-guided
+    dw main_climbing_door_01BACD            ;$018674 | 54 Revolving door for climbing net
+    dw main_moving_platforms_01B26C         ;$018676 | 55 Checkerboard platform, horizontal
+    dw main_moving_platforms_01B26C         ;$018678 | 56 Flying rock platform, horizontal
+    dw main_moving_platforms_01B26C         ;$01867A | 57 Checkerboard platform, vertical
+    dw main_moving_platforms_01B26C         ;$01867C | 58 Flying rock platform, vertical
+    dw main_turn_block_bridge_01B6A5        ;$01867E | 59 Turn block bridge, horizontal and vertical
+    dw main_horz_turn_block_bridge_01B6DA   ;$018680 | 5A Turn block bridge, horizontal
+    dw main_floating_plats_01B563           ;$018682 | 5B Floating brown platform
+    dw main_floating_plats_01B563           ;$018684 | 5C Floating checkerboard platform
+    dw main_floating_plats_01B563           ;$018686 | 5D Small orange floating platform
+    dw main_large_orange_plat_01B536        ;$018688 | 5E Large orange floating platform
+    dw main_brown_chained_plat_01C773       ;$01868A | 5F Swinging brown platform
+    dw main_palace_switch_01AE91            ;$01868C | 60 Flat switch palace switch
+    dw main_floating_skulls_0187DE          ;$01868E | 61 Floating skulls
+    dw main_line_platforms_fuzzy_01D74A     ;$018690 | 62 Brown line-guided platform
+    dw main_line_platforms_fuzzy_01D74A     ;$018692 | 63 Brown/checkered line-guided platform
+    dw main_line_rope_chainsaw_01D719       ;$018694 | 64 Line-guided rope mechanism
+    dw main_line_rope_chainsaw_01D719       ;$018696 | 65 Chainsaw (line-guided)
+    dw main_line_rope_chainsaw_01D719       ;$018698 | 66 Upside-down chainsaw (line-guided)
+    dw main_line_grinder_01D73A             ;$01869A | 67 Grinder, line-guided
+    dw main_line_platforms_fuzzy_01D74A     ;$01869C | 68 Fuzzy, line-guided
     dw return_01D6C3                        ;$01869E | 69 Unused
-    dw CoinCloud                            ;$0186A0 | 6A Coin game cloud
-    dw PeaBouncer                           ;$0186A2 | 6B Wall springboard (left wall)
-    dw PeaBouncer                           ;$0186A4 | 6C Wall springboard (right wall)
-    dw InvisSolidPDinos                     ;$0186A6 | 6D Invisible solid block
-    dw InvisSolidPDinos                     ;$0186A8 | 6E Dino-Rhino
-    dw InvisSolidPDinos                     ;$0186AA | 6F Dino-Torch
-    dw Pokey                                ;$0186AC | 70 Pokey
-    dw RedSuperKoopa                        ;$0186AE | 71 Super Koopa with red cape
-    dw YellowSuperKoopa                     ;$0186B0 | 72 Super Koopa with yellow cape
-    dw FeatherSuperKoopa                    ;$0186B2 | 73 Super Koopa on the ground
-    dw PowerUpRt                            ;$0186B4 | 74 Mushroom
-    dw FireFlower                           ;$0186B6 | 75 Flower
-    dw PowerUpRt                            ;$0186B8 | 76 Star
-    dw Feather                              ;$0186BA | 77 Feather
-    dw PowerUpRt                            ;$0186BC | 78 1-Up mushroom
-    dw GrowingVine                          ;$0186BE | 79 Growing vine
-    dw Bank3SprHandler                      ;$0186C0 | 7A Firework
-    dw GoalTape                             ;$0186C2 | 7B Goal tape
-    dw Bank3SprHandler                      ;$0186C4 | 7C Peach (after Bowser fight)
-    dw balloon_key_fly_spr_01C1F2           ;$0186C6 | 7D P-Balloon
-    dw balloon_key_fly_spr_01C1F2           ;$0186C8 | 7E Flying red coin / Yoshi Wings
-    dw balloon_key_fly_spr_01C1F2           ;$0186CA | 7F Flying golden mushroom
-    dw balloon_key_fly_spr_01C1F2           ;$0186CC | 80 Key
-    dw ChangingItem                         ;$0186CE | 81 Changing item
-    dw BonusGame                            ;$0186D0 | 82 Bonus game sprite
-    dw FlyingQBlock                         ;$0186D2 | 83 Flying question block that flies left
-    dw FlyingQBlock                         ;$0186D4 | 84 Flying question block that flies back and forth
+    dw main_coin_cloud_018833               ;$0186A0 | 6A Coin game cloud
+    dw main_wall_springboard_018848         ;$0186A2 | 6B Wall springboard (left wall)
+    dw main_wall_springboard_018848         ;$0186A4 | 6C Wall springboard (right wall)
+    dw main_invis_block_and_dinos_01875E    ;$0186A6 | 6D Invisible solid block
+    dw main_invis_block_and_dinos_01875E    ;$0186A8 | 6E Dino-Rhino
+    dw main_invis_block_and_dinos_01875E    ;$0186AA | 6F Dino-Torch
+    dw main_pokey_0187ED                    ;$0186AC | 70 Pokey
+    dw main_red_super_koopa_0187F2          ;$0186AE | 71 Super Koopa with red cape
+    dw main_yellow_super_koopa_0187F7       ;$0186B0 | 72 Super Koopa with yellow cape
+    dw main_feather_super_koopa_0187FC      ;$0186B2 | 73 Super Koopa on the ground
+    dw main_powerup_01C353                  ;$0186B4 | 74 Mushroom
+    dw main_fireflower_01C349               ;$0186B6 | 75 Flower
+    dw main_powerup_01C353                  ;$0186B8 | 76 Star
+    dw main_feather_01C6ED                  ;$0186BA | 77 Feather
+    dw main_powerup_01C353                  ;$0186BC | 78 1-Up mushroom
+    dw main_growing_vine_01C183             ;$0186BE | 79 Growing vine
+    dw bank3_spr_handler_01878E             ;$0186C0 | 7A Firework
+    dw main_goal_tape_01C098                ;$0186C2 | 7B Goal tape
+    dw bank3_spr_handler_01878E             ;$0186C4 | 7C Peach (after Bowser fight)
+    dw main_balloon_key_fly_spr_01C1F2      ;$0186C6 | 7D P-Balloon
+    dw main_balloon_key_fly_spr_01C1F2      ;$0186C8 | 7E Flying red coin / Yoshi Wings
+    dw main_balloon_key_fly_spr_01C1F2      ;$0186CA | 7F Flying golden mushroom
+    dw main_balloon_key_fly_spr_01C1F2      ;$0186CC | 80 Key
+    dw main_changing_item_01C317            ;$0186CE | 81 Changing item
+    dw main_bonus_game_01DE2A               ;$0186D0 | 82 Bonus game sprite
+    dw main_flying_blocks_01AD6E            ;$0186D2 | 83 Flying question block that flies left
+    dw main_flying_blocks_01AD6E            ;$0186D4 | 84 Flying question block that flies back and forth
     dw init_flying_block_01AD59             ;$0186D6 | 85 Unused
-    dw Wiggler                              ;$0186D8 | 86 Wiggler
-    dw LakituCloud                          ;$0186DA | 87 Lakitu's cloud
-    dw WingedCage                           ;$0186DC | 88 Winged cage (unused)
-    dw Layer3Smash                          ;$0186DE | 89 Layer 3 Smash
-    dw YoshisHouseBirds                     ;$0186E0 | 8A Yoshi's House bird
-    dw YoshisHouseSmoke                     ;$0186E2 | 8B Puff of smoke from Yoshi's House
-    dw SideExit                             ;$0186E4 | 8C Side exit enabler
-    dw GhostHouseExit                       ;$0186E6 | 8D Ghost house exit sign and door
-    dw WarpBlocks                           ;$0186E8 | 8E Invisible "Warp Hole"
-    dw ScalePlatforms                       ;$0186EA | 8F Scale platforms
-    dw GasBubble                            ;$0186EC | 90 Large green gas bubble
-    dw Chucks                               ;$0186EE | 91 Chargin' Chuck
-    dw Chucks                               ;$0186F0 | 92 Splittin' Chuck
-    dw Chucks                               ;$0186F2 | 93 Bouncin' Chuck
-    dw Chucks                               ;$0186F4 | 94 Whistlin' Chuck
-    dw Chucks                               ;$0186F6 | 95 Clappin' Chuck
-    dw Chucks                               ;$0186F8 | 96 Unused
-    dw Chucks                               ;$0186FA | 97 Puntin' Chuck
-    dw Chucks                               ;$0186FC | 98 Pitchin' Chuck
-    dw VolcanoLotus                         ;$0186FE | 99 Volcano Lotus
-    dw SumoBrother                          ;$018700 | 9A Sumo Brother
-    dw HammerBrother                        ;$018702 | 9B Amazing Flying Hammer Brother
-    dw FlyingPlatform                       ;$018704 | 9C Flying gray blocks for Hammer Brother
-    dw BubbleWithSprite                     ;$018706 | 9D Sprite in a bubble
-    dw BanzaiBnCGrayPlat                    ;$018708 | 9E Ball 'n' Chain
-    dw BanzaiBnCGrayPlat                    ;$01870A | 9F Banzai Bill
-    dw Bank3SprHandler                      ;$01870C | A0 Bowser battle activator
-    dw Bank3SprHandler                      ;$01870E | A1 Bowser's "bowling ball"
-    dw Bank3SprHandler                      ;$018710 | A2 Mecha-Koopa
-    dw BanzaiBnCGrayPlat                    ;$018712 | A3 Rotating gray platform
-    dw FloatingSpikeBall                    ;$018714 | A4 Floating spike ball
-    dw WallFollowers                        ;$018716 | A5 Wall-following Sparky/Fuzzy
-    dw WallFollowers                        ;$018718 | A6 Hothead
-    dw IggysBall                            ;$01871A | A7 Iggy's ball projectile
-    dw Bank3SprHandler                      ;$01871C | A8 Blargg
-    dw Bank3SprHandler                      ;$01871E | A9 Reznor
-    dw Bank3SprHandler                      ;$018720 | AA Fishbone
-    dw Bank3SprHandler                      ;$018722 | AB Rex
-    dw Bank3SprHandler                      ;$018724 | AC Wooden spike pointing down
-    dw Bank3SprHandler                      ;$018726 | AD Wooden spike pointing up
-    dw Bank3SprHandler                      ;$018728 | AE Fishin' Boo
-    dw BooPBooBlock                         ;$01872A | AF Boo Block
-    dw Bank3SprHandler                      ;$01872C | B0 Reflecting stream of Boo Buddies
-    dw Bank3SprHandler                      ;$01872E | B1 Creating/eating block
-    dw Bank3SprHandler                      ;$018730 | B2 Falling spike
-    dw Bank3SprHandler                      ;$018732 | B3 Bowser statue fireball
-    dw Grinder                              ;$018734 | B4 Grinder that moves on the ground
-    dw Fireballs                            ;$018736 | B5 Unused
-    dw Bank3SprHandler                      ;$018738 | B6 Reflecting fireball
-    dw Bank3SprHandler                      ;$01873A | B7 Carrot Top Lift, upper right
-    dw Bank3SprHandler                      ;$01873C | B8 Carrot Top Lift, upper left
-    dw Bank3SprHandler                      ;$01873E | B9 Info Box
-    dw Bank3SprHandler                      ;$018740 | BA Timed Lift
-    dw Bank3SprHandler                      ;$018742 | BB Moving castle block
-    dw Bank3SprHandler                      ;$018744 | BC Bowser statue
-    dw Bank3SprHandler                      ;$018746 | BD Sliding Koopa
-    dw Bank3SprHandler                      ;$018748 | BE Swooper
-    dw Bank3SprHandler                      ;$01874A | BF Mega Mole
-    dw Bank3SprHandler                      ;$01874C | C0 Sinking gray platform on lava
-    dw Bank3SprHandler                      ;$01874E | C1 Flying gray turn blocks
-    dw Bank3SprHandler                      ;$018750 | C2 Blurp
-    dw Bank3SprHandler                      ;$018752 | C3 Porcu-Puffer
-    dw Bank3SprHandler                      ;$018754 | C4 Gray platform that falls
-    dw Bank3SprHandler                      ;$018756 | C5 Big Boo Boss
-    dw Bank3SprHandler                      ;$018758 | C6 Spotlight/dark room sprite
-    dw Bank3SprHandler                      ;$01875A | C7 Invisible mushroom
-    dw Bank3SprHandler                      ;$01875C | C8 Light switch for dark room
+    dw main_wiggler_01882E                  ;$0186D8 | 86 Wiggler
+    dw main_lakitu_cloud_01E7A4             ;$0186DA | 87 Lakitu's cloud
+    dw main_winged_cage_01887A              ;$0186DC | 88 Winged cage (unused)
+    dw main_layer3_smash_01883D             ;$0186DE | 89 Layer 3 Smash
+    dw main_yoshi_house_birds_01881A        ;$0186E0 | 8A Yoshi's House bird
+    dw main_yoshi_house_smoke_01881F        ;$0186E2 | 8B Puff of smoke from Yoshi's House
+    dw main_side_exit_018824                ;$0186E4 | 8C Side exit enabler
+    dw main_ghost_house_exit_0187E3         ;$0186E6 | 8D Ghost house exit sign and door
+    dw main_invisible_warp_hole_0187E8      ;$0186E8 | 8E Invisible "Warp Hole"
+    dw main_scale_platforms_0187D4          ;$0186EA | 8F Scale platforms
+    dw main_gas_bubble_0187C0               ;$0186EC | 90 Large green gas bubble
+    dw main_chucks_01886A                   ;$0186EE | 91 Chargin' Chuck
+    dw main_chucks_01886A                   ;$0186F0 | 92 Splittin' Chuck
+    dw main_chucks_01886A                   ;$0186F2 | 93 Bouncin' Chuck
+    dw main_chucks_01886A                   ;$0186F4 | 94 Whistlin' Chuck
+    dw main_chucks_01886A                   ;$0186F6 | 95 Clappin' Chuck
+    dw main_chucks_01886A                   ;$0186F8 | 96 Unused
+    dw main_chucks_01886A                   ;$0186FA | 97 Puntin' Chuck
+    dw main_chucks_01886A                   ;$0186FC | 98 Pitchin' Chuck
+    dw main_volcano_lotus_0187AC            ;$0186FE | 99 Volcano Lotus
+    dw main_sumo_brother_0187B1             ;$018700 | 9A Sumo Brother
+    dw main_hammer_brother_01879D           ;$018702 | 9B Amazing Flying Hammer Brother
+    dw main_flying_hammer_plat_0187A2       ;$018704 | 9C Flying gray blocks for Hammer Brother
+    dw main_bubble_with_sprite_018798       ;$018706 | 9D Sprite in a bubble
+    dw main_banzai_ball_gray_plat_018793    ;$018708 | 9E Ball 'n' Chain
+    dw main_banzai_ball_gray_plat_018793    ;$01870A | 9F Banzai Bill
+    dw bank3_spr_handler_01878E             ;$01870C | A0 Bowser battle activator
+    dw bank3_spr_handler_01878E             ;$01870E | A1 Bowser's "bowling ball"
+    dw bank3_spr_handler_01878E             ;$018710 | A2 Mecha-Koopa
+    dw main_banzai_ball_gray_plat_018793    ;$018712 | A3 Rotating gray platform
+    dw main_floating_spike_ball_01B558      ;$018714 | A4 Floating spike ball
+    dw main_wall_followers_01885E           ;$018716 | A5 Wall-following Sparky/Fuzzy
+    dw main_wall_followers_01885E           ;$018718 | A6 Hothead
+    dw main_iggys_ball_01FA58               ;$01871A | A7 Iggy's ball projectile
+    dw bank3_spr_handler_01878E             ;$01871C | A8 Blargg
+    dw bank3_spr_handler_01878E             ;$01871E | A9 Reznor
+    dw bank3_spr_handler_01878E             ;$018720 | AA Fishbone
+    dw bank3_spr_handler_01878E             ;$018722 | AB Rex
+    dw bank3_spr_handler_01878E             ;$018724 | AC Wooden spike pointing down
+    dw bank3_spr_handler_01878E             ;$018726 | AD Wooden spike pointing up
+    dw bank3_spr_handler_01878E             ;$018728 | AE Fishin' Boo
+    dw main_boo_p_boo_block_01F8DC          ;$01872A | AF Boo Block
+    dw bank3_spr_handler_01878E             ;$01872C | B0 Reflecting stream of Boo Buddies
+    dw bank3_spr_handler_01878E             ;$01872E | B1 Creating/eating block
+    dw bank3_spr_handler_01878E             ;$018730 | B2 Falling spike
+    dw bank3_spr_handler_01878E             ;$018732 | B3 Bowser statue fireball
+    dw main_grinder_01DB5C                  ;$018734 | B4 Grinder that moves on the ground
+    dw main_podoboo_01E091                  ;$018736 | B5 Unused
+    dw bank3_spr_handler_01878E             ;$018738 | B6 Reflecting fireball
+    dw bank3_spr_handler_01878E             ;$01873A | B7 Carrot Top Lift, upper right
+    dw bank3_spr_handler_01878E             ;$01873C | B8 Carrot Top Lift, upper left
+    dw bank3_spr_handler_01878E             ;$01873E | B9 Info Box
+    dw bank3_spr_handler_01878E             ;$018740 | BA Timed Lift
+    dw bank3_spr_handler_01878E             ;$018742 | BB Moving castle block
+    dw bank3_spr_handler_01878E             ;$018744 | BC Bowser statue
+    dw bank3_spr_handler_01878E             ;$018746 | BD Sliding Koopa
+    dw bank3_spr_handler_01878E             ;$018748 | BE Swooper
+    dw bank3_spr_handler_01878E             ;$01874A | BF Mega Mole
+    dw bank3_spr_handler_01878E             ;$01874C | C0 Sinking gray platform on lava
+    dw bank3_spr_handler_01878E             ;$01874E | C1 Flying gray turn blocks
+    dw bank3_spr_handler_01878E             ;$018750 | C2 Blurp
+    dw bank3_spr_handler_01878E             ;$018752 | C3 Porcu-Puffer
+    dw bank3_spr_handler_01878E             ;$018754 | C4 Gray platform that falls
+    dw bank3_spr_handler_01878E             ;$018756 | C5 Big Boo Boss
+    dw bank3_spr_handler_01878E             ;$018758 | C6 Spotlight/dark room sprite
+    dw bank3_spr_handler_01878E             ;$01875A | C7 Invisible mushroom
+    dw bank3_spr_handler_01878E             ;$01875C | C8 Light switch for dark room
 
-InvisSolidPDinos:
+main_invis_block_and_dinos_01875E:
     JSL InvisBlkPDinosMain
     RTS                                     ;$018762 |
 
-GoalSphere:
+main_goal_sphere_018763:
     JSR SubSprGfx2Entry1
     LDA.b SpriteLock_9D                     ;$018766 |
     BNE +                                   ;$018768 |
@@ -1123,23 +1123,23 @@ init_reznor_018789:
     JSL ReznorInit
     RTS                                     ;$01878D |
 
-Bank3SprHandler:
+bank3_spr_handler_01878E:
     JSL Bnk3CallSprMain
     RTS                                     ;$018792 |
 
-BanzaiBnCGrayPlat:
+main_banzai_ball_gray_plat_018793:
     JSL BanzaiPRotating
     RTS                                     ;$018797 |
 
-BubbleWithSprite:
+main_bubble_with_sprite_018798:
     JSL BubbleSpriteMain
     RTS                                     ;$01879C |
 
-HammerBrother:
+main_hammer_brother_01879D:
     JSL HammerBrotherMain
     RTS                                     ;$0187A1 |
 
-FlyingPlatform:
+main_flying_hammer_plat_0187A2:
     JSL FlyingPlatformMain
     RTS                                     ;$0187A6 |
 
@@ -1147,23 +1147,23 @@ init_hammer_brother_0187A7:
     JSL Return02DA59
     RTS                                     ;$0187AB |
 
-VolcanoLotus:
+main_volcano_lotus_0187AC:
     JSL VolcanoLotusMain
     RTS                                     ;$0187B0 |
 
-SumoBrother:
+main_sumo_brother_0187B1:
     JSL SumoBrotherMain
     RTS                                     ;$0187B5 |
 
-SumosLightning:
+main_sumo_lightning_0187B6:
     JSL SumosLightningMain
     RTS                                     ;$0187BA |
 
-JumpingPiranha:
+main_jumping_piranha_0187BA:
     JSL JumpingPiranhaMain
     RTS                                     ;$0187BF |
 
-GasBubble:
+main_gas_bubble_0187C0:
     JSL GasBubbleMain
     RTS                                     ;$0187C4 |
 
@@ -1171,15 +1171,15 @@ Unused0187C5:
     JSL SumoBrotherMain
     RTS                                     ;$0187C9 |
 
-DirectionalCoins:
+main_directional_coins_0187CA:
     JSL DirectionCoinsMain
     RTS                                     ;$0187CE |
 
-ExplodingBlock:
+main_exploding_block_0187CF:
     JSL ExplodingBlkMain
     RTS                                     ;$0187D3 |
 
-ScalePlatforms:
+main_scale_platforms_0187D4:
     JSL ScalePlatformMain
     RTS                                     ;$0187D8 |
 
@@ -1187,63 +1187,63 @@ init_floating_skull_0187D9:
     JSL FloatingSkullInit
     RTS                                     ;$0187DD |
 
-FloatingSkulls:
+main_floating_skulls_0187DE:
     JSL FloatingSkullMain
     RTS                                     ;$0187E2 |
 
-GhostHouseExit:
+main_ghost_house_exit_0187E3:
     JSL GhostExitMain
     RTS                                     ;$0187E7 |
 
-WarpBlocks:
+main_invisible_warp_hole_0187E8:
     JSL WarpBlocksMain
     RTS                                     ;$0187EC |
 
-Pokey:
+main_pokey_0187ED:
     JSL PokeyMain
     RTS                                     ;$0187F1 |
 
-RedSuperKoopa:
+main_red_super_koopa_0187F2:
     JSL SuperKoopaMain
     RTS                                     ;$0187F6 |
 
-YellowSuperKoopa:
+main_yellow_super_koopa_0187F7:
     JSL SuperKoopaMain
     RTS                                     ;$0187FB |
 
-FeatherSuperKoopa:
+main_feather_super_koopa_0187FC:
     JSL SuperKoopaMain
     RTS                                     ;$018800 |
 
-PipeLakitu:
+main_pipe_lakitu_018801:
     JSL PipeLakituMain
     RTS                                     ;$018805 |
 
-DigginChuck:
+main_diggin_chuck_018806:
     JSL ChucksMain
     RTS                                     ;$01880A |
 
-SwimJumpFish:
+main_swim_jump_fish_01880B:
     JSL SwimJumpFishMain
     RTS                                     ;$01880F |
 
-DigginChucksRock:
+main_diggin_chucks_rock_018810:
     JSL ChucksRockMain
     RTS                                     ;$018814 |
 
-GrowingPipe:
+main_growing_pipe_018815:
     JSL GrowingPipeMain
     RTS                                     ;$018819 |
 
-YoshisHouseBirds:
+main_yoshi_house_birds_01881A:
     JSL BirdsMain
     RTS                                     ;$01881E |
 
-YoshisHouseSmoke:
+main_yoshi_house_smoke_01881F:
     JSL SmokeMain
     RTS                                     ;$018823 |
 
-SideExit:
+main_side_exit_018824:
     JSL SideExitMain
     RTS                                     ;$018828 |
 
@@ -1251,19 +1251,19 @@ init_wiggler_018829:
     JSL WigglerInit
     RTS                                     ;$01882D |
 
-Wiggler:
+main_wiggler_01882E:
     JSL WigglerMain
     RTS                                     ;$018832 |
 
-CoinCloud:
+main_coin_cloud_018833:
     JSL CoinCloudMain
     RTS                                     ;$018837 |
 
-TorpedoTed:
+main_torpedo_ted_018838:
     JSL TorpedoTedMain
     RTS                                     ;$01883C |
 
-Layer3Smash:
+main_layer3_smash_01883D:
     PHB
     LDA.b #$02                              ;$01883E |
     PHA                                     ;$018840 |
@@ -1272,7 +1272,7 @@ Layer3Smash:
     PLB                                     ;$018846 |
     RTS                                     ;$018847 |
 
-PeaBouncer:
+main_wall_springboard_018848:
     PHB
     LDA.b #$02                              ;$018849 |
     PHA                                     ;$01884B |
@@ -1281,7 +1281,7 @@ PeaBouncer:
     PLB                                     ;$018851 |
     RTS                                     ;$018852 |
 
-RipVanFish:
+main_rip_van_fish_018853:
     PHB
     LDA.b #$02                              ;$018854 |
     PHA                                     ;$018856 |
@@ -1290,7 +1290,7 @@ RipVanFish:
     PLB                                     ;$01885C |
     RTS                                     ;$01885D |
 
-WallFollowers:
+main_wall_followers_01885E:
     PHB
     LDA.b #$02                              ;$01885F |
     PHA                                     ;$018861 |
@@ -1302,7 +1302,7 @@ WallFollowers:
 return_018869:
     RTS
 
-Chucks:
+main_chucks_01886A:
     JSL ChucksMain
     RTS                                     ;$01886E |
 
@@ -1315,7 +1315,7 @@ init_winged_cage_01886F:
     PLB                                     ;$018878 |
     RTS                                     ;$018879 |
 
-WingedCage:
+main_winged_cage_01887A:
     PHB
     LDA.b #$02                              ;$01887B |
     PHA                                     ;$01887D |
@@ -1324,7 +1324,7 @@ WingedCage:
     PLB                                     ;$018883 |
     RTS                                     ;$018884 |
 
-Dolphin:
+main_dolphins_018885:
     PHB
     LDA.b #$02                              ;$018886 |
     PHA                                     ;$018888 |
@@ -1337,7 +1337,7 @@ init_moving_ledge_018890:
     DEC.b SpriteYPosLow_D8,X
     RTS                                     ;$018892 |
 
-MovingLedge:
+main_moving_ledge_018893:
     JSL MovingLedgeMain
     RTS                                     ;$018897 |
 
@@ -1392,7 +1392,7 @@ Spr0to13Prop:
     db $50,$50,$50,$5C,$DD,$05,$00,$20
     db $20,$00,$00,$00
 
-ShellessKoopas:
+main_shelless_koopas_018904:
     LDA.b SpriteLock_9D
     BEQ animated_shelless_koopa_018952      ;$018906 |
 handle_frozen_koopa_018908:
@@ -1640,18 +1640,18 @@ ExplodeBomb:
     PLB                                     ;$018AE3 |
     RTS                                     ;$018AE4 |
 
-Bobomb:
+main_bobomb_018AE5:
     LDA.w Sprite_1534,X
     BNE ExplodeBomb                         ;$018AE8 |
     LDA.w SpriteStun_1540,X                 ;$018AEA |
-    BNE Spr0to13Start                       ;$018AED |
+    BNE main_spr_0to13_start_018AFC         ;$018AED |
     LDA.b #!StatusCarryable_09              ;$018AEF |
     STA.w SpriteStatus_14C8,X               ;$018AF1 |
     LDA.b #$40                              ;$018AF4 |
     STA.w SpriteStun_1540,X                 ;$018AF6 |
     JMP SubSprGfx2Entry1                    ;$018AF9 |
 
-Spr0to13Start:
+main_spr_0to13_start_018AFC:
     LDA.b SpriteLock_9D
     BEQ Spr0to13Main                        ;$018AFE |
 CODE_018B00:
@@ -1800,7 +1800,7 @@ Spr0to13Gfx:
     STA.w SpriteDir_157C,X                  ;$018C14 |
     RTS                                     ;$018C17 |
 
-SpinyEgg:
+main_spiny_egg_018C18:
     LDA.b SpriteLock_9D
     BNE .CODE_018C44                        ;$018C1A |
     LDA.w SpriteStatus_14C8,X               ;$018C1C |
@@ -1824,7 +1824,7 @@ SpinyEgg:
     JSR SubSprGfx0Entry0                    ;$018C49 |
     RTS                                     ;$018C4C |
 
-GreenParaKoopa:
+main_green_parakoopa_018C4D:
     LDA.b SpriteLock_9D
     BNE CODE_018CB7                         ;$018C4F |
     LDY.w SpriteDir_157C,X                  ;$018C51 |
@@ -1885,11 +1885,11 @@ DATA_018CBA:
 DATA_018CBC:
     db $F0,$10
 
-red_parakoopa_horz_main_018CBE:
+main_red_parakoopa_horz_018CBE:
     JSR handle_special_spr_offscreen_01AC2B
     BRA CODE_018CC6                         ;$018CC1 |
 
-RedVertParaKoopa:
+main_red_vert_parakoopa_018CC3:
     JSR handle_sprite_offscreen_01AC31
 CODE_018CC6:
     LDA.b SpriteLock_9D
@@ -1945,7 +1945,7 @@ CODE_018CC6:
     JSR CODE_018CB7
     RTS                                     ;$018D2D |
 
-WingedGoomba:
+main_winged_goomba_018D2D:
     JSR handle_sprite_offscreen_01AC31
     LDA.b SpriteLock_9D                     ;$018D31 |
     BEQ .CODE_018D39                        ;$018D33 |
@@ -2116,7 +2116,7 @@ PiranhaSpeed:
 PiranTimeInState:
     db $20,$30,$20,$30
 
-ClassicPiranhas:
+main_classic_piranhas_018E76:
     LDA.w Sprite_1594,X
     BNE .CODE_018E9A                        ;$018E79 |
     LDA.b SpriteYXPPCCCT_64                 ;$018E7B |
@@ -2197,7 +2197,7 @@ CODE_018EEF:
     BNE .return_018F06                      ;$018F0A |
     RTS                                     ;$018F0C |
 
-HoppingFlame:
+main_hopping_flame_018F0D:
     LDA.b SpriteLock_9D
     BNE .CODE_018F49                        ;$018F0F |
     INC.w SpriteAnimation_1602,X            ;$018F11 |
@@ -2262,7 +2262,7 @@ CODE_018F50:
     STA.w ExtSprTimer_176F,Y                ;$018F93 |
 +   RTS                                     ;$018F96 |
 
-Lakitu:
+main_lakitu_018F97:
     LDY.b #$00
     LDA.w SpriteLava_1558,X                 ;$018F99 |
     BEQ +                                   ;$018F9C |
@@ -2293,7 +2293,7 @@ BulletSpeedX:
 BulletSpeedY:
     db $00,$00,$E0,$20,$E8,$18,$18,$E8
 
-BulletBill:
+main_bullet_bill_018FE7:
     LDA.b #$01
     STA.w SpriteDir_157C,X                  ;$018FE9 |
     LDA.b SpriteLock_9D                     ;$018FEC |
@@ -6224,7 +6224,7 @@ DATA_01AD6A:
 DATA_01AD6C:
     db $F0,$10
 
-FlyingQBlock:
+main_flying_blocks_01AD6E:
     LDA.w Sprite_163E,X                     ;$01AD6E |
     BEQ +                                   ;$01AD71 |\
     STZ.w SpriteOAMIndex_15EA,X             ;$01AD73 ||
@@ -6372,7 +6372,7 @@ FlyingQBlock:
 return_01AE90:
     RTS
 
-PalaceSwitch:
+main_palace_switch_01AE91:
     JSL CODE_02CD2D
     RTS                                     ;$01AE95 |
 
@@ -6386,7 +6386,7 @@ init_thwomp_01AE96:
 return_01AEA2:
     RTS
 
-Thwomp:
+main_thwomp_01AEA3:
     JSR ThwompGfx
     LDA.w SpriteStatus_14C8,X               ;$01AEA6 |
     CMP.b #!StatusNormal_08                 ;$01AEA9 |
@@ -6525,7 +6525,7 @@ ThwompGfx:
     LDA.b #$04                              ;$01AF9A |
     JMP CODE_01B37E                         ;$01AF9C |
 
-Thwimp:
+main_thwimp_01AF9F:
     LDA.w SpriteStatus_14C8,X
     CMP.b #!StatusNormal_08                 ;$01AFA2 |
     BNE .CODE_01B006                        ;$01AFA4 |
@@ -6614,7 +6614,7 @@ DATA_01B029:
 DATA_01B031:
     db $03,$0C
 
-Fish:
+main_fish_01B033:
     LDA.w SpriteStatus_14C8,X
     CMP.b #!StatusNormal_08                 ;$01B036 |
     BNE CODE_01B03E                         ;$01B038 |
@@ -6787,7 +6787,7 @@ try_create_sparkle_01B152:
 .return_01B191:
     RTS
 
-GeneratedFish:
+main_generated_fish_01B192:
     JSR CODE_01B209
     LDA.b SpriteLock_9D                     ;$01B195 |
     BNE Return01B1B0                        ;$01B197 |
@@ -6808,7 +6808,7 @@ Return01B1B0:
 DATA_01B1B1:
     db $D0,$D0,$B0
 
-JumpingFish:
+main_jumping_fish_01B1B3:
     LDA.b SpriteLock_9D
     BNE CODE_01B209                         ;$01B1B6 |
     LDA.w SpriteInLiquid_164A,X             ;$01B1B8 |
@@ -6921,7 +6921,7 @@ DATA_01B26A:
     db $F0,$10
 
 ; Sprites 55..58
-moving_platforms_main_01B26C:
+main_moving_platforms_01B26C:
     JSR CODE_01B2D1
     LDA.b SpriteLock_9D                     ;$01B26F |\
     BNE .return_01B2C2                      ;$01B271 |/ return if sprites are locked
@@ -7308,9 +7308,9 @@ CODE_01B522:
     CLC                                     ;$01B534 |
     RTS                                     ;$01B535 |
 
-OrangePlatform:
+main_large_orange_plat_01B536:
     LDA.b SpritePhase_C2,X
-    BEQ Platforms2                          ;$01B538 |
+    BEQ main_floating_plats_01B563          ;$01B538 |
     JSR CODE_01B2D1                         ;$01B53A |
     LDA.b SpriteLock_9D                     ;$01B53D |
     BNE Return01B558                        ;$01B53F |
@@ -7326,13 +7326,13 @@ OrangePlatform:
 Return01B558:
     RTS
 
-FloatingSpikeBall:
+main_floating_spike_ball_01B558:
     LDA.w SpriteStatus_14C8,X
     CMP.b #!StatusNormal_08                 ;$01B55C |
-    BEQ Platforms2                          ;$01B55E |
+    BEQ main_floating_plats_01B563          ;$01B55E |
     JMP CODE_01B666                         ;$01B560 |
 
-Platforms2:
+main_floating_plats_01B563:
     LDA.b SpriteLock_9D
     BEQ CODE_01B56A                         ;$01B565 |
     JMP CODE_01B64E                         ;$01B567 |
@@ -7526,7 +7526,7 @@ TurnBlkBridgeSpeed:
 BlkBridgeTiming:
     db $40,$40
 
-TurnBlockBridge:
+main_turn_block_bridge_01B6A5:
     JSR handle_sprite_offscreen_01AC31
     JSR CODE_01B710                         ;$01B6A8 |
     JSR CODE_01B852                         ;$01B6AB |
@@ -7556,7 +7556,7 @@ CODE_01B6D1:
     INC.b SpritePhase_C2,X                  ;$01B6D7 |
     RTS                                     ;$01B6D9 |
 
-HorzTurnBlkBridge:
+main_horz_turn_block_bridge_01B6DA:
     JSR handle_sprite_offscreen_01AC31
     JSR CODE_01B710                         ;$01B6DD |
     JSR CODE_01B852                         ;$01B6E0 |
@@ -7951,7 +7951,7 @@ DATA_01B973:
 DATA_01B97D:
     db $03,$0C
 
-ClimbingKoopa:
+main_climbing_koopa_01B97F:
     LDA.w SpriteStun_1540,X
     BEQ CODE_01B9FB                         ;$01B982 |
     CMP.b #$30                              ;$01B984 |
@@ -8128,7 +8128,7 @@ DATA_01BAB7:
 Return01BACC:
     RTS
 
-ClimbingDoor:
+main_climbing_door_01BACD:
     JSR handle_sprite_offscreen_01AC31
     LDA.w SpritePlayerContact_154C,X        ;$01BAD0 |
     CMP.b #$01                              ;$01BAD3 |
@@ -8315,7 +8315,7 @@ CODE_01BC1D:
 MagiKoopasMagicPals:
     db $05,$07,$09,$0B
 
-MagikoopasMagic:
+main_magikoopas_magic_01BC38:
     LDA.b SpriteLock_9D
     BEQ .not_fronzen_01BC3F                 ;$01BC3A |
     JMP .CODE_01BCBD                        ;$01BC3C |
@@ -8524,7 +8524,7 @@ CODE_01BDCF:
     STZ.w SpriteWillAppear_18BF             ;$01BDD2 |
     RTS                                     ;$01BDD5 |
 
-Magikoopa:
+main_magikoopa_01BDD6:
     LDA.b #$01
     STA.w SpriteOnTongue_15D0,X             ;$01BDD8 |
     LDA.w SpriteOffscreenX_15A0,X           ;$01BDDB |
@@ -8916,7 +8916,7 @@ init_goal_tape_01C075:
     STA.w Sprite_1534,X                     ;$01C094 |
     RTS                                     ;$01C097 |
 
-GoalTape:
+main_goal_tape_01C098:
     JSR CODE_01C12D
     LDA.b SpriteLock_9D                     ;$01C09B |
     BNE +                                   ;$01C09D |
@@ -9032,7 +9032,7 @@ CODE_01C17F:
     STZ.w SpriteStatus_14C8,X
     RTS                                     ;$01C182 |
 
-GrowingVine:
+main_growing_vine_01C183:
     LDA.b SpriteYXPPCCCT_64
     PHA                                     ;$01C185 |
     LDA.w SpriteStun_1540,X                 ;$01C186 |
@@ -9096,7 +9096,7 @@ DATA_01C1EE:
 DATA_01C1F0:
     db $F0,$10
 
-balloon_key_fly_spr_01C1F2:
+main_balloon_key_fly_spr_01C1F2:
     LDA.w SpriteStatus_14C8,X
     CMP.b #!StatusPowerup_0C                ;$01C1F5 |
     BEQ .frozen_sprite_01C255               ;$01C1F7 |
@@ -9254,7 +9254,7 @@ balloon_key_fly_spr_01C1F2:
 ChangingItemSprite:
     db $74,$75,$77,$76
 
-ChangingItem:
+main_changing_item_01C317:
     LDA.b #$01
     STA.w Sprite_151C,X                     ;$01C319 |
     LDA.w SpriteOnTongue_15D0,X             ;$01C31C |
@@ -9273,7 +9273,7 @@ CODE_01C324:
     LDA.w ChangingItemSprite,Y              ;$01C330 |
     STA.b SpriteNumber_9E,X                 ;$01C333 |
     JSL LoadSpriteTables                    ;$01C335 |
-    JSR PowerUpRt                           ;$01C339 |
+    JSR main_powerup_01C353                 ;$01C339 |
     LDA.b #!ChangingItem_81                 ;$01C33C |
     STA.b SpriteNumber_9E,X                 ;$01C33E |
     JSL LoadSpriteTables                    ;$01C340 |
@@ -9282,14 +9282,14 @@ CODE_01C324:
 EatenBerryGfxProp:
     db $02,$02,$04,$06
 
-FireFlower:
+main_fireflower_01C349:
     LDA.b Frame_14
     AND.b #$08                              ;$01C34B |
     LSR                                     ;$01C34D |
     LSR                                     ;$01C34E |
     LSR                                     ;$01C34F |
     STA.w SpriteDir_157C,X                  ;$01C350 |
-PowerUpRt:
+main_powerup_01C353:
     LDA.w Sprite_160E,X
     BEQ CODE_01C371                         ;$01C356 |
 DrawBerryGfx:
@@ -9786,7 +9786,7 @@ DATA_01C6E8:
 DATA_01C6EA:
     db $0A,$F6,$08
 
-Feather:
+main_feather_01C6ED:
     LDA.b SpriteLock_9D
     BNE CODE_01C744                         ;$01C6EF |
     LDA.b SpritePhase_C2,X                  ;$01C6F1 |
@@ -9858,7 +9858,7 @@ init_brown_chain_plat_01C74A:
     STA.w SpriteYPosHigh_14D4,X             ;$01C76F |
     RTS                                     ;$01C772 |
 
-brown_chained_plat_01C773:
+main_brown_chained_plat_01C773:
     JSR handle_brown_plat_offscreen_01AC27
     LDA.b SpriteLock_9D                     ;$01C776 |
     BNE .CODE_01C795                        ;$01C778 |
@@ -11626,7 +11626,7 @@ LudwigFireTiles:
 DATA_01D44A:
     db $45,$45,$05,$05
 
-BossFireball:
+main_boss_fireball_01D44E:
     LDA.b SpriteLock_9D
     ORA.w PlayerIsFrozen_13FB               ;$01D450 |
     BNE CODE_01D487                         ;$01D453 |
@@ -11720,7 +11720,7 @@ DATA_01D4EB:
     db $00,$02,$04,$06,$08,$0A,$0C,$0E
     db $0E,$0C,$0A,$08,$06,$04,$02,$00
 
-ParachuteSprites:
+main_parachute_sprites_01D4FB:
     LDA.w SpriteStatus_14C8,X
     CMP.b #!StatusNormal_08                 ;$01D4FE |
     BEQ .CODE_01D505                        ;$01D500 |
@@ -11954,8 +11954,8 @@ init_brown_check_line_plat_01D6D2:
     INC.w dscccccc_1662,X                   ;$01D6DD |/
 CODE_01D6E0:
     INC.w SpriteStun_1540,X
-    JSR line_platforms_fuzzy_main_01D74A    ;$01D6E3 |
-    JSR line_platforms_fuzzy_main_01D74A    ;$01D6E6 |
+    JSR main_line_platforms_fuzzy_01D74A    ;$01D6E3 |
+    JSR main_line_platforms_fuzzy_01D74A    ;$01D6E6 |
     INC.w SpriteKill_1626,X                 ;$01D6E9 |
 return_01D6EC:
     RTS
@@ -11989,7 +11989,7 @@ DATA_01D717:
     db $F8,$00
 
 ; Sprites: 64..66
-line_rope_chainsaw_main_01D719:
+main_line_rope_chainsaw_01D719:
     TXA
     ASL                                     ;$01D71A |
     ASL                                     ;$01D71B |
@@ -11997,7 +11997,7 @@ line_rope_chainsaw_main_01D719:
     STA $02                                 ;$01D71E |
     AND.b #$07                              ;$01D720 |
     ORA.b SpriteLock_9D                     ;$01D722 |
-    BNE line_grinder_main_01D73A            ;$01D724 |\
+    BNE main_line_grinder_01D73A            ;$01D724 |\
     LDA $02                                 ;$01D726 ||
     LSR                                     ;$01D728 ||
     LSR                                     ;$01D729 ||
@@ -12009,15 +12009,15 @@ line_rope_chainsaw_main_01D719:
     LDA.b #$F2                              ;$01D733 ||
     STA $01                                 ;$01D735 ||
     JSR try_create_smoke_018063             ;$01D737 |/
-line_grinder_main_01D73A:                   ;        | Sprite 67
+main_line_grinder_01D73A:                   ;        | Sprite 67
     LDA.b Frame_13
     AND.b #$07                              ;$01D73C |
     ORA.w SpriteKill_1626,X                 ;$01D73E |
     ORA.b SpriteLock_9D                     ;$01D741 |
-    BNE line_platforms_fuzzy_main_01D74A    ;$01D743 |\
+    BNE main_line_platforms_fuzzy_01D74A    ;$01D743 |\
     LDA.b #$04                              ;$01D745 || play Grinder SFX
     STA.w SPCIO1_1DFA                       ;$01D747 |/
-line_platforms_fuzzy_main_01D74A:           ;        | Sprites: 62, 63, 68
+main_line_platforms_fuzzy_01D74A:           ;        | Sprites: 62, 63, 68
     JMP handle_line_guided_sprite_01D9A7
 
 ; Sprites: 64..68
@@ -12611,7 +12611,7 @@ line_guided_falling_phase_01DB44:
 DATA_01DB5A:
     db $18,$E8
 
-Grinder:
+main_grinder_01DB5C:
     JSR CODE_01DBA2
     LDA.w SpriteStatus_14C8,X               ;$01DB5F |
     CMP.b #!StatusNormal_08                 ;$01DB62 |
@@ -12926,7 +12926,7 @@ DATA_01DE21:
     db $01,$01,$01,$04,$04,$04,$07,$07
     db $07
 
-BonusGame:
+main_bonus_game_01DE2A:
     STZ.w SpriteOffscreenX_15A0,X
     CPX.b #$01                              ;$01DE2D |
     BNE CODE_01DE34                         ;$01DE2F |
@@ -13233,7 +13233,7 @@ podoboo_y_speeds_01E07B:
 DATA_01E091:
     db $70,$20
 
-Fireballs:
+main_podoboo_01E091:
     STZ.w SpriteOnTongue_15D0,X
     LDA.w SpriteStun_1540,X                 ;$01E096 |
     BEQ CODE_01E0A7                         ;$01E099 |
@@ -13407,7 +13407,7 @@ init_keyhole_01E1B8:
     STA.w SpriteXPosHigh_14E0,X             ;$01E1C4 |
     RTS                                     ;$01E1C7 |
 
-keyhole_01E1C8:
+main_keyhole_01E1C8:
     LDY.b #$0B
 -   LDA.w SpriteStatus_14C8,Y               ;$01E1CA |\
     CMP.b #!StatusNormal_08                 ;$01E1CD || gets highest Key slot
@@ -13528,7 +13528,7 @@ DATA_01E2B0:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $13,$14,$15,$16,$17,$18,$19
 
-MontyMole:
+main_monty_mole_01E2CF:
     JSR handle_sprite_offscreen_01AC31
     LDA.b SpritePhase_C2,X                  ;$01E2D2 |
     JSL execute_pointer_0086DF              ;$01E2D4 |
@@ -13725,7 +13725,7 @@ DATA_01E41F:
     db $08,$F8,$02,$03,$04,$04,$04,$04
     db $04,$04,$04,$04
 
-DryBonesAndBeetle:
+main_dry_bones_and_beetle_01E42B:
     LDA.w SpriteStatus_14C8,X
     CMP.b #!StatusNormal_08                 ;$01E42E |
     BEQ CODE_01E43E                         ;$01E430 |
@@ -13805,20 +13805,19 @@ Return01E4BF:
 CODE_01E4C0:
     LDA.b SpriteLock_9D
     ORA.w Sprite_163E,X                     ;$01E4C2 |
-    BEQ CODE_01E4CA                         ;$01E4C5 |
-    JMP CODE_01E5B6                         ;$01E4C7 |
+    BEQ .CODE_01E4CA                        ;$01E4C5 |\
+    JMP CODE_01E5B6                         ;$01E4C7 |/
 
-CODE_01E4CA:
+.CODE_01E4CA
     LDY.w SpriteDir_157C,X
     LDA.w DATA_01E41F,Y                     ;$01E4CD |
     EOR.w SpriteSlope_15B8,X                ;$01E4D0 |
     ASL                                     ;$01E4D3 |
     LDA.w DATA_01E41F,Y                     ;$01E4D4 |
-    BCC CODE_01E4DD                         ;$01E4D7 |
-    CLC                                     ;$01E4D9 |
-    ADC.w SpriteSlope_15B8,X                ;$01E4DA |
-CODE_01E4DD:
-    STA.b SpriteXSpeed_B6,X
+    BCC +                                   ;$01E4D7 |\
+    CLC                                     ;$01E4D9 ||
+    ADC.w SpriteSlope_15B8,X                ;$01E4DA |/
++   STA.b SpriteXSpeed_B6,X                 ;$01E4DD |
     LDA.w SpriteStun_1540,X                 ;$01E4DF |
     BNE CODE_01E4ED                         ;$01E4E2 |
     TYA                                     ;$01E4E4 |
@@ -13992,7 +13991,7 @@ DATA_01E61A:
     db $1E,$1B,$18,$18,$18,$1A,$1C,$1D
     db $1E
 
-SpringBoard:
+main_springboard_01E623:
     LDA.b SpriteLock_9D
     BEQ .springboard_physics_01E62A         ;$01E625 |
     JMP draw_springboard_01E6F0             ;$01E627 |
@@ -14159,7 +14158,7 @@ Return01E75A:
     RTS
 
 ; NOTE: the PSwitch normal status is the same as Display text from level message 1
-LevelMessage_01E75B:
+main_pswitch_level_message_01E75B:
     LDA.w SpriteSprContact_1564,X
     CMP.b #$01                              ;$01E75E |
     BNE +                                   ;$01E760 |
@@ -14182,7 +14181,7 @@ DATA_01E793:
     db $1A,$1B,$1C,$1D,$1E,$1D,$1C,$1B
     db $1A
 
-LakituCloud:
+main_lakitu_cloud_01E7A4:
     LDA.b SpriteLock_9D
     BEQ .NoCloudGfx                         ;$01E7A6 |
 .CODE_01E7A8:
@@ -14744,7 +14743,7 @@ DATA_01EBC0:
 GrowingAniSequence:
     db $0C,$0B,$0C,$0B,$0A,$0B,$0A,$0B
 
-yoshi_01EBCA:
+main_yoshi_01EBCA:
     STZ.w PlayerIsFrozen_13FB               ;$01EBCA | Unfreeze the player (from berries)
     LDA.w YoshiHasWings_141E                ;$01EBCD |
     STA.w YoshiHasWingsGfx_1410             ;$01EBD0 |
@@ -16256,7 +16255,7 @@ DATA_01F75C:
 YoshiEggTiles:
     db $62,$02,$02,$00
 
-YoshiEgg:
+main_yoshi_egg_01F764:
     LDA.w SpriteMisc_187B,X                 ;$01F764 | Flag to prevent hatching until Mario gets close
     BEQ .try_hatch_egg_01F799               ;$01F767 | branch if this flag is off
     JSR is_spr_offscreen_0180CB             ;$01F769 | otherwise, try to unset it by checking proximity
@@ -16411,7 +16410,7 @@ DATA_01F873:
 init_unused_01F875:
     JSR face_mario_01857C
     STA.w Sprite_1534,X                     ;$01F878 |
-Return01F87B:
+return_01F87B:
     RTS
 
 init_eerie_01F87C:
@@ -16429,7 +16428,7 @@ EerieSpeedX:
 EerieSpeedY:
     db $18,$E8
 
-Eerie:
+main_eerie_01F890:
     LDA.w SpriteStatus_14C8,X
     CMP.b #!StatusNormal_08                 ;$01F893 |
     BNE CODE_01F8C9                         ;$01F895 |
@@ -16468,12 +16467,12 @@ DATA_01F8CF:
 DATA_01F8D1:
     db $01,$02,$02,$01
 
-BigBoo:
+main_big_boo_01F8D5:
     JSR handle_special_spr_offscreen_01AC2B
     LDA.b #$20                              ;$01F8D8 |
     BRA CODE_01F8E1                         ;$01F8DA |
 
-BooPBooBlock:
+main_boo_p_boo_block_01F8DC:
     JSR handle_sprite_offscreen_01AC31
     LDA.b #$10                              ;$01F8DF |
 CODE_01F8E1:
@@ -16696,7 +16695,7 @@ DATA_01FA52:
 DATA_01FA56:
     db $10,$F0
 
-IggysBall:
+main_iggys_ball_01FA58:
     JSR SubSprGfx2Entry1
     LDY.w SpriteDir_157C,X                  ;$01FA5B |
     LDA.w DATA_01FA4C,Y                     ;$01FA5E |
@@ -16744,7 +16743,7 @@ IggysBall:
     db $FF,$01,$00,$80,$60,$A0,$40,$D0
     db $D8,$C0,$C8,$0C,$F4
 
-KoopaKid:
+main_koopa_kid_01FAC1:
     LDA.b SpritePhase_C2,X
     JSL execute_pointer_0086DF              ;$01FAC3 |
 
