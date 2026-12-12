@@ -96,7 +96,7 @@ ExplodeBombGfx:
     SBC.b #$10                              ;$0280B6 |
     CMP.b #$20                              ;$0280B8 |
     BCS CODE_0280C0                         ;$0280BA |
-    JSL MarioSprInteract                    ;$0280BC |
+    JSL mario_sprite_interact_01A7DC    ;$0280BC |
 CODE_0280C0:
     LDY.b #$04
     STY $0F                                 ;$0280C2 |
@@ -7363,7 +7363,7 @@ PokeyAlive:
     LDA.b SpriteLock_9D                     ;$02B6B3 |
     BNE CODE_02B726                         ;$02B6B5 |
     JSR SubOffscreen0Bnk2                   ;$02B6B7 |
-    JSL MarioSprInteract                    ;$02B6BA |
+    JSL mario_sprite_interact_01A7DC    ;$02B6BA |
     INC.w SpriteAnimationTimer_1570,X       ;$02B6BE |
     LDA.w SpriteAnimationTimer_1570,X       ;$02B6C1 |
     AND.b #$7F                              ;$02B6C4 |
@@ -8267,7 +8267,7 @@ WallFollowersMain:
     LDA.b SpriteLock_9D
     BNE return_02BD74                       ;$02BD41 |
     JSR SubOffscreen3Bnk2                   ;$02BD43 |
-    JSL MarioSprInteract                    ;$02BD46 |
+    JSL mario_sprite_interact_01A7DC    ;$02BD46 |
     LDA.b SpriteNumber_9E,X                 ;$02BD4A |
     CMP.b #!SpikeTop_2E                     ;$02BD4C |
     BEQ spike_top_02BDA7                    ;$02BD4E |
@@ -9727,7 +9727,7 @@ DATA_02C79B:
 CODE_02C79D:
     LDA.w SpriteSprContact_1564,X
     BNE .Return02C80F                       ;$02C7A0 |
-    JSL MarioSprInteract                    ;$02C7A2 |
+    JSL mario_sprite_interact_01A7DC    ;$02C7A2 |
     BCC .Return02C80F                       ;$02C7A6 |
     LDA.w StarTimer_1490                    ;$02C7A8 |
     BEQ .CODE_02C7C4                        ;$02C7AB |
@@ -11569,7 +11569,7 @@ banzai_main_02D587:
     LDA.b #$E8                              ;$02D598 |
     STA.b SpriteXSpeed_B6,X                 ;$02D59A |
     JSR update_x_no_gravity_018021B1        ;$02D59C |
-    JSL MarioSprInteract                    ;$02D59F |
+    JSL mario_sprite_interact_01A7DC    ;$02D59F |
 Return02D5A3:
     RTS
 
@@ -11772,7 +11772,7 @@ ball_chain_and_gray_plat_02D62A:
     BRA +                                   ;$02D74E |
 
 .ball_chain_02D750:
-    JSL MarioSprInteract
+    JSL mario_sprite_interact_01A7DC
     JSR draw_chained_ball_02D813            ;$02D754 |
 +   PLA
     STA.w SpriteYPosHigh_14D4,X             ;$02D758 |
@@ -12081,7 +12081,7 @@ CODE_02D958:
     LDA.w SpriteBlocked_1588,X
     BNE CODE_02D96B                         ;$02D95B |
     JSL sprite_sprite_interact_018032       ;$02D95D |
-    JSL MarioSprInteract                    ;$02D961 |
+    JSL mario_sprite_interact_01A7DC    ;$02D961 |
     BCC Return02D9A0                        ;$02D965 |
     STZ.b PlayerYSpeed_7D                   ;$02D967 |
     STZ.b PlayerXSpeed_7B                   ;$02D969 |
@@ -13424,7 +13424,7 @@ CODE_02E344:
     JSR UpdateYPosNoGrvtyB1
     INC.w SpriteAnimationTimer_1570,X       ;$02E347 |
     JSR SubOffscreen0Bnk2                   ;$02E34A |
-    JSL MarioSprInteract                    ;$02E34D |
+    JSL mario_sprite_interact_01A7DC    ;$02E34D |
 Return02E351:
     RTS
 
@@ -13763,7 +13763,7 @@ CODE_02E5D7:
     CMP.w CurrentSprite_15E9                ;$02E5E3 |
     BNE Return02E5F6                        ;$02E5E6 |
 CODE_02E5E8:
-    JSL MarioSprInteract
+    JSL mario_sprite_interact_01A7DC
     STZ.w PlayerDisableObjInt_185C          ;$02E5EC |
     BCC Return02E5F6                        ;$02E5EF |
     INX                                     ;$02E5F1 |
@@ -14471,7 +14471,7 @@ WarpBlocksMain:
     RTL                                     ;$02EAD9 |
 
 CODE_02EADA:
-    JSL MarioSprInteract
+    JSL mario_sprite_interact_01A7DC
     BCC Return02EAF0                        ;$02EADE |
     STZ.b PlayerXSpeed_7B                   ;$02EAE0 |
     LDA.b SpriteXPosLow_E4,X                ;$02EAE2 |
@@ -14911,7 +14911,7 @@ CODE_02EE48:
     LDA.b #$10                              ;$02EE53 |
     STA.b SpriteYSpeed_AA,X                 ;$02EE55 |
 CODE_02EE57:
-    JSL MarioSprInteract
+    JSL mario_sprite_interact_01A7DC
     BCC Return02EEA8                        ;$02EE5B |
     LDA.b PlayerYSpeed_7D                   ;$02EE5D |
     BMI Return02EEA8                        ;$02EE5F |

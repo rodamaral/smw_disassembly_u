@@ -1112,7 +1112,7 @@ main_goal_sphere_018763:
     AND.b #$1F                              ;$01876C |
     ORA.b SpriteLock_9D                     ;$01876E |
     JSR try_create_sparkle_01B152           ;$018770 |
-    JSR MarioSprInteractRt                  ;$018773 |
+    JSR mario_sprite_interact_01A7E4        ;$018773 |
     BCC +                                   ;$018776 |\
     STZ.w SpriteStatus_14C8,X               ;$018778 || if Mario touched the sphere
     LDA.b #$FF                              ;$01877B || end level
@@ -1424,14 +1424,14 @@ CODE_018931:
     LDA.b SpriteNumber_9E,X
     CMP.b #!BlueKoopa_02                    ;$018933 |
     BNE .CODE_01893C                        ;$018935 |
-    JSR MarioSprInteractRt                  ;$018937 |
+    JSR mario_sprite_interact_01A7E4        ;$018937 |
     BRA .Return018951                       ;$01893A |
 
 .CODE_01893C:
     ASL.w dpmksPiS_167A,X
     SEC                                     ;$01893F |
     ROR.w dpmksPiS_167A,X                   ;$018940 |
-    JSR MarioSprInteractRt                  ;$018943 |
+    JSR mario_sprite_interact_01A7E4        ;$018943 |
     BCC +                                   ;$018946 |
     JSR kick_kill_sprite_01B12A             ;$018948 |
 +   ASL.w dpmksPiS_167A,X                   ;$01894B |
@@ -1658,7 +1658,7 @@ main_spr_0to13_start_018AFC:
     LDA.b SpriteLock_9D
     BEQ Spr0to13Main                        ;$018AFE |
 CODE_018B00:
-    JSR MarioSprInteractRt
+    JSR mario_sprite_interact_01A7E4
 CODE_018B03:
     JSR subsprite_sprite_interact_01A40D
     JSR Spr0to13Gfx                         ;$018B06 |
@@ -1753,7 +1753,7 @@ CODE_018B43:
     BRA .CODE_018BBD                        ;$018BB8 |
 
 .CODE_018BBA:
-    JSR MarioSprInteractRt
+    JSR mario_sprite_interact_01A7E4
 .CODE_018BBD:
     JSR subsprite_sprite_interact_01A40D
     JSR FlipIfTouchingObj                   ;$018BC0 |
@@ -2227,7 +2227,7 @@ main_hopping_flame_018F0D:
     STA.w SpriteStun_1540,X                 ;$018F40 |
 .CODE_018F43:
     JSR FlipIfTouchingObj
-    JSR MarioSprInteractRt                  ;$018F46 |
+    JSR mario_sprite_interact_01A7E4        ;$018F46 |
 .CODE_018F49:
     JSR handle_sprite_offscreen_01AC31
     JSR SubSprGfx2Entry1                    ;$018F4C |
@@ -2285,7 +2285,7 @@ main_lakitu_018F97:
     JSL CODE_02E672                         ;$018FBD |/
 sprite_vs_sprite_or_mario_018FC1:           ;        |
     JSR subsprite_sprite_interact_01A40D    ;$018FC1 |
-    JMP MarioSprInteractRt                  ;$018FC4 |
+    JMP mario_sprite_interact_01A7E4        ;$018FC4 |
 
 BulletGfxProp:
     db $42,$02,$03,$83,$03,$43,$03,$43
@@ -5421,28 +5421,28 @@ SpriteToSpawn:
     db $04,$04,$05,$05,$07,$00,$00,$0F
     db $0F,$0F,$0D
 
-MarioSprInteract:
+mario_sprite_interact_01A7DC:
     PHB
     PHK                                     ;$01A7DD |
     PLB                                     ;$01A7DE |
-    JSR MarioSprInteractRt                  ;$01A7DF |
+    JSR mario_sprite_interact_01A7E4        ;$01A7DF |
     PLB                                     ;$01A7E2 |
     RTL                                     ;$01A7E3 |
 
-MarioSprInteractRt:
+mario_sprite_interact_01A7E4:
     LDA.w dpmksPiS_167A,X
-    AND.b #$20                              ;$01A7E7 |
-    BNE ProcessInteract                     ;$01A7E9 |
-    TXA                                     ;$01A7EB |
-    EOR.b Frame_13                          ;$01A7EC |
-    AND.b #$01                              ;$01A7EE |
-    ORA.w SpriteOffscreenX_15A0,X           ;$01A7F0 |
-    BEQ ProcessInteract                     ;$01A7F3 |
-return_no_contact_01A7F5:
-    CLC
+    AND.b #$20                              ;$01A7E7 | get Process interaction with player every frame tweaker
+    BNE try_player_spr_collision_01A7F7     ;$01A7E9 |\ branch if tweaker is set
+    TXA                                     ;$01A7EB ||
+    EOR.b Frame_13                          ;$01A7EC ||
+    AND.b #$01                              ;$01A7EE || get parity of slot + frame
+    ORA.w SpriteOffscreenX_15A0,X           ;$01A7F0 || include sprite's horizontal offscreen status
+    BEQ try_player_spr_collision_01A7F7     ;$01A7F3 |/ branch if slot + frame is even and sprite is on-screen
+return_no_contact_01A7F5:                   ;        |
+    CLC                                     ;$01A7F5 | return no contact
     RTS                                     ;$01A7F6 |
 
-ProcessInteract:
+try_player_spr_collision_01A7F7:
     JSR get_player_spr_relative_x_01AD30
     LDA $0F                                 ;$01A7FA | $0F: Low byte of player-sprite X difference
     CLC                                     ;$01A7FC |
@@ -5455,7 +5455,7 @@ ProcessInteract:
     ADC.b #$60                              ;$01A809 |\
     CMP.b #$C0                              ;$01A80B |/ return if vertical distance is outside -96..95 pixels
     BCS return_no_contact_01A7F5            ;$01A80D |
-check_player_spr_interaction_01A80F:
+check_player_spr_collision_01A80F:
     LDA.b PlayerAnimation_71
     CMP.b #!AniHurt_01                      ;$01A811 |\
     BCS return_no_contact_01A7F5            ;$01A813 |/ return if not default animation
@@ -6399,7 +6399,7 @@ main_thwomp_01AEA3:
     LDA.b SpriteLock_9D                     ;$01AEAD |
     BNE return_01AEA2                       ;$01AEAF |
     JSR handle_sprite_offscreen_01AC31      ;$01AEB1 |
-    JSR MarioSprInteractRt                  ;$01AEB4 |
+    JSR mario_sprite_interact_01A7E4        ;$01AEB4 |
     LDA.b SpritePhase_C2,X                  ;$01AEB7 |
     JSL execute_pointer_0086DF              ;$01AEB9 |
 
@@ -6537,7 +6537,7 @@ main_thwimp_01AF9F:
     LDA.b SpriteLock_9D                     ;$01AFA6 |
     BNE .CODE_01B006                        ;$01AFA8 |
     JSR handle_sprite_offscreen_01AC31      ;$01AFAA |
-    JSR MarioSprInteractRt                  ;$01AFAD |
+    JSR mario_sprite_interact_01A7E4        ;$01AFAD |
     JSR SubSprXPosNoGrvty                   ;$01AFB0 |
     JSR SubSprYPosNoGrvty                   ;$01AFB3 |
     JSR sprite_layers_interaction_019140    ;$01AFB6 |
@@ -6708,7 +6708,7 @@ CODE_01B0D6:
     JSR SubSprYPosNoGrvty                   ;$01B0E7 |
 CODE_01B0EA:
     JSR subsprite_sprite_interact_01A40D
-    JSR MarioSprInteractRt                  ;$01B0ED |
+    JSR mario_sprite_interact_01A7E4        ;$01B0ED |
     BCC CODE_01B10A                         ;$01B0F0 |
     LDA.w SpriteInLiquid_164A,X             ;$01B0F2 |
     BEQ CODE_01B107                         ;$01B0F5 |
@@ -7183,7 +7183,7 @@ InvisBlkMainRt:
     RTL                                     ;$01B456 |
 
 CODE_01B457:
-    JSR ProcessInteract
+    JSR try_player_spr_collision_01A7F7
     BCC .CODE_01B4B2                        ;$01B45A |
     LDA.b SpriteYPosLow_D8,X                ;$01B45C |
     SEC                                     ;$01B45E |
@@ -7382,7 +7382,7 @@ CODE_01B5A6:
     LDA.b SpriteNumber_9E,X                 ;$01B5A9 |
     CMP.b #!SpikeBall_A4                    ;$01B5AB |
     BNE CODE_01B5B5                         ;$01B5AD |
-    JSR MarioSprInteractRt                  ;$01B5AF |
+    JSR mario_sprite_interact_01A7E4        ;$01B5AF |
     CLC                                     ;$01B5B2 |
     BRA CODE_01B5B8                         ;$01B5B3 |
 
@@ -8072,7 +8072,7 @@ CODE_01BA37:
 CODE_01BA4A:
     JSR SubSprYPosNoGrvty
 CODE_01BA4D:
-    JSR MarioSprInteractRt
+    JSR mario_sprite_interact_01A7E4
     JSR handle_sprite_offscreen_01AC31      ;$01BA50 |
 CODE_01BA53:
     LDA.w SpriteDir_157C,X
@@ -8973,7 +8973,7 @@ main_goal_tape_01C098:
     STA.w EndLevelTimer_1493                ;$01C0FB ||
     STZ.w StarTimer_1490                    ;$01C0FE ||
     INC.w SpriteAnimation_1602,X            ;$01C101 ||
-    JSR MarioSprInteractRt                  ;$01C104 ||
+    JSR mario_sprite_interact_01A7E4        ;$01C104 ||
     BCC CODE_01C125                         ;$01C107 ||\ if touching the actual sprite:
     LDA.b #$09                              ;$01C109 |||
     STA.w SPCIO3_1DFC                       ;$01C10B |||
@@ -9183,7 +9183,7 @@ main_balloon_key_fly_spr_01C1F2:
 
 .normal_phase_01C287:
     JSR CODE_01C61A
-    JSR MarioSprInteractRt                  ;$01C28A |
+    JSR mario_sprite_interact_01A7E4        ;$01C28A |
     BCC .return_01C2D2                      ;$01C28D |
     LDA.b SpriteNumber_9E,X                 ;$01C28F |
     CMP.b #!YoshiWings_7E                   ;$01C291 |
@@ -9487,7 +9487,7 @@ Return01C4AB:
     RTS
 
 CODE_01C4AC:
-    JSR check_player_spr_interaction_01A80F
+    JSR check_player_spr_collision_01A80F
     BCC Return01C4AB                        ;$01C4AF |
     LDA.w Sprite_151C,X                     ;$01C4B1 |
     BEQ +                                   ;$01C4B4 |
@@ -11642,7 +11642,7 @@ main_boss_fireball_01D44E:
     BNE CODE_01D468                         ;$01D45D |
     JSR SetAnimationFrame                   ;$01D45F |
     JSR SetAnimationFrame                   ;$01D462 |
-    JSR MarioSprInteractRt                  ;$01D465 |
+    JSR mario_sprite_interact_01A7E4        ;$01D465 |
 CODE_01D468:
     JSR SubSprXPosNoGrvty
     LDA.b SpriteXPosLow_E4,X                ;$01D46B |
@@ -12385,11 +12385,11 @@ line_guided_draw_interact_01D9A7:
     BNE .chainsaws_01D9C6                   ;$01D9BC | branch if chainsaws
     JSR draw_line_guided_grinder_01DC0B     ;$01D9BE | if grinder:
 .player_interact_01D9C1
-    JSR MarioSprInteractRt                  ;$01D9C1 | allow spinjump on sprite or player getting hurt
+    JSR mario_sprite_interact_01A7E4        ;$01D9C1 | allow spinjump on sprite or player getting hurt
     BRA .physics_01D9CD                     ;$01D9C4 |
 
 .chainsaws_01D9C6
-    JSR MarioSprInteractRt
+    JSR mario_sprite_interact_01A7E4
     JSL draw_chainsaw_03C263                ;$01D9C9 |
 .physics_01D9CD
     JMP line_guided_physics_01D74D
@@ -12419,7 +12419,7 @@ rope_mechanism_physics_01D9D3:
     LDA.b PlayerBlocked_77                  ;$01D9F3 |
     AND.b #!Block_Sides_03                  ;$01D9F5 |
     BNE .return_01DA09                      ;$01D9F7 |\ return if player collided with a wall
-    JSR check_player_spr_interaction_01A80F ;$01D9F9 ||
+    JSR check_player_spr_collision_01A80F   ;$01D9F9 ||
     BCS .CODE_01DA0A                        ;$01D9FC || branch if ;;;
 .CODE_01D9FE                                ;        ||
     LDA.w Sprite_163E,X                     ;$01D9FE ||
@@ -12626,7 +12626,7 @@ main_grinder_01DB5C:
     STA.w SPCIO1_1DFA                       ;$01DB72 |
 CODE_01DB75:
     JSR handle_sprite_offscreen_01AC31
-    JSR MarioSprInteractRt                  ;$01DB78 |
+    JSR mario_sprite_interact_01A7E4        ;$01DB78 |
     LDY.w SpriteDir_157C,X                  ;$01DB7B |
     LDA.w DATA_01DB5A,Y                     ;$01DB7E |
     STA.b SpriteXSpeed_B6,X                 ;$01DB81 |
@@ -12952,7 +12952,7 @@ CODE_01DE41:
     BNE CODE_01DE58                         ;$01DE53 |
     STZ.w SpriteAnimationTimer_1570,X       ;$01DE55 |
 CODE_01DE58:
-    JSR MarioSprInteractRt
+    JSR mario_sprite_interact_01A7E4
     BCC CODE_01DE8C                         ;$01DE5B |
     LDA.b PlayerYSpeed_7D                   ;$01DE5D |
     BPL CODE_01DE8C                         ;$01DE5F |
@@ -13251,7 +13251,7 @@ CODE_01E0A7:
     JMP CODE_01E12D                         ;$01E0AB |
 
 .CODE_01E0AE:
-    JSR MarioSprInteractRt
+    JSR mario_sprite_interact_01A7E4
     JSR SetAnimationFrame                   ;$01E0B1 |
     JSR SetAnimationFrame                   ;$01E0B4 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01E0B7 |
@@ -13944,7 +13944,7 @@ CODE_01E5BF:
     RTS                                     ;$01E5C3 |
 
 CODE_01E5C4:
-    JSR MarioSprInteractRt
+    JSR mario_sprite_interact_01A7E4
     BCC Return01E610                        ;$01E5C7 |
     LDA.b PlayerYPosMirror_D3               ;$01E5C9 |
     CLC                                     ;$01E5CB |
@@ -14065,7 +14065,7 @@ main_springboard_01E623:
     BRA draw_springboard_01E6F0
 
 .CODE_01E6B0:
-    JSR ProcessInteract
+    JSR try_player_spr_collision_01A7F7
     BCC draw_springboard_01E6F0             ;$01E6B3 |
     STZ.w SpritePlayerContact_154C,X        ;$01E6B5 |
     LDA.b SpriteYPosLow_D8,X                ;$01E6B8 |
@@ -14234,7 +14234,7 @@ main_lakitu_cloud_01E7A4:
     JSR SubSprYPosNoGrvty                   ;$01E801 |/
 +   LDA.w SpritePlayerContact_154C,X        ;$01E804 |
     BNE .CODE_01E83D                        ;$01E807 |
-    JSR ProcessInteract                     ;$01E809 |
+    JSR try_player_spr_collision_01A7F7     ;$01E809 |
     BCC .CODE_01E83D                        ;$01E80C |
     LDA.b PlayerYSpeed_7D                   ;$01E80E |
     BMI .CODE_01E83D                        ;$01E810 |
@@ -16455,7 +16455,7 @@ main_eerie_01F890:
 CODE_01F8C0:
     JSR handle_sprite_offscreen_01AC31
 CODE_01F8C3:
-    JSR MarioSprInteractRt
+    JSR mario_sprite_interact_01A7E4
     JSR SetAnimationFrame                   ;$01F8C6 |
 CODE_01F8C9:
     JSR UpdateDirection
@@ -16650,7 +16650,7 @@ CODE_01FA09:
     CMP.b #!StatusNormal_08                 ;$01FA0C |
     BNE CODE_01FA15                         ;$01FA0E |
     PHY                                     ;$01FA10 |
-    JSR MarioSprInteractRt                  ;$01FA11 |
+    JSR mario_sprite_interact_01A7E4        ;$01FA11 |
     PLY                                     ;$01FA14 |
 CODE_01FA15:
     TYA
@@ -16679,7 +16679,7 @@ CODE_01FA3D:
     LDA.w SpriteStatus_14C8,X
     CMP.b #!StatusNormal_08                 ;$01FA40 |
     BNE +                                   ;$01FA42 |
-    JSR MarioSprInteractRt                  ;$01FA44 |
+    JSR mario_sprite_interact_01A7E4        ;$01FA44 |
 +   JSL CODE_038398                         ;$01FA47 |
     RTS                                     ;$01FA4B |
 
@@ -16730,7 +16730,7 @@ main_iggys_ball_01FA58:
     BCC +                                   ;$01FA9D |\
     LDA.b #$F0                              ;$01FA9F ||
     STA.b SpriteYSpeed_AA,X                 ;$01FAA1 |/
-+   JSR MarioSprInteractRt                  ;$01FAA3 |
++   JSR mario_sprite_interact_01A7E4        ;$01FAA3 |
     LDA.b SpriteYPosLow_D8,X                ;$01FAA6 |
     CMP.b #$44                              ;$01FAA8 |
     BCC .return_01FAB3                      ;$01FAAA |

@@ -989,7 +989,7 @@ CODE_0387CD:
     LDA.w SpriteDir_157C,X                  ;$0387D1 |
     STA.w Sprite_151C,X                     ;$0387D4 |
 CODE_0387D7:
-    JSL MarioSprInteract
+    JSL mario_sprite_interact_01A7DC
     BCC Return03882A                        ;$0387DB |
     JSR SubVertPosBnk3                      ;$0387DD |
     LDA $0E                                 ;$0387E0 |
@@ -1371,7 +1371,7 @@ Return038A68:
 CODE_038A69:
     ASL.w dpmksPiS_167A,X
     LSR.w dpmksPiS_167A,X                   ;$038A6C |
-    JSL MarioSprInteract                    ;$038A6F |
+    JSL mario_sprite_interact_01A7DC    ;$038A6F |
     STZ.w SpriteAnimation_1602,X            ;$038A73 |
     LDA.b SpriteYSpeed_AA,X                 ;$038A76 |
     CMP.b #$10                              ;$038A78 |
@@ -1969,7 +1969,7 @@ StatueFireball:
     LDA.b SpriteLock_9D                     ;$038EEF |
     BNE Return038F06                        ;$038EF1 |
     JSR SubOffscreen0Bnk3                   ;$038EF3 |
-    JSL MarioSprInteract                    ;$038EF6 |
+    JSL mario_sprite_interact_01A7DC    ;$038EF6 |
     LDY.w SpriteDir_157C,X                  ;$038EFA |
     LDA.w StatueFireSpeed,Y                 ;$038EFD |
     STA.b SpriteXSpeed_B6,X                 ;$038F00 |
@@ -2101,7 +2101,7 @@ CODE_038FDC:
     INC A                                   ;$038FE7 |
     STA.b SpriteYSpeed_AA,X                 ;$038FE8 |
 CODE_038FEA:
-    JSL MarioSprInteract
+    JSL mario_sprite_interact_01A7DC
     JSR SubOffscreen0Bnk3                   ;$038FEE |
 Return038FF1:
     RTS
@@ -2179,7 +2179,7 @@ FishinBoo:
     JSR FishinBooGfx
     LDA.b SpriteLock_9D                     ;$039068 |
     BNE Return0390EA                        ;$03906A |
-    JSL MarioSprInteract                    ;$03906C |
+    JSL mario_sprite_interact_01A7DC    ;$03906C |
     JSR SubHorzPosBnk3                      ;$039070 |
     STZ.w SpriteAnimation_1602,X            ;$039073 |
     LDA.w SpriteTurnTimer_15AC,X            ;$039076 |
@@ -2441,7 +2441,7 @@ Return039261:
 CODE_039262:
     LDA.w SpriteStun_1540,X
     BNE CODE_03926C                         ;$039265 |
-    JSL MarioSprInteract                    ;$039267 |
+    JSL mario_sprite_interact_01A7DC    ;$039267 |
     RTS                                     ;$03926B |
 
 CODE_03926C:
@@ -2699,7 +2699,7 @@ DATA_039486:
     db $00,$FF
 
 CODE_039488:
-    JSL MarioSprInteract
+    JSL mario_sprite_interact_01A7DC
     BCC Return0394B0                        ;$03948C |
     JSR SubHorzPosBnk3                      ;$03948E |
     LDA $0F                                 ;$039491 |
@@ -2837,7 +2837,7 @@ RexHalfSmushed:
     STA.w SpriteDir_157C,X                  ;$03957E |
 CODE_039581:
     JSL sprite_sprite_interact_018032
-    JSL MarioSprInteract                    ;$039585 |
+    JSL mario_sprite_interact_01A7DC    ;$039585 |
     BCC NoRexContact                        ;$039589 |
     LDA.w StarTimer_1490                    ;$03958B |
     BNE RexStarKill                         ;$03958E |
@@ -3032,7 +3032,7 @@ Fishbone:
     LDA.b SpriteLock_9D                     ;$0396F9 |
     BNE Return03972A                        ;$0396FB |
     JSR SubOffscreen0Bnk3                   ;$0396FD |
-    JSL MarioSprInteract                    ;$039700 |
+    JSL mario_sprite_interact_01A7DC    ;$039700 |
     JSL update_x_no_gravity_018022 ;$039704 |
     TXA                                     ;$039708 |
     ASL                                     ;$039709 |
@@ -3507,7 +3507,7 @@ NoSetRznrFireTime:
 NoSetRenrTurnTime:
     LDA.w SpritePlayerContact_154C,X
     BNE DrawReznor                          ;$039A3A |
-    JSL MarioSprInteract                    ;$039A3C |
+    JSL mario_sprite_interact_01A7DC    ;$039A3C |
     BCC DrawReznor                          ;$039A40 |
     LDA.b #$08                              ;$039A42 |
     STA.w SpritePlayerContact_154C,X        ;$039A44 |
@@ -3786,7 +3786,7 @@ DinoMainSubRt:
     CMP.b #!StatusNormal_08                 ;$039C51 |
     BNE Return039CA3                        ;$039C53 |
     JSR SubOffscreen0Bnk3                   ;$039C55 |
-    JSL MarioSprInteract                    ;$039C58 |
+    JSL mario_sprite_interact_01A7DC    ;$039C58 |
     JSL update_sprite_pos_01802A            ;$039C5C |
     LDA.b SpritePhase_C2,X                  ;$039C60 |
     JSL execute_pointer_0086DF              ;$039C62 |
@@ -4175,7 +4175,7 @@ Blargg:
     JSR CODE_03A062
     LDA.b SpriteLock_9D                     ;$039F3B |
     BNE Return039F56                        ;$039F3D |
-    JSL MarioSprInteract                    ;$039F3F |
+    JSL mario_sprite_interact_01A7DC    ;$039F3F |
     JSR SubOffscreen0Bnk3                   ;$039F43 |
     LDA.b SpritePhase_C2,X                  ;$039F46 |
     JSL execute_pointer_0086DF              ;$039F48 |
@@ -6439,7 +6439,7 @@ CODE_03B078:
     BNE Return03B0DB                        ;$03B091 |
     LDA.b #$24                              ;$03B093 |
     STA.w dscccccc_1662,X                   ;$03B095 |
-    JSL MarioSprInteract                    ;$03B098 |
+    JSL mario_sprite_interact_01A7DC    ;$03B098 |
     BCC CODE_03B0BD                         ;$03B09C |
     JSR CODE_03B0D6                         ;$03B09E |
     STZ.b PlayerYSpeed_7D                   ;$03B0A1 |
@@ -6458,12 +6458,12 @@ CODE_03B0B6:
     STA.w SPCIO0_1DF9                       ;$03B0BA |
 CODE_03B0BD:
     INC.w dscccccc_1662,X
-    JSL MarioSprInteract                    ;$03B0C0 |
+    JSL mario_sprite_interact_01A7DC    ;$03B0C0 |
     BCC CODE_03B0C9                         ;$03B0C4 |
     JSR CODE_03B0D2                         ;$03B0C6 |
 CODE_03B0C9:
     INC.w dscccccc_1662,X
-    JSL MarioSprInteract                    ;$03B0CC |
+    JSL mario_sprite_interact_01A7DC    ;$03B0CC |
     BCC Return03B0DB                        ;$03B0D0 |
 CODE_03B0D2:
     JSL hurt_mario_00F5B7
@@ -6549,7 +6549,7 @@ BowserBowlingBall:
     LDA.b SpriteLock_9D                     ;$03B166 |
     BNE Return03B1D4                        ;$03B168 |
     JSR SubOffscreen0Bnk3                   ;$03B16A |
-    JSL MarioSprInteract                    ;$03B16D |
+    JSL mario_sprite_interact_01A7DC    ;$03B16D |
     JSL update_x_no_gravity_018022 ;$03B171 |
     JSL update_y_no_gravity_01801A          ;$03B175 |
     LDA.b SpriteYSpeed_AA,X                 ;$03B179 |
@@ -8161,7 +8161,7 @@ Generate1Up:
 
 InvisMushroom:
     JSR GetDrawInfoBnk3
-    JSL MarioSprInteract                    ;$03C312 |
+    JSL mario_sprite_interact_01A7DC    ;$03C312 |
     BCC Return03C347                        ;$03C316 |
     LDA.b #!Mushroom_74                     ;$03C318 |
     STA.b SpriteNumber_9E,X                 ;$03C31A |
@@ -9550,7 +9550,7 @@ pipe_koopa_sinking_03CE89:
     RTS                                     ;$03CEA6 |
 
 CODE_03CEA7:
-    JSL MarioSprInteract
+    JSL mario_sprite_interact_01A7DC
     BCC Return03CEF1                        ;$03CEAB |
     LDA.b PlayerYSpeed_7D                   ;$03CEAD |
     CMP.b #$10                              ;$03CEAF |
