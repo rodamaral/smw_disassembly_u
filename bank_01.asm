@@ -1375,7 +1375,7 @@ JumpOverShells:
     LDA.b #$10                              ;$0188C9 |
     STA $03                                 ;$0188CB |
     JSL get_1st_sprite_hitbox_03B69F        ;$0188CD |
-    JSL CheckForContact                     ;$0188D1 |
+    JSL check_for_contact_03B72B            ;$0188D1 |
     BCC .JumpLoopNext_0188A8                ;$0188D5 |
     JSR is_on_ground_01800E                 ;$0188D7 |
     BEQ .JumpLoopNext_0188A8                ;$0188DA |
@@ -1624,7 +1624,7 @@ animated_shelless_koopa_018952:
     TYX                                     ;$018ABD |
     JSL get_2nd_sprite_hitbox_03B6E5        ;$018ABE |
     PLX                                     ;$018AC2 |
-    JSL CheckForContact                     ;$018AC3 |
+    JSL check_for_contact_03B72B            ;$018AC3 |
     BCC +                                   ;$018AC7 |
     JSR erase_sprite_offscreen_01AC80       ;$018AC9 |
     LDY.w Sprite_1594,X                     ;$018ACC |
@@ -5467,7 +5467,7 @@ CODE_01A80F: ;; TODO: name
 +   BNE return_no_contact_01A87C            ;$01A822 | return if sprite is not in the player's scene
     JSL get_mario_hitbox_03B664             ;$01A824 |
     JSL get_1st_sprite_hitbox_03B69F        ;$01A828 |
-    JSL CheckForContact                     ;$01A82C | check for contact
+    JSL check_for_contact_03B72B            ;$01A82C | check for contact
     BCC return_no_contact_01A87C            ;$01A830 |\ return if there is no contact
     LDA.w dpmksPiS_167A,X                   ;$01A832 || get Don't use default interaction with player tweaker
     BPL process_default_interact            ;$01A835 ||\ branch if tweaker is clear
@@ -7911,7 +7911,7 @@ CODE_01B8FF:
     ADC.b #$10                              ;$01B92F |
     STA $07                                 ;$01B931 |
     JSL get_mario_hitbox_03B664             ;$01B933 |
-    JSL CheckForContact                     ;$01B937 |
+    JSL check_for_contact_03B72B            ;$01B937 |
     RTS                                     ;$01B93B |
 
 HorzNetKoopaSpeed:
@@ -8157,7 +8157,7 @@ CODE_01BAF5:
     BNE CODE_01BB16                         ;$01BAFB |
     JSL get_1st_sprite_hitbox_03B69F        ;$01BAFD |
     JSR CODE_01BC1D                         ;$01BB01 |
-    JSL CheckForContact                     ;$01BB04 |
+    JSL check_for_contact_03B72B            ;$01BB04 |
     BCC CODE_01BB16                         ;$01BB08 |
     LDA.w PunchNetTimer_149E                ;$01BB0A |
     CMP.b #$01                              ;$01BB0D |
@@ -10307,7 +10307,7 @@ check_contact_brown_plat_01CA9C:            ;        | returns Carry set if ther
     LDA.b #$13                              ;$01CABE |
     STA $07                                 ;$01CAC0 |
     JSL get_mario_hitbox_03B664             ;$01CAC2 |
-    JSL CheckForContact                     ;$01CAC6 |
+    JSL check_for_contact_03B72B            ;$01CAC6 |
     RTS                                     ;$01CACA |
 
 store_rotation_params_01CACB:
@@ -11406,7 +11406,7 @@ CODE_01D2A8:
 CODE_01D2BD:
     JSL get_mario_hitbox_03B664
     JSR CODE_01D40B                         ;$01D2C1 |
-    JSL CheckForContact                     ;$01D2C4 |
+    JSL check_for_contact_03B72B            ;$01D2C4 |
     BCC Return01D318                        ;$01D2C8 |
     LDA.w SpriteDisableTimer_1FE2,X         ;$01D2CA |
     BNE Return01D318                        ;$01D2CD |
@@ -11570,7 +11570,7 @@ CODE_01D3BA:
     PHY                                     ;$01D3DE |
     JSR CODE_01D40B                         ;$01D3DF |
     PLY                                     ;$01D3E2 |
-    JSL CheckForContact                     ;$01D3E3 |
+    JSL check_for_contact_03B72B            ;$01D3E3 |
     BCC CODE_01D405                         ;$01D3E7 |
     LDA.b #$01                              ;$01D3E9 |
     STA.w ExtSprNumber_170B,Y               ;$01D3EB |
@@ -13441,7 +13441,7 @@ main_keyhole_01E1C8:
     PLX                                     ;$01E200 |/
 .check_contact_01E201:
     JSL get_1st_sprite_hitbox_03B69F
-    JSL CheckForContact                     ;$01E205 |
+    JSL check_for_contact_03B72B            ;$01E205 |
     BCC .draw_01E23A                        ;$01E209 |
     LDA.w SpritePlayerContact_154C,X        ;$01E20B |
     BNE .draw_01E23A                        ;$01E20E |\
@@ -14927,7 +14927,7 @@ main_yoshi_01EBCA:
     STA $07                                 ;$01ED2A |
     STA $06                                 ;$01ED2C |
     JSL get_mario_hitbox_03B664             ;$01ED2E |
-    JSL CheckForContact                     ;$01ED32 |
+    JSL check_for_contact_03B72B            ;$01ED32 |
     BCC .mounted_physics_01ED70             ;$01ED36 |\ branch if:
     LDA.b PlayerInAir_72                    ;$01ED38 || - player is not in air
     BEQ .mounted_physics_01ED70             ;$01ED3A || - player is carrying something
@@ -16024,7 +16024,7 @@ process_tongue_01F4B2:
     TYX                                     ;$01F58F |
     JSL get_1st_sprite_hitbox_03B69F        ;$01F590 |
     PLX                                     ;$01F594 |
-    JSL CheckForContact                     ;$01F595 |
+    JSL check_for_contact_03B72B            ;$01F595 |
     BCC .return_01F609                      ;$01F599 |
     LDA.w dnctswye_1686,Y                   ;$01F59B |
     LSR                                     ;$01F59E |
@@ -16127,7 +16127,7 @@ yoshi_sprites_interaction_01F622:
     JSL get_2nd_sprite_hitbox_03B6E5        ;$01F66A |
     PLX                                     ;$01F66E |
     JSL get_1st_sprite_hitbox_03B69F        ;$01F66F |
-    JSL CheckForContact                     ;$01F673 |
+    JSL check_for_contact_03B72B            ;$01F673 |
     BCC .return_01F667                      ;$01F677 | Return if sprites are not in contact
     LDA.w SpriteNumber_9E,Y                 ;$01F679 |
     CMP.b #!Bubble_9D                       ;$01F67C |
@@ -17016,7 +17016,7 @@ CODE_01FC84:
     STA $07                                 ;$01FCB4 |
     STZ $0A                                 ;$01FCB6 |
     STZ $0B                                 ;$01FCB8 |
-    JSL CheckForContact                     ;$01FCBA |
+    JSL check_for_contact_03B72B            ;$01FCBA |
     BCC CODE_01FD0A                         ;$01FCBE |
     LDA.w SpriteLava_1558,X                 ;$01FCC0 |
     BNE Return01FD09                        ;$01FCC3 |
@@ -17076,7 +17076,7 @@ CODE_01FD0C:
     LDA.b #$08                              ;$01FD2A |
     STA $06                                 ;$01FD2C |
     STA $07                                 ;$01FD2E |
-    JSL CheckForContact                     ;$01FD30 |
+    JSL check_for_contact_03B72B            ;$01FD30 |
     BCC CODE_01FD4A                         ;$01FD34 |
     LDA.b #$01                              ;$01FD36 |
     STA.w ExtSprNumber_170B,Y               ;$01FD38 |

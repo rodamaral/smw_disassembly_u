@@ -286,7 +286,7 @@ CODE_0381F5:
     JSL get_2nd_sprite_hitbox_03B6E5        ;$0381F7 |
     PLX                                     ;$0381FB |
     JSL get_1st_sprite_hitbox_03B69F        ;$0381FC |
-    JSL CheckForContact                     ;$038200 |
+    JSL check_for_contact_03B72B            ;$038200 |
     BCC CODE_0381F1                         ;$038204 |
     LDA.b #$03                              ;$038206 |
     STA.b SpritePhase_C2,X                  ;$038208 |
@@ -1601,7 +1601,7 @@ CODE_038C5A:
     JSL update_x_no_gravity_018022 ;$038C65 |
     JSR CODE_038CE4                         ;$038C69 |
     JSL get_1st_sprite_hitbox_03B69F        ;$038C6C |
-    JSL CheckForContact                     ;$038C70 |
+    JSL check_for_contact_03B72B            ;$038C70 |
     BCC Return038CE3                        ;$038C74 |
     LDA.b PlayerYSpeed_7D                   ;$038C76 |
     BMI Return038CE3                        ;$038C78 |
@@ -2278,7 +2278,7 @@ CODE_0390F3:
     ADC.b #$00                              ;$03911B |
     STA $0B                                 ;$03911D |
     JSL get_mario_hitbox_03B664             ;$03911F |
-    JSL CheckForContact                     ;$039123 |
+    JSL check_for_contact_03B72B            ;$039123 |
     BCC Return03912D                        ;$039127 |
     JSL hurt_mario_00F5B7                   ;$039129 |
 Return03912D:
@@ -3935,7 +3935,7 @@ CODE_039D66:
     BNE Return039D9D                        ;$039D85 |
     JSR DinoFlameClipping                   ;$039D87 |
     JSL get_mario_hitbox_03B664             ;$039D8A |
-    JSL CheckForContact                     ;$039D8E |
+    JSL check_for_contact_03B72B            ;$039D8E |
     BCC Return039D9D                        ;$039D92 |
     LDA.w StarTimer_1490                    ;$039D94 |
     BNE Return039D9D                        ;$039D97 |
@@ -6079,7 +6079,7 @@ CODE_03ADC2:
 CODE_03ADCC:
     JSL get_1st_sprite_hitbox_03B69F
     JSL get_mario_hitbox_03B664             ;$03ADD0 |
-    JSL CheckForContact                     ;$03ADD4 |
+    JSL check_for_contact_03B72B            ;$03ADD4 |
     RTS                                     ;$03ADD8 |
 
 DATA_03ADD9:
@@ -6498,11 +6498,11 @@ CODE_03B0F3:
     LDA.b #$24                              ;$03B0FA |
     STA.w dscccccc_1662,X                   ;$03B0FC |
     JSL get_1st_sprite_hitbox_03B69F        ;$03B0FF |
-    JSL CheckForContact                     ;$03B103 |
+    JSL check_for_contact_03B72B            ;$03B103 |
     BCS CODE_03B142                         ;$03B107 |
     INC.w dscccccc_1662,X                   ;$03B109 |
     JSL get_1st_sprite_hitbox_03B69F        ;$03B10C |
-    JSL CheckForContact                     ;$03B110 |
+    JSL check_for_contact_03B72B            ;$03B110 |
     BCC Return03B160                        ;$03B114 |
     LDA.w BowserHurtState_14B5              ;$03B116 |
     BNE Return03B160                        ;$03B119 |
@@ -7251,39 +7251,44 @@ get_2nd_sprite_hitbox_03B6E5:
     PLY                                     ;$03B729 |
     RTL                                     ;$03B72A |
 
-; Scratch RAM usage:
-; Inputs: $00 to $0B
+; Inputs:
+; $00-$01: X/Y low position of 1st hitbox
+; $02-$03: Width/height of 1st hitbox
+; $04-$05: X/Y low position of 2nd hitbox
+; $06-$07: Width/height of 2nd hitbox
+; $08-$09: X/Y high position of 1st hitbox
+; $0A-$0B: X/Y high position of 2nd hitbox
 ; Writes: $0C and $0F
 ; Returns: carry set if contact, clear if not
-CheckForContact:
+check_for_contact_03B72B:
     PHX
-    LDX.b #$01                              ;$03B72C |
--   LDA $00,X                               ;$03B72E | $01: ylow of 1st  | $00: xlow of 1st
+    LDX.b #$01                              ;$03B72C | X: axis index (01 = Y, 00 = X)
+-   LDA $00,X                               ;$03B72E | Get low byte of 1st hitbox position
     SEC                                     ;$03B730 |
-    SBC $04,X                               ;$03B731 | $05: ylow of 2nd  | $04: xlow of 2nd
+    SBC $04,X                               ;$03B731 | Subtract low byte of 2nd hitbox position
     PHA                                     ;$03B733 |
-    LDA $08,X                               ;$03B734 | $09: yhigh of 1st | $08: xhigh of 1st
-    SBC $0A,X                               ;$03B736 | $0B: yhigh of 2nd | $0A: xhigh of 2nd
-    STA $0C                                 ;$03B738 |
+    LDA $08,X                               ;$03B734 | Get high byte of 1st hitbox position
+    SBC $0A,X                               ;$03B736 | Subtract high byte of 2nd hitbox position
+    STA $0C                                 ;$03B738 | $0C: High byte of position difference
     PLA                                     ;$03B73A |
     CLC                                     ;$03B73B |
-    ADC.b #$80                              ;$03B73C |
+    ADC.b #$80                              ;$03B73C | Add 128 to low byte of position difference
     LDA $0C                                 ;$03B73E |
-    ADC.b #$00                              ;$03B740 |
-    BNE +                                   ;$03B742 | Return no contact if pos1 - pos2
-    LDA $04,X                               ;$03B744 |   is between -128px and 127px
+    ADC.b #$00                              ;$03B740 | Include carry in high byte
+    BNE +                                   ;$03B742 | Return no contact if signed position difference is outside -128..127
+    LDA $04,X                               ;$03B744 | Get low byte of 2nd hitbox position
     SEC                                     ;$03B746 |
-    SBC $00,X                               ;$03B747 |
+    SBC $00,X                               ;$03B747 | Subtract low byte of 1st hitbox position
     CLC                                     ;$03B749 |
-    ADC $06,X                               ;$03B74A | $07: height os 2nd | $06:  width of 2nd
-    STA $0F                                 ;$03B74C |
-    LDA $02,X                               ;$03B74E | $03: height of 1st | $02: height of 1st
+    ADC $06,X                               ;$03B74A | Add 2nd hitbox dimension
+    STA $0F                                 ;$03B74C | $0F: Position difference + 2nd hitbox dimension
+    LDA $02,X                               ;$03B74E | Get 1st hitbox dimension
     CLC                                     ;$03B750 |
-    ADC $06,X                               ;$03B751 |
+    ADC $06,X                               ;$03B751 | Add 2nd hitbox dimension
     CMP $0F                                 ;$03B753 |
-    BCC +                                   ;$03B755 | Return no contact if dimensions don't intercept
+    BCC +                                   ;$03B755 | Return no contact if dimensions don't overlap
     DEX                                     ;$03B757 |
-    BPL -                                   ;$03B758 | loop for horizontal check
+    BPL -                                   ;$03B758 | Repeat for the other axis
 +   PLX                                     ;$03B75A |
     RTL                                     ;$03B75B |
 

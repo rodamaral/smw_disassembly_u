@@ -191,7 +191,7 @@ ExplodeKillSpr:
     JSL get_2nd_sprite_hitbox_03B6E5        ;$028152 |
     PLX                                     ;$028156 |
     JSL get_1st_sprite_hitbox_03B69F        ;$028157 |
-    JSL CheckForContact                     ;$02815B |
+    JSL check_for_contact_03B72B            ;$02815B |
     BCC Return028177                        ;$02815F |
     LDA.w dpmksPiS_167A,Y                   ;$028161 |
     AND.b #$02                              ;$028164 |
@@ -1711,7 +1711,7 @@ CODE_028CC4:
     STA $06                                 ;$028CE8 |
     STA $07                                 ;$028CEA |
     JSL get_mario_hitbox_03B664             ;$028CEC |
-    JSL CheckForContact                     ;$028CF0 |
+    JSL check_for_contact_03B72B            ;$028CF0 |
     BCC CODE_028CFA                         ;$028CF4 |
     JSL hurt_mario_00F5B7                   ;$028CF6 |
 CODE_028CFA:
@@ -2641,7 +2641,7 @@ try_hit_sprites_0293AE:                     ;        |
 .check_quake_contact_0293EB:
     JSR get_quake_clipping_029663
 .check_punch_contact_0293EE:
-    JSL CheckForContact
+    JSL check_for_contact_03B72B
     BCC .no_contact_0293F7                  ;$0293F2 |
     JSR quakefy_sprite_029404               ;$0293F4 |
 .no_contact_0293F7:
@@ -2941,7 +2941,7 @@ cape_extspr_interact_029631:
     BCC +                                   ;$02963B |\ break if empty or Smoke Puff
     JSR get_ext_sprite_clipping_02A519      ;$02963D ||
     JSR get_cape_clipping_029696            ;$029640 ||
-    JSL CheckForContact                     ;$029643 ||
+    JSL check_for_contact_03B72B            ;$029643 ||
     BCC +                                   ;$029647 ||\
     LDA.w ExtSprNumber_170B,X               ;$029649 |||
     CMP.b #!WaterBubble_12                  ;$02964C |||
@@ -4406,7 +4406,7 @@ ProcessFireball:
     BNE .FireRtNExtSprite                   ;$02A0D2 |
     JSL get_1st_sprite_hitbox_03B69F        ;$02A0D4 |
     JSR get_fireball_clipping_02A547        ;$02A0D8 |
-    JSL CheckForContact                     ;$02A0DB |
+    JSL check_for_contact_03B72B            ;$02A0DB |
     BCC .FireRtNExtSprite                   ;$02A0DF |
     LDA.w ExtSprNumber_170B,Y               ;$02A0E1 |
     CMP.b #$11                              ;$02A0E4 |
@@ -4839,7 +4839,7 @@ player_extspr_interaction_02A3F6:
     BNE .return_02A468                      ;$02A3FC |\
     JSL get_mario_hitbox_03B664             ;$02A3FE ||
     JSR get_ext_sprite_clipping_02A519      ;$02A402 ||
-    JSL CheckForContact                     ;$02A405 ||
+    JSL check_for_contact_03B72B            ;$02A405 ||
     BCC .return_02A468                      ;$02A409 ||\
     LDA.w ExtSprNumber_170B,X               ;$02A40B |||
     CMP.b #!CoinCloudGame_0A                ;$02A40E |||
@@ -7514,7 +7514,7 @@ CODE_02B7AE:
     JSL get_2nd_sprite_hitbox_03B6E5        ;$02B7C2 |
     PLX                                     ;$02B7C6 |
     JSL get_1st_sprite_hitbox_03B69F        ;$02B7C7 |
-    JSL CheckForContact                     ;$02B7CB |
+    JSL check_for_contact_03B72B            ;$02B7CB |
     PLB                                     ;$02B7CF |
     BCS CODE_02B7D6                         ;$02B7D0 |
 CODE_02B7D2:
@@ -13794,7 +13794,7 @@ CODE_02E617:
     JSL get_2nd_sprite_hitbox_03B6E5        ;$02E618 |
     LDX.w CurrentSprite_15E9                ;$02E61C |
     JSL get_1st_sprite_hitbox_03B69F        ;$02E61F |
-    JSL CheckForContact                     ;$02E623 |
+    JSL check_for_contact_03B72B            ;$02E623 |
     LDA.b #$00                              ;$02E627 |
     STA.w SpriteDisableObjInt_15DC,Y        ;$02E629 |
     BCC CODE_02E633                         ;$02E62C |
@@ -14434,7 +14434,7 @@ baby_yoshi_try_eat_sprites_02EA4E:
     JSL get_2nd_sprite_hitbox_03B6E5        ;$02EA8C |
     PLX                                     ;$02EA90 |
     JSL get_1st_sprite_hitbox_03B69F        ;$02EA91 |
-    JSL CheckForContact                     ;$02EA95 |
+    JSL check_for_contact_03B72B            ;$02EA95 |
     BCC Return02EACD                        ;$02EA99 |
     LDA.w Sprite_163E,X                     ;$02EA9B |
     BEQ CODE_02EAA9                         ;$02EA9E |
@@ -16534,7 +16534,7 @@ sumo_bro_flame_pillar_02F91C:
     ADC.b #$00                              ;$02F9E2 ||
     STA $0B                                 ;$02F9E4 ||
     JSL get_mario_hitbox_03B664             ;$02F9E6 ||
-    JSL CheckForContact                     ;$02F9EA ||
+    JSL check_for_contact_03B72B            ;$02F9EA ||
     BCC return_02F9FE                       ;$02F9EE ||\ return if there is no contact
     LDA.w StarTimer_1490                    ;$02F9F0 |||
     BNE .erase_flame_02F9A6                 ;$02F9F3 |||\ kill flame with a Star
