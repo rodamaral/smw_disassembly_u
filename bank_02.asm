@@ -188,9 +188,9 @@ CODE_02814C:
 ExplodeKillSpr:
     PHX
     TYX                                     ;$028151 |
-    JSL GetSpriteClippingB                  ;$028152 |
+    JSL get_2nd_sprite_hitbox_03B6E5        ;$028152 |
     PLX                                     ;$028156 |
-    JSL GetSpriteClippingA                  ;$028157 |
+    JSL get_1st_sprite_hitbox_03B69F        ;$028157 |
     JSL CheckForContact                     ;$02815B |
     BCC Return028177                        ;$02815F |
     LDA.w dpmksPiS_167A,Y                   ;$028161 |
@@ -2632,7 +2632,7 @@ try_hit_sprites_0293AE:                     ;        |
 +   PLY                                     ;$0293D8 |
     EOR.w PlayerBehindNet_13F9              ;$0293D9 |
     BNE .no_contact_0293F7                  ;$0293DC |
-    JSL GetSpriteClippingA                  ;$0293DE |
+    JSL get_1st_sprite_hitbox_03B69F        ;$0293DE |
     LDA $0E                                 ;$0293E2 | $0E = quake type
     BEQ .check_quake_contact_0293EB         ;$0293E4 |
     JSR get_cape_clipping_029696            ;$0293E6 | NOTE: punch uses the same cape hitbox
@@ -4404,7 +4404,7 @@ ProcessFireball:
     ORA.w SpriteBehindScene_1632,X          ;$02A0CC |
     EOR.w ExtSprPriority_1779,Y             ;$02A0CF |
     BNE .FireRtNExtSprite                   ;$02A0D2 |
-    JSL GetSpriteClippingA                  ;$02A0D4 |
+    JSL get_1st_sprite_hitbox_03B69F        ;$02A0D4 |
     JSR get_fireball_clipping_02A547        ;$02A0D8 |
     JSL CheckForContact                     ;$02A0DB |
     BCC .FireRtNExtSprite                   ;$02A0DF |
@@ -7511,9 +7511,9 @@ CODE_02B7AE:
     PLB                                     ;$02B7BF |
     PHX                                     ;$02B7C0 |
     TYX                                     ;$02B7C1 |
-    JSL GetSpriteClippingB                  ;$02B7C2 |
+    JSL get_2nd_sprite_hitbox_03B6E5        ;$02B7C2 |
     PLX                                     ;$02B7C6 |
-    JSL GetSpriteClippingA                  ;$02B7C7 |
+    JSL get_1st_sprite_hitbox_03B69F        ;$02B7C7 |
     JSL CheckForContact                     ;$02B7CB |
     PLB                                     ;$02B7CF |
     BCS CODE_02B7D6                         ;$02B7D0 |
@@ -13791,9 +13791,9 @@ CODE_02E5F9:
     BNE CODE_02E633                         ;$02E615 |
 CODE_02E617:
     TYX
-    JSL GetSpriteClippingB                  ;$02E618 |
+    JSL get_2nd_sprite_hitbox_03B6E5        ;$02E618 |
     LDX.w CurrentSprite_15E9                ;$02E61C |
-    JSL GetSpriteClippingA                  ;$02E61F |
+    JSL get_1st_sprite_hitbox_03B69F        ;$02E61F |
     JSL CheckForContact                     ;$02E623 |
     LDA.b #$00                              ;$02E627 |
     STA.w SpriteDisableObjInt_15DC,Y        ;$02E629 |
@@ -14431,9 +14431,9 @@ baby_yoshi_try_eat_sprites_02EA4E:
 .try_eat_sprite_02EA8A:
     PHX
     TYX                                     ;$02EA8B |
-    JSL GetSpriteClippingB                  ;$02EA8C |
+    JSL get_2nd_sprite_hitbox_03B6E5        ;$02EA8C |
     PLX                                     ;$02EA90 |
-    JSL GetSpriteClippingA                  ;$02EA91 |
+    JSL get_1st_sprite_hitbox_03B69F        ;$02EA91 |
     JSL CheckForContact                     ;$02EA95 |
     BCC Return02EACD                        ;$02EA99 |
     LDA.w Sprite_163E,X                     ;$02EA9B |

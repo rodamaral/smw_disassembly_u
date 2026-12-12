@@ -283,9 +283,9 @@ CODE_0381F1:
 CODE_0381F5:
     PHX
     TYX                                     ;$0381F6 |
-    JSL GetSpriteClippingB                  ;$0381F7 |
+    JSL get_2nd_sprite_hitbox_03B6E5        ;$0381F7 |
     PLX                                     ;$0381FB |
-    JSL GetSpriteClippingA                  ;$0381FC |
+    JSL get_1st_sprite_hitbox_03B69F        ;$0381FC |
     JSL CheckForContact                     ;$038200 |
     BCC CODE_0381F1                         ;$038204 |
     LDA.b #$03                              ;$038206 |
@@ -1600,7 +1600,7 @@ CODE_038C5A:
     STA.w Sprite_151C,X                     ;$038C62 |
     JSL update_x_no_gravity_018022 ;$038C65 |
     JSR CODE_038CE4                         ;$038C69 |
-    JSL GetSpriteClippingA                  ;$038C6C |
+    JSL get_1st_sprite_hitbox_03B69F        ;$038C6C |
     JSL CheckForContact                     ;$038C70 |
     BCC Return038CE3                        ;$038C74 |
     LDA.b PlayerYSpeed_7D                   ;$038C76 |
@@ -6077,7 +6077,7 @@ CODE_03ADC2:
     RTS                                     ;$03ADCB |
 
 CODE_03ADCC:
-    JSL GetSpriteClippingA
+    JSL get_1st_sprite_hitbox_03B69F
     JSL get_mario_hitbox_03B664             ;$03ADD0 |
     JSL CheckForContact                     ;$03ADD4 |
     RTS                                     ;$03ADD8 |
@@ -6493,15 +6493,15 @@ Return03B0F2:
 CODE_03B0F3:
     PHX
     TYX                                     ;$03B0F4 |
-    JSL GetSpriteClippingB                  ;$03B0F5 |
+    JSL get_2nd_sprite_hitbox_03B6E5        ;$03B0F5 |
     PLX                                     ;$03B0F9 |
     LDA.b #$24                              ;$03B0FA |
     STA.w dscccccc_1662,X                   ;$03B0FC |
-    JSL GetSpriteClippingA                  ;$03B0FF |
+    JSL get_1st_sprite_hitbox_03B69F        ;$03B0FF |
     JSL CheckForContact                     ;$03B103 |
     BCS CODE_03B142                         ;$03B107 |
     INC.w dscccccc_1662,X                   ;$03B109 |
-    JSL GetSpriteClippingA                  ;$03B10C |
+    JSL get_1st_sprite_hitbox_03B69F        ;$03B10C |
     JSL CheckForContact                     ;$03B110 |
     BCC Return03B160                        ;$03B114 |
     LDA.w BowserHurtState_14B5              ;$03B116 |
@@ -7081,7 +7081,7 @@ CODE_03B56A:
     PLX
     RTS                                     ;$03B56B |
 
-SprClippingDispX:
+sprite_hitbox_x_offsets_03B56C:
     db $02,$02,$10,$14,$00,$00,$01,$08
     db $F8,$FE,$03,$06,$01,$00,$06,$02
     db $00,$E8,$FC,$FC,$04,$00,$FC,$02
@@ -7091,7 +7091,7 @@ SprClippingDispX:
     db $08,$00,$00,$00,$FC,$03,$08,$00
     db $08,$04,$F8,$00
 
-SprClippingWidth:
+sprite_hitbox_widths_03B5A4:
     db $0C,$0C,$10,$08,$30,$50,$0E,$28
     db $20,$14,$01,$03,$0D,$0F,$14,$24
     db $0F,$40,$08,$08,$18,$0F,$18,$0C
@@ -7101,7 +7101,7 @@ SprClippingWidth:
     db $10,$30,$30,$40,$08,$12,$34,$0F
     db $20,$08,$20,$10
 
-SprClippingDispY:
+sprite_hitbox_y_offsets_03B5DC:
     db $03,$03,$FE,$08,$FE,$FE,$02,$08
     db $FE,$08,$07,$06,$FE,$FC,$06,$FE
     db $FE,$E8,$10,$10,$02,$FE,$F4,$08
@@ -7111,7 +7111,7 @@ SprClippingDispY:
     db $F2,$FE,$FE,$FE,$FC,$00,$08,$F8
     db $10,$03,$10,$00
 
-SprClippingHeight:
+sprite_hitbox_heights_03B620:
     db $0A,$15,$12,$08,$0E,$0E,$18,$30
     db $10,$1E,$02,$03,$16,$10,$14,$12
     db $20,$40,$34,$74,$0C,$0E,$18,$45
@@ -7167,81 +7167,89 @@ get_mario_hitbox_03B664:
     PLX                                     ;$03B69D |
     RTL                                     ;$03B69E |
 
-GetSpriteClippingA:
+; Output:
+; $04: Hitbox left X position (low byte)
+; $0A: Hitbox left X position (high byte)
+; $05: Hitbox top Y position (low byte)
+; $0B: Hitbox top Y position (high byte)
+; $06: Hitbox width
+; $07: Hitbox height
+get_1st_sprite_hitbox_03B69F:
     PHY
     PHX                                     ;$03B6A0 |
     TXY                                     ;$03B6A1 |
     LDA.w dscccccc_1662,X                   ;$03B6A2 |
-    AND.b #$3F                              ;$03B6A5 |
+    AND.b #$3F                              ;$03B6A5 | get the cccccc tweakers
     TAX                                     ;$03B6A7 |
-    STZ $0F                                 ;$03B6A8 |
-    LDA.l SprClippingDispX,X                ;$03B6AA |
-    BPL CODE_03B6B2                         ;$03B6AE |
-    DEC $0F                                 ;$03B6B0 |
-CODE_03B6B2:
-    CLC
+    STZ $0F                                 ;$03B6A8 | $0F: Sign extension for X/Y offsets (00 or FF)
+    LDA.l sprite_hitbox_x_offsets_03B56C,X  ;$03B6AA |
+    BPL +                                   ;$03B6AE |\ skip if X offset is positive
+    DEC $0F                                 ;$03B6B0 |/
++   CLC                                     ;$03B6B2 |
     ADC.w SpriteXPosLow_E4,y                ;$03B6B3 |
     STA $04                                 ;$03B6B6 |
     LDA.w SpriteXPosHigh_14E0,Y             ;$03B6B8 |
     ADC $0F                                 ;$03B6BB |
     STA $0A                                 ;$03B6BD |
-    LDA.l SprClippingWidth,X                ;$03B6BF |
+    LDA.l sprite_hitbox_widths_03B5A4,X     ;$03B6BF |
     STA $06                                 ;$03B6C3 |
     STZ $0F                                 ;$03B6C5 |
-    LDA.l SprClippingDispY,X                ;$03B6C7 |
-    BPL CODE_03B6CF                         ;$03B6CB |
-    DEC $0F                                 ;$03B6CD |
-CODE_03B6CF:
-    CLC
+    LDA.l sprite_hitbox_y_offsets_03B5DC,X  ;$03B6C7 |
+    BPL +                                   ;$03B6CB |\ skip if Y offset is non-negative
+    DEC $0F                                 ;$03B6CD |/
++   CLC                                     ;$03B6CF |
     ADC.w SpriteYPosLow_D8,Y                ;$03B6D0 |
     STA $05                                 ;$03B6D3 |
     LDA.w SpriteYPosHigh_14D4,Y             ;$03B6D5 |
     ADC $0F                                 ;$03B6D8 |
     STA $0B                                 ;$03B6DA |
-    LDA.l SprClippingHeight,X               ;$03B6DC |
+    LDA.l sprite_hitbox_heights_03B620,X    ;$03B6DC |
     STA $07                                 ;$03B6E0 |
     PLX                                     ;$03B6E2 |
     PLY                                     ;$03B6E3 |
     RTL                                     ;$03B6E4 |
 
-GetSpriteClippingB:
+; Output:
+; $00: Hitbox left X position (low byte)
+; $08: Hitbox left X position (high byte)
+; $01: Hitbox top Y position (low byte)
+; $09: Hitbox top Y position (high byte)
+; $02: Hitbox width
+; $03: Hitbox height
+get_2nd_sprite_hitbox_03B6E5:
     PHY
     PHX                                     ;$03B6E6 |
     TXY                                     ;$03B6E7 |
     LDA.w dscccccc_1662,X                   ;$03B6E8 |
-    AND.b #$3F                              ;$03B6EB |
+    AND.b #$3F                              ;$03B6EB | get the cccccc tweakers
     TAX                                     ;$03B6ED |
-    STZ $0F                                 ;$03B6EE |
-    LDA.l SprClippingDispX,X                ;$03B6F0 |
-    BPL CODE_03B6F8                         ;$03B6F4 |
-    DEC $0F                                 ;$03B6F6 |
-CODE_03B6F8:
-    CLC
+    STZ $0F                                 ;$03B6EE | $0F: Sign extension for X/Y offsets (00 or FF)
+    LDA.l sprite_hitbox_x_offsets_03B56C,X  ;$03B6F0 |
+    BPL +                                   ;$03B6F4 |\ skip if X offset is positive
+    DEC $0F                                 ;$03B6F6 |/
++   CLC                                     ;$03B6F8 |
     ADC.w SpriteXPosLow_E4,y                ;$03B6F9 |
     STA $00                                 ;$03B6FC |
     LDA.w SpriteXPosHigh_14E0,Y             ;$03B6FE |
     ADC $0F                                 ;$03B701 |
     STA $08                                 ;$03B703 |
-    LDA.l SprClippingWidth,X                ;$03B705 |
+    LDA.l sprite_hitbox_widths_03B5A4,X     ;$03B705 |
     STA $02                                 ;$03B709 |
     STZ $0F                                 ;$03B70B |
-    LDA.l SprClippingDispY,X                ;$03B70D |
-    BPL CODE_03B715                         ;$03B711 |
-    DEC $0F                                 ;$03B713 |
-CODE_03B715:
-    CLC
+    LDA.l sprite_hitbox_y_offsets_03B5DC,X  ;$03B70D |
+    BPL +                                   ;$03B711 |\ skip if Y offset is non-negative
+    DEC $0F                                 ;$03B713 |/
++   CLC                                     ;$03B715 |
     ADC.w SpriteYPosLow_D8,Y                ;$03B716 |
     STA $01                                 ;$03B719 |
     LDA.w SpriteYPosHigh_14D4,Y             ;$03B71B |
     ADC $0F                                 ;$03B71E |
     STA $09                                 ;$03B720 |
-    LDA.l SprClippingHeight,X               ;$03B722 |
+    LDA.l sprite_hitbox_heights_03B620,X    ;$03B722 |
     STA $03                                 ;$03B726 |
     PLX                                     ;$03B728 |
     PLY                                     ;$03B729 |
     RTL                                     ;$03B72A |
-
-
 
 ; Scratch RAM usage:
 ; Inputs: $00 to $0B

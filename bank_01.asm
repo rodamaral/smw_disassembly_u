@@ -1374,7 +1374,7 @@ JumpOverShells:
     STA $09                                 ;$0188C7 |
     LDA.b #$10                              ;$0188C9 |
     STA $03                                 ;$0188CB |
-    JSL GetSpriteClippingA                  ;$0188CD |
+    JSL get_1st_sprite_hitbox_03B69F        ;$0188CD |
     JSL CheckForContact                     ;$0188D1 |
     BCC .JumpLoopNext_0188A8                ;$0188D5 |
     JSR is_on_ground_01800E                 ;$0188D7 |
@@ -1619,10 +1619,10 @@ animated_shelless_koopa_018952:
     LDA.w SpriteNumber_9E,Y                 ;$018AB1 |
     CMP.b #!Coin_21                         ;$018AB4 |
     BEQ +                                   ;$018AB6 |
-    JSL GetSpriteClippingA                  ;$018AB8 |
+    JSL get_1st_sprite_hitbox_03B69F        ;$018AB8 |
     PHX                                     ;$018ABC |
     TYX                                     ;$018ABD |
-    JSL GetSpriteClippingB                  ;$018ABE |
+    JSL get_2nd_sprite_hitbox_03B6E5        ;$018ABE |
     PLX                                     ;$018AC2 |
     JSL CheckForContact                     ;$018AC3 |
     BCC +                                   ;$018AC7 |
@@ -5466,7 +5466,7 @@ CODE_01A80F: ;; TODO: name
     EOR.w SpriteBehindScene_1632,X          ;$01A81F |/
 +   BNE return_no_contact_01A87C            ;$01A822 | return if sprite is not in the player's scene
     JSL get_mario_hitbox_03B664             ;$01A824 |
-    JSL GetSpriteClippingA                  ;$01A828 |
+    JSL get_1st_sprite_hitbox_03B69F        ;$01A828 |
     JSL CheckForContact                     ;$01A82C | check for contact
     BCC return_no_contact_01A87C            ;$01A830 |\ return if there is no contact
     LDA.w dpmksPiS_167A,X                   ;$01A832 || get Don't use default interaction with player tweaker
@@ -8155,7 +8155,7 @@ CODE_01BAF5:
     LDA.w SpriteStun_1540,X
     ORA.w SpritePlayerContact_154C,X        ;$01BAF8 |
     BNE CODE_01BB16                         ;$01BAFB |
-    JSL GetSpriteClippingA                  ;$01BAFD |
+    JSL get_1st_sprite_hitbox_03B69F        ;$01BAFD |
     JSR CODE_01BC1D                         ;$01BB01 |
     JSL CheckForContact                     ;$01BB04 |
     BCC CODE_01BB16                         ;$01BB08 |
@@ -13437,10 +13437,10 @@ main_keyhole_01E1C8:
     BNE .draw_01E23A                        ;$01E1F8 |\ only if this Key is carried
     PHX                                     ;$01E1FA || check contact
     TYX                                     ;$01E1FB ||
-    JSL GetSpriteClippingB                  ;$01E1FC ||
+    JSL get_2nd_sprite_hitbox_03B6E5        ;$01E1FC ||
     PLX                                     ;$01E200 |/
 .check_contact_01E201:
-    JSL GetSpriteClippingA
+    JSL get_1st_sprite_hitbox_03B69F
     JSL CheckForContact                     ;$01E205 |
     BCC .draw_01E23A                        ;$01E209 |
     LDA.w SpritePlayerContact_154C,X        ;$01E20B |
@@ -16022,7 +16022,7 @@ process_tongue_01F4B2:
 .try_lick_sprite_01F58E:
     PHX                                     ;$01F58E |
     TYX                                     ;$01F58F |
-    JSL GetSpriteClippingA                  ;$01F590 |
+    JSL get_1st_sprite_hitbox_03B69F        ;$01F590 |
     PLX                                     ;$01F594 |
     JSL CheckForContact                     ;$01F595 |
     BCC .return_01F609                      ;$01F599 |
@@ -16124,9 +16124,9 @@ yoshi_sprites_interaction_01F622:
 .yoshi_sprite_interaction_01F668:
     PHX
     TYX                                     ;$01F669 |
-    JSL GetSpriteClippingB                  ;$01F66A |
+    JSL get_2nd_sprite_hitbox_03B6E5        ;$01F66A |
     PLX                                     ;$01F66E |
-    JSL GetSpriteClippingA                  ;$01F66F |
+    JSL get_1st_sprite_hitbox_03B69F        ;$01F66F |
     JSL CheckForContact                     ;$01F673 |
     BCC .return_01F667                      ;$01F677 | Return if sprites are not in contact
     LDA.w SpriteNumber_9E,Y                 ;$01F679 |
