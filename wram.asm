@@ -2084,7 +2084,7 @@ MinorSprSlotIdx_185D: skip 1 ;done
 ; may be used in conjunction with $7E:18B6
 TileGenerateTrack_185E:
 ; used to determine the player Y position when they're on the line guided rope
-PlayerYPosLine_185E:
+RopeYDelta_185E:
 ; used to determine positions and such of Yoshi's tiles
 YoshiAnimationMirror_185E:
 ; In the sprite/object interaction routine, it's also used to indicate which layer the sprite is touching. 00 = layer 1; 01 = layer 2
@@ -2148,7 +2148,10 @@ YoshiYPos_18B2: skip 2 ;done
 ; 7E18B4 unused
 skip 1
 StandingOnCage_18B5: skip 1 ;done
+
+RopeXDelta_18B6:
 TileGenerateTrackB_18B6: skip 1 ;done
+
 ; 7E18B7 unused
 skip 1
 RunClusterSprites_18B8: skip 1 ;done

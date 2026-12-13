@@ -5421,6 +5421,7 @@ SpriteToSpawn:
     db $04,$04,$05,$05,$07,$00,$00,$0F
     db $0F,$0F,$0D
 
+; Returns: carry set if player-sprite contact, clear otherwise
 mario_sprite_interact_01A7DC:
     PHB
     PHK                                     ;$01A7DD |
@@ -5429,6 +5430,7 @@ mario_sprite_interact_01A7DC:
     PLB                                     ;$01A7E2 |
     RTL                                     ;$01A7E3 |
 
+; Returns: carry set if player-sprite contact, clear otherwise
 mario_sprite_interact_01A7E4:
     LDA.w dpmksPiS_167A,X
     AND.b #$20                              ;$01A7E7 | get Process interaction with player every frame tweaker
@@ -5442,6 +5444,7 @@ return_no_contact_01A7F5:                   ;        |
     CLC                                     ;$01A7F5 | return no contact
     RTS                                     ;$01A7F6 |
 
+; Returns: carry set if player-sprite contact, clear otherwise
 try_player_spr_collision_01A7F7:
     JSR get_player_spr_relative_x_01AD30
     LDA $0F                                 ;$01A7FA | $0F: Low byte of player-sprite X difference
@@ -5455,8 +5458,8 @@ try_player_spr_collision_01A7F7:
     ADC.b #$60                              ;$01A809 |\
     CMP.b #$C0                              ;$01A80B |/ return if vertical distance is outside -96..95 pixels
     BCS return_no_contact_01A7F5            ;$01A80D |
-check_player_spr_collision_01A80F:
-    LDA.b PlayerAnimation_71
+check_player_spr_collision_01A80F:          ;        | Returns: carry set if player-sprite contact, clear otherwise
+    LDA.b PlayerAnimation_71                ;$01A80F |
     CMP.b #!AniHurt_01                      ;$01A811 |\
     BCS return_no_contact_01A7F5            ;$01A813 |/ return if not default animation
     LDA.b #!IRQNMIStandard_00               ;$01A815 |
@@ -12400,109 +12403,110 @@ line_guided_draw_interact_01D9A7:
 rope_mechanism_physics_01D9D3:
     JSR draw_rope_mechanism_01DC54
     LDA.b SpriteXPosLow_E4,X                ;$01D9D6 |
-    PHA                                     ;$01D9D8 |
+    PHA                                     ;$01D9D8 | save sprite Y high before movement
     LDA.b SpriteYPosLow_D8,X                ;$01D9D9 |
-    PHA                                     ;$01D9DB |
-    JSR line_guided_physics_01D74D          ;$01D9DC |
-    PLA                                     ;$01D9DF |
+    PHA                                     ;$01D9DB | save sprite Y low before movement
+    JSR line_guided_physics_01D74D          ;$01D9DC | update sprite position
+    PLA                                     ;$01D9DF | restore previous sprite Y low
     SEC                                     ;$01D9E0 |
-    SBC.b SpriteYPosLow_D8,X                ;$01D9E1 |
-    EOR.b #$FF                              ;$01D9E3 |
-    INC A                                   ;$01D9E5 |
-    STA.w PlayerYPosLine_185E               ;$01D9E6 |
-    PLA                                     ;$01D9E9 |
+    SBC.b SpriteYPosLow_D8,X                ;$01D9E1 | calculate previous Y minus current Y
+    EOR.b #$FF                              ;$01D9E3 |\
+    INC A                                   ;$01D9E5 |/ negate Y displacement
+    STA.w RopeYDelta_185E                   ;$01D9E6 | store inverse Y displacement for player movement
+    PLA                                     ;$01D9E9 | restore previous sprite Y high
     SEC                                     ;$01D9EA |
-    SBC.b SpriteXPosLow_E4,X                ;$01D9EB |
-    EOR.b #$FF                              ;$01D9ED |
-    INC A                                   ;$01D9EF |
-    STA.w TileGenerateTrackB_18B6           ;$01D9F0 | FIXME: address name for this context
+    SBC.b SpriteXPosLow_E4,X                ;$01D9EB | calculate previous Y minus current Y
+    EOR.b #$FF                              ;$01D9ED |\
+    INC A                                   ;$01D9EF |/ negate Y displacement
+    STA.w RopeXDelta_18B6                   ;$01D9F0 |
     LDA.b PlayerBlocked_77                  ;$01D9F3 |
     AND.b #!Block_Sides_03                  ;$01D9F5 |
     BNE .return_01DA09                      ;$01D9F7 |\ return if player collided with a wall
     JSR check_player_spr_collision_01A80F   ;$01D9F9 ||
-    BCS .CODE_01DA0A                        ;$01D9FC || branch if ;;;
-.CODE_01D9FE                                ;        ||
+    BCS .contact_01DA0A                     ;$01D9FC || branch if there is contact
+.ignore_contact_01D9FE                      ;        ||
     LDA.w Sprite_163E,X                     ;$01D9FE ||
     BEQ .return_01DA09                      ;$01DA01 ||\ return if there is no contact with player
     STZ.w Sprite_163E,X                     ;$01DA03 ||/ otherwise reset contact flag
     STZ.w PlayerClimbFlag_18BE              ;$01DA06 |/   and clibing flag
-.return_01DA09:
+.return_01DA09
     RTS
 
-.CODE_01DA0A:
-    LDA.w SpriteStatus_14C8,X               ;$01DA0A | detect if sprite erased itself during its normal execution
+.contact_01DA0A
+    LDA.w SpriteStatus_14C8,X               ;$01DA0A | detect if sprite erased itself during its normal execution (eg. by falling offscreen)
     BEQ ..release_rope_01DA37               ;$01DA0D |\ skip if sprite is erased
     LDA.w CarryingFlag_1470                 ;$01DA0F ||
     ORA.w RidingYoshi_187A                  ;$01DA12 ||\ branch if carrying something
-    BNE .CODE_01D9FE                        ;$01DA15 ||/  or riding Yoshi
+    BNE .ignore_contact_01D9FE              ;$01DA15 ||/  or riding Yoshi
     LDA.b #$03                              ;$01DA17 ||
-    STA.w Sprite_163E,X                     ;$01DA19 ||
-    LDA.w SpritePlayerContact_154C,X        ;$01DA1C ||
-    BNE ..return_01DA8F                     ;$01DA1F || return if ;;;
+    STA.w Sprite_163E,X                     ;$01DA19 || set contact with player flag
+    LDA.w SpritePlayerContact_154C,X        ;$01DA1C || get timer to prevent climbing after jumping off
+    BNE ..return_01DA8F                     ;$01DA1F || return if timer is on
     LDA.w PlayerClimbFlag_18BE              ;$01DA21 ||
-    BNE +                                   ;$01DA24 ||\ skip if ;;;
+    BNE +                                   ;$01DA24 ||\ skip if player is already climbing
     LDA.b byetudlrHold_15                   ;$01DA26 |||
     AND.b #!HeldUp_08                       ;$01DA28 |||
-    BEQ ..return_01DA8F                     ;$01DA2A ||| return if ;;;
-    STA.w PlayerClimbFlag_18BE              ;$01DA2C ||/
+    BEQ ..return_01DA8F                     ;$01DA2A ||| return if not holding Up
+    STA.w PlayerClimbFlag_18BE              ;$01DA2C ||/ otherwise, start climbing
 +   BIT.b byetudlrPress_16                  ;$01DA2F ||
-    BPL ..skip_release_rope_01DA3F          ;$01DA31 ||
-    LDA.b #$B0                              ;$01DA33 ||
+    BPL ..skip_release_rope_01DA3F          ;$01DA31 ||\ branch if not pressed B this frame
+    LDA.b #$B0                              ;$01DA33 ||/ set jumping Y speed
     STA.b PlayerYSpeed_7D                   ;$01DA35 |/
-..release_rope_01DA37
-    STZ.w PlayerClimbFlag_18BE
+..release_rope_01DA37                       ;        |
+    STZ.w PlayerClimbFlag_18BE              ;$01DA37 | stop climbing
     LDA.b #$10                              ;$01DA3A |
-    STA.w SpritePlayerContact_154C,X        ;$01DA3C |
+    STA.w SpritePlayerContact_154C,X        ;$01DA3C | set timer to prevent climbing after jumping off
 ..skip_release_rope_01DA3F
     LDY.b #$00
-    LDA.w PlayerYPosLine_185E               ;$01DA41 |
-    BPL +                                   ;$01DA44 |\ skip if ;;;
-    DEY                                     ;$01DA46 |/
+    LDA.w RopeYDelta_185E                   ;$01DA41 |
+    BPL +                                   ;$01DA44 |\ skip if vertical displacement is nonnegative
+    DEY                                     ;$01DA46 |/ decrement Y to account for negative displacement
 +   CLC                                     ;$01DA47 |
-    ADC.b PlayerYPos_96                     ;$01DA48 |
-    STA.b PlayerYPos_96                     ;$01DA4A |
-    TYA                                     ;$01DA4C |
-    ADC.b PlayerYPos_96+1                   ;$01DA4D |
-    STA.b PlayerYPos_96+1                   ;$01DA4F |
-    LDA.b SpriteYPosLow_D8,X                ;$01DA51 |
-    STA $00                                 ;$01DA53 |
-    LDA.w SpriteYPosHigh_14D4,X             ;$01DA55 |
-    STA $01                                 ;$01DA58 |
+    ADC.b PlayerYPos_96                     ;$01DA48 | add vertical displacement to player Y position
+    STA.b PlayerYPos_96                     ;$01DA4A | store updated player Y low byte
+    TYA                                     ;$01DA4C |\
+    ADC.b PlayerYPos_96+1                   ;$01DA4D || add high-byte adjustment to player Y
+    STA.b PlayerYPos_96+1                   ;$01DA4F |/
+    LDA.b SpriteYPosLow_D8,X                ;$01DA51 |\
+    STA $00                                 ;$01DA53 || $00-$01: Sprite Y position (16-bit)
+    LDA.w SpriteYPosHigh_14D4,X             ;$01DA55 ||
+    STA $01                                 ;$01DA58 |/
     REP #$20                                ;$01DA5A | A->16
-    LDA.b PlayerYPos_96                     ;$01DA5C |
-    SEC                                     ;$01DA5E |
-    SBC $00                                 ;$01DA5F |
+    LDA.b PlayerYPos_96                     ;$01DA5C |\
+    SEC                                     ;$01DA5E || calculate player Y minus sprite Y
+    SBC $00                                 ;$01DA5F |/
     CMP.w #$0000                            ;$01DA61 |
-    BPL +                                   ;$01DA64 |\ skip if ;;;
-    INC.b PlayerYPos_96                     ;$01DA66 |/
+    BPL +                                   ;$01DA64 |\ skip if player Y >= sprite Y
+    INC.b PlayerYPos_96                     ;$01DA66 |/ push player down 1 pixel if above the rope
 +   SEP #$20                                ;$01DA68 | A->8
-    LDA.w TileGenerateTrackB_18B6           ;$01DA6A |
-    JSR scroll_player_X_pos_01DA90          ;$01DA6D |
-    LDA.b SpriteXPosLow_E4,X                ;$01DA70 |
-    SEC                                     ;$01DA72 |
-    SBC.b #$08                              ;$01DA73 |
-    CMP.b PlayerXPos_94                     ;$01DA75 |
-    BEQ ..CODE_01DA84                       ;$01DA77 |
-    BPL ..readjust_TODO_01DA7F              ;$01DA79 |
-    LDA.b #$FF                              ;$01DA7B |
-    BRA ..readjust_player_X_pos_01DA81      ;$01DA7D |
+    LDA.w RopeXDelta_18B6                   ;$01DA6A |
+    JSR scroll_player_X_pos_01DA90          ;$01DA6D | move player horizontally with the rope
+    LDA.b SpriteXPosLow_E4,X                ;$01DA70 |\
+    SEC                                     ;$01DA72 ||
+    SBC.b #$08                              ;$01DA73 || calculate target X position (sprite X - 8)
+    CMP.b PlayerXPos_94                     ;$01DA75 |/
+    BEQ ..reset_flags_01DA84                ;$01DA77 |\ skip X readjustment if player X matches target
+    BPL ..set_positive_x_correction_01DA7F  ;$01DA79 ||
+    LDA.b #$FF                              ;$01DA7B || set X correction to -1
+    BRA ..readjust_player_X_pos_01DA81      ;$01DA7D |/
 
-..readjust_TODO_01DA7F
-    LDA.b #$01
+..set_positive_x_correction_01DA7F
+    LDA.b #$01                              ;$01DA7F | set X correction to +1
 ..readjust_player_X_pos_01DA81
-    JSR scroll_player_X_pos_01DA90
-..CODE_01DA84
+    JSR scroll_player_X_pos_01DA90          ;$01DA81 | apply 1-pixel X correction
+..reset_flags_01DA84
     LDA.w SpriteKill_1626,X                 ;$01DA84 |
     BEQ ..return_01DA8F                     ;$01DA87 |\ return if stationary
     STZ.w SpriteKill_1626,X                 ;$01DA89 || make rope stationary
     STZ.w SpriteStun_1540,X                 ;$01DA8C |/ reset timer to disable latching onto a rope
-..return_01DA8F
-    RTS
+..return_01DA8F:
+    RTS                                     ;$01DA8F |
 
+; Inputs: A = signed 8-bit X displacement
 scroll_player_X_pos_01DA90:
     LDY.b #$00
     CMP.b #$00                              ;$01DA92 |
-    BPL +                                   ;$01DA94 |\ skip if ;;;
+    BPL +                                   ;$01DA94 |\ skip if X displacement is nonnegative
     DEY                                     ;$01DA96 |/
 +   CLC                                     ;$01DA97 |
     ADC.b PlayerXPos_94                     ;$01DA98 |
