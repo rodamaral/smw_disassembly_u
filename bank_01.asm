@@ -12046,72 +12046,73 @@ line_guided_physics_01D74D:
 
 line_guided_on_rope_phase_01D768:
     LDA.b SpriteLock_9D
-    BNE .return_01D791                      ;$01D76A | return if sprite is locked
-    LDA.w SpriteDir_157C,X                  ;$01D76C |
-    BNE .CODE_01D792                        ;$01D76F |
-    LDY.w Sprite_1534,X                     ;$01D771 |
-    JSR update_low_positions_01D7B0         ;$01D774 |
-    INC.w Sprite_1534,X                     ;$01D777 |
-    LDA.w SpriteMisc_187B,X                 ;$01D77A |
-    BEQ +                                   ;$01D77D |\ skip if ;;;
+    BNE .return_01D791                      ;$01D76A | return if sprites are locked
+    LDA.w SpriteDir_157C,X                  ;$01D76C |\ 0 = down/right, 1 = up/left
+    BNE .vertical_movement_01D792           ;$01D76F |/ branch if moving vertically
+    LDY.w Sprite_1534,X                     ;$01D771 | Y: offset into line guide's coordinate table
+    JSR update_sprite_xy_nibbles_01D7B0     ;$01D774 | update sprite X/Y low nibbles using table offsets
+    INC.w Sprite_1534,X                     ;$01D777 | advance table offset
+    LDA.w SpriteMisc_187B,X                 ;$01D77A | get speed mode
+    BEQ +                                   ;$01D77D |\ skip extra increment at normal speed
     LDA.b Frame_13                          ;$01D77F ||
     LSR                                     ;$01D781 ||
-    BCC +                                   ;$01D782 || skip if ;;;
-    INC.w Sprite_1534,X                     ;$01D784 |/
-+   LDA.w Sprite_1534,X                     ;$01D787 |
-    CMP.w SpriteAnimationTimer_1570,X       ;$01D78A |
-    BCC .return_01D791                      ;$01D78D |\ return if ;;;
-    STZ.b SpritePhase_C2,X                  ;$01D78F |/
+    BCC +                                   ;$01D782 || skip extra increment if frame is even
+    INC.w Sprite_1534,X                     ;$01D784 |/ advance table offset an additional step
++   LDA.w Sprite_1534,X                     ;$01D787 |\
+    CMP.w SpriteAnimationTimer_1570,X       ;$01D78A || compare current table offset with phase duration
+    BCC .return_01D791                      ;$01D78D |/ return if table offset is below phase duration
+    STZ.b SpritePhase_C2,X                  ;$01D78F | switch to end-of-tile phase
 .return_01D791
     RTS
 
-.CODE_01D792
-    LDY.w SpriteAnimationTimer_1570,X
-    DEY                                     ;$01D795 |
-    JSR update_low_positions_01D7B0         ;$01D796 |
-    DEC.w SpriteAnimationTimer_1570,X       ;$01D799 |
-    BEQ +                                   ;$01D79C |\
-    LDA.w SpriteMisc_187B,X                 ;$01D79E ||
-    BEQ ..return_01D7AF                     ;$01D7A1 || return if ;;;
+.vertical_movement_01D792:
+    LDY.w SpriteAnimationTimer_1570,X       ;$01D792 |\
+    DEY                                     ;$01D795 |/ Y: previous table offset
+    JSR update_sprite_xy_nibbles_01D7B0     ;$01D796 | update sprite X/Y low nibbles using table offsets
+    DEC.w SpriteAnimationTimer_1570,X       ;$01D799 | decrement remaining phase duration
+    BEQ +                                   ;$01D79C |\ switch to end-of-tile phase if duration reaches zero
+    LDA.w SpriteMisc_187B,X                 ;$01D79E || get speed mode
+    BEQ ..return_01D7AF                     ;$01D7A1 || return at normal speed
     LDA.b Frame_13                          ;$01D7A3 ||
     LSR                                     ;$01D7A5 ||
-    BCC ..return_01D7AF                     ;$01D7A6 || return if ;;;
+    BCC ..return_01D7AF                     ;$01D7A6 || return if frame is even
     DEC.w SpriteAnimationTimer_1570,X       ;$01D7A8 ||
-    BNE ..return_01D7AF                     ;$01D7AB |/ return if ;;;
-+   STZ.b SpritePhase_C2,X                  ;$01D7AD | go to end of tile phase
+    BNE ..return_01D7AF                     ;$01D7AB |/ return if phase duration has not reached zero
++   STZ.b SpritePhase_C2,X                  ;$01D7AD | switch to end-of-tile phase
 ..return_01D7AF
     RTS
 
-; TODO: improve name
-update_low_positions_01D7B0:
-    PHB
-    LDA.b #$07                              ;$01D7B1 |
-    PHA                                     ;$01D7B3 |
-    PLB                                     ;$01D7B4 |
-    LDA.w Sprite_151C,X                     ;$01D7B5 |
-    STA $04                                 ;$01D7B8 |
-    LDA.w Sprite_1528,X                     ;$01D7BA |
-    STA $05                                 ;$01D7BD |
-    LDA ($04),Y                             ;$01D7BF |
+; Update sprite X/Y positions using offsets from the line guide's table
+; Input: Y = offset into the line guide's packed coordinate table
+update_sprite_xy_nibbles_01D7B0:
+    PHB                                     ;$01D7B0 | save current data bank
+    LDA.b #!Bank_07                         ;$01D7B1 |
+    PHA                                     ;$01D7B3 | push bank 07 to DB
+    PLB                                     ;$01D7B4 | set data bank to bank 07
+    LDA.w Sprite_151C,X                     ;$01D7B5 |\
+    STA $04                                 ;$01D7B8 || $04-$05: Pointer to line guide offset table
+    LDA.w Sprite_1528,X                     ;$01D7BA ||
+    STA $05                                 ;$01D7BD |/
+    LDA ($04),Y                             ;$01D7BF | get packed X/Y offsets from table
     AND.b #$0F                              ;$01D7C1 |
-    STA $06                                 ;$01D7C3 |
-    LDA ($04),Y                             ;$01D7C5 |
-    PLB                                     ;$01D7C7 |
-    LSR                                     ;$01D7C8 |
-    LSR                                     ;$01D7C9 |
-    LSR                                     ;$01D7CA |
-    LSR                                     ;$01D7CB |
-    STA $07                                 ;$01D7CC |
-    LDA.b SpriteYPosLow_D8,X                ;$01D7CE |
-    AND.b #$F0                              ;$01D7D0 |
-    CLC                                     ;$01D7D2 |
-    ADC $07                                 ;$01D7D3 |
-    STA.b SpriteYPosLow_D8,X                ;$01D7D5 |
-    LDA.b SpriteXPosLow_E4,X                ;$01D7D7 |
-    AND.b #$F0                              ;$01D7D9 |
-    CLC                                     ;$01D7DB |
-    ADC $06                                 ;$01D7DC |
-    STA.b SpriteXPosLow_E4,X                ;$01D7DE |
+    STA $06                                 ;$01D7C3 | $06: X offset (low nibble)
+    LDA ($04),Y                             ;$01D7C5 | get packed X/Y offsets again
+    PLB                                     ;$01D7C7 | restore previous data bank
+    LSR                                     ;$01D7C8 |\ 
+    LSR                                     ;$01D7C9 ||
+    LSR                                     ;$01D7CA || extract high nibble
+    LSR                                     ;$01D7CB |/
+    STA $07                                 ;$01D7CC | $07: Y offset (high nibble)
+    LDA.b SpriteYPosLow_D8,X                ;$01D7CE |\
+    AND.b #$F0                              ;$01D7D0 ||
+    CLC                                     ;$01D7D2 ||
+    ADC $07                                 ;$01D7D3 || replace lower nibble with Y offset
+    STA.b SpriteYPosLow_D8,X                ;$01D7D5 |/
+    LDA.b SpriteXPosLow_E4,X                ;$01D7D7 |\
+    AND.b #$F0                              ;$01D7D9 ||
+    CLC                                     ;$01D7DB ||
+    ADC $06                                 ;$01D7DC || replace lower nibble with X offset
+    STA.b SpriteXPosLow_E4,X                ;$01D7DE |/
     RTS                                     ;$01D7E0 |
 
 DATA_01D7E1:
@@ -12126,85 +12127,86 @@ DATA_01D7E9:
 DATA_01D7ED:
     db $FF,$FF,$00,$00
 
-CODE_01D7F1:
-    JMP CODE_01D89F
+; touching bank1 Map16 tile
+use_old_tile_index_01D7F1:
+    JMP use_old_tile_index_01D89F
 
 line_guided_end_tile_phase_01D7F4:
-    LDY.b #$03
-loop_01D7F6:
-    STY.w SpriteInterIndex_1695
-    LDA.b SpriteXPosLow_E4,X                ;$01D7F9 |
-    CLC                                     ;$01D7FB |
-    ADC.w DATA_01D7E1,Y                     ;$01D7FC |
-    STA $02                                 ;$01D7FF |
-    LDA.w SpriteXPosHigh_14E0,X             ;$01D801 |
-    ADC.w DATA_01D7E5,Y                     ;$01D804 |
-    STA $03                                 ;$01D807 |
-    LDA.b SpriteYPosLow_D8,X                ;$01D809 |
-    CLC                                     ;$01D80B |
-    ADC.w DATA_01D7E9,Y                     ;$01D80C |
-    STA $00                                 ;$01D80F |
-    LDA.w SpriteYPosHigh_14D4,X             ;$01D811 |
-    ADC.w DATA_01D7ED,Y                     ;$01D814 |
-    STA $01                                 ;$01D817 |
-    LDA.w SpriteStun_1540,X                 ;$01D819 |
-    BNE +                                   ;$01D81C |\ skip if ;;;
-    LDA $00                                 ;$01D81E ||
-    AND.b #$F0                              ;$01D820 ||
-    STA $04                                 ;$01D822 ||
-    LDA.b SpriteYPosLow_D8,X                ;$01D824 ||
-    AND.b #$F0                              ;$01D826 ||
-    CMP $04                                 ;$01D828 ||
-    BNE +                                   ;$01D82A || skip if ;;;
-    LDA $02                                 ;$01D82C ||
-    AND.b #$F0                              ;$01D82E ||
-    STA $05                                 ;$01D830 ||
-    LDA.b SpriteXPosLow_E4,X                ;$01D832 ||
-    AND.b #$F0                              ;$01D834 ||
-    CMP $05                                 ;$01D836 ||
-    BEQ CODE_01D861                         ;$01D838 |/
-+   JSR lookup_line_guided_map16_01D94D     ;$01D83A |
-    BNE CODE_01D7F1                         ;$01D83D | branch if ;;;
-    LDA.w Map16_1693                        ;$01D83F |
-    CMP.b #!Map16LineGuideSpecificLow_94    ;$01D842 |
-    BEQ +                                   ;$01D844 |\
-    CMP.b #!Map16LineGuideSpecificLow_95    ;$01D846 ||
-    BNE .CODE_01D856                        ;$01D848 ||
-    LDA.w OnOffSwitch_14AF                  ;$01D84A ||
-    BEQ CODE_01D861                         ;$01D84D || branch if ;;;
-    BNE .CODE_01D856                        ;$01D84F |/ branch if ;;;
-+   LDA.w OnOffSwitch_14AF                  ;$01D851 |
-    BNE CODE_01D861                         ;$01D854 | branch if ;;;
-.CODE_01D856
-    LDA.w Map16_1693
-    CMP.b #$76                              ;$01D859 |
-    BCC CODE_01D861                         ;$01D85B |\ skip if ;;;
-    CMP.b #$9A                              ;$01D85D ||
-    BCC CODE_01D895                         ;$01D85F |/
-CODE_01D861:
-    LDY.w SpriteInterIndex_1695
-    DEY                                     ;$01D864 |
-    BPL loop_01D7F6                         ;$01D865 | branch if ;;;
+    LDY.b #$03                              ;$01D7F4 | Y: loop counter
+loop_01D7F6:                                ;        |\
+    STY.w SpriteInterIndex_1695             ;$01D7F6 || save loop counter
+    LDA.b SpriteXPosLow_E4,X                ;$01D7F9 ||
+    CLC                                     ;$01D7FB ||
+    ADC.w DATA_01D7E1,Y                     ;$01D7FC ||
+    STA $02                                 ;$01D7FF ||
+    LDA.w SpriteXPosHigh_14E0,X             ;$01D801 ||
+    ADC.w DATA_01D7E5,Y                     ;$01D804 ||
+    STA $03                                 ;$01D807 ||
+    LDA.b SpriteYPosLow_D8,X                ;$01D809 ||
+    CLC                                     ;$01D80B ||
+    ADC.w DATA_01D7E9,Y                     ;$01D80C ||
+    STA $00                                 ;$01D80F ||
+    LDA.w SpriteYPosHigh_14D4,X             ;$01D811 ||
+    ADC.w DATA_01D7ED,Y                     ;$01D814 ||
+    STA $01                                 ;$01D817 ||
+    LDA.w SpriteStun_1540,X                 ;$01D819 ||
+    BNE +                                   ;$01D81C ||\ skip if ;;;
+    LDA $00                                 ;$01D81E |||
+    AND.b #$F0                              ;$01D820 |||
+    STA $04                                 ;$01D822 |||
+    LDA.b SpriteYPosLow_D8,X                ;$01D824 |||
+    AND.b #$F0                              ;$01D826 |||
+    CMP $04                                 ;$01D828 |||
+    BNE +                                   ;$01D82A ||| skip if ;;;
+    LDA $02                                 ;$01D82C |||
+    AND.b #$F0                              ;$01D82E |||
+    STA $05                                 ;$01D830 |||
+    LDA.b SpriteXPosLow_E4,X                ;$01D832 |||
+    AND.b #$F0                              ;$01D834 |||
+    CMP $05                                 ;$01D836 |||
+    BEQ continue_loop_01D861                ;$01D838 ||/
++   JSR lookup_line_guided_map16_01D94D     ;$01D83A || get the Map16 tile the sprite is touhching
+    BNE use_old_tile_index_01D7F1           ;$01D83D || branch if Map16 tile bank is nonzero (bank 1)
+    LDA.w Map16_1693                        ;$01D83F || bank 0:
+    CMP.b #!Map16LineGuideSpecificLow_94    ;$01D842 ||
+    BEQ +                                   ;$01D844 ||\ skip if tile $94
+    CMP.b #!Map16LineGuideSpecificLow_95    ;$01D846 |||
+    BNE .switch_off_01D856                  ;$01D848 ||| branch if not tile $95
+    LDA.w OnOffSwitch_14AF                  ;$01D84A ||| 00: ON, other values: OFF
+    BEQ continue_loop_01D861                ;$01D84D ||| branch if ON
+    BNE .switch_off_01D856                  ;$01D84F ||/ branch if OFF
++   LDA.w OnOffSwitch_14AF                  ;$01D851 ||
+    BNE continue_loop_01D861                ;$01D854 || branch if OFF
+.switch_off_01D856                          ;        ||
+    LDA.w Map16_1693                        ;$01D856 ||
+    CMP.b #!Map16LineGuideSpecific_0076     ;$01D859 ||
+    BCC continue_loop_01D861                ;$01D85B ||\ skip if Map16 tile < $76
+    CMP.b #!Map16TileSetSpecLow_9A          ;$01D85D |||
+    BCC on_line_guide_or_end_01D895         ;$01D85F ||/ branch if Map16 in 76..99 (line guides/ends)
+continue_loop_01D861:                       ;        ||
+    LDY.w SpriteInterIndex_1695             ;$01D861 || retrieve loop counter
+    DEY                                     ;$01D864 ||
+    BPL loop_01D7F6                         ;$01D865 |/ loop back if nonnegative
     LDA.b SpritePhase_C2,X                  ;$01D867 |
     CMP.b #$02                              ;$01D869 |
-    BEQ .return_01D894                      ;$01D86B |\ return if ;;;
+    BEQ .return_01D894                      ;$01D86B |\ return if phase was set to fall
     LDA.b #$02                              ;$01D86D ||
     STA.b SpritePhase_C2,X                  ;$01D86F || go to falling phase
     LDY.w Sprite_160E,X                     ;$01D871 ||
     LDA.w SpriteDir_157C,X                  ;$01D874 ||
-    BEQ +                                   ;$01D877 ||\
+    BEQ +                                   ;$01D877 ||\ skip if ;;;
     TYA                                     ;$01D879 |||
     CLC                                     ;$01D87A |||
     ADC.b #$20                              ;$01D87B |||
     TAY                                     ;$01D87D ||/
-+   LDA.w DATA_01DD11,Y                     ;$01D87E ||
-    BPL +                                   ;$01D881 ||\
++   LDA.w line_guided_Y_speed_fall_01DD11,Y ;$01D87E ||
+    BPL +                                   ;$01D881 ||\ skip if ;;;
     ASL                                     ;$01D883 ||/
-+   PHY                                     ;$01D884 ||
++   PHY                                     ;$01D884 || (redundant)
     ASL                                     ;$01D885 ||
     STA.b SpriteYSpeed_AA,X                 ;$01D886 ||
-    PLY                                     ;$01D888 ||
-    LDA.w DATA_01DD51,Y                     ;$01D889 ||
+    PLY                                     ;$01D888 || (redundant)
+    LDA.w line_guided_X_speed_fall_01DD51,Y ;$01D889 ||
     ASL                                     ;$01D88C ||
     STA.b SpriteXSpeed_B6,X                 ;$01D88D ||
     LDA.b #$10                              ;$01D88F ||
@@ -12212,27 +12214,29 @@ CODE_01D861:
 .return_01D894
     RTS
 
-CODE_01D895:
-    PHA
+; handle line-guided sprite on Map16 in 76..99 (line guides/ends)
+on_line_guide_or_end_01D895:
+    PHA                                     ;$01D895 | save Map16 tile number
     SEC                                     ;$01D896 |
-    SBC.b #!Map16LineGuideSpecificLow_76    ;$01D897 |
-    TAY                                     ;$01D899 |
-    PLA                                     ;$01D89A |
+    SBC.b #!Map16LineGuideSpecificLow_76    ;$01D897 | subtract first specific line-guide tile ($76)
+    TAY                                     ;$01D899 | Y: touched Map16 minus 0x76
+    PLA                                     ;$01D89A | restore Map16 tile number
     CMP.b #!Map16LineEndSpecificLow_96      ;$01D89B |
-    BCC CODE_01D8A4                         ;$01D89D |
-CODE_01D89F:
-    LDY.w Sprite_160E,X
-    BRA CODE_01D8C8                         ;$01D8A2 |
+    BCC on_line_guide_01D8A4                ;$01D89D |\ branch if Map16 tile is below line-end tile (76..95)
+use_old_tile_index_01D89F:                  ;        ||
+    LDY.w Sprite_160E,X                     ;$01D89F || get line guide index from sprite table
+    BRA set_line_guided_pointers_01D8C8     ;$01D8A2 |/
 
-CODE_01D8A4:
+; Input: Y: touched Map16 minus 0x76
+on_line_guide_01D8A4:
     LDA.b SpriteYPosLow_D8,X
-    STA $08                                 ;$01D8A6 |
+    STA $08                                 ;$01D8A6 | $08: ;;;
     LDA.w SpriteYPosHigh_14D4,X             ;$01D8A8 |
-    STA $09                                 ;$01D8AB |
+    STA $09                                 ;$01D8AB | $09: ;;;
     LDA.b SpriteXPosLow_E4,X                ;$01D8AD |
-    STA $0A                                 ;$01D8AF |
+    STA $0A                                 ;$01D8AF | $0A: ;;;
     LDA.w SpriteXPosHigh_14E0,X             ;$01D8B1 |
-    STA $0B                                 ;$01D8B4 |
+    STA $0B                                 ;$01D8B4 | $0B: ;;;
     LDA $00                                 ;$01D8B6 |
     STA.b SpriteYPosLow_D8,X                ;$01D8B8 |
     LDA $01                                 ;$01D8BA |
@@ -12241,36 +12245,36 @@ CODE_01D8A4:
     STA.b SpriteXPosLow_E4,X                ;$01D8C1 |
     LDA $03                                 ;$01D8C3 |
     STA.w SpriteXPosHigh_14E0,X             ;$01D8C5 |
-CODE_01D8C8:
+set_line_guided_pointers_01D8C8:
     PHB
     LDA.b #!Bank_07                         ;$01D8C9 |
     PHA                                     ;$01D8CB |
     PLB                                     ;$01D8CC |
-    LDA.w CircleCoords+$418,Y               ;$01D8CD |
-    STA.w Sprite_151C,X                     ;$01D8D0 |
-    LDA.w CircleCoords+$438,Y               ;$01D8D3 |
-    STA.w Sprite_1528,X                     ;$01D8D6 |
+    LDA.w CircleCoords+$418,Y               ;$01D8CD |\
+    STA.w Sprite_151C,X                     ;$01D8D0 || set the pointers to line guide offset table
+    LDA.w CircleCoords+$438,Y               ;$01D8D3 ||
+    STA.w Sprite_1528,X                     ;$01D8D6 |/
     PLB                                     ;$01D8D9 |
-    LDA.w DATA_01DCD1,Y                     ;$01D8DA |
-    STA.w SpriteAnimationTimer_1570,X       ;$01D8DD |
-    STZ.w Sprite_1534,X                     ;$01D8E0 |
+    LDA.w line_guide_frame_count_01DCD1,Y   ;$01D8DA |\
+    STA.w SpriteAnimationTimer_1570,X       ;$01D8DD || TODO: set $1540
+    STZ.w Sprite_1534,X                     ;$01D8E0 |/ TODO: zero $1534
     TYA                                     ;$01D8E3 |
-    STA.w Sprite_160E,X                     ;$01D8E4 |
+    STA.w Sprite_160E,X                     ;$01D8E4 | TODO: set $160E
     LDA.w SpriteStun_1540,X                 ;$01D8E7 |
     BNE .goto_on_rope_phase_01D933          ;$01D8EA |\ branch if ;;;
     STZ.w SpriteDir_157C,X                  ;$01D8EC ||
-    LDA.w DATA_01DCF1,Y                     ;$01D8EF ||
-    BEQ .CODE_01D8FF                        ;$01D8F2 || branch if ;;;
-    TAY                                     ;$01D8F4 ||
+    LDA.w line_guide_directions_01DCF1,Y    ;$01D8EF ||
+    BEQ .horizontal_01D8FF                  ;$01D8F2 || branch if ;;;
+    TAY                                     ;$01D8F4 || Y: ;;;
     LDA.b SpriteYPosLow_D8,X                ;$01D8F5 ||
     CPY.b #$01                              ;$01D8F7 ||
     BNE +                                   ;$01D8F9 ||\ skip if ;;;
     EOR.b #$0F                              ;$01D8FB ||/
-+   BRA .CODE_01D901                        ;$01D8FD |/
++   BRA .vertical_01D901                    ;$01D8FD |/
 
-.CODE_01D8FF
+.horizontal_01D8FF
     LDA.b SpriteXPosLow_E4,X
-.CODE_01D901
+.vertical_01D901
     AND.b #$0F
     CMP.b #$0A                              ;$01D903 |
     BCC +                                   ;$01D905 |\ skip if ;;;
@@ -12289,20 +12293,20 @@ CODE_01D8C8:
     CLC                                     ;$01D920 |
     ADC.b #$08                              ;$01D921 |
     CMP.b #$10                              ;$01D923 |
-    BCS adjust_positions_01D938             ;$01D925 |\ branch if ;;;
+    BCS .adjust_positions_01D938            ;$01D925 |\ branch if ;;;
     LDA $0D                                 ;$01D927 ||
     SEC                                     ;$01D929 ||
     SBC.b SpriteXPosLow_E4,X                ;$01D92A ||
     CLC                                     ;$01D92C ||
     ADC.b #$08                              ;$01D92D ||
     CMP.b #$10                              ;$01D92F ||
-    BCS adjust_positions_01D938             ;$01D931 |/ branch if ;;;
+    BCS .adjust_positions_01D938            ;$01D931 |/ branch if ;;;
 .goto_on_rope_phase_01D933
     LDA.b #$01
     STA.b SpritePhase_C2,X                  ;$01D935 |
     RTS                                     ;$01D937 |
 
-adjust_positions_01D938:
+.adjust_positions_01D938
     LDA $08
     STA.b SpriteYPosLow_D8,X                ;$01D93A |
     LDA $09                                 ;$01D93C |
@@ -12311,14 +12315,16 @@ adjust_positions_01D938:
     STA.b SpriteXPosLow_E4,X                ;$01D943 |
     LDA $0B                                 ;$01D945 |
     STA.w SpriteXPosHigh_14E0,X             ;$01D947 |
-    JMP CODE_01D861                         ;$01D94A |
+    JMP continue_loop_01D861                ;$01D94A |
 
-;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;;;;;;;;;;;;;;;; FIXME delete ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
+; Inputs:
+; $00-$01: 16-bit X coordinate
+; $02-$03: 16-bit Y coordinate
+; Outputs:
+; Map16_1693: Low byte of the retrieved Map16 tile
+; A: Masked high byte of the retrieved Map16 tile
+; Writes: $05-$07 (Map16 data pointer)
+; Clobbers: A, X, Y
 lookup_line_guided_map16_01D94D:
     LDA $00
     AND.b #$F0                              ;$01D94F |
@@ -12605,12 +12611,12 @@ line_guided_falling_phase_01DB44:
     LDA.b SpriteLock_9D                     ;$01DB44 |
     BNE +                                   ;$01DB46 |\ return if sprites locked
     JSR update_sprite_pos_019032            ;$01DB48 ||
-    LDA.w SpriteStun_1540,X                 ;$01DB4B ||
-    BNE +                                   ;$01DB4E || return if 
+    LDA.w SpriteStun_1540,X                 ;$01DB4B || get timer to disable latching onto a line
+    BNE +                                   ;$01DB4E || return if cannot latch
     LDA.b SpriteYSpeed_AA,X                 ;$01DB50 ||
     CMP.b #$20                              ;$01DB52 ||
-    BMI +                                   ;$01DB54 || return if Y speed < $20
-    JSR line_guided_end_tile_phase_01D7F4   ;$01DB56 |/
+    BMI +                                   ;$01DB54 || return if -96 <= Y speed < 32
+    JSR line_guided_end_tile_phase_01D7F4   ;$01DB56 |/ otherwise, act like phase 0
 +   RTS                                     ;$01DB59 |
 
 DATA_01DB5A:
@@ -12823,17 +12829,28 @@ draw_rope_mechanism_01DC54:
     LDA.b #$08                              ;$01DCCC |/
 +   JMP finish_OAM_write_01DC04             ;$01DCCE |
 
-DATA_01DCD1:
+; Number of frames (and offsets) each lineguide takes to move across
+; Used as the "right index" for the movement
+; TODO: what is right and left index
+line_guide_frame_count_01DCD1:
     db $15,$15,$15,$15,$0C,$10,$10,$10
     db $10,$0C,$0C,$10,$10,$10,$10,$0C
     db $15,$15,$10,$10,$10,$10,$10,$10
     db $10,$10,$10,$10,$10,$10,$15,$15
-DATA_01DCF1:
+
+; Used to determine how to direct an incoming line-guided sprite on a line guide
+; #$00 = Horizontal; moves left if in X range of 0A-0F (right) of the rope
+; #$01 = Vertical; moves left if in Y range 01-05 (bottom) of the rope
+; #$02 = Vertical; moves left if in Y range 0A-0F (top) of the rope
+line_guide_directions_01DCF1:
     db $00,$00,$00,$00,$00,$00,$01,$02
     db $00,$00,$00,$00,$02,$01,$00,$00
     db $00,$00,$01,$02,$01,$02,$00,$00
     db $00,$00,$02,$02,$00,$00,$00,$00
-DATA_01DD11:
+
+; Y speeds to give a line-guided sprite when falling off the end.
+; First x20: R/D, second: U/L
+line_guided_Y_speed_fall_01DD11:
     db $00,$10,$00,$F0,$F4,$FC,$F0,$10
     db $04,$0C,$0C,$00,$10,$F0,$FC,$F4
     db $F0,$10,$F0,$10,$F0,$10,$F8,$F8
@@ -12842,7 +12859,10 @@ DATA_01DD11:
     db $00,$F4,$F4,$FC,$F0,$10,$00,$0C
     db $10,$F0,$10,$00,$10,$F0,$08,$08
     db $F8,$F8,$F0,$F0,$00,$00,$10,$F0
-DATA_01DD51:
+
+; X speeds to give a line-guided sprite when falling off the end.
+; First x20: R/D, second: U/L
+line_guided_X_speed_fall_01DD51:
     db $10,$00,$10,$00,$0C,$10,$04,$00
     db $10,$0C,$0C,$10,$04,$00,$10,$0C
     db $10,$10,$08,$08,$08,$08,$10,$10

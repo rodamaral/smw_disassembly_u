@@ -78,6 +78,9 @@
 !Map16Moon_006E = $006E
 !Map16MoonLow_6E = !Map16Moon_006E&$FF
 
+!Map16Invis1Up_006F = $006F
+!Map16Invis1UpLow_6F = !Map16Invis1Up_006F&$FF
+
 !Map16LineGuideSpecific_0076 = $0076
 !Map16LineGuideSpecificLow_76 = !Map16LineGuideSpecific_0076&$FF
 
@@ -90,8 +93,8 @@
 !Map16LineEndSpecific_0096 = $0096
 !Map16LineEndSpecificLow_96 = !Map16LineEndSpecific_0096&$FF
 
-!Map16Invis1Up_006F = $006F
-!Map16Invis1UpLow_6F = !Map16Invis1Up_006F&$FF
+!Map16TileSetSpec_009A = $009A
+!Map16TileSetSpecLow_9A = !Map16TileSetSpec_009A&$FF
 
 !Map16BossDoorBase_009C = $009C
 !Map16BossDoorBaseLow_9C = !Map16BossDoorBase_009C&$FF

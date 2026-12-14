@@ -4613,6 +4613,7 @@ InitSpriteTables:
     JSL LoadSpriteTables                    ;$07F7D6 |
     RTL                                     ;$07F7DA |
 
+; 07F7DB
 CircleCoords:
     db $00,$00,$03,$00,$06,$00,$09,$00
     db $0C,$00,$0F,$00,$12,$00,$15,$00
