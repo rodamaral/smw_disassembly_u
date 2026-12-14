@@ -3377,13 +3377,13 @@ Reznor:
     AND.w #$00FF                            ;$039944 |
     ASL                                     ;$039947 |
     TAX                                     ;$039948 |
-    LDA.l CircleCoords,X                    ;$039949 |
+    LDA.l circle_coordinates_07F7DB,X       ;$039949 |
     STA $04                                 ;$03994D |
     LDA $02                                 ;$03994F |
     AND.w #$00FF                            ;$039951 |
     ASL                                     ;$039954 |
     TAX                                     ;$039955 |
-    LDA.l CircleCoords,X                    ;$039956 |
+    LDA.l circle_coordinates_07F7DB,X       ;$039956 |
     STA $06                                 ;$03995A |
     SEP #$30                                ;$03995C | AXY->8
     LDA $04                                 ;$03995E |

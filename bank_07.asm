@@ -4613,8 +4613,7 @@ InitSpriteTables:
     JSL LoadSpriteTables                    ;$07F7D6 |
     RTL                                     ;$07F7DA |
 
-; 07F7DB
-CircleCoords:
+circle_coordinates_07F7DB:
     db $00,$00,$03,$00,$06,$00,$09,$00
     db $0C,$00,$0F,$00,$12,$00,$15,$00
     db $19,$00,$1C,$00,$1F,$00,$22,$00
@@ -4746,14 +4745,19 @@ CircleCoords:
     db $1E,$1E,$0F,$00,$11,$22,$22,$33
     db $44,$55,$55,$66,$77,$88,$88,$99
     db $AA,$BB,$BB,$CC,$DD,$EE,$EE,$FF
+
+line_guided_pointer_low_07FBF3:
     db $DB,$F0,$05,$1A,$2F,$3B,$4B,$5B
     db $6B,$7B,$87,$93,$A3,$B3,$C3,$D3
     db $DF,$F4,$09,$19,$29,$39,$49,$59
     db $69,$79,$89,$99,$A9,$B9,$C9,$DE
+
+line_guided_pointer_high_07FC13:
     db $F9,$F9,$FA,$FA,$FA,$FA,$FA,$FA
     db $FA,$FA,$FA,$FA,$FA,$FA,$FA,$FA
     db $FA,$FA,$FB,$FB,$FB,$FB,$FB,$FB
     db $FB,$FB,$FB,$FB,$FB,$FB,$FB,$FB
+
 DATA_07FC33:
     db $E0,$20,$E0,$20
 

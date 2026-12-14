@@ -11666,13 +11666,13 @@ ball_chain_and_gray_plat_02D62A:
     AND.w #$00FF                            ;$02D66C |
     ASL                                     ;$02D66F |
     TAX                                     ;$02D670 |
-    LDA.l CircleCoords,X                    ;$02D671 |
+    LDA.l circle_coordinates_07F7DB,X       ;$02D671 |
     STA $04                                 ;$02D675 |
     LDA $02                                 ;$02D677 |
     AND.w #$00FF                            ;$02D679 |
     ASL                                     ;$02D67C |
     TAX                                     ;$02D67D |
-    LDA.l CircleCoords,X                    ;$02D67E |
+    LDA.l circle_coordinates_07F7DB,X       ;$02D67E |
     STA $06                                 ;$02D682 |
     SEP #$30                                ;$02D684 | AXY->8
     LDX.w CurrentSprite_15E9                ;$02D686 |
@@ -16687,13 +16687,13 @@ CODE_02FAF0:
     AND.w #$00FF                            ;$02FB19 |
     ASL                                     ;$02FB1C |
     TAX                                     ;$02FB1D |
-    LDA.l CircleCoords,X                    ;$02FB1E |
+    LDA.l circle_coordinates_07F7DB,X       ;$02FB1E |
     STA $04                                 ;$02FB22 |
     LDA $02                                 ;$02FB24 |
     AND.w #$00FF                            ;$02FB26 |
     ASL                                     ;$02FB29 |
     TAX                                     ;$02FB2A |
-    LDA.l CircleCoords,X                    ;$02FB2B |
+    LDA.l circle_coordinates_07F7DB,X       ;$02FB2B |
     STA $06                                 ;$02FB2F |
     SEP #$30                                ;$02FB31 | AXY->8
     LDA $04                                 ;$02FB33 |

@@ -10356,7 +10356,7 @@ set_rotation_trigonometry_01CB20:
     ASL                                     ;$01CB2A |
     AND.w #$01FF                            ;$01CB2B |
     TAX                                     ;$01CB2E |
-    LDA.l CircleCoords,X                    ;$01CB2F |
+    LDA.l circle_coordinates_07F7DB,X       ;$01CB2F |
     STA.w RotationSine_14C2                 ;$01CB33 |
     LDA.b Mode7Angle_36                     ;$01CB36 |
     CLC                                     ;$01CB38 |
@@ -10365,7 +10365,7 @@ set_rotation_trigonometry_01CB20:
     ASL                                     ;$01CB3E |
     AND.w #$01FF                            ;$01CB3F |
     TAX                                     ;$01CB42 |
-    LDA.l CircleCoords,X                    ;$01CB43 |
+    LDA.l circle_coordinates_07F7DB,X       ;$01CB43 |
     STA.w RotationCosine_14C5               ;$01CB47 |
     SEP #$30                                ;$01CB4A | AXY->8
     LDA $01                                 ;$01CB4C |
@@ -12250,9 +12250,9 @@ set_line_guided_pointers_01D8C8:
     LDA.b #!Bank_07                         ;$01D8C9 |
     PHA                                     ;$01D8CB |
     PLB                                     ;$01D8CC |
-    LDA.w CircleCoords+$418,Y               ;$01D8CD |\
+    LDA.w line_guided_pointer_low_07FBF3,Y  ;$01D8CD |\
     STA.w Sprite_151C,X                     ;$01D8D0 || set the pointers to line guide offset table
-    LDA.w CircleCoords+$438,Y               ;$01D8D3 ||
+    LDA.w line_guided_pointer_high_07FC13,Y ;$01D8D3 ||
     STA.w Sprite_1528,X                     ;$01D8D6 |/
     PLB                                     ;$01D8D9 |
     LDA.w line_guide_frame_count_01DCD1,Y   ;$01D8DA |\
