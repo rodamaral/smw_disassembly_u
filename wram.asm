@@ -1882,14 +1882,26 @@ SpriteYPosSpx_14EC: skip 12 ;done
 SpriteXPosSpx_14F8: skip 12 ;done
 Sprite_1504: skip 12 ;done
 Sprite_1510: skip 12 ;done
+
+LineSprCoordsPtrLow_151C:
 Sprite_151C: skip 12 ;done
+
+LineSprCoordsPtrHigh_1528:
 Sprite_1528: skip 12 ;done
+
+LineSprForwardIndex_1534:
 Sprite_1534: skip 12 ;done
+
+LineSprLatchTimer_1540:
 SpriteStun_1540: skip 12 ;done
+
 SpritePlayerContact_154C: skip 12 ;done
 SpriteLava_1558: skip 12 ;done
 SpriteSprContact_1564: skip 12 ;done
+
+LineSprMoveTimer_1570:
 SpriteAnimationTimer_1570: skip 12 ;done
+
 SpriteDir_157C: skip 12 ;done
 ; Valid values
 !SpriteDir_Left = 0
@@ -1909,11 +1921,14 @@ CurrentSprite_15E9: skip 1 ;done
 SpriteOAMIndex_15EA: skip 12 ;done
 SpriteYXPPCCCT_15F6: skip 12 ;done
 SpriteAnimation_1602: skip 12 ;done
+
+LineSprGuideIndex_160E:
 Sprite_160E: skip 12 ;done
 
 SpriteLoadIndex_161A: skip 12 ;done
 !NoRespawn_FF = $FF
 
+LineSprStationary_1626:
 SpriteKill_1626: skip 12 ;done
 SpriteBehindScene_1632: skip 12 ;done
 Sprite_163E: skip 12 ;done
@@ -2119,7 +2134,10 @@ NetDoorPlayerXOffset_1878: skip 1 ;done
 ; 7E1879 unused
 skip 1
 RidingYoshi_187A: skip 1 ;done
+
+LineSprFaster_187B:
 SpriteMisc_187B: skip 12 ;done
+
 ScreenShakeTimer_1887: skip 1 ;done
 ScreenShakeYOffset_1888: skip 2 ;done
 Unused_188A: skip 1 ;done
