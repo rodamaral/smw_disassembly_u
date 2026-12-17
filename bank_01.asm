@@ -6297,7 +6297,7 @@ main_flying_blocks_01AD6E:
     INC.w SpriteAnimationTimer_1570,X       ;$01ADF5 |
 .CODE_01ADF8:
     JSR subsprite_sprite_interact_01A40D
-    JSR CODE_01B457                         ;$01ADFB |
+    JSR player_solid_spr_interact_01B457    ;$01ADFB |
     JSR handle_sprite_offscreen_01AC31      ;$01ADFE |
     LDA.w SpriteLava_1558,X                 ;$01AE01 |
     CMP.b #$08                              ;$01AE04 |
@@ -6969,7 +6969,7 @@ main_moving_platforms_01B26C:
 .CODE_01B2B6
     LDA.w SpriteXMovement_1491
     STA.w Sprite_1528,X                     ;$01B2B9 |
-    JSR CODE_01B457                         ;$01B2BC |
+    JSR player_solid_spr_interact_01B457    ;$01B2BC |
     JSR handle_special_spr_offscreen_01AC2B ;$01B2BF |
 .return_01B2C2
     RTS
@@ -7177,40 +7177,40 @@ CODE_01B444:
 CODE_01B44C:
     JMP CODE_01B37E
 
-InvisBlkMainRt:
+player_solid_spr_interact_01B44F:
     PHB
     PHK                                     ;$01B450 |
     PLB                                     ;$01B451 |
-    JSR CODE_01B457                         ;$01B452 |
+    JSR player_solid_spr_interact_01B457    ;$01B452 |
     PLB                                     ;$01B455 |
     RTL                                     ;$01B456 |
 
-CODE_01B457:
+player_solid_spr_interact_01B457:
     JSR try_player_spr_collision_01A7F7
-    BCC .CODE_01B4B2                        ;$01B45A |
+    BCC .return_no_contact_01B4B2           ;$01B45A |
     LDA.b SpriteYPosLow_D8,X                ;$01B45C |
     SEC                                     ;$01B45E |
     SBC.b Layer1YPos_1C                     ;$01B45F |
-    STA $00                                 ;$01B461 |
+    STA $00                                 ;$01B461 | $00: sprite Y position relative to the screen
     LDA.b PlayerYPosScrRel_80               ;$01B463 |
     CLC                                     ;$01B465 |
     ADC.b #$18                              ;$01B466 |
-    CMP $00                                 ;$01B468 |
-    BPL .CODE_01B4B4                        ;$01B46A |
-    LDA.b PlayerYSpeed_7D                   ;$01B46C |
-    BMI .CODE_01B4B2                        ;$01B46E |
-    LDA.b PlayerBlocked_77                  ;$01B470 |
-    AND.b #!Block_Top_08                    ;$01B472 |
-    BNE .CODE_01B4B2                        ;$01B474 |
-    LDA.b #$10                              ;$01B476 |
-    STA.b PlayerYSpeed_7D                   ;$01B478 |
+    CMP $00                                 ;$01B468 |\
+    BPL .beneath_or_inside_sprite_01B4B4    ;$01B46A |/ branch if player's feet reach sprite top
+    LDA.b PlayerYSpeed_7D                   ;$01B46C |\
+    BMI .return_no_contact_01B4B2           ;$01B46E |/ return if player is moving upward
+    LDA.b PlayerBlocked_77                  ;$01B470 |\
+    AND.b #!Block_Top_08                    ;$01B472 ||
+    BNE .return_no_contact_01B4B2           ;$01B474 |/ return if top-block flag is set
+    LDA.b #$10                              ;$01B476 | otherwise, player in onto sprite:
+    STA.b PlayerYSpeed_7D                   ;$01B478 | set downward speed
     LDA.b #$01                              ;$01B47A |
-    STA.w OnSolidSprite_1471                ;$01B47C |
+    STA.w OnSolidSprite_1471                ;$01B47C | set on sprite flag
     LDA.b #$1F                              ;$01B47F |
     LDY.w RidingYoshi_187A                  ;$01B481 |
-    BEQ +                                   ;$01B484 |
-    LDA.b #$2F                              ;$01B486 |
-+   STA $01                                 ;$01B488 |
+    BEQ +                                   ;$01B484 |\ skip larger offset if not riding Yoshi
+    LDA.b #$2F                              ;$01B486 |/
++   STA $01                                 ;$01B488 | $01: vertical offset from sprite to player
     LDA.b SpriteYPosLow_D8,X                ;$01B48A |
     SEC                                     ;$01B48C |
     SBC $01                                 ;$01B48D |
@@ -7220,100 +7220,102 @@ CODE_01B457:
     STA.b PlayerYPos_96+1                   ;$01B496 |
     LDA.b PlayerBlocked_77                  ;$01B498 |
     AND.b #!Block_Sides_03                  ;$01B49A |
-    BNE .CODE_01B4B0                        ;$01B49C |
-    LDY.b #$00                              ;$01B49E |
-    LDA.w Sprite_1528,X                     ;$01B4A0 |
-    BPL +                                   ;$01B4A3 |
-    DEY                                     ;$01B4A5 |
-+   CLC                                     ;$01B4A6 |
-    ADC.b PlayerXPos_94                     ;$01B4A7 |
-    STA.b PlayerXPos_94                     ;$01B4A9 |
-    TYA                                     ;$01B4AB |
-    ADC.b PlayerXPos_94+1                   ;$01B4AC |
-    STA.b PlayerXPos_94+1                   ;$01B4AE |
-.CODE_01B4B0:
+    BNE .return_platform_contact_01B4B0     ;$01B49C |\ return if player is blocked at a side
+    LDY.b #$00                              ;$01B49E || Y: displacement high byte ($00 or $FF)
+    LDA.w Sprite_1528,X                     ;$01B4A0 || get sprite X displacement
+    BPL +                                   ;$01B4A3 ||\ skip sign extension for nonnegative sprite X movement
+    DEY                                     ;$01B4A5 ||/
++   CLC                                     ;$01B4A6 ||
+    ADC.b PlayerXPos_94                     ;$01B4A7 ||
+    STA.b PlayerXPos_94                     ;$01B4A9 ||
+    TYA                                     ;$01B4AB ||
+    ADC.b PlayerXPos_94+1                   ;$01B4AC ||
+    STA.b PlayerXPos_94+1                   ;$01B4AE |/
+.return_platform_contact_01B4B0
     SEC
     RTS                                     ;$01B4B1 |
 
-.CODE_01B4B2:
+.return_no_contact_01B4B2
     CLC
     RTS                                     ;$01B4B3 |
 
-.CODE_01B4B4:
+.beneath_or_inside_sprite_01B4B4
     LDA.w wcdj5sDp_190F,X
-    LSR                                     ;$01B4B7 |
-    BCS .CODE_01B4B2                        ;$01B4B8 |
-    LDA.b #$00                              ;$01B4BA |
+    LSR                                     ;$01B4B7 |\ get Make platform passable from below tweaker
+    BCS .return_no_contact_01B4B2           ;$01B4B8 |/ return no contact if set
+    LDA.b #$00                              ;$01B4BA | A: player height offset for overlap check
     LDY.b PlayerIsDucking_73                ;$01B4BC |
-    BNE +                                   ;$01B4BE |
-    LDY.b Powerup_19                        ;$01B4C0 |
-    BNE .CODE_01B4C6                        ;$01B4C2 |
-+   LDA.b #$08                              ;$01B4C4 |
-.CODE_01B4C6:
-    LDY.w RidingYoshi_187A
-    BEQ +                                   ;$01B4C9 |
-    ADC.b #$08                              ;$01B4CB |
+    BNE +                                   ;$01B4BE |\ use 8px offset if ducking
+    LDY.b Powerup_19                        ;$01B4C0 ||
+    BNE ++                                  ;$01B4C2 || branch if player is big
++   LDA.b #$08                              ;$01B4C4 |/ use 8px offset for small or ducking Mario
+++  LDY.w RidingYoshi_187A                  ;$01B4C6 |
+    BEQ +                                   ;$01B4C9 |\ skip Yoshi height offset if not riding
+    ADC.b #$08                              ;$01B4CB |/ add Yoshi height offset
 +   CLC                                     ;$01B4CD |
     ADC.b PlayerYPosScrRel_80               ;$01B4CE |
-    CMP $00                                 ;$01B4D0 |
-    BCC CODE_01B505                         ;$01B4D2 |
-    LDA.b PlayerYSpeed_7D                   ;$01B4D4 |
-    BPL CODE_01B4F7                         ;$01B4D6 |
+    CMP $00                                 ;$01B4D0 |\
+    BCC push_player_to_sprite_side_01B505   ;$01B4D2 |/ branch if adjusted player Y is above sprite top
+    LDA.b PlayerYSpeed_7D                   ;$01B4D4 |\
+    BPL return_no_platform_contact_01B4F7   ;$01B4D6 |/ return if player is not moving upward
     LDA.b #$10                              ;$01B4D8 |
     STA.b PlayerYSpeed_7D                   ;$01B4DA |
     LDA.b SpriteNumber_9E,X                 ;$01B4DC |
     CMP.b #!FlyingBlockL_83                 ;$01B4DE |
-    BCC CODE_01B4F2                         ;$01B4E0 |
+    BCC play_head_hit_sfx_01B4F2            ;$01B4E0 | branch if sprite ID is below Flying Block
 hit_flying_block_01B4E2:
     LDA.b #$0F
     STA.w SpriteSprContact_1564,X           ;$01B4E4 |
     LDA.b SpritePhase_C2,X                  ;$01B4E7 |
-    BNE CODE_01B4F2                         ;$01B4E9 |
-    INC.b SpritePhase_C2,X                  ;$01B4EB |
-    LDA.b #$10                              ;$01B4ED |
-    STA.w SpriteLava_1558,X                 ;$01B4EF |
-CODE_01B4F2:
+    BNE play_head_hit_sfx_01B4F2            ;$01B4E9 |\ skip phase update if sprite phase is nonzero
+    INC.b SpritePhase_C2,X                  ;$01B4EB ||
+    LDA.b #$10                              ;$01B4ED ||
+    STA.w SpriteLava_1558,X                 ;$01B4EF |/
+play_head_hit_sfx_01B4F2:
     LDA.b #$01
-    STA.w SPCIO0_1DF9                       ;$01B4F4 |
-CODE_01B4F7:
+    STA.w SPCIO0_1DF9                       ;$01B4F4 | play Hit head SFX
+return_no_platform_contact_01B4F7:
     CLC
     RTS                                     ;$01B4F8 |
 
-DATA_01B4F9:
-    db $0E,$F1,$10,$E0,$1F,$F1
+side_push_x_low_01B4F9:                     ;$01B4F9 | Low X offsets to move the player beside the sprite.
+    db $0E,$F1                              ;        | 0/1 = one-tile sprites
+    db $10,$E0                              ;        | 2/3 = Reznor
+    db $1F,$F1                              ;        | 4/5 = Hammer Brother Blocks, Castle Block, Flat Switch, Growing Pipe
 
-DATA_01B4FF:
-    db $00,$FF,$00,$FF,$00,$FF
+side_push_x_high_01B4FF:                    ;$01B4FF | High X offsets to move the player beside the sprite.
+    db $00,$FF
+    db $00,$FF
+    db $00,$FF
 
-CODE_01B505:
-    JSR get_player_spr_relative_x_01AD30
-    LDA.b SpriteNumber_9E,X                 ;$01B508 |
+push_player_to_sprite_side_01B505:          ;        | move player beside the sprite
+    JSR get_player_spr_relative_x_01AD30    ;$01B505 | Y: 00 = player is at or to the right of the sprite
+    LDA.b SpriteNumber_9E,X                 ;$01B508 |    01 = player is to the left of the sprite
     CMP.b #!Reznor_A9                       ;$01B50A |
-    BEQ CODE_01B520                         ;$01B50C |
-    CMP.b #!HammerBrotherBlocks_9C          ;$01B50E |
-    BEQ CODE_01B51E                         ;$01B510 |
-    CMP.b #!CastleBlock_BB                  ;$01B512 |
-    BEQ CODE_01B51E                         ;$01B514 |
-    CMP.b #!FlatSwitch_60                   ;$01B516 |
-    BEQ CODE_01B51E                         ;$01B518 |
-    CMP.b #!GrowingPipe_49                  ;$01B51A |
-    BNE CODE_01B522                         ;$01B51C |
-CODE_01B51E:
-    INY
+    BEQ .reznor_side_push_offset_01B520     ;$01B50C |\ compute Y from sprite number
+    CMP.b #!HammerBrotherBlocks_9C          ;$01B50E ||
+    BEQ +                                   ;$01B510 ||
+    CMP.b #!CastleBlock_BB                  ;$01B512 ||
+    BEQ +                                   ;$01B514 ||
+    CMP.b #!FlatSwitch_60                   ;$01B516 ||
+    BEQ +                                   ;$01B518 ||
+    CMP.b #!GrowingPipe_49                  ;$01B51A ||
+    BNE .select_side_push_offset_01B522     ;$01B51C |/
++   INY                                     ;$01B51E |
     INY                                     ;$01B51F |
-CODE_01B520:
+.reznor_side_push_offset_01B520
     INY
     INY                                     ;$01B521 |
-CODE_01B522:
-    LDA.w DATA_01B4F9,Y
+.select_side_push_offset_01B522
+    LDA.w side_push_x_low_01B4F9,Y
     CLC                                     ;$01B525 |
     ADC.b SpriteXPosLow_E4,X                ;$01B526 |
     STA.b PlayerXPos_94                     ;$01B528 |
-    LDA.w DATA_01B4FF,Y                     ;$01B52A |
+    LDA.w side_push_x_high_01B4FF,Y         ;$01B52A |
     ADC.w SpriteXPosHigh_14E0,X             ;$01B52D |
     STA.b PlayerXPos_94+1                   ;$01B530 |
     STZ.b PlayerXSpeed_7B                   ;$01B532 |
-    CLC                                     ;$01B534 |
+    CLC                                     ;$01B534 | return without platform contact
     RTS                                     ;$01B535 |
 
 main_large_orange_plat_01B536:
@@ -7325,7 +7327,7 @@ main_large_orange_plat_01B536:
     JSR SubSprXPosNoGrvty                   ;$01B541 |
     LDA.w SpriteXMovement_1491              ;$01B544 |
     STA.w Sprite_1528,X                     ;$01B547 |
-    JSR CODE_01B457                         ;$01B54A |
+    JSR player_solid_spr_interact_01B457    ;$01B54A |
     BCC Return01B558                        ;$01B54D |
     LDA.b #$01                              ;$01B54F |
     STA.w BGFastScrollActive_1B9A           ;$01B551 |
@@ -7390,7 +7392,7 @@ CODE_01B5A6:
     BRA CODE_01B5B8                         ;$01B5B3 |
 
 CODE_01B5B5:
-    JSR CODE_01B457
+    JSR player_solid_spr_interact_01B457
 CODE_01B5B8:
     PLA
     STA $00                                 ;$01B5B9 |
@@ -12591,7 +12593,7 @@ line_guided_platforms_01DAA2:
     PHA                                     ;$01DB1B |
     SBC.b #$00                              ;$01DB1C |
     STA.w SpriteYPosHigh_14D4,X             ;$01DB1E |
-    JSR CODE_01B457                         ;$01DB21 |
+    JSR player_solid_spr_interact_01B457    ;$01DB21 |
     BCC +                                   ;$01DB24 |\ skip latch reset if player is not standing on platform
     LDA.w LineSprStationary_1626,X          ;$01DB26 ||
     BEQ +                                   ;$01DB29 || skip reset if stationary flag is clear
@@ -16659,7 +16661,7 @@ CODE_01F9DB:
     STA.w dpmksPiS_167A,X                   ;$01F9EC |
     LDA.b #$0C                              ;$01F9EF |
     STA.w dscccccc_1662,X                   ;$01F9F1 |
-    JSR CODE_01B457                         ;$01F9F4 |
+    JSR player_solid_spr_interact_01B457    ;$01F9F4 |
     PLA                                     ;$01F9F7 |
     STA.w dpmksPiS_167A,X                   ;$01F9F8 |
     PLA                                     ;$01F9FB |

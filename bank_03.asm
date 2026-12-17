@@ -522,7 +522,7 @@ GreyFallingPlat:
 CODE_038472:
     JSL update_y_no_gravity_01801A
 CODE_038476:
-    JSL InvisBlkMainRt
+    JSL player_solid_spr_interact_01B44F
     BCC Return038489                        ;$03847A |
     LDA.b SpriteYSpeed_AA,X                 ;$03847C |
     BNE Return038489                        ;$03847E |
@@ -777,7 +777,7 @@ CODE_038636:
     STA.b SpriteXSpeed_B6,X                 ;$038640 |
     JSL update_x_no_gravity_018022 ;$038642 |
     STA.w Sprite_1528,X                     ;$038646 |
-    JSL InvisBlkMainRt                      ;$038649 |
+    JSL player_solid_spr_interact_01B44F    ;$038649 |
     BCC Return038675                        ;$03864D |
     LDA.w BGFastScrollActive_1B9A           ;$03864F |
     BNE Return038675                        ;$038652 |
@@ -889,7 +889,7 @@ GrayLavaPlatform:
 
 CODE_03871B:
     JSL update_y_no_gravity_01801A
-    JSL InvisBlkMainRt                      ;$03871F |
+    JSL player_solid_spr_interact_01B44F    ;$03871F |
     BCC Return038733                        ;$038723 |
     LDA.w SpriteStun_1540,X                 ;$038725 |
     BNE Return038733                        ;$038728 |
@@ -1359,7 +1359,7 @@ BowserStatue:
 CODE_038A54:
     JSR CODE_038ACB
 CODE_038A57:
-    JSL InvisBlkMainRt
+    JSL player_solid_spr_interact_01B44F
     JSL update_sprite_pos_01802A            ;$038A5B |
     LDA.w SpriteBlocked_1588,X              ;$038A5F |
     AND.b #$04                              ;$038A62 |
@@ -1744,7 +1744,7 @@ DATA_038D66:
     db $00
 
 InfoBox:
-    JSL InvisBlkMainRt
+    JSL player_solid_spr_interact_01B44F
     JSR SubOffscreen0Bnk3                   ;$038D73 |
     LDA.w SpriteLava_1558,X                 ;$038D76 |
     CMP.b #$01                              ;$038D79 |
@@ -1802,7 +1802,7 @@ CODE_038DD7:
     BEQ CODE_038DF0                         ;$038DDA |
     JSL update_x_no_gravity_018022 ;$038DDC |
     STA.w Sprite_1528,X                     ;$038DE0 |
-    JSL InvisBlkMainRt                      ;$038DE3 |
+    JSL player_solid_spr_interact_01B44F    ;$038DE3 |
     BCC Return038DEF                        ;$038DE7 |
     LDA.b #$10                              ;$038DE9 |
     STA.b SpriteXSpeed_B6,X                 ;$038DEB |
@@ -1814,7 +1814,7 @@ CODE_038DF0:
     JSL update_sprite_pos_01802A
     LDA.w SpriteXMovement_1491              ;$038DF4 |
     STA.w Sprite_1528,X                     ;$038DF7 |
-    JSL InvisBlkMainRt                      ;$038DFA |
+    JSL player_solid_spr_interact_01B44F    ;$038DFA |
     RTS                                     ;$038DFE |
 
 TimedPlatDispX:
@@ -1918,7 +1918,7 @@ CODE_038E92:
     STA.b SpriteXSpeed_B6,X                 ;$038E9A |
     JSL update_x_no_gravity_018022 ;$038E9C |
     STA.w Sprite_1528,X                     ;$038EA0 |
-    JSL InvisBlkMainRt                      ;$038EA3 |
+    JSL player_solid_spr_interact_01B44F    ;$038EA3 |
 Return038EA7:
     RTS
 
@@ -2494,7 +2494,7 @@ CODE_0392C0:
     JSL update_y_no_gravity_01801A          ;$0392CE |
     JSL update_x_no_gravity_018022 ;$0392D2 |
     STZ.w Sprite_1528,X                     ;$0392D6 |
-    JSL InvisBlkMainRt                      ;$0392D9 |
+    JSL player_solid_spr_interact_01B44F    ;$0392D9 |
     LDA.w BlockSnakeActive_1909             ;$0392DD |
     CMP.b #$FF                              ;$0392E0 |
     BEQ Return03932B                        ;$0392E2 |
@@ -3468,7 +3468,7 @@ CODE_0399D7:
     STA.w SpriteYPosHigh_14D4,X             ;$0399E6 |
     LDA.w Sprite_151C,X                     ;$0399E9 |
     BEQ ReznorAlive                         ;$0399EC |
-    JSL InvisBlkMainRt                      ;$0399EE |
+    JSL player_solid_spr_interact_01B44F    ;$0399EE |
     JMP DrawReznor                          ;$0399F2 |
 
 ReznorAlive:
@@ -3767,7 +3767,7 @@ InvisBlkPDinosMain:
     LDA.b SpriteNumber_9E,X
     CMP.b #!InvisibleBlock_6D               ;$039C36 |
     BNE DinoMainRt                          ;$039C38 |
-    JSL InvisBlkMainRt                      ;$039C3A |
+    JSL player_solid_spr_interact_01B44F    ;$039C3A |
     RTL                                     ;$039C3E |
 
 DinoMainRt:
@@ -8005,7 +8005,7 @@ DATA_03C1EC:
 LightSwitch:
     LDA.b SpriteLock_9D
     BNE CODE_03C22B                         ;$03C1F7 |
-    JSL InvisBlkMainRt                      ;$03C1F9 |
+    JSL player_solid_spr_interact_01B44F    ;$03C1F9 |
     JSR SubOffscreen0Bnk3                   ;$03C1FD |
     LDA.w SpriteLava_1558,X                 ;$03C200 |
     CMP.b #$05                              ;$03C203 |

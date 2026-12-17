@@ -8102,7 +8102,7 @@ CODE_02BBF7:
     LDA.b #$C0
     STA.b SpriteYSpeed_AA,X                 ;$02BBF9 |
 CODE_02BBFB:
-    JSL InvisBlkMainRt
+    JSL player_solid_spr_interact_01B44F
 Return02BBFF:
     RTL
 
@@ -10428,7 +10428,7 @@ CODE_02CD59:
     STA.b InteractionPtYPos_98+1            ;$02CD79 |
     JSL generate_tile_00BEB0                ;$02CD7B |
 CODE_02CD7F:
-    JSL InvisBlkMainRt
+    JSL player_solid_spr_interact_01B44F
     JSR GetDrawInfo2                        ;$02CD83 |
     PHX                                     ;$02CD86 |
     LDX.w BigSwitchPressTimer_191E          ;$02CD87 |
@@ -11746,7 +11746,7 @@ ball_chain_and_gray_plat_02D62A:
     LDA.b SpriteNumber_9E,X                 ;$02D718 |
     CMP.b #!BallChain_9E                    ;$02D71A |\ branch if a Ball 'n' Chain
     BEQ .ball_chain_02D750                  ;$02D71C |/
-    JSL InvisBlkMainRt                      ;$02D71E |
+    JSL player_solid_spr_interact_01B44F    ;$02D71E |
     BCC ..not_on_top_02D73D                 ;$02D722 |\
     LDA.b #$03                              ;$02D724 ||
     STA.w Sprite_160E,X                     ;$02D726 || Set flags for Mario being on the platform
@@ -12441,7 +12441,7 @@ CODE_02DBD7:
     JSR UpdateYPosNoGrvtyB1
     JSR update_x_no_gravity_018021B1        ;$02DBDA |
     STA.w Sprite_1528,X                     ;$02DBDD |
-    JSL InvisBlkMainRt                      ;$02DBE0 |
+    JSL player_solid_spr_interact_01B44F    ;$02DBE0 |
     LDA.w SpriteLava_1558,X                 ;$02DBE4 |
     BEQ Return02DC0E                        ;$02DBE7 |
     LDA.b #$01                              ;$02DBE9 |
@@ -13682,7 +13682,7 @@ ScalePlatformMain:
 .CODE_02E54E:
     JSR MushroomScaleGfx
     STZ.w Sprite_1528,X                     ;$02E551 |
-    JSL InvisBlkMainRt                      ;$02E554 |
+    JSL player_solid_spr_interact_01B44F    ;$02E554 |
     RTS                                     ;$02E558 |
 
 .CODE_02E559:
@@ -14165,7 +14165,7 @@ CODE_02E8A2:
 CODE_02E8B2:
     JSR UpdateYPosNoGrvtyB1
 CODE_02E8B5:
-    JSL InvisBlkMainRt
+    JSL player_solid_spr_interact_01B44F
     RTS                                     ;$02E8B9 |
 
 GrowingPipeGfx:
