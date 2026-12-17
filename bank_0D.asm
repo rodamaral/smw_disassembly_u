@@ -1491,13 +1491,13 @@ CODE_0DA57F:
     LDA.w MoonCollected_1FEE,Y              ;$0DA59C |
     AND.l DATA_0DA8A6,X                     ;$0DA59F |
     BEQ CODE_0DA5B1                         ;$0DA5A3 |
-    BRA Return0DA5B0                        ;$0DA5A5 |
+    BRA return_0DA5B0                       ;$0DA5A5 |
 
 CODE_0DA5A7:
     LDA.w Checkpoint1upCollected_1F3C,Y
     AND.l DATA_0DA8A6,X                     ;$0DA5AA |
     BEQ CODE_0DA5B1                         ;$0DA5AE |
-Return0DA5B0:
+return_0DA5B0:
     RTS
 
 CODE_0DA5B1:
@@ -1577,14 +1577,14 @@ CODE_0DA626:
     LDA $0F                                 ;$0DA639 |
     BEQ CODE_0DA648                         ;$0DA63B |
     CPX.b #$07                              ;$0DA63D |
-    BEQ Return0DA64C                        ;$0DA63F |
+    BEQ return_0DA64C                       ;$0DA63F |
     JSR Sta1To6ePointer                     ;$0DA641 |
     LDA.b #$32                              ;$0DA644 |
     STA $0C                                 ;$0DA646 |
 CODE_0DA648:
     LDA $0C
     STA.b [Map16LowPtr_6B],Y                ;$0DA64A |
-Return0DA64C:
+return_0DA64C:
     RTS
 
 CODE_0DA64D:
@@ -1633,9 +1633,9 @@ CODE_0DA68E:
     LDX.w Translevel_13BF
     LDA.l $001EA2,X                         ;$0DA691 |
     AND.b #$40                              ;$0DA695 |
-    BNE Return0DA6B0                        ;$0DA697 |
+    BNE return_0DA6B0                       ;$0DA697 |
     LDA.w MidwayFlag_13CE                   ;$0DA699 |
-    BNE Return0DA6B0                        ;$0DA69C |
+    BNE return_0DA6B0                       ;$0DA69C |
     LDY.b LevelLoadPos_57                   ;$0DA69E |
     DEY                                     ;$0DA6A0 |
     JSR StzTo6ePointer0080E7                ;$0DA6A1 |
@@ -1644,7 +1644,7 @@ CODE_0DA68E:
     JSR StzTo6ePointer0080E7                ;$0DA6A9 |
     LDA.b #$38                              ;$0DA6AC |
     STA.b [Map16LowPtr_6B],Y                ;$0DA6AE |
-Return0DA6B0:
+return_0DA6B0:
     RTS
 
 CODE_0DA6B1:
@@ -1841,13 +1841,13 @@ CODE_0DA82A:
     ADC.b #$10                              ;$0DA82D |
     STA.b LevelLoadPos_57                   ;$0DA82F |
     TAY                                     ;$0DA831 |
-    BCC Return0DA83D                        ;$0DA832 |
+    BCC return_0DA83D                       ;$0DA832 |
     LDA.b Map16LowPtr_6B+1                  ;$0DA834 |
     CLC                                     ;$0DA836 |
     ADC.b #$02                              ;$0DA837 |
     STA.b Map16LowPtr_6B+1                  ;$0DA839 |
     STA.b Map16HighPtr_6E+1                 ;$0DA83B |
-Return0DA83D:
+return_0DA83D:
     RTS
 
 DATA_0DA83E:
@@ -2004,10 +2004,10 @@ CODE_0DA943:
     LDA $00                                 ;$0DA94F |
     STA $02                                 ;$0DA951 |
     DEC $01                                 ;$0DA953 |
-    BMI Return0DA95A                        ;$0DA955 |
+    BMI return_0DA95A                       ;$0DA955 |
     JMP CODE_0DA8D8                         ;$0DA957 |
 
-Return0DA95A:
+return_0DA95A:
     RTS
 
 CODE_0DA95B:
@@ -2016,7 +2016,7 @@ CODE_0DA95D:
     INY
     TYA                                     ;$0DA95E |
     AND.b #$0F                              ;$0DA95F |
-    BNE Return0DA97C                        ;$0DA961 |
+    BNE return_0DA97C                       ;$0DA961 |
     LDA.b Map16LowPtr_6B                    ;$0DA963 |
     CLC                                     ;$0DA965 |
     ADC.b #$B0                              ;$0DA966 |
@@ -2030,7 +2030,7 @@ CODE_0DA95D:
     LDA.b LevelLoadPos_57                   ;$0DA977 |
     AND.b #$F0                              ;$0DA979 |
     TAY                                     ;$0DA97B |
-Return0DA97C:
+return_0DA97C:
     RTS
 
 CODE_0DA97D:
@@ -2039,14 +2039,14 @@ CODE_0DA97D:
     ADC.b #$10                              ;$0DA980 |
     STA.b LevelLoadPos_57                   ;$0DA982 |
     TAY                                     ;$0DA984 |
-    BCC Return0DA991                        ;$0DA985 |
+    BCC return_0DA991                       ;$0DA985 |
 CODE_0DA987:
     LDA.b Map16LowPtr_6B+1
     ADC.b #$00                              ;$0DA989 |
     STA.b Map16LowPtr_6B+1                  ;$0DA98B |
     STA.b Map16HighPtr_6E+1                 ;$0DA98D |
     STA $05                                 ;$0DA98F |
-Return0DA991:
+return_0DA991:
     RTS
 
 CODE_0DA992:
@@ -2199,7 +2199,7 @@ CODE_0DAA77:
 CODE_0DAA85:
     DEC $00
     BPL CODE_0DAA52                         ;$0DAA87 |
-    JMP Return0DAAA3                        ;$0DAA89 |
+    JMP return_0DAAA3                       ;$0DAA89 |
 
 CODE_0DAA8C:
     DEC $00
@@ -2210,7 +2210,7 @@ CODE_0DAA8C:
     JSR Sta1To6ePointer                     ;$0DAA9A |
     LDA.l DATA_0DAA21,X                     ;$0DAA9D |
     STA.b [Map16LowPtr_6B],Y                ;$0DAAA1 |
-Return0DAAA3:
+return_0DAAA3:
     RTS
 
 DATA_0DAAA4:
@@ -2280,13 +2280,13 @@ CODE_0DAB0D:
     STA.b [Map16LowPtr_6B],Y                ;$0DAB1B |
     JSR CODE_0DA97D                         ;$0DAB1D |
     DEX                                     ;$0DAB20 |
-    BMI Return0DAB3D                        ;$0DAB21 |
+    BMI return_0DAB3D                       ;$0DAB21 |
     JSR Sta1To6ePointer                     ;$0DAB23 |
     LDA.b #$42                              ;$0DAB26 |
     STA.b [Map16LowPtr_6B],Y                ;$0DAB28 |
     JSR CODE_0DA97D                         ;$0DAB2A |
     DEX                                     ;$0DAB2D |
-    BMI Return0DAB3D                        ;$0DAB2E |
+    BMI return_0DAB3D                       ;$0DAB2E |
 CODE_0DAB30:
     JSR Sta1To6ePointer
     LDA.b #$43                              ;$0DAB33 |
@@ -2294,7 +2294,7 @@ CODE_0DAB30:
     JSR CODE_0DA97D                         ;$0DAB37 |
     DEX                                     ;$0DAB3A |
     BPL CODE_0DAB30                         ;$0DAB3B |
-Return0DAB3D:
+return_0DAB3D:
     RTS
 
 CODE_0DAB3E:
@@ -2369,7 +2369,7 @@ CODE_0DABB8:
     DEC $00                                 ;$0DABBF |
     BEQ CODE_0DABEC                         ;$0DABC1 |
     BPL CODE_0DABC8                         ;$0DABC3 |
-    JMP Return0DABF6                        ;$0DABC5 |
+    JMP return_0DABF6                       ;$0DABC5 |
 
 CODE_0DABC8:
     LDA.b LevelLoadPos_57
@@ -2402,7 +2402,7 @@ CODE_0DABEC:
     JSR CODE_0DA97D                         ;$0DABF0 |
     JMP CODE_0DAB99                         ;$0DABF3 |
 
-Return0DABF6:
+return_0DABF6:
     RTS
 
 DATA_0DABF7:
@@ -2473,7 +2473,7 @@ CODE_0DAC57:
     DEC $00                                 ;$0DAC5C |
     BEQ CODE_0DAC89                         ;$0DAC5E |
     BPL CODE_0DAC65                         ;$0DAC60 |
-    JMP Return0DAC91                        ;$0DAC62 |
+    JMP return_0DAC91                       ;$0DAC62 |
 
 CODE_0DAC65:
     LDA.b LevelLoadPos_57
@@ -2504,7 +2504,7 @@ CODE_0DAC89:
     JSR CODE_0DA97D                         ;$0DAC8B |
     JMP CODE_0DAC3E                         ;$0DAC8E |
 
-Return0DAC91:
+return_0DAC91:
     RTS
 
 CODE_0DAC92:
@@ -2573,7 +2573,7 @@ CODE_0DAD00:
     DEC $00                                 ;$0DAD0A |
     BEQ CODE_0DAD37                         ;$0DAD0C |
     BPL CODE_0DAD13                         ;$0DAD0E |
-    JMP Return0DAD43                        ;$0DAD10 |
+    JMP return_0DAD43                       ;$0DAD10 |
 
 CODE_0DAD13:
     LDA.b LevelLoadPos_57
@@ -2608,7 +2608,7 @@ CODE_0DAD37:
     JSR CODE_0DA97D                         ;$0DAD3D |
     JMP CODE_0DACCF                         ;$0DAD40 |
 
-Return0DAD43:
+return_0DAD43:
     RTS
 
 CODE_0DAD44:
@@ -2643,7 +2643,7 @@ CODE_0DAD65:
     DEX                                     ;$0DAD79 |
     DEX                                     ;$0DAD7A |
     LDA $00                                 ;$0DAD7B |
-    BEQ Return0DAD9F                        ;$0DAD7D |
+    BEQ return_0DAD9F                       ;$0DAD7D |
 CODE_0DAD7F:
     JSR Sta1To6ePointer
     LDA.b #$A0                              ;$0DAD82 |
@@ -2658,7 +2658,7 @@ CODE_0DAD7F:
     LDX $02                                 ;$0DAD99 |
     DEC $00                                 ;$0DAD9B |
     BPL CODE_0DADA0                         ;$0DAD9D |
-Return0DAD9F:
+return_0DAD9F:
     RTS
 
 CODE_0DADA0:
@@ -2692,7 +2692,7 @@ CODE_0DADC4:
     JSR CODE_0DA95B                         ;$0DADCD |
 CODE_0DADD0:
     LDA $00
-    BEQ Return0DADEA                        ;$0DADD2 |
+    BEQ return_0DADEA                       ;$0DADD2 |
     JSR Sta1To6ePointer                     ;$0DADD4 |
     LDA.b #$AF                              ;$0DADD7 |
     JSR CODE_0DABFD                         ;$0DADD9 |
@@ -2702,7 +2702,7 @@ CODE_0DADD0:
     LDX $02                                 ;$0DADE4 |
     DEC $00                                 ;$0DADE6 |
     BPL CODE_0DADC4                         ;$0DADE8 |
-Return0DADEA:
+return_0DADEA:
     RTS
 
 CODE_0DADEB:
@@ -2743,7 +2743,7 @@ CODE_0DAE0A:
     DEX                                     ;$0DAE30 |
     DEX                                     ;$0DAE31 |
     LDA $00                                 ;$0DAE32 |
-    BEQ Return0DAE69                        ;$0DAE34 |
+    BEQ return_0DAE69                       ;$0DAE34 |
 CODE_0DAE36:
     JSR Sta1To6ePointer
     LDA.b #$82                              ;$0DAE39 |
@@ -2766,7 +2766,7 @@ CODE_0DAE36:
     LDX $02                                 ;$0DAE63 |
     DEC $00                                 ;$0DAE65 |
     BPL CODE_0DAE6A                         ;$0DAE67 |
-Return0DAE69:
+return_0DAE69:
     RTS
 
 CODE_0DAE6A:
@@ -2852,10 +2852,10 @@ ADDR_0DAEEF:
 CODE_0DAEF2:
     STY.b LevelLoadPos_57
     DEC $00                                 ;$0DAEF4 |
-    BMI Return0DAEFB                        ;$0DAEF6 |
+    BMI return_0DAEFB                       ;$0DAEF6 |
     JMP CODE_0DAE88                         ;$0DAEF8 |
 
-Return0DAEFB:
+return_0DAEFB:
     RTS
 
 CODE_0DAEFC:
@@ -2985,10 +2985,10 @@ CODE_0DAFD2:
 CODE_0DAFD5:
     STY.b LevelLoadPos_57
     DEC $00                                 ;$0DAFD7 |
-    BMI Return0DAFDE                        ;$0DAFD9 |
+    BMI return_0DAFDE                       ;$0DAFD9 |
     JMP CODE_0DAF7B                         ;$0DAFDB |
 
-Return0DAFDE:
+return_0DAFDE:
     RTS
 
 CODE_0DAFDF:
@@ -3117,11 +3117,11 @@ CODE_0DB0D2:
     BPL CODE_0DB0C0                         ;$0DB0E0 |
 CODE_0DB0E2:
     CPX.b #$0B
-    BMI Return0DB0EF                        ;$0DB0E4 |
+    BMI return_0DB0EF                       ;$0DB0E4 |
     JSR Sta1To6ePointer                     ;$0DB0E6 |
     LDA.l DATA_0DB066,X                     ;$0DB0E9 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB0ED |
-Return0DB0EF:
+return_0DB0EF:
     RTS
 
 DATA_0DB0F0:
@@ -3140,10 +3140,10 @@ CODE_0DB114:
     CPX.b #$09                              ;$0DB118 |
     BMI CODE_0DB120                         ;$0DB11A |
     CPX.b #$0B                              ;$0DB11C |
-    BMI Return0DB15B                        ;$0DB11E |
+    BMI return_0DB15B                       ;$0DB11E |
 CODE_0DB120:
     CPX.b #$02
-    BEQ Return0DB15B                        ;$0DB122 |
+    BEQ return_0DB15B                       ;$0DB122 |
     STX $0B                                 ;$0DB124 |
     STA $0C                                 ;$0DB126 |
     LDX.b #$11                              ;$0DB128 |
@@ -3175,7 +3175,7 @@ CODE_0DB152:
     LDA.l DATA_0DB102,X                     ;$0DB155 |
 CODE_0DB159:
     LDX $0B
-Return0DB15B:
+return_0DB15B:
     RTS
 
 DATA_0DB15C:
@@ -3194,12 +3194,12 @@ CODE_0DB198:
     CPX.b #$03
     BMI CODE_0DB1A4                         ;$0DB19A |
     CPX.b #$07                              ;$0DB19C |
-    BMI Return0DB1C7                        ;$0DB19E |
+    BMI return_0DB1C7                       ;$0DB19E |
     CPX.b #$09                              ;$0DB1A0 |
-    BPL Return0DB1C7                        ;$0DB1A2 |
+    BPL return_0DB1C7                       ;$0DB1A2 |
 CODE_0DB1A4:
     CPX.b #$02
-    BEQ Return0DB1C7                        ;$0DB1A6 |
+    BEQ return_0DB1C7                       ;$0DB1A6 |
     STX $0B                                 ;$0DB1A8 |
     STA $0C                                 ;$0DB1AA |
     LDX.b #$1D                              ;$0DB1AC |
@@ -3217,7 +3217,7 @@ CODE_0DB1BE:
     LDA.l DATA_0DB17A,X                     ;$0DB1C1 |
 CODE_0DB1C5:
     LDX $0B
-Return0DB1C7:
+return_0DB1C7:
     RTS
 
 CODE_0DB1C8:
@@ -3372,10 +3372,10 @@ CODE_0DB2BB:
     STA $01                                 ;$0DB2BF |
     INX                                     ;$0DB2C1 |
     CPX.b #$03                              ;$0DB2C2 |
-    BEQ Return0DB2C9                        ;$0DB2C4 |
+    BEQ return_0DB2C9                       ;$0DB2C4 |
     JMP CODE_0DB23B                         ;$0DB2C6 |
 
-Return0DB2C9:
+return_0DB2C9:
     RTS
 
 CODE_0DB2CA:
@@ -3389,7 +3389,7 @@ CODE_0DB2CA:
     TAX                                     ;$0DB2D6 |
     LDA.w AllDragonCoinsCollected_1F2F,Y    ;$0DB2D7 |
     AND.l DATA_0DA8A6,X                     ;$0DB2DA |
-    BNE Return0DB2C9                        ;$0DB2DE |
+    BNE return_0DB2C9                       ;$0DB2DE |
     LDX.w ItemMemorySetting_13BE            ;$0DB2E0 |
     LDA.b #$F8                              ;$0DB2E3 |
     CLC                                     ;$0DB2E5 |
@@ -3423,7 +3423,7 @@ CODE_0DB314:
     LDY $0E                                 ;$0DB318 |
     LDA ($08),Y                             ;$0DB31A |
     AND.l DATA_0DA8A6,X                     ;$0DB31C |
-    BNE Return0DB335                        ;$0DB320 |
+    BNE return_0DB335                       ;$0DB320 |
     LDY.b LevelLoadPos_57                   ;$0DB322 |
     JSR StzTo6ePointer0080E7                ;$0DB324 |
     LDA.b #$2D                              ;$0DB327 |
@@ -3432,7 +3432,7 @@ CODE_0DB314:
     JSR StzTo6ePointer0080E7                ;$0DB32E |
     LDA.b #$2E                              ;$0DB331 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB333 |
-Return0DB335:
+return_0DB335:
     RTS
 
 ADDR_0DB336:
@@ -3508,10 +3508,10 @@ ADDR_0DB3A8:
     JSR CODE_0DA97D                         ;$0DB3AE |
     LDX $00                                 ;$0DB3B1 |
     DEC $01                                 ;$0DB3B3 |
-    BMI Return0DB3BA                        ;$0DB3B5 |
+    BMI return_0DB3BA                       ;$0DB3B5 |
     JMP ADDR_0DB34A                         ;$0DB3B7 |
 
-Return0DB3BA:
+return_0DB3BA:
     RTS
 
 DATA_0DB3BB:
@@ -3953,10 +3953,10 @@ CODE_0DB6B2:
     JSR CODE_0DA6BA                         ;$0DB6B3 |
     JSR CODE_0DA97D                         ;$0DB6B6 |
     DEC $03                                 ;$0DB6B9 |
-    BMI Return0DB6C0                        ;$0DB6BB |
+    BMI return_0DB6C0                       ;$0DB6BB |
     JMP CODE_0DB664                         ;$0DB6BD |
 
-Return0DB6C0:
+return_0DB6C0:
     RTS
 
 DATA_0DB6C1:
@@ -4350,14 +4350,14 @@ CODE_0DB975:
     JSR CODE_0DB997                         ;$0DB97C |
     JSR CODE_0DA97D                         ;$0DB97F |
     DEC $00                                 ;$0DB982 |
-    BMI Return0DB996                        ;$0DB984 |
+    BMI return_0DB996                       ;$0DB984 |
     JSR StzTo6ePointer0080E7                ;$0DB986 |
     LDA.l DATA_0DB964,X                     ;$0DB989 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB98D |
     JSR CODE_0DA97D                         ;$0DB98F |
     DEC $00                                 ;$0DB992 |
     BPL CODE_0DB975                         ;$0DB994 |
-Return0DB996:
+return_0DB996:
     RTS
 
 CODE_0DB997:
@@ -4401,7 +4401,7 @@ CODE_0DB9CA:
     JSR CODE_0DA6BA                         ;$0DB9D2 |
     JSR CODE_0DA97D                         ;$0DB9D5 |
     DEC $00                                 ;$0DB9D8 |
-    BMI Return0DB9F5                        ;$0DB9DA |
+    BMI return_0DB9F5                       ;$0DB9DA |
     JSR StzTo6ePointer0080E7                ;$0DB9DC |
     LDA.b #$BB                              ;$0DB9DF |
     JSR CODE_0DA95B                         ;$0DB9E1 |
@@ -4412,7 +4412,7 @@ CODE_0DB9CA:
     JSR CODE_0DA97D                         ;$0DB9EE |
     DEC $00                                 ;$0DB9F1 |
     BPL CODE_0DB9CA                         ;$0DB9F3 |
-Return0DB9F5:
+return_0DB9F5:
     RTS
 
 CODE_0DB9F6:
@@ -5004,7 +5004,7 @@ CODE_0DC39B:
     DEC $00                                 ;$0DC3A0 |
     BEQ CODE_0DC3CD                         ;$0DC3A2 |
     BPL CODE_0DC3A9                         ;$0DC3A4 |
-    JMP Return0DC3D7                        ;$0DC3A6 |
+    JMP return_0DC3D7                       ;$0DC3A6 |
 
 CODE_0DC3A9:
     LDA.b LevelLoadPos_57
@@ -5036,7 +5036,7 @@ CODE_0DC3CD:
     JSR CODE_0DA97D                         ;$0DC3D1 |
     JMP CODE_0DC37E                         ;$0DC3D4 |
 
-Return0DC3D7:
+return_0DC3D7:
     RTS
 
 CODE_0DC3D8:
@@ -5070,7 +5070,7 @@ CODE_0DC3FD:
     JSR CODE_0DA95B                         ;$0DC40A |
 CODE_0DC40D:
     LDA $00
-    BEQ Return0DC42B                        ;$0DC40F |
+    BEQ return_0DC42B                       ;$0DC40F |
     JSR Sta1To6ePointer                     ;$0DC411 |
     LDA.l DATA_0DC350,X                     ;$0DC414 |
     JSR CODE_0DA95B                         ;$0DC418 |
@@ -5081,7 +5081,7 @@ CODE_0DC40D:
     STA $03                                 ;$0DC425 |
     DEC $00                                 ;$0DC427 |
     BPL CODE_0DC3FD                         ;$0DC429 |
-Return0DC42B:
+return_0DC42B:
     RTS
 
 DATA_0DC42C:
@@ -5173,13 +5173,13 @@ CODE_0DC4A8:
     JSR CODE_0DA97D                         ;$0DC4B8 |
     LDX.b #$01                              ;$0DC4BB |
     DEC $01                                 ;$0DC4BD |
-    BMI Return0DC4C8                        ;$0DC4BF |
+    BMI return_0DC4C8                       ;$0DC4BF |
     BNE CODE_0DC4C5                         ;$0DC4C1 |
     LDX.b #$02                              ;$0DC4C3 |
 CODE_0DC4C5:
     JMP CODE_0DC48D
 
-Return0DC4C8:
+return_0DC4C8:
     RTS
 
 CODE_0DC4C9:
@@ -5262,7 +5262,7 @@ CODE_0DC51E:
     BPL CODE_0DC51E                         ;$0DC570 |
 CODE_0DC572:
     CPX.b #$00
-    BNE Return0DC589                        ;$0DC574 |
+    BNE return_0DC589                       ;$0DC574 |
     JSR CODE_0DA95D                         ;$0DC576 |
     JSR StzTo6ePointer0080E7                ;$0DC579 |
     LDA.b #$8D                              ;$0DC57C |
@@ -5270,7 +5270,7 @@ CODE_0DC572:
     JSR StzTo6ePointer0080E7                ;$0DC581 |
     LDA.b #$8E                              ;$0DC584 |
     JSR CODE_0DA95B                         ;$0DC586 |
-Return0DC589:
+return_0DC589:
     RTS
 
 CODE_0DC58A:
@@ -6250,7 +6250,7 @@ CODE_0DD1D9:
     STA.b [Map16LowPtr_6B],Y                ;$0DD1FC |
     DEC $00                                 ;$0DD1FE |
     BPL CODE_0DD205                         ;$0DD200 |
-    JMP Return0DD24B                        ;$0DD202 |
+    JMP return_0DD24B                       ;$0DD202 |
 
 CODE_0DD205:
     JSR CODE_0DA6BA
@@ -6262,7 +6262,7 @@ CODE_0DD205:
     LDA.b #$60                              ;$0DD216 |
     STA.b [Map16LowPtr_6B],Y                ;$0DD218 |
     DEC $00                                 ;$0DD21A |
-    BMI Return0DD24B                        ;$0DD21C |
+    BMI return_0DD24B                       ;$0DD21C |
     JSR CODE_0DA6BA                         ;$0DD21E |
     JSR CODE_0DA97D                         ;$0DD221 |
     LDX.b #$00                              ;$0DD224 |
@@ -6283,7 +6283,7 @@ CODE_0DD226:
 CODE_0DD247:
     DEC $00
     BPL CODE_0DD226                         ;$0DD249 |
-Return0DD24B:
+return_0DD24B:
     RTS
 
 DATA_0DD24C:
@@ -6769,7 +6769,7 @@ CODE_0DDB50:
     DEC $00                                 ;$0DDB57 |
     BEQ CODE_0DDB84                         ;$0DDB59 |
     BPL CODE_0DDB60                         ;$0DDB5B |
-    JMP Return0DDB8E                        ;$0DDB5D |
+    JMP return_0DDB8E                       ;$0DDB5D |
 
 CODE_0DDB60:
     LDA.b LevelLoadPos_57
@@ -6802,7 +6802,7 @@ CODE_0DDB84:
     JSR CODE_0DA97D                         ;$0DDB88 |
     JMP CODE_0DDB31                         ;$0DDB8B |
 
-Return0DDB8E:
+return_0DDB8E:
     RTS
 
 CODE_0DDB8F:
@@ -6844,7 +6844,7 @@ CODE_0DDBC7:
     DEC $00                                 ;$0DDBCC |
     BEQ CODE_0DDBF9                         ;$0DDBCE |
     BPL CODE_0DDBD5                         ;$0DDBD0 |
-    JMP Return0DDC01                        ;$0DDBD2 |
+    JMP return_0DDC01                       ;$0DDBD2 |
 
 CODE_0DDBD5:
     LDA.b LevelLoadPos_57
@@ -6875,7 +6875,7 @@ CODE_0DDBF9:
     JSR CODE_0DA97D                         ;$0DDBFB |
     JMP CODE_0DDBAE                         ;$0DDBFE |
 
-Return0DDC01:
+return_0DDC01:
     RTS
 
 ADDR_0DDC02:
@@ -6910,7 +6910,7 @@ ADDR_0DDC23:
     DEX                                     ;$0DDC37 |
     DEX                                     ;$0DDC38 |
     LDA $00                                 ;$0DDC39 |
-    BEQ Return0DDC5D                        ;$0DDC3B |
+    BEQ return_0DDC5D                       ;$0DDC3B |
 ADDR_0DDC3D:
     JSR Sta1To6ePointer
     LDA.b #$D4                              ;$0DDC40 |
@@ -6925,7 +6925,7 @@ ADDR_0DDC3D:
     LDX $02                                 ;$0DDC57 |
     DEC $00                                 ;$0DDC59 |
     BPL ADDR_0DDC5E                         ;$0DDC5B |
-Return0DDC5D:
+return_0DDC5D:
     RTS
 
 ADDR_0DDC5E:
@@ -6959,7 +6959,7 @@ CODE_0DDC82:
     JSR CODE_0DA95B                         ;$0DDC8B |
 CODE_0DDC8E:
     LDA $00
-    BEQ Return0DDCA8                        ;$0DDC90 |
+    BEQ return_0DDCA8                       ;$0DDC90 |
     JSR Sta1To6ePointer                     ;$0DDC92 |
     LDA.b #$D7                              ;$0DDC95 |
     JSR CODE_0DA95B                         ;$0DDC97 |
@@ -6969,7 +6969,7 @@ CODE_0DDC8E:
     LDX $02                                 ;$0DDCA2 |
     DEC $00                                 ;$0DDCA4 |
     BPL CODE_0DDC82                         ;$0DDCA6 |
-Return0DDCA8:
+return_0DDCA8:
     RTS
 
 CODE_0DDCA9:
@@ -7214,10 +7214,10 @@ CODE_0DDE2E:
     DEC $01                                 ;$0DDE30 |
     DEC $01                                 ;$0DDE32 |
     DEC $00                                 ;$0DDE34 |
-    BMI Return0DDE3B                        ;$0DDE36 |
+    BMI return_0DDE3B                       ;$0DDE36 |
     JMP CODE_0DDDA7                         ;$0DDE38 |
 
-Return0DDE3B:
+return_0DDE3B:
     RTS
 
 CODE_0DDE3C:
@@ -7315,10 +7315,10 @@ CODE_0DDECE:
     DEC $01                                 ;$0DDED0 |
     DEC $01                                 ;$0DDED2 |
     DEC $00                                 ;$0DDED4 |
-    BMI Return0DDEDB                        ;$0DDED6 |
+    BMI return_0DDEDB                       ;$0DDED6 |
     JMP CODE_0DDE4A                         ;$0DDED8 |
 
-Return0DDEDB:
+return_0DDEDB:
     RTS
 
 DATA_0DDEDC:
@@ -7484,11 +7484,11 @@ CODE_0DDF3A:
     PLB                                     ;$0DE051 |
     SEP #$30                                ;$0DE052 | AXY->8
     DEC.b LvlLoadObjSize_59                 ;$0DE054 |
-    BEQ .Return0DE05D                       ;$0DE056 |
+    BEQ .return_0DE05D                      ;$0DE056 |
     INC $08                                 ;$0DE058 |
     JMP .loop_0DE016                        ;$0DE05A |
 
-.Return0DE05D:
+.return_0DE05D:
     RTS
 
 DATA_0DE05E:
@@ -7611,13 +7611,13 @@ CODE_0DE165:
     JSR CODE_0DA97D                         ;$0DE175 |
     LDX.b #$01                              ;$0DE178 |
     DEC $01                                 ;$0DE17A |
-    BMI Return0DE185                        ;$0DE17C |
+    BMI return_0DE185                       ;$0DE17C |
     BNE CODE_0DE182                         ;$0DE17E |
     LDX.b #$02                              ;$0DE180 |
 CODE_0DE182:
     JMP CODE_0DE14A
 
-Return0DE185:
+return_0DE185:
     RTS
 
 DATA_0DE186:
@@ -8206,7 +8206,7 @@ CODE_0DEC8E:
     SBC.b #$8A                              ;$0DEC93 |
     TAX                                     ;$0DEC95 |
     LDA.l $001F27,X                         ;$0DEC96 |
-    BNE Return0DECC0                        ;$0DEC9A |
+    BNE return_0DECC0                       ;$0DEC9A |
     TXA                                     ;$0DEC9C |
     ASL                                     ;$0DEC9D |
     ASL                                     ;$0DEC9E |
@@ -8227,7 +8227,7 @@ CODE_0DECAA:
     JSR CODE_0DA97D                         ;$0DECB9 |
     DEC $01                                 ;$0DECBC |
     BPL CODE_0DECA6                         ;$0DECBE |
-Return0DECC0:
+return_0DECC0:
     RTS
 
 CODE_0DECC1:
@@ -8618,10 +8618,10 @@ CODE_0DEF21:
 CODE_0DEF3B:
     STY.b LevelLoadPos_57
     DEC $00                                 ;$0DEF3D |
-    BMI Return0DEF44                        ;$0DEF3F |
+    BMI return_0DEF44                       ;$0DEF3F |
     JMP CODE_0DEEFD                         ;$0DEF41 |
 
-Return0DEF44:
+return_0DEF44:
     RTS
 
 CODE_0DEF45:
@@ -8666,7 +8666,7 @@ CODE_0DEF7C:
     BPL CODE_0DEF7C                         ;$0DEF85 |
 CODE_0DEF87:
     DEC $01
-    BMI Return0DEFA1                        ;$0DEF89 |
+    BMI return_0DEFA1                       ;$0DEF89 |
     JSR CODE_0DA6BA                         ;$0DEF8B |
     JSR CODE_0DA97D                         ;$0DEF8E |
     LDX $00                                 ;$0DEF91 |
@@ -8678,7 +8678,7 @@ CODE_0DEF93:
     BPL CODE_0DEF93                         ;$0DEF9C |
     JMP CODE_0DEF87                         ;$0DEF9E |
 
-Return0DEFA1:
+return_0DEFA1:
     RTS
 
 DATA_0DEFA2:

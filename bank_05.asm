@@ -621,7 +621,7 @@ CODE_0585D8:
     BNE CODE_0585E2                         ;$0585DA |
     LDA.b LvlLoadObjSize_59                 ;$0585DC |
     CMP.b #$02                              ;$0585DE |
-    BCC Return0585FE                        ;$0585E0 |
+    BCC return_0585FE                       ;$0585E0 |
 CODE_0585E2:
     LDA $0A
     AND.b #$0F                              ;$0585E4 |
@@ -637,7 +637,7 @@ CODE_0585E2:
     AND.b #$F0                              ;$0585F8 |
     ORA $00                                 ;$0585FA |
     STA $0B                                 ;$0585FC |
-Return0585FE:
+return_0585FE:
     RTS
 
 LoadLevelData:
@@ -968,27 +968,27 @@ execute_layer1_mode_setting_05881A:
     dl horizontal_layer1_0589CE             ;$058835 | 06
     dl vertical_layer1_058A9B               ;$058838 | 07
     dl vertical_layer1_058A9B               ;$05883B | 08
-    dl Return058A9A                         ;$05883E | 09 boss room
+    dl return_058A9A                        ;$05883E | 09 boss room
     dl vertical_layer1_058A9B               ;$058841 | 0A
-    dl Return058A9A                         ;$058844 | 0B boss room
+    dl return_058A9A                        ;$058844 | 0B boss room
     dl horizontal_layer1_0589CE             ;$058847 | 0C
     dl vertical_layer1_058A9B               ;$05884A | 0D
     dl horizontal_layer1_0589CE             ;$05884D | 0E
     dl horizontal_layer1_0589CE             ;$058850 | 0F
-    dl Return058A9A                         ;$058853 | 10 boss room
+    dl return_058A9A                        ;$058853 | 10 boss room
     dl horizontal_layer1_0589CE             ;$058856 | 11
-    dl Return058A9A                         ;$058859 | 12
-    dl Return058A9A                         ;$05885C | 13
-    dl Return058A9A                         ;$05885F | 14
-    dl Return058A9A                         ;$058862 | 15
-    dl Return058A9A                         ;$058865 | 16
-    dl Return058A9A                         ;$058868 | 17
-    dl Return058A9A                         ;$05886B | 18
-    dl Return058A9A                         ;$05886E | 19
-    dl Return058A9A                         ;$058871 | 1A
-    dl Return058A9A                         ;$058874 | 1B
-    dl Return058A9A                         ;$058877 | 1C
-    dl Return058A9A                         ;$05887A | 1D
+    dl return_058A9A                        ;$058859 | 12
+    dl return_058A9A                        ;$05885C | 13
+    dl return_058A9A                        ;$05885F | 14
+    dl return_058A9A                        ;$058862 | 15
+    dl return_058A9A                        ;$058865 | 16
+    dl return_058A9A                        ;$058868 | 17
+    dl return_058A9A                        ;$05886B | 18
+    dl return_058A9A                        ;$05886E | 19
+    dl return_058A9A                        ;$058871 | 1A
+    dl return_058A9A                        ;$058874 | 1B
+    dl return_058A9A                        ;$058877 | 1C
+    dl return_058A9A                        ;$05887A | 1D
     dl horizontal_layer1_0589CE             ;$05887D | 1E
     dl horizontal_layer1_0589CE             ;$058880 | 1F
 
@@ -998,7 +998,7 @@ execute_layer2_mode_setting_058883:
     JSL execute_pointer_long_0086FA         ;$058888 |
 
 .PtrsLong05888C:
-    dl Return058C70                         ;$05888C | 00
+    dl return_058C70                        ;$05888C | 00
     dl horizontal_layer2_058B8D             ;$05888F | 01
     dl horizontal_layer2_058B8D             ;$058892 | 02
     dl horizontal_layer2_058B8D             ;$058895 | 03
@@ -1007,28 +1007,28 @@ execute_layer2_mode_setting_058883:
     dl vertical_layer2_058C71               ;$05889E | 06
     dl vertical_layer2_058C71               ;$0588A1 | 07
     dl vertical_layer2_058C71               ;$0588A4 | 08
-    dl Return058C70                         ;$0588A7 | 09 boss room
-    dl Return058C70                         ;$0588AA | 0A
-    dl Return058C70                         ;$0588AD | 0B boss room
-    dl Return058C70                         ;$0588B0 | 0C
-    dl Return058C70                         ;$0588B3 | 0D
-    dl Return058C70                         ;$0588B6 | 0E
+    dl return_058C70                        ;$0588A7 | 09 boss room
+    dl return_058C70                        ;$0588AA | 0A
+    dl return_058C70                        ;$0588AD | 0B boss room
+    dl return_058C70                        ;$0588B0 | 0C
+    dl return_058C70                        ;$0588B3 | 0D
+    dl return_058C70                        ;$0588B6 | 0E
     dl horizontal_layer2_058B8D             ;$0588B9 | 0F
-    dl Return058C70                         ;$0588BC | 10 boss room
-    dl Return058C70                         ;$0588BF | 11
-    dl Return058C70                         ;$0588C2 | 12
-    dl Return058C70                         ;$0588C5 | 13
-    dl Return058C70                         ;$0588C8 | 14
-    dl Return058C70                         ;$0588CB | 15
-    dl Return058C70                         ;$0588CE | 16
-    dl Return058C70                         ;$0588D1 | 17
-    dl Return058C70                         ;$0588D4 | 18
-    dl Return058C70                         ;$0588D7 | 19
-    dl Return058C70                         ;$0588DA | 1A
-    dl Return058C70                         ;$0588DD | 1B
-    dl Return058C70                         ;$0588E0 | 1C
-    dl Return058C70                         ;$0588E3 | 1D
-    dl Return058C70                         ;$0588E6 | 1E
+    dl return_058C70                        ;$0588BC | 10 boss room
+    dl return_058C70                        ;$0588BF | 11
+    dl return_058C70                        ;$0588C2 | 12
+    dl return_058C70                        ;$0588C5 | 13
+    dl return_058C70                        ;$0588C8 | 14
+    dl return_058C70                        ;$0588CB | 15
+    dl return_058C70                        ;$0588CE | 16
+    dl return_058C70                        ;$0588D1 | 17
+    dl return_058C70                        ;$0588D4 | 18
+    dl return_058C70                        ;$0588D7 | 19
+    dl return_058C70                        ;$0588DA | 1A
+    dl return_058C70                        ;$0588DD | 1B
+    dl return_058C70                        ;$0588E0 | 1C
+    dl return_058C70                        ;$0588E3 | 1D
+    dl return_058C70                        ;$0588E6 | 1E
     dl horizontal_layer2_058B8D             ;$0588E9 | 1F
 
 load_level_layer1_0588EC:
@@ -1046,27 +1046,27 @@ load_level_layer1_0588EC:
     dl horizontal_layer1_0589CE             ;$058907 | 06
     dl vertical_layer1_058A9B               ;$05890A | 07
     dl vertical_layer1_058A9B               ;$05890D | 08
-    dl Return058A9A                         ;$058910 | 09 boss room
+    dl return_058A9A                        ;$058910 | 09 boss room
     dl vertical_layer1_058A9B               ;$058913 | 0A
-    dl Return058A9A                         ;$058916 | 0B boss room
+    dl return_058A9A                        ;$058916 | 0B boss room
     dl horizontal_layer1_0589CE             ;$058919 | 0C
     dl vertical_layer1_058A9B               ;$05891C | 0D
     dl horizontal_layer1_0589CE             ;$05891F | 0E
     dl horizontal_layer1_0589CE             ;$058922 | 0F
-    dl Return058A9A                         ;$058925 | 10 boss room
+    dl return_058A9A                        ;$058925 | 10 boss room
     dl horizontal_layer1_0589CE             ;$058928 | 11
-    dl Return058A9A                         ;$05892B | 12
-    dl Return058A9A                         ;$05892E | 13
-    dl Return058A9A                         ;$058931 | 14
-    dl Return058A9A                         ;$058934 | 15
-    dl Return058A9A                         ;$058937 | 16
-    dl Return058A9A                         ;$05893A | 17
-    dl Return058A9A                         ;$05893D | 18
-    dl Return058A9A                         ;$058940 | 19
-    dl Return058A9A                         ;$058943 | 1A
-    dl Return058A9A                         ;$058946 | 1B
-    dl Return058A9A                         ;$058949 | 1C
-    dl Return058A9A                         ;$05894C | 1D
+    dl return_058A9A                        ;$05892B | 12
+    dl return_058A9A                        ;$05892E | 13
+    dl return_058A9A                        ;$058931 | 14
+    dl return_058A9A                        ;$058934 | 15
+    dl return_058A9A                        ;$058937 | 16
+    dl return_058A9A                        ;$05893A | 17
+    dl return_058A9A                        ;$05893D | 18
+    dl return_058A9A                        ;$058940 | 19
+    dl return_058A9A                        ;$058943 | 1A
+    dl return_058A9A                        ;$058946 | 1B
+    dl return_058A9A                        ;$058949 | 1C
+    dl return_058A9A                        ;$05894C | 1D
     dl horizontal_layer1_0589CE             ;$05894F | 1E
     dl horizontal_layer1_0589CE             ;$058952 | 1F
 
@@ -1085,27 +1085,27 @@ PtrsLong05895E:
     dl vertical_layer2_058C71               ;$058970 | 06
     dl vertical_layer2_058C71               ;$058973 | 07
     dl vertical_layer2_058C71               ;$058976 | 08
-    dl Return058C70                         ;$058979 | 09 boss room
+    dl return_058C70                        ;$058979 | 09 boss room
     dl horizontal_without_layer2_058D7A     ;$05897C | 0A
-    dl Return058C70                         ;$05897F | 0B boss room
+    dl return_058C70                        ;$05897F | 0B boss room
     dl horizontal_without_layer2_058D7A     ;$058982 | 0C
     dl horizontal_without_layer2_058D7A     ;$058985 | 0D
     dl horizontal_without_layer2_058D7A     ;$058988 | 0E
     dl horizontal_layer2_058B8D             ;$05898B | 0F
-    dl Return058C70                         ;$05898E | 10 boss room
+    dl return_058C70                        ;$05898E | 10 boss room
     dl horizontal_without_layer2_058D7A     ;$058991 | 11
-    dl Return058C70                         ;$058994 | 12
-    dl Return058C70                         ;$058997 | 13
-    dl Return058C70                         ;$05899A | 14
-    dl Return058C70                         ;$05899D | 15
-    dl Return058C70                         ;$0589A0 | 16
-    dl Return058C70                         ;$0589A3 | 17
-    dl Return058C70                         ;$0589A6 | 18
-    dl Return058C70                         ;$0589A9 | 19
-    dl Return058C70                         ;$0589AC | 1A
-    dl Return058C70                         ;$0589AF | 1B
-    dl Return058C70                         ;$0589B2 | 1C
-    dl Return058C70                         ;$0589B5 | 1D
+    dl return_058C70                        ;$058994 | 12
+    dl return_058C70                        ;$058997 | 13
+    dl return_058C70                        ;$05899A | 14
+    dl return_058C70                        ;$05899D | 15
+    dl return_058C70                        ;$0589A0 | 16
+    dl return_058C70                        ;$0589A3 | 17
+    dl return_058C70                        ;$0589A6 | 18
+    dl return_058C70                        ;$0589A9 | 19
+    dl return_058C70                        ;$0589AC | 1A
+    dl return_058C70                        ;$0589AF | 1B
+    dl return_058C70                        ;$0589B2 | 1C
+    dl return_058C70                        ;$0589B5 | 1D
     dl horizontal_without_layer2_058D7A     ;$0589B8 | 1E
     dl horizontal_layer2_058B8D             ;$0589BB | 1F
 
@@ -1219,7 +1219,7 @@ CODE_058A55:
     CMP.w #$01B0                            ;$058A94 |
     BCC CODE_058A55                         ;$058A97 |
     PLP                                     ;$058A99 |
-Return058A9A:
+return_058A9A:
     RTL
 
 vertical_layer1_058A9B:
@@ -1469,7 +1469,7 @@ horizontal_layer2_058B8D: ; TODO name
     CMP.w #$01B0                            ;$058C6A ||
     BCC -                                   ;$058C6D |/
     PLP                                     ;$058C6F |
-Return058C70:
+return_058C70:
     RTL
 
 vertical_layer2_058C71: ; TODO name
@@ -3604,7 +3604,7 @@ scroll_commands_and_layer_3_05BC00:
 +   PLB                                     ;$05BC47 |
     RTL                                     ;$05BC48 |
 
-Return05BC49:
+return_05BC49:
     RTS
 
 set_current_tide_offsets_05BC4A:
@@ -3638,35 +3638,35 @@ CODE_05BC72:
 execute_scroll_layer_1_05BC76:
     STZ.w ScrollLayerIndex_1456
     LDA.w SpriteLock_9D                     ;$05BC79 |
-    BNE Return05BC49                        ;$05BC7C |
+    BNE return_05BC49                       ;$05BC7C |
     LDA.w Layer1ScrollCmd_143E              ;$05BC7E |
-    BEQ Return05BC49                        ;$05BC81 |
+    BEQ return_05BC49                       ;$05BC81 |
     JSL execute_pointer_0086DF              ;$05BC83 |
 
 .Ptrs05BC87:
     dw CODE_05C04D                          ;$05BC87 | 0 None
     dw CODE_05C04D                          ;$05BC89 | 1 Auto-scroll 1, 2, 3, 4 (Sprite E8)
-    dw Return05BC49                         ;$05BC8B | 2 Layer 2 smash 1, 2, 3 (Sprite E9)
-    dw Return05BC49                         ;$05BC8D | 3 Layer 2 scroll 1, 2, 3, 4 (Sprite EA)
+    dw return_05BC49                        ;$05BC8B | 2 Layer 2 smash 1, 2, 3 (Sprite E9)
+    dw return_05BC49                        ;$05BC8D | 3 Layer 2 scroll 1, 2, 3, 4 (Sprite EA)
     dw ADDR_05C283                          ;$05BC8F | 4 Unused scroll command (Sprite EB)
     dw ADDR_05C69E                          ;$05BC91 | 5 Unused scroll command (Sprite EC)
-    dw Return05BC49                         ;$05BC93 | 6 Layer 2 falls (Sprite ED)
-    dw Return05BFF5                         ;$05BC95 | 7 Unused scroll command (Sprite EE)
+    dw return_05BC49                        ;$05BC93 | 6 Layer 2 falls (Sprite ED)
+    dw return_05BFF5                        ;$05BC95 | 7 Unused scroll command (Sprite EE)
     dw CODE_05C51F                          ;$05BC97 | 8 Layer 2 scroll S/L (Sprite EF)
-    dw Return05BC49                         ;$05BC99 | 9 Unused scroll command (Sprite F0)
+    dw return_05BC49                        ;$05BC99 | 9 Unused scroll command (Sprite F0)
     dw ADDR_05C32E                          ;$05BC9B | A Unused scroll command (Sprite F1)
     dw CODE_05C727                          ;$05BC9D | B Layer 2 On/Off switch controlled (Sprite F2)
     dw CODE_05C787                          ;$05BC9E | C Auto-scroll level (Sprite F3)
-    dw Return05BC49                         ;$05BCA1 | D Fast background scroll (Sprite F4)
-    dw Return05BC49                         ;$05BCA3 | E Layer 2 sink/rise when touched (Sprite F5)
+    dw return_05BC49                        ;$05BCA1 | D Fast background scroll (Sprite F4)
+    dw return_05BC49                        ;$05BCA3 | E Layer 2 sink/rise when touched (Sprite F5)
 
 execute_scroll_layer_2_05BCA5:
     LDA.b #$04
     STA.w ScrollLayerIndex_1456             ;$05BCA7 |
     LDA.w Layer2ScrollCmd_143F              ;$05BCAA |
-    BEQ Return05BC49                        ;$05BCAD |
+    BEQ return_05BC49                       ;$05BCAD |
     LDY.w SpriteLock_9D                     ;$05BCAF |
-    BNE Return05BC49                        ;$05BCB2 |
+    BNE return_05BC49                       ;$05BCB2 |
     JSL execute_pointer_0086DF              ;$05BCB4 |
 
 .Ptrs05BCB8:
@@ -3675,9 +3675,9 @@ execute_scroll_layer_2_05BCA5:
     dw CODE_05C955                          ;$05BCBC | 2 
     dw CODE_05C5BB                          ;$05BCBE | 3 
     dw ADDR_05C283                          ;$05BCC0 | 4 
-    dw Return05BC49                         ;$05BCC2 | 5 
+    dw return_05BC49                        ;$05BCC2 | 5 
     dw ADDR_05C659                          ;$05BCC4 | 6 
-    dw Return05BFF5                         ;$05BCC6 | 7 
+    dw return_05BFF5                        ;$05BCC6 | 7 
     dw CODE_05C51F                          ;$05BCC8 | 8 
     dw CODE_05C7C1                          ;$05BCCA | 9 
     dw ADDR_05C32E                          ;$05BCCC | A 
@@ -3710,9 +3710,9 @@ CODE_05BCE9:
     dw ADDR_05BDDD                          ;$05BCF8 | 4 Unused scroll command (Sprite EB)
     dw ADDR_05BFBA                          ;$05BCFA | 5 Unused scroll command (Sprite EC)
     dw ADDR_05BF97                          ;$05BCFC | 6 Layer 2 falls (Sprite ED)
-    dw Return05BD35                         ;$05BCFE | 7 Unused scroll command (Sprite EE)
+    dw return_05BD35                        ;$05BCFE | 7 Unused scroll command (Sprite EE)
     dw CODE_05BEA6                          ;$05BD00 | 8 Layer 2 scroll S/L (Sprite EF)
-    dw Return05BC49                         ;$05BD02 | 9 Unused scroll command (Sprite F0)
+    dw return_05BC49                        ;$05BD02 | 9 Unused scroll command (Sprite F0)
     dw ADDR_05BE3A                          ;$05BD04 | A Unused scroll command (Sprite F1)
     dw CODE_05BFF6                          ;$05BD06 | B Layer 2 On/Off switch controlled (Sprite F2)
     dw CODE_05C005                          ;$05BD08 | C Auto-scroll level (Sprite F3)
@@ -3721,27 +3721,27 @@ CODE_05BCE9:
 
 CODE_05BD0E:
     LDA.w Layer2ScrollCmd_143F
-    BEQ Return05BD35                        ;$05BD11 |
+    BEQ return_05BD35                       ;$05BD11 |
     JSL execute_pointer_0086DF              ;$05BD13 |
 
 .Ptrs05BD17:
     dw CODE_05BD4C                          ;$05BD17 | 0 TODO: determine these actions 
     dw CODE_05BD4C                          ;$05BD19 | 1  
-    dw Return05BC49                         ;$05BD1B | 2  
+    dw return_05BC49                        ;$05BD1B | 2  
     dw CODE_05BF20                          ;$05BD1D | 3  
     dw ADDR_05BDF0                          ;$05BD1F | 4  
-    dw Return05BC49                         ;$05BD21 | 5  
-    dw Return05BC49                         ;$05BD23 | 6  
-    dw Return05BD35                         ;$05BD25 | 7  
+    dw return_05BC49                        ;$05BD21 | 5  
+    dw return_05BC49                        ;$05BD23 | 6  
+    dw return_05BD35                        ;$05BD25 | 7  
     dw CODE_05BEC6                          ;$05BD27 | 8  
     dw CODE_05C022                          ;$05BD29 | 9  
     dw ADDR_05BE4D                          ;$05BD2B | A  
-    dw Return05BC49                         ;$05BD2D | B  
-    dw Return05BC49                         ;$05BD2F | C  
-    dw Return05BC49                         ;$05BD31 | D  
-    dw Return05BC49                         ;$05BD33 | E  
+    dw return_05BC49                        ;$05BD2D | B  
+    dw return_05BC49                        ;$05BD2F | C  
+    dw return_05BC49                        ;$05BD31 | D  
+    dw return_05BC49                        ;$05BD33 | E  
 
-Return05BD35:
+return_05BD35:
     RTS
 
 CODE_05BD36:
@@ -4082,7 +4082,7 @@ CODE_05BFD5:
     STZ.w Layer2ScrollXPosUpd_1452          ;$05BFED |
     STZ.w Layer2ScrollYPosUpd_1454          ;$05BFF0 |
     SEP #$20                                ;$05BFF3 | A->8
-Return05BFF5:
+return_05BFF5:
     RTS
 
 CODE_05BFF6:
@@ -5538,7 +5538,7 @@ CODE_05CC07:
     dw CODE_05CC66                          ;$05CC0E | 0 Show up the course clear text
     dw CODE_05CD76                          ;$05CC10 | 1 Store bonus star text (if applicable), bonus stars not decrementing yet
     dw CODE_05CECA                          ;$05CC12 | 2 Count down timer/convert to score, add up bonus stars to total
-    dw Return05CFE9                         ;$05CC14 | 3 Do nothing
+    dw return_05CFE9                        ;$05CC14 | 3 Do nothing
 
 DATA_05CC16:
     db $51,$0D,$00,$09,$30,$28,$31,$28
@@ -5685,7 +5685,7 @@ CODE_05CD76:
     LDA.w BonusStarsGained_1900
     BEQ CODE_05CDD5                         ;$05CD79 |
     DEC.w DisplayBonusStars_1424            ;$05CD7B |
-    BPL Return05CDE8                        ;$05CD7E |
+    BPL return_05CDE8                       ;$05CD7E |
     LDY.b #$22                              ;$05CD80 |
     TYA                                     ;$05CD82 |
     CLC                                     ;$05CD83 |
@@ -5728,13 +5728,13 @@ CODE_05CDC9:
     STA.l DynStripeImgSize_7F837B           ;$05CDD1 |
 CODE_05CDD5:
     DEC.w DrumrollTimer_13D6
-    BPL Return05CDE8                        ;$05CDD8 |
+    BPL return_05CDE8                       ;$05CDD8 |
     LDA.w BonusStarsGained_1900             ;$05CDDA |
     STA.w DisplayBonusStars_1424            ;$05CDDD |
     INC.w OWProcess_13D9                    ;$05CDE0 |
     LDA.b #$11                              ;$05CDE3 |
     STA.w SPCIO3_1DFC                       ;$05CDE5 |
-Return05CDE8:
+return_05CDE8:
     RTS
 
 DATA_05CDE9:
@@ -5982,7 +5982,7 @@ CODE_05CFDC:
     STA.l DynStripeImgSize_7F837B           ;$05CFE2 |
     SEP #$30                                ;$05CFE6 | AXY->8
     PLB                                     ;$05CFE8 |
-Return05CFE9:
+return_05CFE9:
     RTS
 
 .unused_05CFEA
@@ -6882,12 +6882,12 @@ CODE_05DC3A:
     LDX.b #$00
 CODE_05DC3C:
     CMP.b #$0A
-    BCC Return05DC45                        ;$05DC3E |
+    BCC return_05DC45                       ;$05DC3E |
     SBC.b #$0A                              ;$05DC40 |
     INX                                     ;$05DC42 |
     BRA CODE_05DC3C                         ;$05DC43 |
 
-Return05DC45:
+return_05DC45:
     RTS
 
 .empty_05DC46

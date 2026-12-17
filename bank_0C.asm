@@ -1294,11 +1294,11 @@ CODE_0C9F43:
     ADC.w #$0020                            ;$0C9F4A |
     STA.b Layer1DataPtr_65                  ;$0C9F4D |
     AND.w #$03FF                            ;$0C9F4F |
-    BNE Return0C9F5B                        ;$0C9F52 |
+    BNE return_0C9F5B                       ;$0C9F52 |
     LDA.b Layer1DataPtr_65                  ;$0C9F54 |
     EOR.w #$0C00                            ;$0C9F56 |
     STA.b Layer1DataPtr_65                  ;$0C9F59 |
-Return0C9F5B:
+return_0C9F5B:
     RTS
 
 DATA_0C9F5C:
@@ -1796,9 +1796,9 @@ CODE_0CA349:
 CODE_0CA355:
     STY.w Layer3ScrollXSpeed_1458
     LDA.w CreditsJumpingYoshi_1457          ;$0CA358 |
-    BEQ Return0CA3B3                        ;$0CA35B |
+    BEQ return_0CA3B3                       ;$0CA35B |
     CMP.b #$01                              ;$0CA35D |
-    BNE Return0CA3B3                        ;$0CA35F |
+    BNE return_0CA3B3                       ;$0CA35F |
     LDA.b #$18                              ;$0CA361 |
     STA $00                                 ;$0CA363 |
     STZ $01                                 ;$0CA365 |
@@ -1839,7 +1839,7 @@ CODE_0CA355:
     LDA.b #$00                              ;$0CA3AC |
     STA $0E                                 ;$0CA3AE |
     JSR CODE_0CAA15                         ;$0CA3B0 |
-Return0CA3B3:
+return_0CA3B3:
     RTS
 
 DATA_0CA3B4:
@@ -2114,7 +2114,7 @@ DATA_0CA5DA:
 
 CODE_0CA5DE:
     LDA.w Layer3ScrollXPosUpd_145C
-    BEQ Return0CA65A                        ;$0CA5E1 |
+    BEQ return_0CA65A                       ;$0CA5E1 |
     LDX.b #$06                              ;$0CA5E3 |
 CODE_0CA5E5:
     LDA.w $0B05,X
@@ -2180,7 +2180,7 @@ CODE_0CA655:
     DEY
     CPY.b #$02                              ;$0CA656 |
     BNE CODE_0CA618                         ;$0CA658 |
-Return0CA65A:
+return_0CA65A:
     RTS
 
 CODE_0CA65B:
@@ -2273,11 +2273,11 @@ CODE_0CA6B0:
     JSR CODE_0CA821                         ;$0CA70D |
     DEC.w Layer3ScrollXPosUpd_145C+1        ;$0CA710 |
     LDA.w Layer3ScrollXPosUpd_145C+1        ;$0CA713 |
-    BNE Return0CA720                        ;$0CA716 |
+    BNE return_0CA720                       ;$0CA716 |
     INC.w GameMode_0100                     ;$0CA718 |
     LDA.b #$40                              ;$0CA71B |
     STA.w Layer3ScrollYSpeed_145A+1         ;$0CA71D |
-Return0CA720:
+return_0CA720:
     RTS
 
 CODE_0CA721:
@@ -2333,9 +2333,9 @@ CODE_0CA764:
     DEC.w PlayerAniTimer_1496               ;$0CA76C |
 CODE_0CA76F:
     LDA.w CapeAniTimer_14A2
-    BEQ Return0CA777                        ;$0CA772 |
+    BEQ return_0CA777                       ;$0CA772 |
     DEC.w CapeAniTimer_14A2                 ;$0CA774 |
-Return0CA777:
+return_0CA777:
     RTS
 
 CODE_0CA778:
@@ -4185,11 +4185,11 @@ DATA_0CC92D:
 
 CODE_0CC94E:
     LDA.w CutsceneTextTimer_1443
-    BEQ Return0CC97D                        ;$0CC951 |
+    BEQ return_0CC97D                       ;$0CC951 |
     DEC.w CutsceneTextTimer_1443            ;$0CC953 |
     LDA.w CutsceneTextTimer_1443            ;$0CC956 |
     AND.b #$1F                              ;$0CC959 |
-    BNE Return0CC97D                        ;$0CC95B |
+    BNE return_0CC97D                       ;$0CC95B |
     LDA.w CutsceneID_13C6                   ;$0CC95D |
     DEC A                                   ;$0CC960 |
     ASL                                     ;$0CC961 |
@@ -4211,7 +4211,7 @@ CODE_0CC94E:
     CLC                                     ;$0CC978 |
     ADC.b #$21                              ;$0CC979 |
     STA.b StripeImage_12                    ;$0CC97B |
-Return0CC97D:
+return_0CC97D:
     RTS
 
 CODE_0CC97E:
@@ -4372,7 +4372,7 @@ DATA_0CCA86:
 
 CODE_0CCA8F:
     LDA.w Layer2ScrollXSpeed_144A
-    BEQ Return0CCACD                        ;$0CCA92 |
+    BEQ return_0CCACD                       ;$0CCA92 |
     LDY.b #$00                              ;$0CCA94 |
     TYX                                     ;$0CCA96 |
 CODE_0CCA97:
@@ -4405,7 +4405,7 @@ CODE_0CCA97:
     TXY                                     ;$0CCAC8 |
     CPY.b #$0C                              ;$0CCAC9 |
     BNE CODE_0CCA97                         ;$0CCACB |
-Return0CCACD:
+return_0CCACD:
     RTS
 
 CODE_0CCACE:
@@ -4414,11 +4414,11 @@ CODE_0CCACE:
     STZ.w Layer1ScrollTimer_1444            ;$0CCAD3 |
     LDA.b #$98                              ;$0CCAD6 |
     STA.w $0B51                             ;$0CCAD8 |
-    BRA Return0CCAFC                        ;$0CCADB |
+    BRA return_0CCAFC                       ;$0CCADB |
 
 CODE_0CCADD:
     LDA.w Layer1ScrollTimer_1444
-    BEQ Return0CCAFC                        ;$0CCAE0 |
+    BEQ return_0CCAFC                       ;$0CCAE0 |
     LDA.w $0B51                             ;$0CCAE2 |
     CMP.b #$5C                              ;$0CCAE5 |
     BCC CODE_0CCAF3                         ;$0CCAE7 |
@@ -4431,7 +4431,7 @@ CODE_0CCAF3:
     LDA.b #$AB                              ;$0CCAF5 |
     STA $00                                 ;$0CCAF7 |
     BRL CODE_0CCAFD                         ;$0CCAF9 |
-Return0CCAFC:
+return_0CCAFC:
     RTS
 
 CODE_0CCAFD:
@@ -4542,14 +4542,14 @@ CODE_0CCBB5:
     CPX.b #$28                              ;$0CCBC0 |
     BNE CODE_0CCB92                         ;$0CCBC2 |
     LDA.w Layer1ScrollCmd_143E              ;$0CCBC4 |
-    BEQ Return0CCBF9                        ;$0CCBC7 |
+    BEQ return_0CCBF9                       ;$0CCBC7 |
     LDA.w $0B50                             ;$0CCBC9 |
     SEC                                     ;$0CCBCC |
     SBC.b #$08                              ;$0CCBCD |
     CMP.b #$B0                              ;$0CCBCF |
     BCC CODE_0CCBD8                         ;$0CCBD1 |
     INC.w Layer1ScrollType_1442             ;$0CCBD3 |
-    BRA Return0CCBF9                        ;$0CCBD6 |
+    BRA return_0CCBF9                       ;$0CCBD6 |
 
 CODE_0CCBD8:
     STA.w $0380,X
@@ -4569,7 +4569,7 @@ CODE_0CCBE9:
     LSR                                     ;$0CCBF4 |
     TAX                                     ;$0CCBF5 |
     STZ.w $0480,X                           ;$0CCBF6 |
-Return0CCBF9:
+return_0CCBF9:
     RTS
 
 CODE_0CCBFA:
@@ -5028,7 +5028,7 @@ DATA_0CCF42:
 CODE_0CCF49:
     LDY.w Layer1ScrollBits_1440
     CPY.b #$FF                              ;$0CCF4C |
-    BEQ Return0CCF71                        ;$0CCF4E |
+    BEQ return_0CCF71                       ;$0CCF4E |
     LDX.b #$04                              ;$0CCF50 |
     LDA.w $0B52                             ;$0CCF52 |
     STA.w OAMMirror_0200,X                  ;$0CCF55 |
@@ -5043,7 +5043,7 @@ CODE_0CCF49:
     LSR                                     ;$0CCF6C |
     TAX                                     ;$0CCF6D |
     STZ.w OAMTileSize_0420,X                ;$0CCF6E |
-Return0CCF71:
+return_0CCF71:
     RTS
 
 CODE_0CCF72:
@@ -5108,23 +5108,23 @@ CODE_0CCFDB:
 CODE_0CCFDE:
     LDA.w Layer2ScrollType_1443
     ORA.w Layer2ScrollYSpeed_144C+1         ;$0CCFE1 |
-    BNE Return0CCFF6                        ;$0CCFE4 |
+    BNE return_0CCFF6                       ;$0CCFE4 |
     LDA.b byetudlrPress_16                  ;$0CCFE6 |
     ORA.b axlr0000Press_18                  ;$0CCFE8 |
     AND.b #!PressCombABXY_C0                ;$0CCFEA |
-    BEQ Return0CCFF6                        ;$0CCFEC |
+    BEQ return_0CCFF6                       ;$0CCFEC |
     STZ.w Layer1ScrollType_1442             ;$0CCFEE |
     LDA.b #!FadeToOverworld_0B              ;$0CCFF1 |
     STA.w GameMode_0100                     ;$0CCFF3 |
-Return0CCFF6:
+return_0CCFF6:
     RTS
 
 CODE_0CCFF7:
     LDA.w Layer2ScrollType_1443
-    BEQ Return0CD002                        ;$0CCFFA |
+    BEQ return_0CD002                       ;$0CCFFA |
     INC.w Layer1ScrollType_1442             ;$0CCFFC |
     BRL CODE_0CCFDE                         ;$0CCFFF |
-Return0CD002:
+return_0CD002:
     RTS
 
 CODE_0CD003:
@@ -5245,15 +5245,15 @@ CODE_0CD0C6:
     BRL CODE_0CCF90
 CODE_0CD0C9:
     LDA.w Layer1ScrollCmd_143E
-    BEQ Return0CD0D1                        ;$0CD0CC |
+    BEQ return_0CD0D1                       ;$0CD0CC |
     JSR CODE_0CD5C6                         ;$0CD0CE |
-Return0CD0D1:
+return_0CD0D1:
     RTS
 
 CODE_0CD0D2:
     LDA.w Layer1ScrollCmd_143E
     CMP.b #$01                              ;$0CD0D5 |
-    BNE Return0CD107                        ;$0CD0D7 |
+    BNE return_0CD107                       ;$0CD0D7 |
     LDX.b #$00                              ;$0CD0D9 |
     LDA.b Layer1YPos_1C                     ;$0CD0DB |
     STA.w $0B41,X                           ;$0CD0DD |
@@ -5269,19 +5269,19 @@ CODE_0CD0D2:
     INC.w Layer1ScrollType_1442             ;$0CD0F6 |
     LDA.b #$28                              ;$0CD0F9 |
     STA.w Layer1ScrollXSpeed_1446+1         ;$0CD0FB |
-    BRA Return0CD107                        ;$0CD0FE |
+    BRA return_0CD107                       ;$0CD0FE |
 
 CODE_0CD100:
     STA.b Layer1YPos_1C
     LDA.w $0B5F,X                           ;$0CD102 |
     STA.b Layer1YPos_1C+1                   ;$0CD105 |
-Return0CD107:
+return_0CD107:
     RTS
 
 CODE_0CD108:
     LDA.w Layer1ScrollCmd_143E
     CMP.b #$02                              ;$0CD10B |
-    BNE Return0CD16E                        ;$0CD10D |
+    BNE return_0CD16E                       ;$0CD10D |
     DEC.w Layer1ScrollXSpeed_1446+1         ;$0CD10F |
     LDA.w Layer1ScrollXSpeed_1446+1         ;$0CD112 |
     BMI CODE_0CD11E                         ;$0CD115 |
@@ -5323,7 +5323,7 @@ CODE_0CD133:
     STA.b Layer1XPos_1A                     ;$0CD167 |
     LDA.w $0B6E,X                           ;$0CD169 |
     STA.b Layer1XPos_1A+1                   ;$0CD16C |
-Return0CD16E:
+return_0CD16E:
     RTS
 
 CODE_0CD16F:
@@ -5347,19 +5347,19 @@ CODE_0CD183:
     SEP #$20                                ;$0CD18D | A->8
 CODE_0CD18F:
     DEC.w Layer2ScrollCmd_143F
-    BPL Return0CD19B                        ;$0CD192 |
+    BPL return_0CD19B                       ;$0CD192 |
     STZ.b Layer2YPos_20                     ;$0CD194 |
     STZ.b Layer2YPos_20+1                   ;$0CD196 |
     INC.w Layer1ScrollType_1442             ;$0CD198 |
-Return0CD19B:
+return_0CD19B:
     RTS
 
 CODE_0CD19C:
     LDA.w Layer1ScrollCmd_143E
     CMP.b #$03                              ;$0CD19F |
-    BNE Return0CD1A6                        ;$0CD1A1 |
+    BNE return_0CD1A6                       ;$0CD1A1 |
     JSR CODE_0CD5C6                         ;$0CD1A3 |
-Return0CD1A6:
+return_0CD1A6:
     RTS
 
 DATA_0CD1A7:
@@ -5441,10 +5441,10 @@ CODE_0CD23C:
     STA.l DynamicStripeImage_7F837D+6,X     ;$0CD273 |
     SEP #$20                                ;$0CD277 | A->8
     CPY.b #$1C                              ;$0CD279 |
-    BNE Return0CD282                        ;$0CD27B |
+    BNE return_0CD282                       ;$0CD27B |
     LDA.b #$01                              ;$0CD27D |
     STA.w Layer1ScrollTimer_1444            ;$0CD27F |
-Return0CD282:
+return_0CD282:
     RTS
 
 CODE_0CD283:
@@ -5590,10 +5590,10 @@ CODE_0CD3A6:
     LDA.w Layer2ScrollTimer_1445
     DEC A                                   ;$0CD3A9 |
     CMP.b #$E7                              ;$0CD3AA |
-    BCS Return0CD3F3                        ;$0CD3AC |
+    BCS return_0CD3F3                       ;$0CD3AC |
     LDA.b Frame_13                          ;$0CD3AE |
     AND.b #$01                              ;$0CD3B0 |
-    BNE Return0CD3F3                        ;$0CD3B2 |
+    BNE return_0CD3F3                       ;$0CD3B2 |
     LDX.b #$0E                              ;$0CD3B4 |
 CODE_0CD3B6:
     LDA.w $0B8C,X
@@ -5616,16 +5616,16 @@ CODE_0CD3B6:
     STA.w $0B41,X                           ;$0CD3DE |
     LDA.b Frame_13                          ;$0CD3E1 |
     AND.b #$02                              ;$0CD3E3 |
-    BNE Return0CD3F3                        ;$0CD3E5 |
+    BNE return_0CD3F3                       ;$0CD3E5 |
     LDA.b #$07                              ;$0CD3E7 |
     STA.w SPCIO3_1DFC                       ;$0CD3E9 |
-    BRA Return0CD3F3                        ;$0CD3EC |
+    BRA return_0CD3F3                       ;$0CD3EC |
 
 CODE_0CD3EE:
     DEX
     CPX.b #$03                              ;$0CD3EF |
     BNE CODE_0CD3B6                         ;$0CD3F1 |
-Return0CD3F3:
+return_0CD3F3:
     RTS
 
 CODE_0CD3F4:
@@ -5766,7 +5766,7 @@ CODE_0CD4F8:
     LDA.w Layer1ScrollXSpeed_1446
     BNE CODE_0CD502                         ;$0CD4FB |
     STZ.w $0B43                             ;$0CD4FD |
-    BRA Return0CD556                        ;$0CD500 |
+    BRA return_0CD556                       ;$0CD500 |
 
 CODE_0CD502:
     LDX.b #$02
@@ -5779,7 +5779,7 @@ CODE_0CD502:
     CMP.b #$0D                              ;$0CD512 |
     BCC CODE_0CD51B                         ;$0CD514 |
     STZ.w Layer1ScrollXSpeed_1446           ;$0CD516 |
-    BRA Return0CD556                        ;$0CD519 |
+    BRA return_0CD556                       ;$0CD519 |
 
 CODE_0CD51B:
     LDX.b #$00
@@ -5814,7 +5814,7 @@ CODE_0CD523:
     LSR                                     ;$0CD551 |
     TAX                                     ;$0CD552 |
     STZ.w OAMTileSize_0420,X                ;$0CD553 |
-Return0CD556:
+return_0CD556:
     RTS
 
 CODE_0CD557:
@@ -5822,7 +5822,7 @@ CODE_0CD557:
     BNE CODE_0CD564                         ;$0CD55A |
     STZ.w $0B44                             ;$0CD55C |
     STZ.w $0B53                             ;$0CD55F |
-    BRA Return0CD5C5                        ;$0CD562 |
+    BRA return_0CD5C5                       ;$0CD562 |
 
 CODE_0CD564:
     LDX.b #$03
@@ -5837,7 +5837,7 @@ CODE_0CD564:
     BCC CODE_0CD585                         ;$0CD57B |
     STZ.w Layer1ScrollXSpeed_1446           ;$0CD57D |
     INC.w Layer1ScrollType_1442             ;$0CD580 |
-    BRA Return0CD5C5                        ;$0CD583 |
+    BRA return_0CD5C5                       ;$0CD583 |
 
 CODE_0CD585:
     LDX.b #$0F
@@ -5874,7 +5874,7 @@ CODE_0CD58F:
     LSR                                     ;$0CD5C0 |
     TAX                                     ;$0CD5C1 |
     STZ.w OAMTileSize_0420,X                ;$0CD5C2 |
-Return0CD5C5:
+return_0CD5C5:
     RTS
 
 CODE_0CD5C6:
@@ -5918,7 +5918,7 @@ DATA_0CD635:
 CODE_0CD65B:
     LDA.w Layer2ScrollXSpeed_144A
     LSR                                     ;$0CD65E |
-    BEQ Return0CD6C3                        ;$0CD65F |
+    BEQ return_0CD6C3                       ;$0CD65F |
     LDA.w Layer2ScrollTimer_1445            ;$0CD661 |
     BNE CODE_0CD66B                         ;$0CD664 |
     LDX.w PlayerWalkingPose_13DB            ;$0CD666 |
@@ -5977,7 +5977,7 @@ CODE_0CD6B4:
     TAY                                     ;$0CD6BD |
     LDA.b #$02                              ;$0CD6BE |
     STA.w $045F,Y                           ;$0CD6C0 |
-Return0CD6C3:
+return_0CD6C3:
     RTS
 
 DATA_0CD6C4:
@@ -6007,7 +6007,7 @@ DATA_0CD6E5:
 CODE_0CD6EC:
     LDA.w Layer2ScrollXSpeed_144A
     LSR                                     ;$0CD6EF |
-    BEQ Return0CD751                        ;$0CD6F0 |
+    BEQ return_0CD751                       ;$0CD6F0 |
     LDY.b #$04                              ;$0CD6F2 |
     LDA.b #$02                              ;$0CD6F4 |
 CODE_0CD6F6:
@@ -6062,7 +6062,7 @@ CODE_0CD731:
     STA.w $0343,Y                           ;$0CD74B |
     DEX                                     ;$0CD74E |
     BPL CODE_0CD720                         ;$0CD74F |
-Return0CD751:
+return_0CD751:
     RTS
 
 CODE_0CD752:
@@ -6142,10 +6142,10 @@ CODE_0CD7C9:
 CODE_0CD7D4:
     TXA
     LSR                                     ;$0CD7D5 |
-    BCS Return0CD7DD                        ;$0CD7D6 |
+    BCS return_0CD7DD                       ;$0CD7D6 |
     LDA.b #$0F                              ;$0CD7D8 |
     STA.w SPCIO0_1DF9                       ;$0CD7DA |
-Return0CD7DD:
+return_0CD7DD:
     RTS
 
 CODE_0CD7DE:

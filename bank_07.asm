@@ -4359,11 +4359,10 @@ CODE_07F252:
     STA.w BonusStarsGained_1900             ;$07F25D |
     PLX                                     ;$07F260 |
     CMP.b #$50                              ;$07F261 |
-    BNE Return07F26B                        ;$07F263 |
-    LDA.b #$0A                              ;$07F265 |
-    JSL GivePoints                          ;$07F267 |
-Return07F26B:
-    RTL
+    BNE +                                   ;$07F263 |\ skip if not the last data value
+    LDA.b #$0A                              ;$07F265 ||
+    JSL GivePoints                          ;$07F267 |/
++   RTL                                     ;$07F26B |
 
 Sprite1656Vals:
     db $70,$70,$70,$70,$10,$10,$10,$10

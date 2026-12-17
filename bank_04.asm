@@ -2585,7 +2585,7 @@ enter_main_map_04983F:
     TAX                                     ;$049851 |
     LDA.w OWPlayerSubmap_1F11,X             ;$049852 |
     AND.w #$00FF                            ;$049855 |
-    BNE return_049882                        ;$049858 |
+    BNE return_049882                       ;$049858 |
     LDX.w #$0002                            ;$04985A |
     TXY                                     ;$04985D |
 .CODE_04985E:
@@ -2644,12 +2644,12 @@ OW_TilePos_Calc:
 CODE_0498B5:
     LDA.w OWPlayerSubmap_1F11,X
     AND.w #$00FF                            ;$0498B8 |
-    BEQ Return0498C5                        ;$0498BB |
+    BEQ return_0498C5                       ;$0498BB |
     LDA $04                                 ;$0498BD |
     CLC                                     ;$0498BF |
     ADC.w #$0400                            ;$0498C0 |
     STA $04                                 ;$0498C3 |
-Return0498C5:
+return_0498C5:
     RTS
 
 OW_player_intro_march_0498C6:
@@ -2674,10 +2674,10 @@ CODE_0498DE:
     STA.w OWPlayerYPos_1F19+1               ;$0498E9 |
     LDA.w OWPlayerYPos_1F19                 ;$0498EC |
     CMP.b #$78                              ;$0498EF |
-    BNE Return0498FA                        ;$0498F1 |
+    BNE return_0498FA                       ;$0498F1 |
     STZ.w OWProcess_13D9                    ;$0498F3 |
     JSL CODE_009BC9                         ;$0498F6 |
-Return0498FA:
+return_0498FA:
     RTS
 
 DATA_0498FB:
@@ -2685,8 +2685,8 @@ DATA_0498FB:
 
 CODE_049903:
     LDX.w LevelExitMode_0DD5
-    BEQ Return0498C5                        ;$049906 |
-    BMI Return0498C5                        ;$049908 |
+    BEQ return_0498C5                       ;$049906 |
+    BMI return_0498C5                       ;$049908 |
     DEX                                     ;$04990A |
     LDA.w DATA_049060,X                     ;$04990B |
     STA $08                                 ;$04990E |
@@ -3155,12 +3155,12 @@ CODE_049E96:
     LDY.b #$00                              ;$049E9B |
 ADDR_049E9D:
     CMP.b #$0A
-    BCC Return049EA6                        ;$049E9F |
+    BCC return_049EA6                       ;$049E9F |
     SBC.b #$0A                              ;$049EA1 |
     INY                                     ;$049EA3 |
     BRA ADDR_049E9D                         ;$049EA4 |
 
-Return049EA6:
+return_049EA6:
     RTS
 
 DATA_049EA7:
@@ -5238,7 +5238,7 @@ overwrite_active_event_tiles_04DA49:
     AND.w #$00FF                            ;$04DA6E ||
     ASL                                     ;$04DA71 ||
     TAX                                     ;$04DA72 || X: word offset into per-event tile index table
-    LDA.l event_layer1_tile_index_04D85D,X ;$04DA73 ||
+    LDA.l event_layer1_tile_index_04D85D,X  ;$04DA73 ||
     TAY                                     ;$04DA77 || Y: offset of this event's Layer 1 tile in the tilemap
     LDX.w #$0015                            ;$04DA78 || X: index of last entry in the beaten tile table
     SEP #$20                                ;$04DA7B || A->8
@@ -5447,14 +5447,14 @@ submap_swap_terminate_04DBCF:
     TAX                                     ;$04DBEA |
     LDA.w OWPlayerSubmap_1F11,Y             ;$04DBEB |
     CMP.w OWPlayerSubmap_1F11,X             ;$04DBEE |
-    BEQ Return04DC01                        ;$04DBF1 |
+    BEQ return_04DC01                       ;$04DBF1 |
 CODE_04DBF3:
     LDA.w OWPlayerSubmap_1F11,Y
     TAX                                     ;$04DBF6 |
     LDA.l DATA_04DBC8,X                     ;$04DBF7 |
     STA.w SPCIO2_1DFB                       ;$04DBFB |
     STZ.w SwapOverworldMusic_1B9E           ;$04DBFE |
-Return04DC01:
+return_04DC01:
     RTS
 
 OW_tilesets_04DC02:
@@ -6226,10 +6226,10 @@ CODE_04E6D3:
     STA.w EventLength_1DED                  ;$04E6E8 |
     CMP.w EventTileIndex_1DEB               ;$04E6EB |
     SEP #$20                                ;$04E6EE | A->8
-    BNE Return04E6F8                        ;$04E6F0 |
+    BNE return_04E6F8                       ;$04E6F0 |
     INC.w OWEventProcess_1B86               ;$04E6F2 |
     INC.w OWEventProcess_1B86               ;$04E6F5 |
-Return04E6F8:
+return_04E6F8:
     RTS
 
 CODE_04E6F9:
@@ -6388,10 +6388,10 @@ CODE_04E7E5:
     STA $02                                 ;$04E81A |
 CODE_04E81C:
     DEC $06
-    BMI Return04E823                        ;$04E81E |
+    BMI return_04E823                       ;$04E81E |
     JMP CODE_04E776                         ;$04E820 |
 
-Return04E823:
+return_04E823:
     RTS
 
 CODE_04E824:
@@ -6498,10 +6498,10 @@ CODE_04E8A5:
     STA $02                                 ;$04E8DA |
 CODE_04E8DC:
     DEC $06
-    BMI Return04E8E3                        ;$04E8DE |
+    BMI return_04E8E3                       ;$04E8DE |
     JMP CODE_04E82E                         ;$04E8E0 |
 
-Return04E8E3:
+return_04E8E3:
     RTS
 
 replacement_events_04E8E4:
@@ -7341,10 +7341,10 @@ CODE_04F383:
     BCC CODE_04F31E                         ;$04F389 |
     LDA.w KeyholeYPos_1438+1                ;$04F38B |
     CMP.b #$05                              ;$04F38E |
-    BCC Return04F396                        ;$04F390 |
+    BCC return_04F396                       ;$04F390 |
     CPX.b #$28                              ;$04F392 |
     BCC CODE_04F31E                         ;$04F394 |
-Return04F396:
+return_04F396:
     RTS
 
 CODE_04F397:
@@ -7876,7 +7876,7 @@ CODE_04F819:
 CODE_04F825:
     DEX
     BPL CODE_04F801                         ;$04F826 |
-Return04F828:
+return_04F828:
     RTS
 
 DATA_04F829:
@@ -7892,12 +7892,12 @@ DATA_04F843:
 
 CODE_04F853:
     JSR CODE_04F87C
-    BNE Return04F828                        ;$04F856 |
+    BNE return_04F828                       ;$04F856 |
     LDA.w OWSpriteNumber_0DE5,X             ;$04F858 |
     JSL execute_pointer_0086DF              ;$04F85B |
 
 .OWSprites:
-    dw Return04F828                         ;$04F85F | 0 Free slot
+    dw return_04F828                        ;$04F85F | 0 Free slot
     dw ADDR_04F8CC                          ;$04F861 | 1 Lakitu
     dw ADDR_04F9B8                          ;$04F863 | 2 Blue Bird
     dw CODE_04FA3E                          ;$04F865 | 3 Cheep-Cheep x3
@@ -7914,7 +7914,7 @@ DATA_04F875:
 
 CODE_04F87C:
     LDY.w OWSpriteNumber_0DE5,X
-    LDA.w Return04F828,Y                    ;$04F87F |
+    LDA.w return_04F828,Y                   ;$04F87F |
 CODE_04F882:
     STA $00
     LDY.w OWProcess_13D9                    ;$04F884 |
@@ -8061,9 +8061,9 @@ ADDR_04F998:
     CLC                                     ;$04F99B |
     ADC.w DATA_04F8C6,Y                     ;$04F99C |
     CMP.w DATA_04F8C8,Y                     ;$04F99F |
-    BEQ Return04F9A7                        ;$04F9A2 |
+    BEQ return_04F9A7                       ;$04F9A2 |
     STA.w OWSpriteXSpeed_0E95,X             ;$04F9A4 |
-Return04F9A7:
+return_04F9A7:
     RTS
 
 DATA_04F9A8:
@@ -8163,7 +8163,7 @@ CODE_04FA3E:
     SEC                                     ;$04FA46 |
     SBC.b #$4E                              ;$04FA47 |
     CMP.b #$03                              ;$04FA49 |
-    BCS Return04FA82                        ;$04FA4B |
+    BCS return_04FA82                       ;$04FA4B |
     TAY                                     ;$04FA4D |
     LDA.w DATA_04FA2E,Y                     ;$04FA4E |
     STA.w OWSpriteXPosLow_0E35,X            ;$04FA51 |
@@ -8187,7 +8187,7 @@ CODE_04FA3E:
 CODE_04FA7D:
     LDA.b #$0F
     STA.w OWSpriteMisc_0E25,X               ;$04FA7F |
-Return04FA82:
+return_04FA82:
     RTS
 
 CODE_04FA83:
@@ -8230,7 +8230,7 @@ CODE_04FAC9:
     LDA.b #$36
     XBA                                     ;$04FACB |
     LDA.w OWSpriteMisc_0E25,X               ;$04FACC |
-    BEQ Return04FA82                        ;$04FACF |
+    BEQ return_04FA82                       ;$04FACF |
     LSR                                     ;$04FAD1 |
     LSR                                     ;$04FAD2 |
     PHY                                     ;$04FAD3 |
@@ -8272,11 +8272,11 @@ CODE_04FB0A:
     XBA                                     ;$04FB0D |
     STA.w $0243,Y                           ;$04FB0E |
     LDA $01                                 ;$04FB11 |
-    BNE Return04FB36                        ;$04FB13 |
+    BNE return_04FB36                       ;$04FB13 |
     LDA $00                                 ;$04FB15 |
     STA.w $0240,Y                           ;$04FB17 |
     LDA $03                                 ;$04FB1A |
-    BNE Return04FB36                        ;$04FB1C |
+    BNE return_04FB36                       ;$04FB1C |
     PHP                                     ;$04FB1E |
     LDA $02                                 ;$04FB1F |
     STA.w $0241,Y                           ;$04FB21 |
@@ -8295,7 +8295,7 @@ CODE_04FB0A:
     DEY                                     ;$04FB33 |
     DEY                                     ;$04FB34 |
     DEY                                     ;$04FB35 |
-Return04FB36:
+return_04FB36:
     RTS
 
 CODE_04FB37:
@@ -8338,7 +8338,7 @@ CODE_04FB7B:
     LDY.w OWCloudOAMIndex_0DDF
     JSR CODE_04FB0A                         ;$04FB7E |
     STY.w OWCloudOAMIndex_0DDF              ;$04FB81 |
-Return04FB84:
+return_04FB84:
     RTS
 
 DATA_04FB85:
@@ -8369,12 +8369,12 @@ CODE_04FB98:
     SEC                                     ;$04FBA0 |
     SBC.b #$49                              ;$04FBA1 |
     CMP.b #$03                              ;$04FBA3 |
-    BCS Return04FB84                        ;$04FBA5 |
+    BCS return_04FB84                       ;$04FBA5 |
     TAY                                     ;$04FBA7 |
     STA.w KoopaKidTile_0EF6                 ;$04FBA8 |
     LDA.w KoopaKidActive_0EF5               ;$04FBAB |
     AND.w DATA_04FB85,Y                     ;$04FBAE |
-    BNE Return04FB84                        ;$04FBB1 |
+    BNE return_04FB84                       ;$04FBB1 |
     LDA.w DATA_04FB88,Y                     ;$04FBB3 |
     STA.w OWSpriteXPosLow_0E35,X            ;$04FBB6 |
     LDA.w DATA_04FB8B,Y                     ;$04FBB9 |
@@ -8416,10 +8416,10 @@ ADDR_04FC0C:
     LDA.b #$6A                              ;$04FC0E |
     JSR CODE_04FB06                         ;$04FC10 |
     JSR ADDR_04FED7                         ;$04FC13 |
-    BCS Return04FC1D                        ;$04FC16 |
+    BCS return_04FC1D                       ;$04FC16 |
     ORA.b #$80                              ;$04FC18 |
     STA.w EnterLevelAuto_0EF7               ;$04FC1A |
-Return04FC1D:
+return_04FC1D:
     RTS
 
 DATA_04FC1E:
@@ -8579,7 +8579,7 @@ CODE_04FD36:
     INC.w OWSpriteMisc_0E15,X               ;$04FD3C |
     LDA.w OWSpriteMisc_0E15,X               ;$04FD3F |
     LSR                                     ;$04FD42 |
-    BCS Return04FD6F                        ;$04FD43 |
+    BCS return_04FD6F                       ;$04FD43 |
     LDA.w OWSpriteMisc_0E05,X               ;$04FD45 |
     ORA.b #$02                              ;$04FD48 |
     TAY                                     ;$04FD4A |
@@ -8602,7 +8602,7 @@ CODE_04FD68:
     TYA
     STA.w OWSpriteMisc_0DF5,X               ;$04FD69 |
     LDX.w SaveFileDelete_0DDE               ;$04FD6C |
-Return04FD6F:
+return_04FD6F:
     RTS
 
 CODE_04FD70:
@@ -8724,9 +8724,9 @@ CODE_04FE4E:
     CLC                                     ;$04FE50 |
     ADC.w OWSpriteZPosLow_0E55,X            ;$04FE51 |
     STA $02                                 ;$04FE54 |
-    BCC Return04FE5A                        ;$04FE56 |
+    BCC return_04FE5A                       ;$04FE56 |
     INC $03                                 ;$04FE58 |
-Return04FE5A:
+return_04FE5A:
     RTS
 
 CODE_04FE5B:
@@ -8816,9 +8816,9 @@ ADDR_04FED7:
 ADDR_04FEE6:
     SEP #$20                                ;$04FEE6 | A->8
     TXA                                     ;$04FEE8 |
-    BCS Return04FEEE                        ;$04FEE9 |
+    BCS return_04FEEE                       ;$04FEE9 |
     STA.w EnterLevelAuto_0EF7               ;$04FEEB |
-Return04FEEE:
+return_04FEEE:
     RTS
 
 ADDR_04FEEF:

@@ -604,7 +604,7 @@ CODE_008496:
     BPL CODE_008496                         ;$0084C5 |
     RTS                                     ;$0084C7 |
 
-load_stripe_image_0084C8:                          ;        \
+load_stripe_image_0084C8:                   ;        \
     PHB                                     ;$0084C8 |\ Set data bank to $00
     PHK                                     ;$0084C9 ||
     PLB                                     ;$0084CA |/
@@ -700,7 +700,7 @@ stripe_images:
     dl DATA_0DFD5C                          ;$0DFD5C
     dl DATA_0CBD02                          ;$0CBD02
 
-load_stripe_image_0085D2:                    ;        \
+load_stripe_image_0085D2:                   ;        \
     LDY.b StripeImage_12                    ;$0085D2 | Load the stripe index pointer
     LDA.w stripe_images,Y                   ;$0085D4 | Load and store the low byte
     STA $00                                 ;$0085D7 |
@@ -1886,7 +1886,7 @@ draw_reserve_item_009079:
 CODE_00908E:
     STY $01
     LDY.w PlayerItembox_0DC2                ;$009090 |
-    BEQ Return0090D0                        ;$009093 |
+    BEQ return_0090D0                       ;$009093 |
     LDA.w DATA_008E01,Y                     ;$009095 |
     STA $00                                 ;$009098 |
     CPY.b #$03                              ;$00909A |
@@ -1917,7 +1917,7 @@ CODE_0090AB:
     TAY                                     ;$0090CA |
     LDA.b #$02                              ;$0090CB |
     STA.w OAMTileSize_0420,Y                ;$0090CD |
-Return0090D0:
+return_0090D0:
     RTS
 
 DATA_0090D1:
@@ -1998,7 +1998,7 @@ show_level_loading_text_0091B1:             ;        | Routine to display text d
     BNE .draw_letter_0091D0                 ;$0091E4 |
     JMP consolidate_OAM_008494              ;$0091E6 |
 
-draw_one_title_letter_0091E9:              ;        |
+draw_one_title_letter_0091E9:               ;        |
     LDA.w DATA_009139,X                     ;$0091E9 |
     STA.w $030B,Y                           ;$0091EC | Store the YXPPCCCT properties to OAM
     LDA.w DATA_00916A,X                     ;$0091EF |
@@ -2286,11 +2286,11 @@ update_screen_settings_0093FD:
 
 GM01_nintendo_main_00940F:
     DEC.w NintendoPresentsTimer_1DF5
-    BNE Return00941A                        ;$009412 |
+    BNE return_00941A                       ;$009412 |
     JSR CODE_00B888                         ;$009414 |
 increment_game_mode_009417:
     INC.w GameMode_0100
-Return00941A:
+return_00941A:
     RTS
 
 GM06_title_circle_00941B:
@@ -2304,7 +2304,7 @@ GM06_title_circle_00941B:
 
 .no_input_00942E:
     DEC.w IntroSequenceTimer_1DF5
-    BNE Return00941A                        ;$009431 |
+    BNE return_00941A                       ;$009431 |
     INC.w IntroSequenceTimer_1DF5           ;$009433 |
     LDA.w SpotlightSize_1433                ;$009436 |
     CLC                                     ;$009439 |
@@ -3108,7 +3108,7 @@ CODE_009AEA:
     LSR                                     ;$009AF2 |
     ORA.b byetudlrPress_16                  ;$009AF3 |
     AND.b #!PressUD_0C                      ;$009AF5 |
-    BEQ Return009B16                        ;$009AF7 |
+    BEQ return_009B16                       ;$009AF7 |
     LDY.b #$06                              ;$009AF9 |
     STY.w SPCIO3_1DFC                       ;$009AFB |
     STZ.w BlinkCursorTimer_1B91             ;$009AFE |
@@ -3127,7 +3127,7 @@ CODE_009B11:
     LDA.b #$00
 CODE_009B13:
     STA.w BlinkCursorPos_1B92
-Return009B16:
+return_009B16:
     RTS
 
 DATA_009B17:
@@ -4077,13 +4077,13 @@ GM14_main_level_00A1DA:
 .level_paused_00A25B:
     LDA.b byetudlrHold_15
     AND.b #!HeldSelect_20                   ;$00A25D |
-    BEQ .Return00A289                       ;$00A25F | if not holding select, return to main loop
+    BEQ .return_00A289                      ;$00A25F | if not holding select, return to main loop
     LDY.w Translevel_13BF                   ;$00A261 | if holding select, try to exit the level if beaten
     LDA.w OWLevelSettings_1EA2,Y            ;$00A264 |
-    BPL .Return00A289                       ;$00A267 |
+    BPL .return_00A289                      ;$00A267 |
     LDA.w LevelExitMode_0DD5                ;$00A269 |
     BEQ +                                   ;$00A26C |
-    BPL .Return00A289                       ;$00A26E | if level was just beaten and activated an OW event, do nothing
+    BPL .return_00A289                      ;$00A26E | if level was just beaten and activated an OW event, do nothing
 +   LDA.b #!ExitDeath_80                    ;$00A270 |
     BRA .skip_cheat_00A27E                  ;$00A272 |
 
@@ -4098,7 +4098,7 @@ GM14_main_level_00A1DA:
     INC.w OWLoadEventFlag_1DE9              ;$00A281 |
     LDA.b #!FadeToOverworld_0B              ;$00A284 |
     STA.w GameMode_0100                     ;$00A286 | Fade out to Overworld
-.Return00A289:
+.return_00A289:
     RTS
 
 .level_unpaused_00A28A:
@@ -5560,10 +5560,10 @@ CODE_00AF17:
 CODE_00AF35:
     LDA.b Frame_13                          ;$00AF35 |
     AND.b #$03                              ;$00AF37 |
-    BNE Return00AFA2                        ;$00AF39 |
+    BNE return_00AFA2                       ;$00AF39 |
     LDA.w ColorFadeTimer_1495               ;$00AF3B |
     CMP.b #$40                              ;$00AF3E |
-    BCS Return00AFA2                        ;$00AF40 |
+    BCS return_00AFA2                       ;$00AF40 |
     JSR CODE_00AFA3                         ;$00AF42 |
     LDA.w #$01FE                            ;$00AF45 |
     STA.w $0905                             ;$00AF48 |
@@ -5606,7 +5606,7 @@ CODE_00AF35:
     STZ.w $0A05                             ;$00AF9A |
     LDA.b #$03                              ;$00AF9D |
     STA.w $0680                             ;$00AF9F |
-Return00AFA2:
+return_00AFA2:
     RTS
 
 CODE_00AFA3:
@@ -5707,7 +5707,7 @@ CODE_00B03E:
     JSR CODE_00AF35
     LDA.w $0680                             ;$00B041 |
     CMP.b #$03                              ;$00B044 |
-    BNE Return00B090                        ;$00B046 |
+    BNE return_00B090                       ;$00B046 |
     LDA.b #$00                              ;$00B048 |
     STA $02                                 ;$00B04A |
     REP #$30                                ;$00B04C | AXY->16
@@ -5744,7 +5744,7 @@ CODE_00B06D:
     BPL CODE_00B068                         ;$00B089 |
     SEP #$30                                ;$00B08B | AXY->8
     STZ.w $0AF5                             ;$00B08D |
-Return00B090:
+return_00B090:
     RTS
 
 DATA_00B091:
@@ -6882,7 +6882,7 @@ CODE_00C0FB:
     BEQ .CODE_00C124                        ;$00C120 |
     BCS .CODE_00C13E                        ;$00C122 |
 .CODE_00C124:
-    JMP Return00C1AB
+    JMP return_00C1AB
 
 .CODE_00C127:
     LDA $0A
@@ -6890,12 +6890,12 @@ CODE_00C0FB:
     BMI +                                   ;$00C12C |\
     CMP $0E                                 ;$00C12E ||
     BEQ .CODE_00C13E                        ;$00C130 ||
-    BCS Return00C1AB                        ;$00C132 |/
+    BCS return_00C1AB                       ;$00C132 |/
 +   CLC                                     ;$00C134 |
     ADC.w #$0200                            ;$00C135 |
     CMP $0E                                 ;$00C138 |
-    BEQ Return00C1AB                        ;$00C13A |
-    BCC Return00C1AB                        ;$00C13C |
+    BEQ return_00C1AB                       ;$00C13A |
+    BCC return_00C1AB                       ;$00C13C |
 .CODE_00C13E:
     LDA.l DynStripeImgSize_7F837B
     TAX                                     ;$00C142 |
@@ -6940,7 +6940,7 @@ CODE_00C0FB:
     CLC                                     ;$00C1A3 |
     ADC.w #$0010                            ;$00C1A4 |
     STA.l DynStripeImgSize_7F837B           ;$00C1A7 |
-Return00C1AB:
+return_00C1AB:
     RTS
 
 generate_tile_dragon_00C1AC:
@@ -6985,12 +6985,12 @@ generate_tile_dragon_00C1AC:
     BMI +                                   ;$00C1F6 |\
     CMP $0C                                 ;$00C1F8 ||
     BEQ .CODE_00C222                        ;$00C1FA ||
-    BCS Return00C1AB                        ;$00C1FC |/
+    BCS return_00C1AB                       ;$00C1FC |/
 +   CLC                                     ;$00C1FE |
     ADC.w #$0200                            ;$00C1FF |
     CMP $0C                                 ;$00C202 |
-    BCC Return00C1AB                        ;$00C204 |
-    BEQ Return00C1AB                        ;$00C206 |
+    BCC return_00C1AB                       ;$00C204 |
+    BEQ return_00C1AB                       ;$00C206 |
     JMP .CODE_00C222                        ;$00C208 |
 
 .CODE_00C20B:
@@ -6999,12 +6999,12 @@ generate_tile_dragon_00C1AC:
     BMI +                                   ;$00C210 |\
     CMP $0E                                 ;$00C212 ||
     BEQ .CODE_00C222                        ;$00C214 ||
-    BCS Return00C1AB                        ;$00C216 |/
+    BCS return_00C1AB                       ;$00C216 |/
 +   CLC                                     ;$00C218 |
     ADC.w #$0200                            ;$00C219 |
     CMP $0E                                 ;$00C21C |
-    BEQ Return00C1AB                        ;$00C21E |
-    BCC Return00C1AB                        ;$00C220 |
+    BEQ return_00C1AB                       ;$00C21E |
+    BCC return_00C1AB                       ;$00C220 |
 .CODE_00C222:
     LDA.l DynStripeImgSize_7F837B
     TAX                                     ;$00C226 |
@@ -11721,9 +11721,9 @@ foot_on_solid_tile_or_sprite_00EEE1:
 try_step_on_conveyor_00EFBC:
     LDX.w Map16_1693
     CPX.b #!Map16ConveyorsLeftUpLow_CE      ;$00EFBF |
-    BCC Return00EFE7                        ;$00EFC1 | return is less than CE
+    BCC return_00EFE7                       ;$00EFC1 | return is less than CE
     CPX.b #!Map16LavaSlopeSpecificLow_D2    ;$00EFC3 |
-    BCS Return00EFE7                        ;$00EFC5 | return if D2 or more
+    BCS return_00EFE7                       ;$00EFC5 | return if D2 or more
     TXA                                     ;$00EFC7 | handle CE..D1:
     SEC                                     ;$00EFC8 |
     SBC.b #$CC                              ;$00EFC9 |
@@ -11732,7 +11732,7 @@ try_step_on_conveyor_00EFBC:
 step_on_rope_conveyor_00EFCD:
     LDA.b Frame_13
     AND.b #$03                              ;$00EFCF |
-    BNE Return00EFE7                        ;$00EFD1 |
+    BNE return_00EFE7                       ;$00EFD1 |
     REP #$20                                ;$00EFD3 | A->16
     LDA.b PlayerXPos_94                     ;$00EFD5 |
     CLC                                     ;$00EFD7 |
@@ -11743,7 +11743,7 @@ step_on_rope_conveyor_00EFCD:
     ADC.w DATA_00E91F,X                     ;$00EFE0 |
     STA.b PlayerYPos_96                     ;$00EFE3 |
     SEP #$20                                ;$00EFE5 | A->8
-Return00EFE7:
+return_00EFE7:
     RTS
 
 process_wall_run_point_00EFE8:
@@ -11771,17 +11771,17 @@ try_step_on_purple_triangle_00F005:
     SEC                                     ;$00F006 |
     SBC.b #$0E                              ;$00F007 |
     CMP.b #$02                              ;$00F009 |
-    BCS .Return00F04C                       ;$00F00B |
+    BCS .return_00F04C                      ;$00F00B |
     EOR.b #$01                              ;$00F00D |
     CMP.b PlayerDir_76                      ;$00F00F |
-    BNE .Return00F04C                       ;$00F011 |
+    BNE .return_00F04C                      ;$00F011 |
     TAX                                     ;$00F013 |
     LSR                                     ;$00F014 |
     LDA.b PlayerXPosBlock_92                ;$00F015 |
     BCC +                                   ;$00F017 |\
     EOR.b #$0F                              ;$00F019 |/
 +   CMP.b #$08                              ;$00F01B |
-    BCS .Return00F04C                       ;$00F01D |
+    BCS .return_00F04C                      ;$00F01D |
     LDA.w RidingYoshi_187A                  ;$00F01F |
     BEQ .CODE_00F035                        ;$00F022 |\
     LDA.b #$08                              ;$00F024 ||
@@ -11798,14 +11798,14 @@ try_step_on_purple_triangle_00F005:
     SEC                                     ;$00F037 |
     SBC.w wall_run_min_x_speeds_00EAB9,X    ;$00F038 |
     EOR.w wall_run_min_x_speeds_00EAB9,X    ;$00F03B |
-    BMI .Return00F04C                       ;$00F03E |
+    BMI .return_00F04C                      ;$00F03E |
     LDA.w CarryingFlagMirror_148F           ;$00F040 |
     ORA.b PlayerIsDucking_73                ;$00F043 |
-    BNE .Return00F04C                       ;$00F045 |
+    BNE .return_00F04C                      ;$00F045 |
     INX                                     ;$00F047 |
     INX                                     ;$00F048 |
     STX.w WallRunFlag_13E3                  ;$00F049 |
-.Return00F04C:
+.return_00F04C:
     RTS
 
 ; Checks whether the Map16 page 1 tile in A is a water tile
@@ -12429,7 +12429,7 @@ process_vertical_exit_pipe_00F3E9:
     SEC                                     ;$00F3EB |
     SBC.b #!Map16ExitVPipeLeftLow_37        ;$00F3EC |
     CMP.b #$02                              ;$00F3EE |
-    BCS Return00F442                        ;$00F3F0 | return if not tile 137 or 138
+    BCS return_00F442                       ;$00F3F0 | return if not tile 137 or 138
     TAY                                     ;$00F3F2 |
     LDA.b PlayerXPosBlock_92                ;$00F3F3 |
     SBC.w DATA_00F3E3,Y                     ;$00F3F5 | verify relative position of the player
@@ -12473,7 +12473,7 @@ try_enter_pipe_00F40A:
     PLX
 load_map16_return_00F43F:
     LDY.w Map16_1693
-Return00F442:
+return_00F442:
     RTS
 
 can_use_door:
@@ -13088,7 +13088,7 @@ ProcessVerticalScroll00F7F4:
     LDX.w ScreenScrollAtWill_1404
     BNE .CODE_00F881                        ;$00F878 |
     LDX.b PlayerInAir_72                    ;$00F87A |
-    BNE .Return00F8AA                       ;$00F87C |
+    BNE .return_00F8AA                      ;$00F87C |
     INC.w ScreenScrollAtWill_1404           ;$00F87E |
 .CODE_00F881:
     LDA $02
@@ -13108,15 +13108,15 @@ ProcessVerticalScroll00F7F4:
 +   STA.b Layer1YPos_1C                     ;$00F89D |
     LDA $04                                 ;$00F89F |
     CMP.b Layer1YPos_1C                     ;$00F8A1 |
-    BPL .Return00F8AA                       ;$00F8A3 |
+    BPL .return_00F8AA                      ;$00F8A3 |
     STA.b Layer1YPos_1C                     ;$00F8A5 |
     STZ.w VerticalScrollEnabled_13F1        ;$00F8A7 |
-.Return00F8AA:
+.return_00F8AA:
     RTS
 
 CODE_00F8AB:
     LDY.w CameraIsScrolling_13FD
-    BNE .Return00F8DE                       ;$00F8AE |
+    BNE .return_00F8DE                      ;$00F8AE |
     SEP #$20                                ;$00F8B0 | A->8
     LDX.w CameraScrollPlayerDir_13FF        ;$00F8B2 |
     REP #$20                                ;$00F8B5 | A->16
@@ -13128,17 +13128,17 @@ CODE_00F8AB:
 .CODE_00F8C3:
     LDA.w DATA_00F6BF,Y
     EOR $02                                 ;$00F8C6 |
-    BPL .Return00F8DE                       ;$00F8C8 |
+    BPL .return_00F8DE                      ;$00F8C8 |
     LDA.w DATA_00F6BF,X                     ;$00F8CA |
     EOR $02                                 ;$00F8CD |
-    BPL .Return00F8DE                       ;$00F8CF |
+    BPL .return_00F8DE                      ;$00F8CF |
     LDA $02                                 ;$00F8D1 |
     CLC                                     ;$00F8D3 |
     ADC.w DATA_00F6CF,Y                     ;$00F8D4 |
-    BEQ .Return00F8DE                       ;$00F8D7 |
+    BEQ .return_00F8DE                      ;$00F8D7 |
     STA $02                                 ;$00F8D9 |
     STY.w CameraProperMove_1400             ;$00F8DB |
-.Return00F8DE:
+.return_00F8DE:
     RTS
 
 DATA_00F8DF:
@@ -13694,14 +13694,14 @@ try_release_bubble_00FD08:
     TYA
     AND.b Frame_14                          ;$00FD13 |
     ORA.b SpriteLock_9D                     ;$00FD15 |
-    BNE .Return00FD23                       ;$00FD17 |
+    BNE .return_00FD23                      ;$00FD17 |
     LDX.b #$07                              ;$00FD19 |
 .CODE_00FD1B:
     LDA.w ExtSprNumber_170B,X
     BEQ .CODE_00FD26                        ;$00FD1E |
     DEX                                     ;$00FD20 |
     BPL .CODE_00FD1B                        ;$00FD21 |
-.Return00FD23:
+.return_00FD23:
     RTS
 
 .DATA_00FD24:
