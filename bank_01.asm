@@ -7177,6 +7177,7 @@ CODE_01B444:
 CODE_01B44C:
     JMP CODE_01B37E
 
+; Output: Carry set if the player is standing on top of the sprite; clear otherwise
 player_solid_spr_interact_01B44F:
     PHB
     PHK                                     ;$01B450 |
@@ -7185,9 +7186,10 @@ player_solid_spr_interact_01B44F:
     PLB                                     ;$01B455 |
     RTL                                     ;$01B456 |
 
+; Output: Carry set if the player is standing on top of the sprite; clear otherwise
 player_solid_spr_interact_01B457:
     JSR try_player_spr_collision_01A7F7
-    BCC .return_no_contact_01B4B2           ;$01B45A |
+    BCC .return_not_on_top_01B4B2           ;$01B45A |
     LDA.b SpriteYPosLow_D8,X                ;$01B45C |
     SEC                                     ;$01B45E |
     SBC.b Layer1YPos_1C                     ;$01B45F |
@@ -7198,10 +7200,10 @@ player_solid_spr_interact_01B457:
     CMP $00                                 ;$01B468 |\
     BPL .beneath_or_inside_sprite_01B4B4    ;$01B46A |/ branch if player's feet reach sprite top
     LDA.b PlayerYSpeed_7D                   ;$01B46C |\
-    BMI .return_no_contact_01B4B2           ;$01B46E |/ return if player is moving upward
+    BMI .return_not_on_top_01B4B2           ;$01B46E |/ return if player is moving upward
     LDA.b PlayerBlocked_77                  ;$01B470 |\
     AND.b #!Block_Top_08                    ;$01B472 ||
-    BNE .return_no_contact_01B4B2           ;$01B474 |/ return if top-block flag is set
+    BNE .return_not_on_top_01B4B2           ;$01B474 |/ return if top-block flag is set
     LDA.b #$10                              ;$01B476 | otherwise, player in onto sprite:
     STA.b PlayerYSpeed_7D                   ;$01B478 | set downward speed
     LDA.b #$01                              ;$01B47A |
@@ -7220,7 +7222,7 @@ player_solid_spr_interact_01B457:
     STA.b PlayerYPos_96+1                   ;$01B496 |
     LDA.b PlayerBlocked_77                  ;$01B498 |
     AND.b #!Block_Sides_03                  ;$01B49A |
-    BNE .return_platform_contact_01B4B0     ;$01B49C |\ return if player is blocked at a side
+    BNE .return_not_on_top_01B4B0           ;$01B49C |\ return if player is blocked at a side
     LDY.b #$00                              ;$01B49E || Y: displacement high byte ($00 or $FF)
     LDA.w Sprite_1528,X                     ;$01B4A0 || get sprite X displacement
     BPL +                                   ;$01B4A3 ||\ skip sign extension for nonnegative sprite X movement
@@ -7231,18 +7233,18 @@ player_solid_spr_interact_01B457:
     TYA                                     ;$01B4AB ||
     ADC.b PlayerXPos_94+1                   ;$01B4AC ||
     STA.b PlayerXPos_94+1                   ;$01B4AE |/
-.return_platform_contact_01B4B0
+.return_not_on_top_01B4B0
     SEC
     RTS                                     ;$01B4B1 |
 
-.return_no_contact_01B4B2
+.return_not_on_top_01B4B2
     CLC
     RTS                                     ;$01B4B3 |
 
 .beneath_or_inside_sprite_01B4B4
     LDA.w wcdj5sDp_190F,X
     LSR                                     ;$01B4B7 |\ get Make platform passable from below tweaker
-    BCS .return_no_contact_01B4B2           ;$01B4B8 |/ return no contact if set
+    BCS .return_not_on_top_01B4B2           ;$01B4B8 |/ return not on top of sprite if tweaker is set
     LDA.b #$00                              ;$01B4BA | A: player height offset for overlap check
     LDY.b PlayerIsDucking_73                ;$01B4BC |
     BNE +                                   ;$01B4BE |\ use 8px offset if ducking
@@ -7257,7 +7259,7 @@ player_solid_spr_interact_01B457:
     CMP $00                                 ;$01B4D0 |\
     BCC push_player_to_sprite_side_01B505   ;$01B4D2 |/ branch if adjusted player Y is above sprite top
     LDA.b PlayerYSpeed_7D                   ;$01B4D4 |\
-    BPL return_no_platform_contact_01B4F7   ;$01B4D6 |/ return if player is not moving upward
+    BPL return_not_on_top_01B4F7            ;$01B4D6 |/ return if player is not moving upward
     LDA.b #$10                              ;$01B4D8 |
     STA.b PlayerYSpeed_7D                   ;$01B4DA |
     LDA.b SpriteNumber_9E,X                 ;$01B4DC |
@@ -7274,7 +7276,7 @@ hit_flying_block_01B4E2:
 play_head_hit_sfx_01B4F2:
     LDA.b #$01
     STA.w SPCIO0_1DF9                       ;$01B4F4 | play Hit head SFX
-return_no_platform_contact_01B4F7:
+return_not_on_top_01B4F7:
     CLC
     RTS                                     ;$01B4F8 |
 
@@ -7315,7 +7317,7 @@ push_player_to_sprite_side_01B505:          ;        | move player beside the sp
     ADC.w SpriteXPosHigh_14E0,X             ;$01B52D |
     STA.b PlayerXPos_94+1                   ;$01B530 |
     STZ.b PlayerXSpeed_7B                   ;$01B532 |
-    CLC                                     ;$01B534 | return without platform contact
+    CLC                                     ;$01B534 | return not on top of sprite
     RTS                                     ;$01B535 |
 
 main_large_orange_plat_01B536:
