@@ -501,7 +501,7 @@ CODE_0383A0:
 .CODE_03844B:
     LDA.b #$13
     LDY.b #$02                              ;$03844D |
-    JSL FinishOAMWrite                      ;$03844F |
+    JSL finish_OAM_write_01B7B3             ;$03844F |
     RTS                                     ;$038453 |
 
 GreyFallingPlat:
@@ -564,7 +564,7 @@ CODE_038498:
     PLX                                     ;$0384BA |
     LDY.b #$02                              ;$0384BB |
     LDA.b #$03                              ;$0384BD |
-    JSL FinishOAMWrite                      ;$0384BF |
+    JSL finish_OAM_write_01B7B3             ;$0384BF |
     RTS                                     ;$0384C3 |
 
 BlurpMaxSpeedY:
@@ -732,7 +732,7 @@ CODE_0385C6:
     PLX                                     ;$0385EA |
     LDY.b #$02                              ;$0385EB |
     LDA.b #$03                              ;$0385ED |
-    JSL FinishOAMWrite                      ;$0385EF |
+    JSL finish_OAM_write_01B7B3             ;$0385EF |
     RTS                                     ;$0385F3 |
 
 FlyingBlockSpeedY:
@@ -870,7 +870,7 @@ CODE_0386BB:
     PLX                                     ;$0386F5 |
     LDY.b #$FF                              ;$0386F6 |
     LDA.b #$04                              ;$0386F8 |
-    JSL FinishOAMWrite                      ;$0386FA |
+    JSL finish_OAM_write_01B7B3             ;$0386FA |
     RTS                                     ;$0386FE |
 
 GrayLavaPlatform:
@@ -932,7 +932,7 @@ CODE_038740:
     PLX                                     ;$038764 |
     LDY.b #$02                              ;$038765 |
     LDA.b #$02                              ;$038767 |
-    JSL FinishOAMWrite                      ;$038769 |
+    JSL finish_OAM_write_01B7B3             ;$038769 |
     RTS                                     ;$03876D |
 
 MegaMoleSpeed:
@@ -1100,7 +1100,7 @@ MegaMoleGfxNoFlip:
     PLX                                     ;$038896 |
     LDY.b #$02                              ;$038897 |
     LDA.b #$03                              ;$038899 |
-    JSL FinishOAMWrite                      ;$03889B |
+    JSL finish_OAM_write_01B7B3             ;$03889B |
     RTS                                     ;$03889F |
 
 BatTiles:
@@ -1545,7 +1545,7 @@ CODE_038B84:
     PLX                                     ;$038BA0 |
     LDY.b #$FF                              ;$038BA1 |
     LDA.b #$02                              ;$038BA3 |
-    JSL FinishOAMWrite                      ;$038BA5 |
+    JSL finish_OAM_write_01B7B3             ;$038BA5 |
     RTS                                     ;$038BA9 |
 
 DATA_038BAA:
@@ -1736,7 +1736,7 @@ CODE_038D34:
     PLX                                     ;$038D5D |
     LDY.b #$02                              ;$038D5E |
     TYA                                     ;$038D60 |
-    JSL FinishOAMWrite                      ;$038D61 |
+    JSL finish_OAM_write_01B7B3             ;$038D61 |
     RTS                                     ;$038D65 |
 
 DATA_038D66:
@@ -1889,7 +1889,7 @@ CODE_038E49:
     PLX                                     ;$038E67 |
     LDY.b #$FF                              ;$038E68 |
     LDA.b #$02                              ;$038E6A |
-    JSL FinishOAMWrite                      ;$038E6C |
+    JSL finish_OAM_write_01B7B3             ;$038E6C |
     RTS                                     ;$038E70 |
 
 GreyMoveBlkSpeed:
@@ -1958,7 +1958,7 @@ CODE_038EBA:
     PLX                                     ;$038EE0 |
     LDY.b #$02                              ;$038EE1 |
     LDA.b #$03                              ;$038EE3 |
-    JSL FinishOAMWrite                      ;$038EE5 |
+    JSL finish_OAM_write_01B7B3             ;$038EE5 |
     RTS                                     ;$038EE9 |
 
 StatueFireSpeed:
@@ -2031,7 +2031,7 @@ CODE_038F56:
     PLX                                     ;$038F63 |
     LDY.b #$00                              ;$038F64 |
     LDA.b #$01                              ;$038F66 |
-    JSL FinishOAMWrite                      ;$038F68 |
+    JSL finish_OAM_write_01B7B3             ;$038F68 |
     RTS                                     ;$038F6C |
 
 BooStreamFrntTiles:
@@ -2393,7 +2393,7 @@ CODE_0391DC:
     PLX                                     ;$03920A |
     LDY.b #$02                              ;$03920B |
     LDA.b #$09                              ;$03920D |
-    JSL FinishOAMWrite                      ;$03920F |
+    JSL finish_OAM_write_01B7B3             ;$03920F |
     RTS                                     ;$039213 |
 
 FallingSpike:
@@ -2471,7 +2471,7 @@ CreateEatBlock:
     STA.w $0303,Y                           ;$03929C |
     LDY.b #$02                              ;$03929F |
     LDA.b #$00                              ;$0392A1 |
-    JSL FinishOAMWrite                      ;$0392A3 |
+    JSL finish_OAM_write_01B7B3             ;$0392A3 |
     LDY.b #$04                              ;$0392A7 |
     LDA.w BlockSnakeActive_1909             ;$0392A9 |
     CMP.b #$FF                              ;$0392AC |
@@ -2771,7 +2771,7 @@ WoodSpikeGfxLoopSt:
     PLX                                     ;$039509 |
     LDY.b #$02                              ;$03950A |
     LDA.b #$04                              ;$03950C |
-    JSL FinishOAMWrite                      ;$03950E |
+    JSL finish_OAM_write_01B7B3             ;$03950E |
     RTS                                     ;$039512 |
 
 RexSpeed:
@@ -3024,7 +3024,7 @@ Rex8x8Tile:
     PLX                                     ;$0396EC |
     LDY.b #$FF                              ;$0396ED |
     LDA.b #$01                              ;$0396EF |
-    JSL FinishOAMWrite                      ;$0396F1 |
+    JSL finish_OAM_write_01B7B3             ;$0396F1 |
     RTS                                     ;$0396F5 |
 
 Fishbone:
@@ -3182,7 +3182,7 @@ CODE_0397BD:
     PLX                                     ;$0397EF |
     LDY.b #$00                              ;$0397F0 |
     LDA.b #$02                              ;$0397F2 |
-    JSL FinishOAMWrite                      ;$0397F4 |
+    JSL finish_OAM_write_01B7B3             ;$0397F4 |
     RTS                                     ;$0397F8 |
 
 CODE_0397F9:
@@ -3716,7 +3716,7 @@ NoReznorGfxFlip:
     PLX                                     ;$039BCF |
     LDY.b #$02                              ;$039BD0 |
     LDA.b #$03                              ;$039BD2 |
-    JSL FinishOAMWrite                      ;$039BD4 |
+    JSL finish_OAM_write_01B7B3             ;$039BD4 |
     LDA.w SpriteStatus_14C8,X               ;$039BD8 |
     CMP.b #!StatusFall_02                   ;$039BDB |
     BEQ Return039BE2                        ;$039BDD |
@@ -3760,7 +3760,7 @@ ReznorPlatGfxRt:
     STA.w $0307,Y                           ;$039C28 |
     LDY.b #$02                              ;$039C2B |
     LDA.b #$01                              ;$039C2D |
-    JSL FinishOAMWrite                      ;$039C2F |
+    JSL finish_OAM_write_01B7B3             ;$039C2F |
     RTS                                     ;$039C33 |
 
 InvisBlkPDinosMain:
@@ -4080,7 +4080,7 @@ CODE_039E6C:
     PLX                                     ;$039E9F |
     LDA.b #$03                              ;$039EA0 |
     LDY.b #$02                              ;$039EA2 |
-    JSL FinishOAMWrite                      ;$039EA4 |
+    JSL finish_OAM_write_01B7B3             ;$039EA4 |
     RTS                                     ;$039EA8 |
 
 CODE_039EA9:
@@ -4163,7 +4163,7 @@ CODE_039F13:
     LDY.w Sprite_151C,X                     ;$039F25 |
     LDA.w DinoTilesWritten,Y                ;$039F28 |
     LDY.b #$02                              ;$039F2B |
-    JSL FinishOAMWrite                      ;$039F2D |
+    JSL finish_OAM_write_01B7B3             ;$039F2D |
     RTS                                     ;$039F31 |
 
 DinoTilesWritten:
@@ -4414,7 +4414,7 @@ CODE_03A0C3:
     PLX                                     ;$03A0E7 |
     LDY.b #$02                              ;$03A0E8 |
     LDA.b #$04                              ;$03A0EA |
-    JSL FinishOAMWrite                      ;$03A0EC |
+    JSL finish_OAM_write_01B7B3             ;$03A0EC |
     RTS                                     ;$03A0F0 |
 
 CODE_03A0F1:
@@ -4872,7 +4872,7 @@ CODE_03A3FA:
     PLX                                     ;$03A42D |
     LDY.b #$02                              ;$03A42E |
     LDA.b #$07                              ;$03A430 |
-    JSL FinishOAMWrite                      ;$03A432 |
+    JSL finish_OAM_write_01B7B3             ;$03A432 |
     RTS                                     ;$03A436 |
 
 DATA_03A437:
@@ -5947,7 +5947,7 @@ CODE_03ACCB:
     JSR CODE_03AAC8                         ;$03ACD3 |
     LDY.b #$02                              ;$03ACD6 |
     LDA.b #$03                              ;$03ACD8 |
-    JSL FinishOAMWrite                      ;$03ACDA |
+    JSL finish_OAM_write_01B7B3             ;$03ACDA |
     LDA.w SpriteLava_1558,X                 ;$03ACDE |
     BEQ CODE_03AD18                         ;$03ACE1 |
     PHX                                     ;$03ACE3 |
@@ -6331,7 +6331,7 @@ CODE_03AFD7:
     PLX
     LDY.b #$00                              ;$03AFD8 |
     LDA.b #$04                              ;$03AFDA |
-    JSL FinishOAMWrite                      ;$03AFDC |
+    JSL finish_OAM_write_01B7B3             ;$03AFDC |
     LDY.w SpriteOAMIndex_15EA,X             ;$03AFE0 |
     PHX                                     ;$03AFE3 |
     LDX.b #$04                              ;$03AFE4 |
@@ -6696,7 +6696,7 @@ CODE_03B22C:
     PLX                                     ;$03B29D |
     LDA.b #$0B                              ;$03B29E |
     LDY.b #$FF                              ;$03B2A0 |
-    JSL FinishOAMWrite                      ;$03B2A2 |
+    JSL finish_OAM_write_01B7B3             ;$03B2A2 |
     RTS                                     ;$03B2A6 |
 
 MechakoopaSpeed:
@@ -6858,7 +6858,7 @@ CODE_03B39F:
     PLX                                     ;$03B3E2 |
     LDY.b #$FF                              ;$03B3E3 |
     LDA.b #$03                              ;$03B3E5 |
-    JSL FinishOAMWrite                      ;$03B3E7 |
+    JSL finish_OAM_write_01B7B3             ;$03B3E7 |
     JSR MechaKoopaKeyGfx                    ;$03B3EB |
     RTS                                     ;$03B3EE |
 
@@ -6902,7 +6902,7 @@ MechaKoopaKeyGfx:
     PLX                                     ;$03B432 |
     LDY.b #$00                              ;$03B433 |
     LDA.b #$00                              ;$03B435 |
-    JSL FinishOAMWrite                      ;$03B437 |
+    JSL finish_OAM_write_01B7B3             ;$03B437 |
     RTS                                     ;$03B43B |
 
 CODE_03B43C:
@@ -8125,7 +8125,7 @@ ChainsawGfx:
     STA.w $030B,Y                           ;$03C2CE |
     LDY.b #$02                              ;$03C2D1 |
     TYA                                     ;$03C2D3 |
-    JSL FinishOAMWrite                      ;$03C2D4 |
+    JSL finish_OAM_write_01B7B3             ;$03C2D4 |
     RTS                                     ;$03C2D8 |
 
 TriggerInivis1Up:
@@ -8332,7 +8332,7 @@ CODE_03C414:
     PLX                                     ;$03C445 |
     LDY.b #$02                              ;$03C446 |
     TYA                                     ;$03C448 |
-    JSL FinishOAMWrite                      ;$03C449 |
+    JSL finish_OAM_write_01B7B3             ;$03C449 |
     RTS                                     ;$03C44D |
 
 CODE_03C44E:

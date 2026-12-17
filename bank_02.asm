@@ -3,17 +3,17 @@ ORG $028000
 DATA_028000:
     db $80,$40,$20,$10,$08,$04,$02,$01
 
-ReleaseItembox028008:
+release_itembox_028008:
     PHX
     LDA.w PlayerItembox_0DC2                ;$028009 |
-    BEQ .NoItem028070                       ;$02800C |
+    BEQ .no_item_028070                     ;$02800C |
     STZ.w PlayerItembox_0DC2                ;$02800E |
     PHA                                     ;$028011 |
     LDA.b #$0C                              ;$028012 |
     STA.w SPCIO3_1DFC                       ;$028014 |
     LDX.b #$0B                              ;$028017 |
 -   LDA.w SpriteStatus_14C8,X               ;$028019 |
-    BEQ .SpawnSprite028042                  ;$02801C |
+    BEQ .spawn_sprite_028042                ;$02801C |
     DEX                                     ;$02801E |
     BPL -                                   ;$02801F |
     DEC.w SpriteOverwrite_1861              ;$028021 |
@@ -26,12 +26,12 @@ ReleaseItembox028008:
     TAX                                     ;$028031 |
     LDA.b SpriteNumber_9E,X                 ;$028032 |
     CMP.b #!PBalloon_7D                     ;$028034 |
-    BNE .SpawnSprite028042                  ;$028036 |
+    BNE .spawn_sprite_028042                ;$028036 |
     LDA.w SpriteStatus_14C8,X               ;$028038 |
     CMP.b #!StatusCarried_0B                ;$02803B |
-    BNE .SpawnSprite028042                  ;$02803D |
+    BNE .spawn_sprite_028042                ;$02803D |
     STZ.w PBalloonFlag_13F3                 ;$02803F |
-.SpawnSprite028042:
+.spawn_sprite_028042
     LDA.b #!StatusNormal_08                 ;$028042 |
     STA.w SpriteStatus_14C8,X               ;$028044 |
     PLA                                     ;$028047 |
@@ -54,7 +54,7 @@ ReleaseItembox028008:
     ADC.b #$00                              ;$028068 |
     STA.w SpriteYPosHigh_14D4,X             ;$02806A |
     INC.w Sprite_1534,X                     ;$02806D |
-.NoItem028070:
+.no_item_028070
     PLX                                     ;$028070 |
     RTL                                     ;$028071 |
 
@@ -66,123 +66,120 @@ BombExplosionY:
     db $F8,$FE,$06,$06,$FE,$FA,$02,$08
     db $02,$FA
 
-ExplodeBombRt:
-    JSR ExplodeBombSubRt    
+explode_bomb_028086:
+    JSR explode_bomb_02808A
     RTL                                     ;$028089 |
 
-ExplodeBombSubRt:
+explode_bomb_02808A:
     STZ.w sSjJcccc_1656,X
     LDA.b #$11                              ;$02808D |
     STA.w dscccccc_1662,X                   ;$02808F |
     JSR GetDrawInfo2                        ;$028092 |
     LDA.b SpriteLock_9D                     ;$028095 |
-    BNE CODE_02809C                         ;$028097 |
-    INC.w SpriteAnimationTimer_1570,X       ;$028099 |
-CODE_02809C:
-    LDA.w SpriteStun_1540,X
-    BNE ExplodeBombGfx                      ;$02809F |
+    BNE +                                   ;$028097 |\
+    INC.w SpriteAnimationTimer_1570,X       ;$028099 |/
++   LDA.w SpriteStun_1540,X                 ;$02809C |
+    BNE .ExplodeBombGfx_0280A5              ;$02809F |
     STZ.w SpriteStatus_14C8,X               ;$0280A1 |
     RTS                                     ;$0280A4 |
 
-ExplodeBombGfx:
+.ExplodeBombGfx_0280A5
     LDA.w SpriteStun_1540,X
     LSR                                     ;$0280A8 |
     AND.b #$03                              ;$0280A9 |
     CMP.b #$03                              ;$0280AB |
-    BNE CODE_0280C0                         ;$0280AD |
-    JSR ExplodeSprites                      ;$0280AF |
+    BNE .CODE_0280C0                        ;$0280AD |
+    JSR explode_sprites_028139              ;$0280AF |
     LDA.w SpriteStun_1540,X                 ;$0280B2 |
     SEC                                     ;$0280B5 |
     SBC.b #$10                              ;$0280B6 |
     CMP.b #$20                              ;$0280B8 |
-    BCS CODE_0280C0                         ;$0280BA |
-    JSL mario_sprite_interact_01A7DC    ;$0280BC |
-CODE_0280C0:
+    BCS .CODE_0280C0                        ;$0280BA |
+    JSL mario_sprite_interact_01A7DC        ;$0280BC |
+.CODE_0280C0
     LDY.b #$04
     STY $0F                                 ;$0280C2 |
-CODE_0280C4:
-    LDA.w SpriteStun_1540,X
-    LSR                                     ;$0280C7 |
-    PHA                                     ;$0280C8 |
-    AND.b #$03                              ;$0280C9 |
-    STA $02                                 ;$0280CB |
-    LDA.b SpriteXPosLow_E4,X                ;$0280CD |
-    SEC                                     ;$0280CF |
-    SBC.b Layer1XPos_1A                     ;$0280D0 |
-    CLC                                     ;$0280D2 |
-    ADC.b #$04                              ;$0280D3 |
-    STA $00                                 ;$0280D5 |
-    LDA.b SpriteYPosLow_D8,X                ;$0280D7 |
-    SEC                                     ;$0280D9 |
-    SBC.b Layer1YPos_1C                     ;$0280DA |
-    CLC                                     ;$0280DC |
-    ADC.b #$04                              ;$0280DD |
-    STA $01                                 ;$0280DF |
-    LDY $0F                                 ;$0280E1 |
-    PLA                                     ;$0280E3 |
-    AND.b #$04                              ;$0280E4 |
-    BEQ CODE_0280ED                         ;$0280E6 |
-    TYA                                     ;$0280E8 |
-    CLC                                     ;$0280E9 |
-    ADC.b #$05                              ;$0280EA |
-    TAY                                     ;$0280EC |
-CODE_0280ED:
-    LDA $00
-    CLC                                     ;$0280EF |
-    ADC.w BombExplosionX,Y                  ;$0280F0 |
-    STA $00                                 ;$0280F3 |
-    LDA $01                                 ;$0280F5 |
-    CLC                                     ;$0280F7 |
-    ADC.w BombExplosionY,Y                  ;$0280F8 |
-    STA $01                                 ;$0280FB |
-    DEC $02                                 ;$0280FD |
-    BPL CODE_0280ED                         ;$0280FF |
-    LDA $0F                                 ;$028101 |
-    ASL                                     ;$028103 |
-    ASL                                     ;$028104 |
-    ADC.w SpriteOAMIndex_15EA,X             ;$028105 |
-    TAY                                     ;$028108 |
-    LDA $00                                 ;$028109 |
-    STA.w $0300,Y                           ;$02810B |
-    LDA $01                                 ;$02810E |
-    STA.w $0301,Y                           ;$028110 |
-    LDA.b #$BC                              ;$028113 |
-    STA.w $0302,Y                           ;$028115 |
-    LDA.b Frame_13                          ;$028118 |
-    LSR                                     ;$02811A |
-    LSR                                     ;$02811B |
-    AND.b #$03                              ;$02811C |
-    SEC                                     ;$02811E |
-    ROL                                     ;$02811F |
-    ORA.b SpriteYXPPCCCT_64                 ;$028120 |
-    STA.w $0303,Y                           ;$028122 |
-    TYA                                     ;$028125 |
-    LSR                                     ;$028126 |
-    LSR                                     ;$028127 |
-    TAY                                     ;$028128 |
-    LDA.b #$00                              ;$028129 |
-    STA.w $0460,Y                           ;$02812B |
-    DEC $0F                                 ;$02812E |
-    BPL CODE_0280C4                         ;$028130 |
+.outer_loop_0280C4                          ;        |\
+    LDA.w SpriteStun_1540,X                 ;$0280C4 ||
+    LSR                                     ;$0280C7 ||
+    PHA                                     ;$0280C8 ||
+    AND.b #$03                              ;$0280C9 ||
+    STA $02                                 ;$0280CB ||
+    LDA.b SpriteXPosLow_E4,X                ;$0280CD ||
+    SEC                                     ;$0280CF ||
+    SBC.b Layer1XPos_1A                     ;$0280D0 ||
+    CLC                                     ;$0280D2 ||
+    ADC.b #$04                              ;$0280D3 ||
+    STA $00                                 ;$0280D5 ||
+    LDA.b SpriteYPosLow_D8,X                ;$0280D7 ||
+    SEC                                     ;$0280D9 ||
+    SBC.b Layer1YPos_1C                     ;$0280DA ||
+    CLC                                     ;$0280DC ||
+    ADC.b #$04                              ;$0280DD ||
+    STA $01                                 ;$0280DF ||
+    LDY $0F                                 ;$0280E1 ||
+    PLA                                     ;$0280E3 ||
+    AND.b #$04                              ;$0280E4 ||
+    BEQ ..loop_0280ED                       ;$0280E6 ||\
+    TYA                                     ;$0280E8 |||
+    CLC                                     ;$0280E9 |||
+    ADC.b #$05                              ;$0280EA |||
+    TAY                                     ;$0280EC ||/
+..loop_0280ED                               ;        ||\
+    LDA $00                                 ;$0280ED |||
+    CLC                                     ;$0280EF |||
+    ADC.w BombExplosionX,Y                  ;$0280F0 |||
+    STA $00                                 ;$0280F3 |||
+    LDA $01                                 ;$0280F5 |||
+    CLC                                     ;$0280F7 |||
+    ADC.w BombExplosionY,Y                  ;$0280F8 |||
+    STA $01                                 ;$0280FB |||
+    DEC $02                                 ;$0280FD |||
+    BPL ..loop_0280ED                       ;$0280FF ||/
+    LDA $0F                                 ;$028101 ||
+    ASL                                     ;$028103 ||
+    ASL                                     ;$028104 ||
+    ADC.w SpriteOAMIndex_15EA,X             ;$028105 ||
+    TAY                                     ;$028108 ||
+    LDA $00                                 ;$028109 ||
+    STA.w $0300,Y                           ;$02810B ||
+    LDA $01                                 ;$02810E ||
+    STA.w $0301,Y                           ;$028110 ||
+    LDA.b #$BC                              ;$028113 ||
+    STA.w $0302,Y                           ;$028115 ||
+    LDA.b Frame_13                          ;$028118 ||
+    LSR                                     ;$02811A ||
+    LSR                                     ;$02811B ||
+    AND.b #$03                              ;$02811C ||
+    SEC                                     ;$02811E ||
+    ROL                                     ;$02811F ||
+    ORA.b SpriteYXPPCCCT_64                 ;$028120 ||
+    STA.w $0303,Y                           ;$028122 ||
+    TYA                                     ;$028125 ||
+    LSR                                     ;$028126 ||
+    LSR                                     ;$028127 ||
+    TAY                                     ;$028128 ||
+    LDA.b #$00                              ;$028129 ||
+    STA.w $0460,Y                           ;$02812B ||
+    DEC $0F                                 ;$02812E ||
+    BPL .outer_loop_0280C4                  ;$028130 |/
     LDY.b #$00                              ;$028132 |
     LDA.b #$04                              ;$028134 |
     JMP CODE_02B7A7                         ;$028136 |
 
-ExplodeSprites:
-    LDY.b #$09
-ExplodeLoopStart:
-    CPY.w CurrentSprite_15E9
-    BEQ CODE_02814C                         ;$02813E |
-    PHY                                     ;$028140 |
-    LDA.w SpriteStatus_14C8,Y               ;$028141 |
-    CMP.b #!StatusNormal_08                 ;$028144 |
-    BCC CODE_02814B                         ;$028146 |
-    JSR ExplodeKillSpr                      ;$028148 |
-CODE_02814B:
-    PLY
-CODE_02814C:
-    DEY
-    BPL ExplodeLoopStart                    ;$02814D |
+explode_sprites_028139:
+    LDY.b #$09                              ;$028139 | Y: slot number
+-   CPY.w CurrentSprite_15E9                ;$02813B |\
+    BEQ .CODE_02814C                        ;$02813E ||
+    PHY                                     ;$028140 ||
+    LDA.w SpriteStatus_14C8,Y               ;$028141 ||
+    CMP.b #!StatusNormal_08                 ;$028144 ||
+    BCC +                                   ;$028146 ||\
+    JSR ExplodeKillSpr                      ;$028148 ||/
++   PLY                                     ;$02814B ||
+.CODE_02814C                                ;        ||
+    DEY                                     ;$02814C ||
+    BPL -                                   ;$02814D |/
     RTS                                     ;$02814F |
 
 ExplodeKillSpr:
@@ -7492,7 +7489,7 @@ CODE_02B791:
     LDA.b #$04                              ;$02B7A3 |
     LDY.b #$02                              ;$02B7A5 |
 CODE_02B7A7:
-    JSL FinishOAMWrite
+    JSL finish_OAM_write_01B7B3
     RTS                                     ;$02B7AB |
 
 CODE_02B7AC:
@@ -16496,7 +16493,7 @@ sumo_bro_flame_pillar_02F91C:
     LDX.b #$00                              ;$02F99B |
     LDY.b #$02                              ;$02F99D |
     LDA.b #$01                              ;$02F99F |
-    JSL FinishOAMWrite                      ;$02F9A1 |
+    JSL finish_OAM_write_01B7B3             ;$02F9A1 |
     RTS                                     ;$02F9A5 |
 
 .erase_flame_02F9A6:

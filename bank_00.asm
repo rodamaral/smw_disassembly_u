@@ -7370,7 +7370,7 @@ timers_and_animation_00C47E:
     LDA.b #$02                              ;$00C586 |
     PHA                                     ;$00C588 |
     PLB                                     ;$00C589 |
-    JSL ReleaseItembox028008                ;$00C58A |
+    JSL release_itembox_028008              ;$00C58A |
     PLB                                     ;$00C58E |
 .restore_noteblock_down_00C58F:
     STZ.w NoteBlockActive_1402              ;$00C58F |
@@ -12755,7 +12755,7 @@ hurt_mario_00F5B7:
 .power_down_00F5F3:
     LDY.b #$04
     STY.w SPCIO0_1DF9                       ;$00F5F5 |
-    JSL ReleaseItembox028008                ;$00F5F8 |
+    JSL release_itembox_028008              ;$00F5F8 |
     LDA.b #!AniHurt_01                      ;$00F5FC |
     STA.b PlayerAnimation_71                ;$00F5FE |
     STZ.b Powerup_19                        ;$00F600 |
