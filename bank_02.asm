@@ -241,7 +241,8 @@ DATA_028226:
     db $C8,$CC,$CE,$CC,$CE,$CC,$CE,$CC
     db $CE,$CC,$CE,$CC,$CE,$CC,$CE
 
-CODE_02827D:
+; Morton, Lemmy, Ludwig, Roy, Wendy
+morton_lemmy_ludwig_roy_wend_02827D:
     LDA.b Layer1XPos_1A
     STA.w BossBGSpriteXCalc_188D            ;$02827F |
     EOR.b #$FF                              ;$028282 |
@@ -267,150 +268,145 @@ CODE_02827D:
     LDA.b #$66                              ;$0282A9 |
     STY $03                                 ;$0282AB |
     LDA.b #$F0                              ;$0282AD |
-CODE_0282AF:
-    STA.w $020D,Y
-    INY                                     ;$0282B2 |
-    INY                                     ;$0282B3 |
-    INY                                     ;$0282B4 |
-    INY                                     ;$0282B5 |
-    CPY.w #$018C                            ;$0282B6 |
-    BCC CODE_0282AF                         ;$0282B9 |
+-   STA.w $020D,Y                           ;$0282AF |\
+    INY                                     ;$0282B2 ||
+    INY                                     ;$0282B3 ||
+    INY                                     ;$0282B4 ||
+    INY                                     ;$0282B5 ||
+    CPY.w #$018C                            ;$0282B6 ||
+    BCC -                                   ;$0282B9 |/
     LDX.w #$0000                            ;$0282BB |
     STX $0C                                 ;$0282BE |
-    LDX.w #$0038                            ;$0282C0 |
-    LDY.w #$00E0                            ;$0282C3 |
+    LDX.w #$0038                            ;$0282C0 | X: loop counter
+    LDY.w #$00E0                            ;$0282C3 | Y: OAM offset for standard layout
     LDA.w SpriteMisc_187B+9                 ;$0282C6 | NOTE: hardcoded slot 9
-    CMP.b #$01                              ;$0282C9 |
-    BNE CODE_0282D8                         ;$0282CB |
-    LDX.w #$0039                            ;$0282CD |
-    STX $0C                                 ;$0282D0 |
-    LDX.w #$001D                            ;$0282D2 |
-    LDY.w #$00FC                            ;$0282D5 |
-CODE_0282D8:
-    STX $00
-    REP #$20                                ;$0282DA | A->16
-    TXA                                     ;$0282DC |
-    CLC                                     ;$0282DD |
-    ADC $0C                                 ;$0282DE |
-    STA $0A                                 ;$0282E0 |
-    SEP #$20                                ;$0282E2 | A->8
-    LDA $06                                 ;$0282E4 |
-    CLC                                     ;$0282E6 |
-    LDX $0A                                 ;$0282E7 |
-    ADC.l DATA_028178,X                     ;$0282E9 |
-    STA.w $020C,Y                           ;$0282ED |
-    STA $02                                 ;$0282F0 |
-    LDA.w ScreenShakeYOffset_1888           ;$0282F2 |
-    STA $07                                 ;$0282F5 |
-    ASL                                     ;$0282F7 |
-    ROR $07                                 ;$0282F8 |
-    LDA.l DATA_0281CF,X                     ;$0282FA |
-    DEC A                                   ;$0282FE |
-    SEC                                     ;$0282FF |
-    SBC $07                                 ;$028300 |
-    STA.w $020D,Y                           ;$028302 |
-    LDX $0A                                 ;$028305 |
-    LDA.w BossBGSpriteUpdate_188C           ;$028307 |
-    BNE CODE_028318                         ;$02830A |
-    LDA.l DATA_028226,X                     ;$02830C |
-    STA.w $020E,Y                           ;$028310 |
-    LDA.b #$0D                              ;$028313 |
-    STA.w $020F,Y                           ;$028315 |
-CODE_028318:
-    REP #$20                                ;$028318 | A->16
-    PHY                                     ;$02831A |
-    TYA                                     ;$02831B |
-    LSR                                     ;$02831C |
-    LSR                                     ;$02831D |
-    TAY                                     ;$02831E |
-    SEP #$20                                ;$02831F | A->8
-    LDA.b #$02                              ;$028321 |
-    STA.w $0423,Y                           ;$028323 |
-    LDA $02                                 ;$028326 |
-    CMP.b #$F0                              ;$028328 |
-    BCC CODE_028367                         ;$02832A |
-    LDA.w SpriteMisc_187B+9                 ;$02832C | NOTE: hardcoded slot 9
-    CMP.b #$01                              ;$02832F |
-    BEQ CODE_028367                         ;$028331 |
-    PLY                                     ;$028333 |
-    PHY                                     ;$028334 |
-    LDX $03                                 ;$028335 |
-    LDA.w $020C,Y                           ;$028337 |
-    STA.w $020C,X                           ;$02833A |
-    LDA.w $020D,Y                           ;$02833D |
-    STA.w $020D,X                           ;$028340 |
-    LDA.w $020E,Y                           ;$028343 |
-    STA.w $020E,X                           ;$028346 |
-    LDA.w $020F,Y                           ;$028349 |
-    STA.w $020F,X                           ;$02834C |
-    REP #$20                                ;$02834F | A->16
-    TXA                                     ;$028351 |
-    LSR                                     ;$028352 |
-    LSR                                     ;$028353 |
-    TAY                                     ;$028354 |
-    SEP #$20                                ;$028355 | A->8
-    LDA.b #$03                              ;$028357 |
-    STA.w $0423,Y                           ;$028359 |
-    LDA $03                                 ;$02835C |
-    CLC                                     ;$02835E |
-    ADC.b #$04                              ;$02835F |
-    STA $03                                 ;$028361 |
-    BCC CODE_028367                         ;$028363 |
-    INC $04                                 ;$028365 |
-CODE_028367:
-    PLY
-    LDX $00                                 ;$028368 |
-    DEY                                     ;$02836A |
-    DEY                                     ;$02836B |
-    DEY                                     ;$02836C |
-    DEY                                     ;$02836D |
-    DEX                                     ;$02836E |
-    BMI CODE_028374                         ;$02836F |
-    JMP CODE_0282D8                         ;$028371 |
+    CMP.b #$01                              ;$0282C9 | Mode 7 room to load: 0 = Ludwig, 1 = Morton/Roy
+    BNE .draw_oam_entries_loop_0282D8       ;$0282CB |\ skip if Ludwig
+    LDX.w #$0039                            ;$0282CD ||
+    STX $0C                                 ;$0282D0 ||
+    LDX.w #$001D                            ;$0282D2 || X: alternative loop counter
+    LDY.w #$00FC                            ;$0282D5 |/ Y: OAM offset for special layout
+.draw_oam_entries_loop_0282D8               ;        |\
+    STX $00                                 ;$0282D8 ||
+    REP #$20                                ;$0282DA || A->16
+    TXA                                     ;$0282DC ||
+    CLC                                     ;$0282DD ||
+    ADC $0C                                 ;$0282DE ||
+    STA $0A                                 ;$0282E0 ||
+    SEP #$20                                ;$0282E2 || A->8
+    LDA $06                                 ;$0282E4 ||
+    CLC                                     ;$0282E6 ||
+    LDX $0A                                 ;$0282E7 ||
+    ADC.l DATA_028178,X                     ;$0282E9 ||
+    STA.w $020C,Y                           ;$0282ED ||
+    STA $02                                 ;$0282F0 ||
+    LDA.w ScreenShakeYOffset_1888           ;$0282F2 ||
+    STA $07                                 ;$0282F5 ||
+    ASL                                     ;$0282F7 ||
+    ROR $07                                 ;$0282F8 ||
+    LDA.l DATA_0281CF,X                     ;$0282FA ||
+    DEC A                                   ;$0282FE ||
+    SEC                                     ;$0282FF ||
+    SBC $07                                 ;$028300 ||
+    STA.w $020D,Y                           ;$028302 ||
+    LDX $0A                                 ;$028305 ||
+    LDA.w BossBGSpriteUpdate_188C           ;$028307 ||
+    BNE +                                   ;$02830A ||\ keep existing tile and properties while the OAM update flag is set
+    LDA.l DATA_028226,X                     ;$02830C |||
+    STA.w $020E,Y                           ;$028310 |||
+    LDA.b #$0D                              ;$028313 |||
+    STA.w $020F,Y                           ;$028315 ||/
++   REP #$20                                ;$028318 || A->16
+    PHY                                     ;$02831A ||
+    TYA                                     ;$02831B ||
+    LSR                                     ;$02831C ||
+    LSR                                     ;$02831D ||
+    TAY                                     ;$02831E ||
+    SEP #$20                                ;$02831F || A->8
+    LDA.b #$02                              ;$028321 ||
+    STA.w $0423,Y                           ;$028323 ||
+    LDA $02                                 ;$028326 ||
+    CMP.b #$F0                              ;$028328 ||
+    BCC +                                   ;$02832A ||\ skip duplicate OAM entry when the X coordinate is below $F0
+    LDA.w SpriteMisc_187B+9                 ;$02832C ||| NOTE: hardcoded slot 9
+    CMP.b #$01                              ;$02832F |||\ Mode 7 room to load: 0 = Ludwig, 1 = Morton/Roy
+    BEQ +                                   ;$028331 |||/ skip duplicate OAM entry for Ludwig
+    PLY                                     ;$028333 |||
+    PHY                                     ;$028334 |||
+    LDX $03                                 ;$028335 |||
+    LDA.w $020C,Y                           ;$028337 |||
+    STA.w $020C,X                           ;$02833A |||
+    LDA.w $020D,Y                           ;$02833D |||
+    STA.w $020D,X                           ;$028340 |||
+    LDA.w $020E,Y                           ;$028343 |||
+    STA.w $020E,X                           ;$028346 |||
+    LDA.w $020F,Y                           ;$028349 |||
+    STA.w $020F,X                           ;$02834C |||
+    REP #$20                                ;$02834F ||| A->16
+    TXA                                     ;$028351 |||
+    LSR                                     ;$028352 |||
+    LSR                                     ;$028353 |||
+    TAY                                     ;$028354 |||
+    SEP #$20                                ;$028355 ||| A->8
+    LDA.b #$03                              ;$028357 |||
+    STA.w $0423,Y                           ;$028359 |||
+    LDA $03                                 ;$02835C |||
+    CLC                                     ;$02835E |||
+    ADC.b #$04                              ;$02835F |||
+    STA $03                                 ;$028361 |||
+    BCC +                                   ;$028363 ||| skip high-byte increment when the OAM pointer did not wrap
+    INC $04                                 ;$028365 ||/
++   PLY                                     ;$028367 ||
+    LDX $00                                 ;$028368 ||
+    DEY                                     ;$02836A ||
+    DEY                                     ;$02836B ||
+    DEY                                     ;$02836C ||
+    DEY                                     ;$02836D ||
+    DEX                                     ;$02836E ||
+    BMI ..oam_entries_done_028374           ;$02836F || break loop if X is negative
+    JMP .draw_oam_entries_loop_0282D8       ;$028371 |/ loop back
 
-CODE_028374:
+..oam_entries_done_028374
     SEP #$10                                ;$028374 | XY->8
     LDA.b #$01                              ;$028376 |
     STA.w BossBGSpriteUpdate_188C           ;$028378 |
     LDA.w SpriteMisc_187B+9                 ;$02837B | NOTE: hardcoded slot 9
     CMP.b #$01                              ;$02837E |
-    BNE CODE_028398                         ;$028380 |
-    LDA.b #$CD                              ;$028382 |
-    STA.w $02BF                             ;$028384 |
-    STA.w $02C3                             ;$028387 |
-    STA.w $02C7                             ;$02838A |
-    STA.w $02CB                             ;$02838D |
-    STA.w $02CF                             ;$028390 |
-    STA.w $02D3                             ;$028393 |
-    BRA CODE_0283C4                         ;$028396 |
+    BNE .update_normal_piece_flicker_028398 ;$028380 |\ skip if not Ludwig
+    LDA.b #$CD                              ;$028382 || use normal flicker update unless sprite slot 9 is in state 1
+    STA.w $02BF                             ;$028384 ||
+    STA.w $02C3                             ;$028387 ||
+    STA.w $02C7                             ;$02838A ||
+    STA.w $02CB                             ;$02838D ||
+    STA.w $02CF                             ;$028390 ||
+    STA.w $02D3                             ;$028393 ||
+    BRA .update_boss_interaction_0283C4     ;$028396 |/
 
-CODE_028398:
+.update_normal_piece_flicker_028398
     LDA.b Frame_14
     AND.b #$03                              ;$02839A |
-    BNE CODE_0283C4                         ;$02839C |
-    STZ $00                                 ;$02839E |
-CODE_0283A0:
-    LDX $00
-    LDA.l DATA_0283C8,X                     ;$0283A2 |
-    TAY                                     ;$0283A6 |
-    JSL get_RNG_01ACF7                      ;$0283A7 |
-    AND.b #$01                              ;$0283AB |
-    BNE CODE_0283B7                         ;$0283AD |
-    LDA.w $020E,Y                           ;$0283AF |
-    EOR.b #$02                              ;$0283B2 |
-    STA.w $020E,Y                           ;$0283B4 |
-CODE_0283B7:
-    LDA.b #$09
-    STA.w $020F,Y                           ;$0283B9 |
-    INC $00                                 ;$0283BC |
-    LDA $00                                 ;$0283BE |
-    CMP.b #$04                              ;$0283C0 |
-    BNE CODE_0283A0                         ;$0283C2 |
-CODE_0283C4:
+    BNE .update_boss_interaction_0283C4     ;$02839C |
+    STZ $00                                 ;$02839E | $00: loop counter
+-   LDX $00                                 ;$0283A0 |\
+    LDA.l .DATA_0283C8,X                    ;$0283A2 ||
+    TAY                                     ;$0283A6 ||
+    JSL get_RNG_01ACF7                      ;$0283A7 ||
+    AND.b #$01                              ;$0283AB ||
+    BNE +                                   ;$0283AD ||\ skip on odd RNG
+    LDA.w OAMMortonRoy.Pillars_020C+$2,Y    ;$0283AF ||| piece's tile variant
+    EOR.b #$02                              ;$0283B2 |||
+    STA.w OAMMortonRoy.Pillars_020C+$2,Y    ;$0283B4 ||/
++   LDA.b #$09                              ;$0283B7 ||
+    STA.w OAMMortonRoy.Pillars_020C+$3,Y    ;$0283B9 ||
+    INC $00                                 ;$0283BC ||
+    LDA $00                                 ;$0283BE ||
+    CMP.b #$04                              ;$0283C0 ||
+    BNE -                                   ;$0283C2 |/
+.update_boss_interaction_0283C4
     JSR CODE_0283CE
     RTL                                     ;$0283C7 |
 
-DATA_0283C8:
+.DATA_0283C8
     db $00,$04,$08,$0C
 
 DATA_0283CC:

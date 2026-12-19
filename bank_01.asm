@@ -6144,6 +6144,10 @@ vertical_level_01ACA5:
     BPL return_01ACA4                       ;$01ACF5 |\ return if sprite is within the vertical offscreen boundary
     BMI erase_sprite_offscreen_01AC80       ;$01ACF7 |/ erase sprite otherwise, no fallthrough
 
+; Advances the RNG state twice and refreshes both random-number bytes
+; Output:
+; A: newly generated value stored at RandomNumber_148D
+; Updates RNGCalc_148B and RandomNumber_148D
 get_RNG_01ACF7:
     PHY
     LDY.b #$01                              ;$01ACFA |

@@ -1821,7 +1821,15 @@ BonusRoomBlocks_13F4: skip 5 ;done
 PlayerBehindNet_13F9: skip 1 ;done
 PlayerCanJumpWater_13FA: skip 1 ;done
 PlayerIsFrozen_13FB: skip 1 ;done
+
 ActiveBoss_13FC: skip 1 ;done
+; Valid values
+!BossMorton_00 = 0
+!BossRoy_01 = 1
+!BossLudwig_02 = 2
+!BossBowser_03 = 3
+!BossReznor_04 = 4
+
 CameraIsScrolling_13FD: skip 1 ;done
 CameraScrollDir_13FE: skip 1 ;done
 CameraScrollPlayerDir_13FF: skip 1 ;done
@@ -2712,7 +2720,8 @@ OWEventTilemap_7F0000: skip 3328 ;done
 ; 7F0D00 - 7F3FFF unused
 skip 13056
 OWLayer2Tilemap_7F4000: skip 16384 ;done
-OAM_reset_7F8000: skip 387 ;done
+OAM_reset_7F8000: skip 302 ;done
+OAM_reset_7F812E: skip 85 ;done
 ; 7F8183 - 7F837A unused
 skip 504
 DynStripeImgSize_7F837B: skip 2 ;done

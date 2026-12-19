@@ -216,31 +216,31 @@ DATA_048231:
     db $0F,$0F,$07,$07,$07,$03,$03,$03
     db $01,$01,$03,$03,$03,$07,$07,$07
 
-GameMode_0E_Prim:
+handle_overworld_048241:
     PHB
     PHK                                     ;$048242 |
     PLB                                     ;$048243 |
     LDX.b #$01                              ;$048244 |
-CODE_048246:
-    LDA.w byetudlrP1Frame_0DA6,X
-    AND.b #$20                              ;$048249 | check whether select was pressed by both joypads
-    BRA CODE_048261                         ;$04824B | and do nothing with this info
-
-    LDA.w SavedPlayerYoshi_0DBA,X           ;$04824D | possibly unreachable debug code
-    INC A                                   ;$048250 |
-    INC A                                   ;$048251 |
-    CMP.b #$04                              ;$048252 |
-    BCS ADDR_048258                         ;$048254 |
-    LDA.b #$04                              ;$048256 |
-ADDR_048258:
-    CMP.b #$0B
-    BCC ADDR_04825E                         ;$04825A |
-    LDA.b #$00                              ;$04825C |
-ADDR_04825E:
-    STA.w SavedPlayerYoshi_0DBA,X
-CODE_048261:
-    DEX
-    BPL CODE_048246                         ;$048262 |
+.loop_048246                                ;        |\
+    LDA.w byetudlrP1Frame_0DA6,X            ;$048246 ||
+    AND.b #$20                              ;$048249 || check whether select was pressed by both joypads
+    BRA .skip_048261                        ;$04824B || and do nothing with this info
+                                            ;        ||
+.unreachable_04824D                         ;        ||
+    LDA.w SavedPlayerYoshi_0DBA,X           ;$04824D ||
+    INC A                                   ;$048250 ||
+    INC A                                   ;$048251 ||
+    CMP.b #$04                              ;$048252 ||
+    BCS +                                   ;$048254 ||\
+    LDA.b #$04                              ;$048256 ||/
++   CMP.b #$0B                              ;$048258 ||
+    BCC +                                   ;$04825A ||\
+    LDA.b #$00                              ;$04825C ||/
++   STA.w SavedPlayerYoshi_0DBA,X           ;$04825E ||/
+                                            ;        ||
+.skip_048261                                ;        ||
+    DEX                                     ;$048261 ||
+    BPL .loop_048246                        ;$048262 |/
     JSR CODE_0485A7                         ;$048264 |
     JSR OW_Tile_Animation                   ;$048267 |
     LDA.w SwitchPalaceColor_13D2            ;$04826A |

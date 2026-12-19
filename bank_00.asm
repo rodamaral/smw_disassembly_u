@@ -364,7 +364,7 @@ NMI_start_00816A:                           ;        \
     JSR dynamic_sprite_DMA_00A300           ;$0082D7 | DMA Mario/Yoshi/Vertical fireball graphics
     BIT.w IRQNMICommand_0D9B                ;$0082DA |
     BVC ..mode_7_draw_status_bar            ;$0082DD | branch if we are in a platform boss fight
-    JSR DMA_mode_7_animations               ;$0082DF | TODO: some animation stuff, investigate more
+    JSR DMA_mode_7_animations_0098A9        ;$0082DF | TODO: some animation stuff, investigate more
     LDA.w IRQNMICommand_0D9B                ;$0082E2 |
     LSR                                     ;$0082E5 | branch if we are fighting bowser, don't draw the status bar
     BCS +                                   ;$0082E6 |\
@@ -719,7 +719,7 @@ load_stripe_image_0085D2:                   ;        \
     RTS                                     ;$0085F9 /
 
 clear_out_layer3_0085FA:
-    JSR TurnOffIO
+    JSR turn_off_IO_00937D
     LDA.b #$FC                              ;$0085FD |
     STA $00                                 ;$0085FF |
     STZ.w $2115                             ;$008601 |
@@ -804,18 +804,17 @@ update_controllers_008650:                  ;        \
     STA.b axlr0000Press_18                  ;$0086C4 |/
     RTS                                     ;$0086C6 /
 
-CODE_0086C7:
+initialize_boss_OAM_0086C7:
     REP #$30                                ;$0086C7 | AXY->16
-    LDX.w #$0062                            ;$0086C9 |
+    LDX.w #$0062                            ;$0086C9 | X: loop counter
     LDA.w #$0202                            ;$0086CC |
-CODE_0086CF:
-    STA.w OAMTileSize_0420,X
-    DEX                                     ;$0086D2 |
-    DEX                                     ;$0086D3 |
-    BPL CODE_0086CF                         ;$0086D4 |
+-   STA.w OAMTileSize_0420,X                ;$0086CF |\
+    DEX                                     ;$0086D2 ||
+    DEX                                     ;$0086D3 ||
+    BPL -                                   ;$0086D4 |/
     SEP #$30                                ;$0086D6 | AXY->8
     LDA.b #$F0                              ;$0086D8 |
-    JSL $7F812E                             ;$0086DA |
+    JSL OAM_reset_7F812E                    ;$0086DA | jump to the middle of OAM_reset_7F8000
     RTS                                     ;$0086DE |
 
 execute_pointer_0086DF:                     ;        \ 
@@ -1254,7 +1253,8 @@ clear_non_stack_008A4E:
     STA.l DynamicStripeImage_7F837D         ;$008A74 |
     RTS                                     ;$008A78 |
 
-SetUpScreen:
+; Initialize PPU display, background map and tile bases, windows, and Mode 7 settings
+set_up_screen_008A79:
     STZ.w $2133
     STZ.w $2106                             ;$008A7C |
     LDA.b #$23                              ;$008A7F |
@@ -1287,11 +1287,11 @@ DATA_008ABC:
     db $00,$00,$00,$01,$FF,$FF,$00,$10
     db $F0
 
-CODE_008ACD:
+set_mode7_params_008ACD:
     LDA.b Mode7YScale_39
     STA $00                                 ;$008ACF |
     REP #$30                                ;$008AD1 | AXY->16
-    JSR CODE_008AE8                         ;$008AD3 |
+    JSR .set_params_AB_008AE8               ;$008AD3 |
     LDA.b Mode7XScale_38                    ;$008AD6 |
     STA $00                                 ;$008AD8 |
     REP #$30                                ;$008ADA | AXY->16
@@ -1301,7 +1301,7 @@ CODE_008ACD:
     EOR.w #$FFFF                            ;$008AE2 |
     INC A                                   ;$008AE5 |
     STA.b Mode7ParamC_32                    ;$008AE6 |
-CODE_008AE8:
+.set_params_AB_008AE8:
     LDA.b Mode7Angle_36
     ASL                                     ;$008AEA |
     PHA                                     ;$008AEB |
@@ -1315,38 +1315,35 @@ CODE_008AE8:
     CLC                                     ;$008AF9 |
     ADC.w DATA_008ABC,Y                     ;$008AFA |
     TAX                                     ;$008AFD |
-    JSR CODE_008B2B                         ;$008AFE |
+    JSR .scale_mode7_008B2B                 ;$008AFE |
     CPY.w #$0004                            ;$008B01 |
-    BCC CODE_008B0A                         ;$008B04 |
-    EOR.w #$FFFF                            ;$008B06 |
-    INC A                                   ;$008B09 |
-CODE_008B0A:
-    STA.b Mode7ParamB_30
+    BCC +                                   ;$008B04 |\
+    EOR.w #$FFFF                            ;$008B06 ||
+    INC A                                   ;$008B09 |/
++   STA.b Mode7ParamB_30                    ;$008B0A |
     TXA                                     ;$008B0C |
     EOR.w #$00FE                            ;$008B0D |
     CLC                                     ;$008B10 |
     ADC.w #$0002                            ;$008B11 |
     AND.w #$01FF                            ;$008B14 |
     TAX                                     ;$008B17 |
-    JSR CODE_008B2B                         ;$008B18 |
+    JSR .scale_mode7_008B2B                 ;$008B18 |
     DEY                                     ;$008B1B |
     DEY                                     ;$008B1C |
     CPY.w #$0004                            ;$008B1D |
-    BCS CODE_008B26                         ;$008B20 |
-    EOR.w #$FFFF                            ;$008B22 |
-    INC A                                   ;$008B25 |
-CODE_008B26:
-    STA.b Mode7ParamA_2E
+    BCS +                                   ;$008B20 |\
+    EOR.w #$FFFF                            ;$008B22 ||
+    INC A                                   ;$008B25 |/
++   STA.b Mode7ParamA_2E                    ;$008B26 |
     SEP #$30                                ;$008B28 | AXY->8
     RTS                                     ;$008B2A |
 
-CODE_008B2B:
+.scale_mode7_008B2B:
     SEP #$20                                ;$008B2B | A->8
     LDA.w DATA_008B58,X                     ;$008B2D |
-    BEQ CODE_008B34                         ;$008B30 |
-    LDA $00                                 ;$008B32 |
-CODE_008B34:
-    STA $01
+    BEQ +                                   ;$008B30 |\
+    LDA $00                                 ;$008B32 |/
++   STA $01                                 ;$008B34 |
     LDA.w DATA_008B57,X                     ;$008B36 |
     STA.w $4202                             ;$008B39 |
     LDA $00                                 ;$008B3C |
@@ -1876,31 +1873,29 @@ calculate_decimal_digits_009051:
 draw_reserve_item_009079:
     LDY.b #$E0
     BIT.w IRQNMICommand_0D9B                ;$00907B |
-    BVC CODE_00908E                         ;$00907E |
-    LDY.b #$00                              ;$009080 |
-    LDA.w IRQNMICommand_0D9B                ;$009082 |
-    CMP.b #!IRQNMIBowser_C1                 ;$009085 |
-    BEQ CODE_00908E                         ;$009087 |
-    LDA.b #$F0                              ;$009089 |
-    STA.w $0201,Y                           ;$00908B |
-CODE_00908E:
-    STY $01
-    LDY.w PlayerItembox_0DC2                ;$009090 |
-    BEQ return_0090D0                       ;$009093 |
+    BVC +                                   ;$00907E |\
+    LDY.b #$00                              ;$009080 ||
+    LDA.w IRQNMICommand_0D9B                ;$009082 ||
+    CMP.b #!IRQNMIBowser_C1                 ;$009085 ||
+    BEQ +                                   ;$009087 ||
+    LDA.b #$F0                              ;$009089 ||
+    STA.w $0201,Y                           ;$00908B |/
++   STY $01                                 ;$00908E |
+    LDY.w PlayerItembox_0DC2                ;$009090 |\
+    BEQ .return_0090D0                      ;$009093 |/ return if player has no itembox
     LDA.w DATA_008E01,Y                     ;$009095 |
     STA $00                                 ;$009098 |
     CPY.b #$03                              ;$00909A |
-    BNE CODE_0090AB                         ;$00909C |
-    LDA.b Frame_13                          ;$00909E |
-    LSR                                     ;$0090A0 |
-    AND.b #$03                              ;$0090A1 |
-    PHY                                     ;$0090A3 |
-    TAY                                     ;$0090A4 |
-    LDA.w DATA_008DFE,Y                     ;$0090A5 |
-    PLY                                     ;$0090A8 |
-    STA $00                                 ;$0090A9 |
-CODE_0090AB:
-    LDY $01
+    BNE +                                   ;$00909C |\
+    LDA.b Frame_13                          ;$00909E ||
+    LSR                                     ;$0090A0 ||
+    AND.b #$03                              ;$0090A1 ||
+    PHY                                     ;$0090A3 ||
+    TAY                                     ;$0090A4 ||
+    LDA.w DATA_008DFE,Y                     ;$0090A5 ||
+    PLY                                     ;$0090A8 ||
+    STA $00                                 ;$0090A9 |/
++   LDY $01                                 ;$0090AB |
     LDA.b #$78                              ;$0090AD |
     STA.w OAMMirror_0200,Y                  ;$0090AF |
     LDA.b #$0F                              ;$0090B2 |
@@ -1917,7 +1912,7 @@ CODE_0090AB:
     TAY                                     ;$0090CA |
     LDA.b #$02                              ;$0090CB |
     STA.w OAMTileSize_0420,Y                ;$0090CD |
-return_0090D0:
+.return_0090D0
     RTS
 
 DATA_0090D1:
@@ -2058,7 +2053,7 @@ setup_window_HDMA_009250:
     STA.w $4377                             ;$00925D |/
 disable_HDMA_009260:                        ;        |
     STZ.w HDMAEnable_0D9F                   ;$009260 | Disable HDMA
-clear_window_HDMA:                          ;        |
+clear_window_HDMA_009263:                   ;        |
     REP #$10                                ;$009263 | XY->16
     LDX.w #$01BE                            ;$009265 |\
     LDA.b #$FF                              ;$009268 || Initialize the HDMA table to FF00
@@ -2072,41 +2067,41 @@ clear_window_HDMA:                          ;        |
 
 window_HDMA_settings_009277:
     db $41,$26
-    dl window_HDMA_data
+    dl .window_HDMA_data_00927C
 
-window_HDMA_data:
+.window_HDMA_data_00927C
     db $F0
     dw $04A0
     db $F0
     dw $0580
     db $00
 
-CODE_009283:
-    JSR clear_window_HDMA
+setup_window_HDMA_009283:
+    JSR clear_window_HDMA_009263
     LDA.w IRQNMICommand_0D9B                ;$009286 |
     LSR                                     ;$009289 |
-    BCS CODE_0092A0                         ;$00928A |
-    REP #$10                                ;$00928C | XY->16
-    LDX.w #$01BE                            ;$00928E |
-WindowHDMAenable:
-    STZ.w $04A0,X
-    LDA.b #$FF                              ;$009294 |
-    STA.w $04A1,X                           ;$009296 |
-    INX                                     ;$009299 |
-    INX                                     ;$00929A |
-    CPX.w #$01C0                            ;$00929B |
-    BCC WindowHDMAenable                    ;$00929E |
-CODE_0092A0:
-    LDA.b #$80
+    BCS window_HDMA_enable_0092A0           ;$00928A |\ skip if in cutscene or Bowser mode
+    REP #$10                                ;$00928C || XY->16
+    LDX.w #$01BE                            ;$00928E || X: loop counter
+set_HDMA_table_009291:                      ;        ||\
+    STZ.w $04A0,X                           ;$009291 |||
+    LDA.b #$FF                              ;$009294 |||
+    STA.w $04A1,X                           ;$009296 |||
+    INX                                     ;$009299 |||
+    INX                                     ;$00929A |||
+    CPX.w #$01C0                            ;$00929B |||
+    BCC set_HDMA_table_009291               ;$00929E ||/ loop back if less $01C0
+window_HDMA_enable_0092A0:                  ;        |/
+    LDA.b #$80                              ;$0092A0 |
     STA.w HDMAEnable_0D9F                   ;$0092A2 |
     SEP #$10                                ;$0092A5 | XY->8
     RTS                                     ;$0092A7 |
 
 CODE_0092A8:
-    JSR clear_window_HDMA
+    JSR clear_window_HDMA_009263
     REP #$10                                ;$0092AB | XY->16
-    LDX.w #$0198                            ;$0092AD |
-    BRA WindowHDMAenable                    ;$0092B0 |
+    LDX.w #$0198                            ;$0092AD | X: loop counter
+    BRA set_HDMA_table_009291               ;$0092B0 |
 
 CODE_0092B2:
     LDA.b #$58
@@ -2211,7 +2206,7 @@ run_game_mode_009322:
     dw GM28_the_end_fade_009F7C             ;28 Ending, The End: Fade in
     dw GM29_the_end_main_00968D             ;29 Ending, The End: Main
 
-TurnOffIO:
+turn_off_IO_00937D:
     STZ.w $4200
     STZ.w $420C                             ;$009380 |
     LDA.b #$80                              ;$009383 |
@@ -2226,7 +2221,7 @@ nintendo_tiles:
 
 GM00_nintendo_load_009391:
     JSR clear_out_layer3_0085FA
-    JSR SetUpScreen                         ;$009394 |
+    JSR set_up_screen_008A79                ;$009394 |
     JSR CODE_00A993                         ;$009397 |
     LDY.b #$0C                              ;$00939A |
     LDX.b #$03                              ;$00939C |
@@ -2294,7 +2289,7 @@ return_00941A:
     RTS
 
 GM06_title_circle_00941B:
-    JSR SetUp0DA0GM4
+    JSR update_joypad_presence_009A74
     JSR has_pressed_AXBYET_009CBE           ;$00941E |
     BEQ .no_input_00942E                    ;$009421 |
     LDA.b #$EC                              ;$009423 |
@@ -2332,7 +2327,7 @@ DATA_009460:
 GM19_credits_castle_load_009468:
     JSR clear_out_layer3_0085FA
     JSR Clear_1A_13D3                       ;$00946B |
-    JSR SetUpScreen                         ;$00946E |
+    JSR set_up_screen_008A79                ;$00946E |
     LDX.w CutsceneID_13C6                   ;$009471 |
     LDA.b #!TilesetCastleDestruction_18     ;$009474 |
     STA.w ObjectTileset_1931                ;$009476 |
@@ -2472,7 +2467,7 @@ GM1D_ending_yoshi_load_009583:
     STA.w SpriteTileset_192B                ;$009592 |
     JSR GM12_level_load_2_00A59C            ;$009595 |
     DEC.w GameMode_0100                     ;$009598 |
-    JSR TurnOffIO                           ;$00959B |
+    JSR turn_off_IO_00937D                  ;$00959B |
     JSR clear_out_layer3_0085FA             ;$00959E |
     JSR CODE_00A993                         ;$0095A1 |
     JSL CODE_0CA3C9                         ;$0095A4 |
@@ -2491,7 +2486,7 @@ GM21_ending_enemy_load_0095BC:
 GM23_ending_enemy_scene_0095C1:
     JSR clear_out_layer3_0085FA
     JSR Clear_1A_13D3                       ;$0095C4 |
-    JSR SetUpScreen                         ;$0095C7 |
+    JSR set_up_screen_008A79                ;$0095C7 |
     JSL CODE_0CAD8C                         ;$0095CA |
     JSL load_layer2_and_sprites_05801E      ;$0095CE |
     LDA.w CreditsScreenNumber_1DE9          ;$0095D2 |
@@ -2545,7 +2540,7 @@ GM25_ending_enemy_main_00962C:
 GM27_the_end_load_00963D:
     JSR clear_out_layer3_0085FA
     JSR Clear_1A_13D3                       ;$009640 |
-    JSR SetUpScreen                         ;$009643 |
+    JSR set_up_screen_008A79                ;$009643 |
     JSR CODE_00955E                         ;$009646 |
     LDA.b #$19                              ;$009649 |
     STA.w SpriteTileset_192B                ;$00964B |
@@ -2736,16 +2731,16 @@ load_boss_room_0097BC:
     STA.w ObjectTileset_1931                ;$0097D5 |
     JSL CODE_03D958                         ;$0097D8 |
     BIT.w IRQNMICommand_0D9B                ;$0097DC |
-    BVC .Iggy_Larry_009801                  ;$0097DF |
+    BVC .iggy_larry_009801                  ;$0097DF |
     JSR CODE_009925                         ;$0097E1 |
     LDY.w ActiveBoss_13FC                   ;$0097E4 |
     CPY.b #$03                              ;$0097E7 |
-    BCC .Roy_Morton_Ludwig_0097F1           ;$0097E9 |
-    BNE .Reznor_00983B                      ;$0097EB |
+    BCC .roy_morton_ludwig_0097f1           ;$0097E9 |
+    BNE .reznor_00983b                      ;$0097EB |
     LDA.b #$18                              ;$0097ED |
     BRA +                                   ;$0097EF |
 
-.Roy_Morton_Ludwig_0097F1:
+.roy_morton_ludwig_0097f1
     LDA.b #$03
     STA.w PlayerBehindNet_13F9              ;$0097F3 |
     LDA.b #$C8                              ;$0097F6 |
@@ -2754,7 +2749,7 @@ load_boss_room_0097BC:
 +   DEC.w ObjectTileset_1931                ;$0097FC |
     BRA +                                   ;$0097FF |
 
-.Iggy_Larry_009801:
+.iggy_larry_009801
     JSR CODE_00ADD9                         ;$009801 |
     JSR CODE_0092A8                         ;$009804 |
     LDX.b #$50                              ;$009807 |
@@ -2778,7 +2773,7 @@ load_boss_room_0097BC:
     LDA.w #$0010                            ;$009834 |
     STA.b Mode7YPos_3C                      ;$009837 |
     SEP #$20                                ;$009839 | A->8
-.Reznor_00983B:
+.reznor_00983b
     LDA.b #$13
 +   STA.w SpriteTileset_192B                ;$00983D |
     JSR upload_sprite_gfx_00A9DA            ;$009840 |
@@ -2793,7 +2788,7 @@ load_boss_room_0097BC:
     LDA.b #$20                              ;$009856 |
     STA.b ColorAddition_44                  ;$009858 |
     JSR GM04DoDMA                           ;$00985A |
-    JSR CODE_008ACD                         ;$00985D |
+    JSR set_mode7_params_008ACD             ;$00985D |
 run_level_physics_009860:
     JSL draw_mario_and_yoshi_00E2BD
     JSR mirror_player_position_00A2F3       ;$009864 |
@@ -2807,22 +2802,22 @@ DATA_009875:
     db $01,$00,$FF,$FF,$40,$00,$C0,$01
 
 boss_room_00987D:
-    JSR CODE_008ACD
-    BIT.w IRQNMICommand_0D9B                ;$009880 |
-    BVC CODE_009888                         ;$009883 |
-    JMP CODE_009A52                         ;$009885 |
+    JSR set_mode7_params_008ACD
+    BIT.w IRQNMICommand_0D9B                ;$009880 |\ test boss-room mode
+    BVC .iggy_larry_009888                  ;$009883 || branch if Iggy/Larry mode
+    JMP non_tilting_platform_boss_009A52    ;$009885 |/ otherwise, handle Reznor/Morton/Roy/Bowser
 
-CODE_009888:
+.iggy_larry_009888
     JSL OAM_reset_7F8000
     JSL CODE_03C0C6                         ;$00988C |
     RTS                                     ;$009890 |
 
-mode_7_VRAM_addresses:
+mode_7_VRAM_addresses_009891:
     dw $129E,$121E,$119E,$111E
     dw $161E,$159E,$151E,$149E
     dw $141E,$139E,$131E,$169E 
 
-DMA_mode_7_animations:                      ;        \ 
+DMA_mode_7_animations_0098A9:               ;        \ 
     LDA.w IRQNMICommand_0D9B                ;$0098A9 | If we are at bowser skip uploading lava tiles
     LSR                                     ;$0098AC |
     BCS .bowser                             ;$0098AD |
@@ -2865,7 +2860,7 @@ DMA_mode_7_animations:                      ;        \
     STX.w $4324                             ;$009901 |
     LDX.b #$04                              ;$009904 | Load DMA channel 2 for all transfers
 .upload_loop                                ;        |
-    LDA.w mode_7_VRAM_addresses,Y           ;$009906 | Load and store the target DMA address
+    LDA.w mode_7_VRAM_addresses_009891,Y    ;$009906 | Load and store the target DMA address
     STA.w $2116                             ;$009909 |
     LDA $02                                 ;$00990C | Load and store the DMA source offset
     STA.w $4322                             ;$00990E |
@@ -2988,7 +2983,7 @@ CODE_009925:
 .CODE_009A17:
     STA.b PlayerYPos_96
     JSR CODE_009A1F                         ;$009A19 |
-    JMP CODE_009283                         ;$009A1C |
+    JMP setup_window_HDMA_009283            ;$009A1C |
 
 CODE_009A1F:
     LDY.b #$10
@@ -3018,41 +3013,40 @@ return_009A4D:
 DATA_009A4E:
     db $FF,$01,$18,$30
 
-CODE_009A52:
+;; Bowser, Reznor, Morton, Lemmy, Ludwig, Roy, Wendy
+non_tilting_platform_boss_009A52:
     LDA.w IRQNMICommand_0D9B
-    LSR                                     ;$009A55 |
-    BCS CODE_009A6F                         ;$009A56 |
-    JSL update_screen_position_00F6DB       ;$009A58 |
-    JSL scroll_commands_and_layer_3_05BC00  ;$009A5C |
-    LDA.w ActiveBoss_13FC                   ;$009A60 |
-    CMP.b #$04                              ;$009A63 |
-    BEQ CODE_009A6F                         ;$009A65 |
-    JSR CODE_0086C7                         ;$009A67 |
-    JSL CODE_02827D                         ;$009A6A |
-    RTS                                     ;$009A6E |
+    LSR                                     ;$009A55 | move Bowser-mode flag into carry
+    BCS .OAM_reset_009A6F                   ;$009A56 |\ branch if in Bowser mode
+    JSL update_screen_position_00F6DB       ;$009A58 || not Bowser:
+    JSL scroll_commands_and_layer_3_05BC00  ;$009A5C ||
+    LDA.w ActiveBoss_13FC                   ;$009A60 ||
+    CMP.b #!BossReznor_04                   ;$009A63 ||
+    BEQ .OAM_reset_009A6F                   ;$009A65 ||\ branch if Reznor
+    JSR initialize_boss_OAM_0086C7          ;$009A67 ||| if Morton, Lemmy, Ludwig, Roy, Wendy:
+    JSL morton_lemmy_ludwig_roy_wend_02827D ;$009A6A |||
+    RTS                                     ;$009A6E ||/
 
-CODE_009A6F:
+.OAM_reset_009A6F
     JSL OAM_reset_7F8000
     RTS                                     ;$009A73 |
 
-SetUp0DA0GM4:
+update_joypad_presence_009A74:
     LDA.w $4016
     LSR                                     ;$009A77 |
     LDA.w $4017                             ;$009A78 |
     ROL                                     ;$009A7B |
     AND.b #$03                              ;$009A7C |
-    BEQ CODE_009A87                         ;$009A7E |
-    CMP.b #$03                              ;$009A80 |
-    BNE CODE_009A86                         ;$009A82 |
-    ORA.b #$80                              ;$009A84 |
-CODE_009A86:
-    DEC A
-CODE_009A87:
-    STA.w ControllersPresent_0DA0
+    BEQ ++                                  ;$009A7E |\
+    CMP.b #$03                              ;$009A80 ||
+    BNE +                                   ;$009A82 ||\
+    ORA.b #$80                              ;$009A84 ||/
++   DEC A                                   ;$009A86 |/
+++  STA.w ControllersPresent_0DA0           ;$009A87 |
     RTS                                     ;$009A8A |
 
 GM04_title_load_2_009A8B:
-    JSR SetUp0DA0GM4
+    JSR update_joypad_presence_009A74
     JSR GM12_level_load_2_00A59C            ;$009A8E |
     STZ.w InGameTimerHundreds_0F31          ;$009A91 |
     JSR clear_out_layer3_0085FA             ;$009A94 |
@@ -3082,7 +3076,7 @@ DATA_009AC8:
 
 CODE_009ACB:
     PHY
-    JSR SetUp0DA0GM4                        ;$009ACC |
+    JSR update_joypad_presence_009A74       ;$009ACC |
     PLY                                     ;$009ACF |
 CODE_009AD0:
     INC.w BlinkCursorTimer_1B91
@@ -3307,7 +3301,7 @@ ItrCntrlrSqnc:
     db $30,$00,$30,$FF
 
 GM07_title_main_009C64:
-    JSR SetUp0DA0GM4
+    JSR update_joypad_presence_009A74
     JSR has_pressed_AXBYET_009CBE           ;$009C67 |
     BNE CODE_009C9F                         ;$009C6A |
     JSR disable_controls_00F62D             ;$009C6C | has pressed a button
@@ -3347,7 +3341,7 @@ CODE_009C9F:
 set_intro_level_009CB0:
     LDA.b #$E9
     STA.w OverworldOverride_0109            ;$009CB2 |
-    JSR CODE_WRITEOW                        ;$009CB5 |
+    JSR write_save_data_buffer_009F06       ;$009CB5 |
     JSR CODE_009D38                         ;$009CB8 |
     JMP increment_game_mode_009417          ;$009CBB |
 
@@ -3651,37 +3645,37 @@ CODE_009ED4:
     RTS                                     ;$009EDF |
 
 TBL_009EE0:
-    db $28
-
-DATA_009EE1:
-    db $03,$4D,$01,$52,$01,$53,$01,$5B
-    db $08,$5C,$02,$57,$04,$30,$01
+    db $28,$03
+    db $4D,$01
+    db $52,$01
+    db $53,$01
+    db $5B,$08
+    db $5C,$02
+    db $57,$04
+    db $30,$01
 
 TBL_009EF0:
     db $01,$01,$02,$00,$02,$00,$68,$00
     db $78,$00,$68,$00,$78,$00,$06,$00
     db $07,$00,$06,$00,$07,$00
 
-CODE_WRITEOW:
-    LDX.b #$8D
-CODE_009F08:
-    STZ.w SaveDataBuffer_1F49-1,X
-    DEX                                     ;$009F0B |
-    BNE CODE_009F08                         ;$009F0C |
-    LDX.b #$0E                              ;$009F0E |
-CODE_009F10:
-    LDY.w TBL_009EE0,X
-    LDA.w DATA_009EE1,X                     ;$009F13 |
-    STA.w SaveDataBuffer_1F49,Y             ;$009F16 |
-    DEX                                     ;$009F19 |
-    DEX                                     ;$009F1A |
-    BPL CODE_009F10                         ;$009F1B |
-    LDX.b #$15                              ;$009F1D |
-CODE_009F1F:
-    LDA.w TBL_009EF0,X
-    STA.w SaveDataBufferSubmap_1FB8,X       ;$009F22 |
-    DEX                                     ;$009F25 |
-    BPL CODE_009F1F                         ;$009F26 |
+write_save_data_buffer_009F06:
+    LDX.b #$8D                              ;$009F06 | X: loop counter
+-   STZ.w SaveDataBuffer_1F49-1,X           ;$009F08 |\ clear $1F49..$1FD5
+    DEX                                     ;$009F0B ||
+    BNE -                                   ;$009F0C |/
+    LDX.b #$0E                              ;$009F0E | X: loop counter
+-   LDY.w TBL_009EE0,X                      ;$009F10 |\
+    LDA.w TBL_009EE0+1,X                    ;$009F13 ||
+    STA.w SaveDataBuffer_1F49,Y             ;$009F16 ||
+    DEX                                     ;$009F19 ||
+    DEX                                     ;$009F1A ||
+    BPL -                                   ;$009F1B |/
+    LDX.b #$15                              ;$009F1D | X: loop counter
+-   LDA.w TBL_009EF0,X                      ;$009F1F |\
+    STA.w SaveDataBufferSubmap_1FB8,X       ;$009F22 || write $1FB8..$1FCD
+    DEX                                     ;$009F25 ||
+    BPL -                                   ;$009F26 |/
     RTS                                     ;$009F28 |
 
 delay_game_mode_1_frame_009F29:
@@ -3860,7 +3854,7 @@ DATA_00A079:
     db $D8,$FF,$80,$00,$28,$01
 
 GM0C_overworld_load_00A087:
-    JSR TurnOffIO
+    JSR turn_off_IO_00937D
     LDA.w EnteringStarWarp_1B9C             ;$00A08A |
     BEQ +                                   ;$00A08D |
     JSL star_warp_to_submap_04853B          ;$00A08F |
@@ -3879,7 +3873,7 @@ GM0C_overworld_load_00A087:
 .not_intro_level_00A0B0:
     JSR clear_out_layer3_0085FA
     JSR upload_music_bank_1                 ;$00A0B3 |
-    JSR SetUpScreen                         ;$00A0B6 |
+    JSR set_up_screen_008A79                ;$00A0B6 |
     STZ.w MusicBackup_0DDA                  ;$00A0B9 |
     LDX.w CurrentPlayer_0DB3                ;$00A0BC |
     LDA.w PlayerLives_0DBE                  ;$00A0BF |
@@ -3966,7 +3960,7 @@ GM0C_overworld_load_00A087:
     DEX                                     ;$00A18B ||
     DEX                                     ;$00A18C ||
     BPL -                                   ;$00A18D |/
-    JSR CODE_0092A0                         ;$00A18F |
+    JSR window_HDMA_enable_0092A0           ;$00A18F |
     JMP increment_game_mode_0093F4          ;$00A192 |
 
 copy_from_save_buffer_00A195:
@@ -3994,10 +3988,10 @@ Clear_1A_13D3:
     RTS                                     ;$00A1BD |
 
 GM0E_overworld_main_00A1BE:
-    JSR SetUp0DA0GM4
+    JSR update_joypad_presence_009A74
     INC.b Frame_14                          ;$00A1C1 |
     JSL OAM_reset_7F8000                    ;$00A1C3 |
-    JSL GameMode_0E_Prim                    ;$00A1C7 |
+    JSL handle_overworld_048241             ;$00A1C7 |
     JMP consolidate_OAM_008494              ;$00A1CB |
 
 GrndShakeDispYLo:
@@ -4463,7 +4457,7 @@ GM12_level_load_2_00A59C:
     JSR clear_out_layer3_0085FA
     JSR disable_controls_00F62D             ;$00A59F |
     STZ.w UploadMarioStart_143A             ;$00A5A2 |
-    JSR SetUpScreen                         ;$00A5A5 |
+    JSR set_up_screen_008A79                ;$00A5A5 |
     JSR GM04DoDMA                           ;$00A5A8 |
     JSL load_level_layers_05809E            ;$00A5AB |
     LDA.w IRQNMICommand_0D9B                ;$00A5AF |
