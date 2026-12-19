@@ -1109,6 +1109,221 @@ OAMMirror_0200:
 ; the lower 8 bits of the object's X position on the screen
 OAMTileXPos_0200: skip 1
 
+struct OAMLvl1 $7E0200
+    ._0200:                skip $08
+    .LakituCloudFace_0208: skip $04
+    .YoshiTongue_020C:     skip $14
+    .SmokeSprites_0220:    skip $10
+    .CoinSprites_0230:     skip $20
+    .MinorExtended_0250:   skip $30
+    ._0280:                skip $10
+    .ExtendedSprites_0290: skip $20
+    .ScoreSprites_02B0:    skip $30
+    .ItemboxItem_02E0:     skip $04
+    ._02E4:                skip $0C
+    .ContactSprite_02F0:   skip $10
+    .HeldItemTurn_0300:    skip $04
+    .YoshisHeadTurn_0304:  skip $04
+    .MarioFlyExtra_0308:   skip $08
+    .MarioHead_0310:       skip $04
+    .MarioBody_0314:       skip $04
+    .MarioExtraTiles_0318: skip $08
+    .MarioCape_0320:       skip $04
+    ._0324:                skip $0C
+    .StandardSprites_0330: skip $D0
+endstruct
+
+struct OAMLvl2 $7E0200
+    .SPBlockMessage_0200:  skip $0C
+    ._020C:                skip $0C
+    .BounceBlocks_0218:    skip $08
+    .GoalTapeTens_0220:    skip $34
+    .GoalTapeOnes_0254:    skip $34
+    ._0288:                skip $08
+    .BonusGame1ups_0290:   skip $10
+    ._02A0:                skip $58
+    .MarioFireballs_02F8:  skip $08
+    .FlyBlkYoshi_0300:     skip $04
+    .FlyBlkNoYoshi_0304:   skip $04
+    ._0308:                skip $28
+    .ClusterSprites_0330:  skip $30
+    ._0360:                skip $48
+    .BossFireball_03A8:    skip $24
+    ._03CC:                skip $14
+    .ClusterSprites_03E0:  skip $20
+endstruct
+
+struct OAMLvl3 $7E0200
+    .NintendoPresent_0200: skip $0C
+    ._020C:                skip $24
+    .YoshiHouseBirds_0230: skip $08
+    ._0238:                skip $04
+    .YoshiHouseBirds_023C: skip $04
+    ._0240:                skip $08
+    .YoshiHouseBirds_0248: skip $04
+    .ScoreCoinIcon_024C:   skip $04
+    ._0250:                skip $50
+    .GHExitDoor_02A0:      skip $28
+    ._02C8:                skip $30
+    .YoshiWings_02F8:      skip $04
+    ._02FC:                skip $04
+    .LakituMarioIn_0300:   skip $08
+    ._0308:                skip $28
+    .LakituCloud_0330:     skip $08
+    .LakituFishRod_0338:   skip $20
+    ._0358:                skip $74
+    .MarioFlyExtra_03CC:   skip $08
+    .MarioHead_03D4:       skip $04
+    .MarioBody_03D8:       skip $04
+    .MarioExtraTiles_03DC: skip $08
+    .MarioCape_03E4:       skip $04
+    ._03E8:                skip $10
+    .LakituCloud_03F8:     skip $08
+endstruct
+
+struct OAMLvl4 $7E0200
+    ._0200:                skip $100
+    .BabyYoshiEating       skip $04
+    ._0304:                skip $28
+    .NetGateTurning_032C:  skip $24
+    ._0350:                skip $80
+    .MarioFlyExtra_03D0:   skip $08
+    .MarioHead_03D8:       skip $04
+    .MarioBody_03DC:       skip $04
+    .MarioExtraTiles_03E0: skip $08
+    .MarioCape_03E8:       skip $04
+    ._03EC:                skip $14
+endstruct
+
+struct OAMLvl5 $7E0200
+    ._0200:                skip $B0
+    .NoYoshiCastDoor_02B0: skip $30
+    ._02E0:                skip $10
+    .NoYoshiGHDoorR_02F0:  skip $10
+    ._0300:                skip $20
+    .NoYoshiGHDoorL_0320:  skip $10
+    ._0330:                skip $60
+    .NoYoshiSign_0390:     skip $20
+    ._03B0:                skip $50
+endstruct
+
+struct OAMReznor $7E0200
+    .Itembox_0200:         skip $04
+    .ScoreSprite_0204:     skip $08
+    ._020C:                skip $14
+    .SmokeSprites_0220:    skip $10
+    ._0230:                skip $60
+    .SmokeSprites_0290:    skip $10
+    .ReznorFires_02A0:     skip $10
+    ._02B0:                skip $48
+    .MarioFires_02F8:      skip $08
+    ._0300:                skip $08
+    .Mario_0308:           skip $1C
+    ._0324:                skip $08
+    .ItemboxFall_032C:     skip $04
+    ._0330:                skip $60
+    .Reznor_0390:          skip $60
+    ._03F0:                skip $10
+endstruct
+
+struct OAMIggyLarry $7E0200
+    ._0200:                skip $50
+    .MinorExtended_0250:   skip $30
+    ._0280:                skip $10
+    .SmokeSprites_0290:    skip $10
+    ._02A0:                skip $40
+    .Itembox_02E0:         skip $04
+    ._02E4:                skip $14
+    .MarioFires_02F8:      skip $08
+    ._0300:                skip $08
+    .Mario_0308:           skip $1C
+    ._0324:                skip $08
+    .ItemboxFall_032C:     skip $04
+    .StandardSprites_0330: skip $78
+    ._3A8:                 skip $08
+    .Lava_03A8:            skip $50
+endstruct
+
+struct OAMMortonRoy $7E0200
+    .Itembox_0200:         skip $04
+    .ScoreSpr_0204:        skip $08
+    .Pillars_020C:         skip $48
+    ._0254:                skip $40
+    .Background_0294:      skip $78
+    ._030C:                skip $84
+    .SmokeSprts_0390:      skip $10
+    .MarioFire_03A0:       skip $08
+    ._03A8:                skip $30
+    .ItemboxFall_03D8:     skip $04
+    ._03DC:                skip $04
+    .Mario_03E0:           skip $1C
+    ._03FC:                skip $04
+endstruct
+
+struct OAMLudwig $7E0200
+    .Itembox_0200:         skip $04
+    .Background_0204:      skip $EC
+    ._02F0:                skip $74
+    .BgLeftEdge_0364:      skip $18
+    ._037C:                skip $14
+    .SmokeSprites_0390:    skip $10
+    .MarioFires_03A0:      skip $08
+    .BossFires_03A8:       skip $28
+    ._03D0:                skip $08
+    .ItemboxFall_03D8:     skip $04
+    ._03DC:                skip $04
+    .Mario_03E0:           skip $1C
+    ._03FC:                skip $04
+endstruct
+
+struct OAMBowserBeforeKill $7E0200
+    .Itembox_0200:         skip $04
+    .ItemBoxOutline_0204:  skip $10
+    .Floor_0214:           skip $40
+    ._0254:                skip $3C
+    .SmokeExtSprites_0290: skip $10
+    .HelpText_02A0:        skip $08
+    .ExtendedSprites_02A8: skip $08
+    ._02B0:                skip $3C
+    .HurtStars_02EC:       skip $10
+    .Teardrop_02FC:        skip $04
+    .MechakoopaTurn_0300:  skip $08
+    .MarioTurnMecha_0308:  skip $1C
+    ._0324:                skip $08
+    .ItemboxFall_032C:     skip $04
+    .Mechakoopas_0330:     skip $28
+    .FireMushroom_0358:    skip $18
+    .BallPeachSmoke_0370:  skip $30
+    .MarioFires_03A0:      skip $08
+    ._03A8:                skip $14
+    .Floor_03BC:           skip $44
+endstruct
+
+struct OAMBowserAfterKill $7E0200
+    .TextExplosion_0200:   skip $74
+    .TxtExplSparkles_0274: skip $0C
+    .TextExplosion_0280:   skip $80
+    .TxtExplFirework_0300: skip $04
+    .TextExplosion_0304:   skip $48
+    .TxtExplBlush_034C:    skip $04
+    .Floor_0350:           skip $80
+    .Peach_03D0:           skip $10
+    .Mario_03E0:           skip $1C
+    ._03FC:                skip $04
+endstruct
+
+assert sizeof(OAMLvl1) == $200
+assert sizeof(OAMLvl2) == $200
+assert sizeof(OAMLvl3) == $200
+assert sizeof(OAMLvl4) == $200
+assert sizeof(OAMLvl5) == $200
+assert sizeof(OAMReznor) == $200
+assert sizeof(OAMIggyLarry) == $200
+assert sizeof(OAMMortonRoy) == $200
+assert sizeof(OAMLudwig) == $200
+assert sizeof(OAMBowserBeforeKill) == $200
+assert sizeof(OAMBowserAfterKill) == $200
+
 ; === $7E0201 ===
 ; 128 objects
 ; the 8 bits of the object's Y position on the screen
