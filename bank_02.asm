@@ -374,21 +374,21 @@ morton_lemmy_ludwig_roy_wend_02827D:
     CMP.b #$01                              ;$02837E |
     BNE .update_normal_piece_flicker_028398 ;$028380 |\ skip if not Ludwig
     LDA.b #$CD                              ;$028382 || use normal flicker update unless sprite slot 9 is in state 1
-    STA.w $02BF                             ;$028384 ||
-    STA.w $02C3                             ;$028387 ||
-    STA.w $02C7                             ;$02838A ||
-    STA.w $02CB                             ;$02838D ||
-    STA.w $02CF                             ;$028390 ||
-    STA.w $02D3                             ;$028393 ||
+    STA.w OAMLudwig.Background_0204+$BB     ;$028384 ||
+    STA.w OAMLudwig.Background_0204+$BF     ;$028387 ||
+    STA.w OAMLudwig.Background_0204+$C3     ;$02838A ||
+    STA.w OAMLudwig.Background_0204+$C7     ;$02838D ||
+    STA.w OAMLudwig.Background_0204+$CB     ;$028390 ||
+    STA.w OAMLudwig.Background_0204+$CF     ;$028393 ||
     BRA .update_boss_interaction_0283C4     ;$028396 |/
 
 .update_normal_piece_flicker_028398
     LDA.b Frame_14
     AND.b #$03                              ;$02839A |
     BNE .update_boss_interaction_0283C4     ;$02839C |
-    STZ $00                                 ;$02839E | $00: loop counter
+    STZ $00                                 ;$02839E | $00: loop counter (0..3)
 -   LDX $00                                 ;$0283A0 |\
-    LDA.l .DATA_0283C8,X                    ;$0283A2 ||
+    LDA.l .pillar_OAM_indices_0283C8,X      ;$0283A2 ||
     TAY                                     ;$0283A6 ||
     JSL get_RNG_01ACF7                      ;$0283A7 ||
     AND.b #$01                              ;$0283AB ||
@@ -406,7 +406,7 @@ morton_lemmy_ludwig_roy_wend_02827D:
     JSR CODE_0283CE
     RTL                                     ;$0283C7 |
 
-.DATA_0283C8
+.pillar_OAM_indices_0283C8
     db $00,$04,$08,$0C
 
 DATA_0283CC:
@@ -421,20 +421,17 @@ CODE_0283CE:
     CLC                                     ;$0283D9 |
     ADC.b #$10                              ;$0283DA |
     STA $0D                                 ;$0283DC |
-    LDX.b #$01                              ;$0283DE |
-CODE_0283E0:
-    STX $0F
-    LDA.w BossPillarFalling_18A8,X          ;$0283E2 |
-    BEQ CODE_0283F4                         ;$0283E5 |
-    BMI CODE_0283F1                         ;$0283E7 |
-    STA.w PlayerIsFrozen_13FB               ;$0283E9 |
-    STA.b SpriteLock_9D                     ;$0283EC |
-    JSR CODE_0283F8                         ;$0283EE |
-CODE_0283F1:
-    JSR CODE_028439
-CODE_0283F4:
-    DEX
-    BPL CODE_0283E0                         ;$0283F5 |
+    LDX.b #$01                              ;$0283DE | X: loop counter
+-   STX $0F                                 ;$0283E0 |\
+    LDA.w BossPillarFalling_18A8,X          ;$0283E2 ||
+    BEQ ++                                  ;$0283E5 ||\ branch if pillar not falling yet
+    BMI +                                   ;$0283E7 |||\ branch if pillar is fallen
+    STA.w PlayerIsFrozen_13FB               ;$0283E9 |||| if pillar is falling:
+    STA.b SpriteLock_9D                     ;$0283EC ||||
+    JSR CODE_0283F8                         ;$0283EE |||/
++   JSR CODE_028439                         ;$0283F1 ||/
+++  DEX                                     ;$0283F4 ||
+    BPL -                                   ;$0283F5 |/ repeat once?
     RTS                                     ;$0283F7 |
 
 CODE_0283F8:
@@ -447,7 +444,7 @@ CODE_0283F8:
     SEC                                     ;$028400 |
     ADC.w BossPillarYPos_18AA,X             ;$028401 |
     CMP.b #$B0                              ;$028404 |
-    BCC CODE_028435                         ;$028406 |
+    BCC .CODE_028435                        ;$028406 |
     ASL.w BossPillarFalling_18A8,X          ;$028408 |
     SEC                                     ;$02840B |
     ROR.w BossPillarFalling_18A8,X          ;$02840C |
@@ -456,72 +453,69 @@ CODE_0283F8:
     LDA.b #$09                              ;$028414 |
     STA.w SPCIO3_1DFC                       ;$028416 |
     CPX.b #$00                              ;$028419 |
-    BNE CODE_02842A                         ;$02841B |
-    LDA.w BossPillarFalling_18A8+1          ;$02841D |
-    BNE CODE_02842A                         ;$028420 |
-    INC.w BossPillarFalling_18A8+1          ;$028422 |
-    STZ.w BossPillarYPos_18AA+1             ;$028425 |
-    BRA CODE_028433                         ;$028428 |
+    BNE .CODE_02842A                        ;$02841B |\
+    LDA.w BossPillarFalling_18A8+1          ;$02841D ||
+    BNE .CODE_02842A                        ;$028420 ||
+    INC.w BossPillarFalling_18A8+1          ;$028422 ||
+    STZ.w BossPillarYPos_18AA+1             ;$028425 ||
+    BRA .CODE_028433                        ;$028428 |/
 
-CODE_02842A:
+.CODE_02842A
     CPX.b #$01
-    BNE CODE_028433                         ;$02842C |
+    BNE .CODE_028433                        ;$02842C |
     STZ.b SpriteLock_9D                     ;$02842E |
     STZ.w PlayerIsFrozen_13FB               ;$028430 |
-CODE_028433:
+.CODE_028433
     LDA.b #$B0
-CODE_028435:
+.CODE_028435
     STA.w BossPillarYPos_18AA,X
     RTS                                     ;$028438 |
 
 CODE_028439:
     LDA.l DATA_0283CC,X
     TAY                                     ;$02843D |
-    STZ $00                                 ;$02843E |
-CODE_028440:
-    LDA.b #$F0
-    STA.w $0201,Y                           ;$028442 |
-    LDA.w BossPillarYPos_18AA,X             ;$028445 |
-    SEC                                     ;$028448 |
-    SBC.b Layer1YPos_1C                     ;$028449 |
-    SEC                                     ;$02844B |
-    SBC.w ScreenShakeYOffset_1888           ;$02844C |
-    SEC                                     ;$02844F |
-    SBC $00                                 ;$028450 |
-    CMP.b #$20                              ;$028452 |
-    BCC return_02848C                       ;$028454 |
-    CMP.b #$A4                              ;$028456 |
-    BCS CODE_02845D                         ;$028458 |
-    STA.w $0201,Y                           ;$02845A |
-CODE_02845D:
-    LDA $0C,X
-    STA.w OAMMirror_0200,Y                  ;$02845F |
-    LDA.b #$E6                              ;$028462 |
-    LDX $00                                 ;$028464 |
-    BEQ CODE_02846A                         ;$028466 |
-    LDA.b #$08                              ;$028468 |
-CODE_02846A:
-    STA.w $0202,Y
-    LDA.b #$0D                              ;$02846D |
-    STA.w $0203,Y                           ;$02846F |
-    TYA                                     ;$028472 |
-    LSR                                     ;$028473 |
-    LSR                                     ;$028474 |
-    TAX                                     ;$028475 |
-    LDA.b #$02                              ;$028476 |
-    STA.w OAMTileSize_0420,X                ;$028478 |
-    LDX $0F                                 ;$02847B |
-    INY                                     ;$02847D |
-    INY                                     ;$02847E |
-    INY                                     ;$02847F |
-    INY                                     ;$028480 |
-    LDA $00                                 ;$028481 |
-    CLC                                     ;$028483 |
-    ADC.b #$10                              ;$028484 |
-    STA $00                                 ;$028486 |
-    CMP.b #$90                              ;$028488 |
-    BCC CODE_028440                         ;$02848A |
-return_02848C:
+    STZ $00                                 ;$02843E | $00: loop control
+-   LDA.b #$F0                              ;$028440 |\
+    STA.w $0201,Y                           ;$028442 ||
+    LDA.w BossPillarYPos_18AA,X             ;$028445 ||
+    SEC                                     ;$028448 ||
+    SBC.b Layer1YPos_1C                     ;$028449 ||
+    SEC                                     ;$02844B ||
+    SBC.w ScreenShakeYOffset_1888           ;$02844C ||
+    SEC                                     ;$02844F ||
+    SBC $00                                 ;$028450 ||
+    CMP.b #$20                              ;$028452 ||\
+    BCC .return_02848C                      ;$028454 ||/ return if ;;;
+    CMP.b #$A4                              ;$028456 ||
+    BCS +                                   ;$028458 ||\ skip if ;;;
+    STA.w $0201,Y                           ;$02845A ||/
++   LDA $0C,X                               ;$02845D ||
+    STA.w OAMMirror_0200,Y                  ;$02845F ||
+    LDA.b #$E6                              ;$028462 ||
+    LDX $00                                 ;$028464 ||
+    BEQ +                                   ;$028466 ||\ skip if ;;;
+    LDA.b #$08                              ;$028468 ||/
++   STA.w $0202,Y                           ;$02846A ||
+    LDA.b #$0D                              ;$02846D ||
+    STA.w $0203,Y                           ;$02846F ||
+    TYA                                     ;$028472 ||
+    LSR                                     ;$028473 ||
+    LSR                                     ;$028474 ||
+    TAX                                     ;$028475 ||
+    LDA.b #$02                              ;$028476 ||
+    STA.w OAMTileSize_0420,X                ;$028478 ||
+    LDX $0F                                 ;$02847B ||
+    INY                                     ;$02847D ||
+    INY                                     ;$02847E ||
+    INY                                     ;$02847F ||
+    INY                                     ;$028480 ||
+    LDA $00                                 ;$028481 ||
+    CLC                                     ;$028483 ||
+    ADC.b #$10                              ;$028484 ||
+    STA $00                                 ;$028486 ||
+    CMP.b #$90                              ;$028488 ||
+    BCC -                                   ;$02848A |/ loop back if $00 < 0x90
+.return_02848C
     RTS
 
 SubHorzPosBnk2:
@@ -1014,7 +1008,7 @@ handle_interactive_blocks_028752:
     LDA $04                                 ;$028818 | $04: block event type
     CMP.b #!BlockEvtOnOffBlock_05           ;$02881A | 05 = On/Off block
     BNE +                                   ;$02881C |\
-    LDX.b #$0B                              ;$02881E || SFX ON/OFF switch
+    LDX.b #!SFXOnOffSwitch_0B               ;$02881E || SFX ON/OFF switch
     STX.w SPCIO0_1DF9                       ;$028820 |/
 +   TAX                                     ;$028823 |
     LDA.w .block_bounce_028789,X            ;$028824 |
@@ -2324,7 +2318,7 @@ CODE_029182:
     LDY.w BounceSprNumber_1699,X            ;$029185 |
     CPY.b #$06                              ;$029188 |
     BCC CODE_029199                         ;$02918A |
-    LDA.b #$0B                              ;$02918C |
+    LDA.b #!SFXOnOffSwitch_0B               ;$02918C |
     STA.w SPCIO0_1DF9                       ;$02918E |
     LDA.w OnOffSwitch_14AF                  ;$029191 |
     EOR.b #$01                              ;$029194 |
@@ -4322,7 +4316,7 @@ CODE_02A03B:
 CODE_02A042:
     JSR CODE_02A02C
 CODE_02A045:
-    LDA.b #$01
+    LDA.b #!SFXHitHead_01
     STA.w SPCIO0_1DF9                       ;$02A047 |
     LDA.b #$0F                              ;$02A04A |
     JMP kill_extended_sprite_02A4E0         ;$02A04C |
@@ -4419,7 +4413,7 @@ ProcessFireball:
     CMP.b #$05                              ;$02A102 |
     BCC .FireRtNExtSprite                   ;$02A104 |
 .ChuckFireKill:
-    LDA.b #$02
+    LDA.b #!SFXSpinJumpSpiky_02
     STA.w SPCIO0_1DF9                       ;$02A108 |
     LDA.b #!StatusFall_02                   ;$02A10B |
     STA.w SpriteStatus_14C8,X               ;$02A10D |
@@ -4433,7 +4427,7 @@ ProcessFireball:
     BRA .FireRtNExtSprite                   ;$02A122 |
 
 .TurnSpriteToCoin:
-    LDA.b #$03
+    LDA.b #!SFXKickShell_03
     STA.w SPCIO0_1DF9                       ;$02A126 |
     LDA.b #!Coin_21                         ;$02A129 |
     STA.b SpriteNumber_9E,X                 ;$02A12B |
@@ -9447,7 +9441,7 @@ preparing_split_02C582:
     STZ.b SpritePhase_C2,X
     LDA.b #$50                              ;$02C5A9 |
     STA.w SpriteStun_1540,X                 ;$02C5AB |
-    LDA.b #$10                              ;$02C5AE |
+    LDA.b #!SFXMagikoopaMagic_10            ;$02C5AE |
     STA.w SPCIO0_1DF9                       ;$02C5B0 |
     STZ.w ChuckSplitFlag_185E               ;$02C5B3 |
     JSR .generate_chuck_02C5BC              ;$02C5B6 |
@@ -9588,7 +9582,8 @@ CODE_02C6A7:
     CMP.b #$01                              ;$02C6B1 |
     BRA CODE_02C6BA                         ;$02C6B3 |
 
-    LDA.b #$24                              ;$02C6B5 |
+.unreachable_02C6B5
+    LDA.b #!SFXSilence_24                   ;$02C6B5 |
     STA.w SPCIO0_1DF9                       ;$02C6B7 |
 CODE_02C6BA:
     JSR CODE_02D50C
@@ -9625,7 +9620,7 @@ CODE_02C6EC:
     LDA.b Frame_14                          ;$02C701 |
     AND.b #$07                              ;$02C703 |
     BNE CODE_02C70C                         ;$02C705 |
-    LDA.b #$01                              ;$02C707 |
+    LDA.b #!SFXHitHead_01                   ;$02C707 |
     STA.w SPCIO0_1DF9                       ;$02C709 |
 CODE_02C70C:
     INY
@@ -9730,7 +9725,7 @@ CODE_02C79D:
     STZ.b SpriteXSpeed_B6,X
     LDA.b #!StatusFall_02                   ;$02C7B3 |
     STA.w SpriteStatus_14C8,X               ;$02C7B5 |
-    LDA.b #$03                              ;$02C7B8 |
+    LDA.b #!SFXKickShell_03                 ;$02C7B8 |
     STA.w SPCIO0_1DF9                       ;$02C7BA |
     LDA.b #$03                              ;$02C7BD |
     JSL GivePoints                          ;$02C7BF |
@@ -9743,7 +9738,7 @@ CODE_02C79D:
     BPL CODE_02C810                         ;$02C7CB |
     LDA.b #$05                              ;$02C7CD |
     STA.w SpriteSprContact_1564,X           ;$02C7CF |
-    LDA.b #$02                              ;$02C7D2 |
+    LDA.b #!SFXSpinJumpSpiky_02             ;$02C7D2 |
     STA.w SPCIO0_1DF9                       ;$02C7D4 |
     JSL DisplayContactGfx                   ;$02C7D7 |
     JSL BoostMarioSpeed                     ;$02C7DB |
@@ -11548,8 +11543,15 @@ DATA_02D51E:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF
 
-DATA_02D57F:
-    db $FF,$13,$14,$15,$16,$17,$18,$19
+sfx_list_02D57F:
+    db !SFXTimeOut_FF
+    db !SFXEnemyStomp1_13
+    db !SFXEnemyStomp2_14
+    db !SFXEnemyStomp3_15
+    db !SFXEnemyStomp4_16
+    db !SFXEnemyStomp5_17
+    db !SFXEnemyStomp6_18
+    db !SFXEnemyStomp7_19
 
 banzai_main_02D587:
     JSR CODE_02D5E4
@@ -15479,7 +15481,7 @@ CODE_02F247:
     CMP.b #$08                              ;$02F267 |
     BMI CODE_02F296                         ;$02F269 |
 CODE_02F26B:
-    LDA.b #$03
+    LDA.b #!SFXKickShell_03
     STA.w SPCIO0_1DF9                       ;$02F26D |
     JSL BoostMarioSpeed                     ;$02F270 |
     LDA.w Sprite_151C,X                     ;$02F274 |
@@ -15519,7 +15521,7 @@ ADDR_02F2B5:
     LDY.w StarKillCounter_18D2              ;$02F2B9 |
     CPY.b #$08                              ;$02F2BC |
     BCS return_02F2C6                       ;$02F2BE |
-    LDA.w DATA_02D57F,Y                     ;$02F2C0 |
+    LDA.w sfx_list_02D57F,Y                 ;$02F2C0 |
     STA.w SPCIO0_1DF9                       ;$02F2C3 |
 return_02F2C6:
     RTS

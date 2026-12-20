@@ -3540,7 +3540,7 @@ CODE_01998F:
     JMP StunThrowBlock
 
 CODE_01999E:
-    LDA.b #$01
+    LDA.b #!SFXHitHead_01
     STA.w SPCIO0_1DF9                       ;$0199A0 |
     JSR flip_sprite_dir_0190A2              ;$0199A3 |
     LDA.w SpriteOffscreenX_15A0,X           ;$0199A6 |
@@ -4672,7 +4672,7 @@ StunBabyYoshi:
     LDY.w Sprite_160E,X
     LDA.b #!StatusEmpty_00                  ;$01A28B |
     STA.w SpriteStatus_14C8,Y               ;$01A28D |
-    LDA.b #$06                              ;$01A290 |
+    LDA.b #!SFXYoshiGulp_06                 ;$01A290 |
     STA.w SPCIO0_1DF9                       ;$01A292 |
     LDA.w Sprite_160E,Y                     ;$01A295 |
     BNE CODE_01A2F4                         ;$01A298 |
@@ -5176,7 +5176,13 @@ CODE_01A5DA:
     RTS
 
 kill_count_sfx_01A61E:
-    db $13,$14,$15,$16,$17,$18,$19
+    db !SFXEnemyStomp1_13
+    db !SFXEnemyStomp2_14
+    db !SFXEnemyStomp3_15
+    db !SFXEnemyStomp4_16
+    db !SFXEnemyStomp5_17
+    db !SFXEnemyStomp6_18
+    db !SFXEnemyStomp7_19
 
 CODE_01A625:
     LDA.b SpriteNumber_9E,X
@@ -5321,7 +5327,7 @@ try_hop_kick_sprite_01A6D9:
     RTS                                     ;$01A727 |/
 
 PlayKickSfx:
-    LDA.b #$03
+    LDA.b #!SFXKickShell_03
     STA.w SPCIO0_1DF9                       ;$01A72A |
 return_01A72D:
     RTS
@@ -5552,7 +5558,7 @@ interaction_without_star_01A87E:
     ORA.w RidingYoshi_187A                  ;$01A8D3 |
     BEQ lateral_contact_01A8E6              ;$01A8D6 | branch if player is landing without spin/Yoshi
 bounce_off_enemy_01A8D8:
-    LDA.b #$02                              ;$01A8D8 |
+    LDA.b #!SFXSpinJumpSpiky_02             ;$01A8D8 |
     STA.w SPCIO0_1DF9                       ;$01A8DA | play Spin jump Contact SFX
     JSL BoostMarioSpeed                     ;$01A8DD |
     JSL DisplayContactGfx                   ;$01A8E1 |
@@ -5599,7 +5605,7 @@ spin_kill_sprite_effects_01A924:
 +   JSR spin_kill_sprite_019ACB             ;$01A935 |
     JSL create_4_spinjump_stars_07FC3B      ;$01A938 |
     JSR CODE_01AB46                         ;$01A93C |
-    LDA.b #$08                              ;$01A93F |
+    LDA.b #!SFXSpinJumpKill_08              ;$01A93F |
     STA.w SPCIO0_1DF9                       ;$01A941 | play Kill enemy with a spin jump SFX
     JMP kill_lakitu_cloud_01A9F2            ;$01A944 |
 
@@ -5845,7 +5851,7 @@ player_vs_carryable_01AA42:
 ..process_pressing_pswitch:
     ASL.w dpmksPiS_167A,X                   ;$01AAF7 |
     LSR.w dpmksPiS_167A,X                   ;$01AAFA | disable default Mario interaction for the switch
-    LDA.b #$0B                              ;$01AAFD |
+    LDA.b #!SFXOnOffSwitch_0B               ;$01AAFD |
     STA.w SPCIO0_1DF9                       ;$01AAFF | SFX for pressing a P-switch
     LDA.w MusicBackup_0DDA                  ;$01AB02 |
     BMI +                                   ;$01AB05 |\
@@ -6579,7 +6585,7 @@ main_thwimp_01AF9F:
     BRA .CODE_01B006                        ;$01AFFA |
 
 .CODE_01AFFC:
-    LDA.b #$01
+    LDA.b #!SFXHitHead_01
     STA.w SPCIO0_1DF9                       ;$01AFFE |
     LDA.b #$40                              ;$01B001 |
     STA.w SpriteStun_1540,X                 ;$01B003 |
@@ -6740,7 +6746,7 @@ CODE_01B10A:
 kick_kill_sprite_01B12A:
     LDA.b #$10
     STA.w KickTimer_149A                    ;$01B12C |
-    LDA.b #$03                              ;$01B12F |
+    LDA.b #!SFXKickShell_03                 ;$01B12F |
     STA.w SPCIO0_1DF9                       ;$01B131 |
     JSR get_player_spr_relative_x_01AD30    ;$01B134 |
     LDA.w DATA_01B023,Y                     ;$01B137 |
@@ -7271,7 +7277,7 @@ hit_flying_block_01B4E2:
     LDA.b #$10                              ;$01B4ED ||
     STA.w SpriteLava_1558,X                 ;$01B4EF |/
 play_head_hit_sfx_01B4F2:
-    LDA.b #$01
+    LDA.b #!SFXHitHead_01
     STA.w SPCIO0_1DF9                       ;$01B4F4 | play Hit head SFX
 return_not_on_top_01B4F7:
     CLC
@@ -8142,7 +8148,7 @@ main_climbing_door_01BACD:
     LDA.w SpritePlayerContact_154C,X        ;$01BAD0 |
     CMP.b #$01                              ;$01BAD3 |
     BNE CODE_01BAF5                         ;$01BAD5 |
-    LDA.b #$0F                              ;$01BAD7 |
+    LDA.b #!SFXFlyHurtNetRotate_0F          ;$01BAD7 |
     STA.w SPCIO0_1DF9                       ;$01BAD9 |
     LDA.b #!GenNetDoorEmpty_19              ;$01BADC |
     JSL gen_tile_from_spr2_03C000           ;$01BADE |
@@ -8344,7 +8350,7 @@ main_magikoopas_magic_01BC38:
     BEQ .CODE_01BCBD                        ;$01BC58 |
     LDA.w SpriteOffscreenX_15A0,X           ;$01BC5A |
     BNE .CODE_01BCBD                        ;$01BC5D |
-    LDA.b #$01                              ;$01BC5F |
+    LDA.b #!SFXHitHead_01                   ;$01BC5F |
     STA.w SPCIO0_1DF9                       ;$01BC61 |
     STZ.w SpriteStatus_14C8,X               ;$01BC64 |
     LDA.w SprMap16TouchVertLow_185F         ;$01BC67 |
@@ -8719,7 +8725,7 @@ CODE_01BF1F:
     RTS                                     ;$01BF27 |
 
 CODE_01BF28:
-    LDA.b #$10
+    LDA.b #!SFXMagikoopaMagic_10
     STA.w SPCIO0_1DF9                       ;$01BF2A |
     LDA.b #!StatusNormal_08                 ;$01BF2D |
     STA.w SpriteStatus_14C8,Y               ;$01BF2F |
@@ -9252,7 +9258,7 @@ main_balloon_key_fly_spr_01C1F2:
     STA.w PBalloonFlag_13F3                 ;$01C301 | set inflation animation
     LDA.b #$FF                              ;$01C304 |
     STA.w PBalloonTimer_1891                ;$01C306 |
-    LDA.b #$1E                              ;$01C309 |
+    LDA.b #!SFXPBalloon_1E                  ;$01C309 |
     STA.w SPCIO0_1DF9                       ;$01C30B |
     RTS                                     ;$01C30E |
 
@@ -9590,7 +9596,7 @@ powerup_sfx_and_points_01C56F:
     LDY.w Sprite_1534,X                     ;$01C571 |
     BNE +                                   ;$01C574 |\ skip if Mushroom dropped from the item box
     JSL GivePoints                          ;$01C576 |/
-+   LDA.b #$0A                              ;$01C57A |
++   LDA.b #!SFXGetPowerup_0A                ;$01C57A |
     STA.w SPCIO0_1DF9                       ;$01C57C |
     RTS                                     ;$01C57F |
 
@@ -9611,7 +9617,7 @@ GiveMarioStar:
 GiveMarioCape:
     LDA.b #$02
     STA.b Powerup_19                        ;$01C59A |
-    LDA.b #$0D                              ;$01C59C |
+    LDA.b #!SFXGetCape_0D                   ;$01C59C |
     STA.w SPCIO0_1DF9                       ;$01C59E |
     LDA.b #$04                              ;$01C5A1 |
     JSL GivePoints                          ;$01C5A3 |
@@ -11012,7 +11018,7 @@ CODE_01CFC6:
     CMP.b #$03                              ;$01CFCC |
     BCC return_01CFDF                       ;$01CFCE |
 CODE_01CFD0:
-    LDA.b #$1F
+    LDA.b #!SFXKoopalingDeath_1F
     STA.w SPCIO0_1DF9                       ;$01CFD2 |
     LDA.b #$04                              ;$01CFD5 |
     STA.w Sprite_151C,X                     ;$01CFD7 |
@@ -11437,7 +11443,7 @@ CODE_01D2E3:
     JSR CODE_01D351                         ;$01D2F6 |
     LDA.b #$D0                              ;$01D2F9 |
     STA.b PlayerYSpeed_7D                   ;$01D2FB |
-    LDA.b #$02                              ;$01D2FD |
+    LDA.b #!SFXSpinJumpSpiky_02             ;$01D2FD |
     STA.w SPCIO0_1DF9                       ;$01D2FF |
     LDA.w SpriteAnimation_1602,X            ;$01D302 |
     CMP.b #$1B                              ;$01D305 |
@@ -11461,7 +11467,7 @@ return_01D31D:
     RTS
 
 ADDR_01D31E:
-    LDA.b #$01
+    LDA.b #!SFXHitHead_01
     STA.w SPCIO0_1DF9                       ;$01D320 |
     LDA.b PlayerYSpeed_7D                   ;$01D323 |
     BPL ADDR_01D32C                         ;$01D325 |
@@ -11476,7 +11482,7 @@ ADDR_01D32C:
     RTS                                     ;$01D333 |
 
 CODE_01D334:
-    LDA.b #$01
+    LDA.b #!SFXHitHead_01
     STA.w SPCIO0_1DF9                       ;$01D336 |
     LDA.b PlayerYSpeed_7D                   ;$01D339 |
     BPL CODE_01D342                         ;$01D33B |
@@ -11580,7 +11586,7 @@ CODE_01D3BA:
     STA.w ExtSprNumber_170B,Y               ;$01D3EB |
     LDA.b #$0F                              ;$01D3EE |
     STA.w ExtSprTimer_176F,Y                ;$01D3F0 |
-    LDA.b #$01                              ;$01D3F3 |
+    LDA.b #!SFXHitHead_01                   ;$01D3F3 |
     STA.w SPCIO0_1DF9                       ;$01D3F5 |
     INC.w SpriteKill_1626,X                 ;$01D3F8 |
     LDA.w SpriteKill_1626,X                 ;$01D3FB |
@@ -12993,7 +12999,7 @@ CODE_01DE69:
     BCS CODE_01DE8C                         ;$01DE71 |
     LDA.b #$10                              ;$01DE73 |
     STA.b PlayerYSpeed_7D                   ;$01DE75 |
-    LDA.b #$0B                              ;$01DE77 |
+    LDA.b #!SFXOnOffSwitch_0B               ;$01DE77 |
     STA.w SPCIO0_1DF9                       ;$01DE79 |
     INC.b SpritePhase_C2,X                  ;$01DE7C |
     LDY.w SpriteAnimationTimer_1570,X       ;$01DE7E |
@@ -13991,7 +13997,7 @@ CODE_01E5DB:
 CODE_01E5EB:
     JSR CODE_01AB46
     JSL DisplayContactGfx                   ;$01E5EE |
-    LDA.b #$07                              ;$01E5F2 |
+    LDA.b #!SFXDryBonesCollapse_07          ;$01E5F2 |
     STA.w SPCIO0_1DF9                       ;$01E5F4 |
     JSL BoostMarioSpeed                     ;$01E5F7 |
     INC.w Sprite_1534,X                     ;$01E5FB |
@@ -15413,7 +15419,7 @@ process_yoshi_tongue_01F0A2:
     dw spitting_01F12E                      ;$01F0D1 | 3
 
 process_eaten_berry_01F0D3:
-    LDA.b #$06
+    LDA.b #!SFXYoshiGulp_06
     STA.w SPCIO0_1DF9                       ;$01F0D5 | play Yoshi gulp sound
     JSL collect_1_coin_05B34A               ;$01F0D8 |
     LDA.w EatenBerryType_18D6               ;$01F0DC |
@@ -15667,7 +15673,7 @@ DATA_01F2DC:
     db $00,$F8,$08
 
 spit_sprite_01F2DF:
-    LDA.b #$20
+    LDA.b #!SFXYoshiSpit_20
     STA.w SPCIO0_1DF9                       ;$01F2E1 | play Yoshi spit sound
     LDA.w dnctswye_1686,Y                   ;$01F2E4 |
     AND.b #$40                              ;$01F2E7 |
@@ -16053,7 +16059,7 @@ process_tongue_01F4B2:
     LDA.w dnctswye_1686,Y                   ;$01F59B |
     LSR                                     ;$01F59E |
     BCC .lick_sprite_01F5A7                 ;$01F59F | do not lick sprites with Inedible tweaker
-    LDA.b #$01                              ;$01F5A1 |
+    LDA.b #!SFXHitHead_01                   ;$01F5A1 |
     STA.w SPCIO0_1DF9                       ;$01F5A3 |
     RTS                                     ;$01F5A6 |
 
@@ -17106,7 +17112,7 @@ CODE_01FD0C:
     STA.w ExtSprNumber_170B,Y               ;$01FD38 |
     LDA.b #$0F                              ;$01FD3B |
     STA.w ExtSprTimer_176F,Y                ;$01FD3D |
-    LDA.b #$01                              ;$01FD40 |
+    LDA.b #!SFXHitHead_01                   ;$01FD40 |
     STA.w SPCIO0_1DF9                       ;$01FD42 |
     LDA.b #$10                              ;$01FD45 |
     STA.w SpritePlayerContact_154C,X        ;$01FD47 |
@@ -17166,7 +17172,7 @@ CODE_01FDA9:
     RTS                                     ;$01FDB1 |
 
 GenerateBall:
-    LDA.b #$20
+    LDA.b #!SFXYoshiSpit_20
     STA.w SPCIO0_1DF9                       ;$01FDB4 |
     LDA.b #!StatusNormal_08                 ;$01FDB7 |
     STA.w SpriteStatus_14C8,Y               ;$01FDB9 |

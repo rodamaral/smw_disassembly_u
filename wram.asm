@@ -2666,7 +2666,7 @@ SPCIO0_1DF9: skip 1 ;done
 !SFXFireworkWhistle2_28 = $28
 !SFXFireworkBang2_29 = $29
 !SFXPeachExitsCar_2A = $2A
-!SFXTimeOut_80 = $80
+!SFXTimeOut_FF = $FF
 
 SPCIO1_1DFA: skip 1 ;done
 ; !SFXNothing_00 = $00

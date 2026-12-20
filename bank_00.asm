@@ -1591,7 +1591,7 @@ update_status_tileset_008E1A:
     AND.w InGameTimerOnes_0F33              ;$008E54 ||
     CMP.b #$09                              ;$008E57 ||
     BNE +                                   ;$008E59 ||
-    LDA.b #$FF                              ;$008E5B ||
+    LDA.b #!SFXTimeOut_FF                   ;$008E5B ||
     STA.w SPCIO0_1DF9                       ;$008E5D |/
 
 +   LDA.w InGameTimerHundreds_0F31          ;$008E60 |\
@@ -3228,7 +3228,7 @@ CODE_009BB0:
     TXA                                     ;$009BB5 |
     BNE CODE_009BC4                         ;$009BB6 |
     STZ.w SPCIO3_1DFC                       ;$009BB8 |
-    LDA.b #$05                              ;$009BBB |
+    LDA.b #!SFXMidwayPoint_05               ;$009BBB |
     STA.w SPCIO0_1DF9                       ;$009BBD |
     JSL CODE_009BC9                         ;$009BC0 |
 CODE_009BC4:
@@ -7495,7 +7495,7 @@ CODE_00C72E:
     STY.b PlayerXSpeed_7B
 CODE_00C730:
     STX.b PlayerYSpeed_7D
-    LDX.b #$01                              ;$00C732 |
+    LDX.b #!SFXHitHead_01                   ;$00C732 |
     STX.w SPCIO0_1DF9                       ;$00C734 |
     BRA CODE_00C73D                         ;$00C737 |
 
@@ -7521,7 +7521,7 @@ CODE_00C73F:
     LDA.w DATA_00C5E8,X                     ;$00C758 ||
     CMP.b #$2D                              ;$00C75B ||
     BNE +                                   ;$00C75D ||
-    LDA.b #$1E                              ;$00C75F ||
+    LDA.b #!SFXPBalloon_1E                  ;$00C75F ||
     STA.w SPCIO0_1DF9                       ;$00C761 |/
 +   LDA.w DATA_00C5E8,X                     ;$00C764 |
     CMP.b #$FF                              ;$00C767 |
@@ -7553,7 +7553,7 @@ CODE_00C73F:
     BPL .CODE_00C7A2                        ;$00C791 |
     LDA.w PickUpItemTimer_1498              ;$00C793 |
     BEQ .CODE_00C79D                        ;$00C796 |
-    LDA.b #$09                              ;$00C798 |
+    LDA.b #!SFXFlyWithCape_09               ;$00C798 |
     STA.w SPCIO0_1DF9                       ;$00C79A |
 .CODE_00C79D
     INC.w Layer1ScrollCmd_143E              ;$00C79D |
@@ -7567,7 +7567,7 @@ CODE_00C73F:
 .CODE_00C7A9
     DEC A
     BNE .CODE_00C7B6                        ;$00C7AA |
-    LDA.b #$0E                              ;$00C7AC |
+    LDA.b #!SFXSwim_0E                      ;$00C7AC |
     STA.w SPCIO0_1DF9                       ;$00C7AE |
     INC.w Layer1ScrollXSpeed_1446           ;$00C7B1 |
     BRA .CODE_00C7F6                        ;$00C7B4 |
@@ -8939,7 +8939,7 @@ CODE_00D24E:
     LDA.b PlayerXSpeed_7B
     ORA.b PlayerYSpeed_7D                   ;$00D250 |
     BNE CODE_00D259                         ;$00D252 |
-    LDA.b #$04                              ;$00D254 |
+    LDA.b #!SFXPipeOrHurt_04                ;$00D254 |
     STA.w SPCIO0_1DF9                       ;$00D256 |
 CODE_00D259:
     LDA.w pipe_x_speeds,Y
@@ -9533,7 +9533,7 @@ flight_and_air_physics_00D7E4:
     BEQ ..act_like_phase_2_00D8C4           ;$00D8A2 || branch if has not accumulated any air
     LDA.b PlayerYSpeed_7D                   ;$00D8A4 ||
     BMI ..upward_flight_00D8AF              ;$00D8A6 ||\ branch if going upward
-    LDA.b #$09                              ;$00D8A8 ||| going downward in phase 1:
+    LDA.b #!SFXFlyWithCape_09               ;$00D8A8 ||| going downward in phase 1:
     STA.w SPCIO0_1DF9                       ;$00D8AA ||/ play Fly with cape SFX
     BRA ..check_horizontal_direction_00D8B9 ;$00D8AD |/
 
@@ -9842,7 +9842,7 @@ water_physics_00D988:
     RTS                                     ;$00DAA8 |
 
 swim_sfx_reset_anim_timer_00DAA9:
-    LDA.b #$0E
+    LDA.b #!SFXSwim_0E
     STA.w SPCIO0_1DF9                       ;$00DAAB | play Swim SFX
     LDA.w PlayerAniTimer_1496               ;$00DAAE |
     ORA.b #$10                              ;$00DAB1 |
@@ -9965,7 +9965,7 @@ handle_climbed_player_00DB17:
     BVC +                                   ;$00DBAC |\ skip if Y/X not pressed this frame
     LDA.b PlayerClimb_74                    ;$00DBAE ||
     BPL +                                   ;$00DBB0 || skip if climbing a Vine
-    LDA.b #$01                              ;$00DBB2 || if climbing a net
+    LDA.b #!SFXHitHead_01                   ;$00DBB2 || if climbing a net
     STA.w SPCIO0_1DF9                       ;$00DBB4 ||  play Hit Head SFX
     STX.w NetDoorDirIndex_13F0              ;$00DBB7 ||
     LDA.b PlayerXPos_94                     ;$00DBBA ||
@@ -12261,7 +12261,7 @@ process_page_0_tiles_no_swim:
     LDA.b #$01                              ;$00F2E4 ||
     STA.b Powerup_19                        ;$00F2E6 || make the player big if he isn't already,
 .already_big                                ;        |/
-    LDA.b #$05                              ;$00F2E8 |\
+    LDA.b #!SFXMidwayPoint_05               ;$00F2E8 |\
     STA.w SPCIO0_1DF9                       ;$00F2EA |/ and play the midway point sound.
     RTS                                     ;$00F2ED /
 
@@ -12325,7 +12325,7 @@ try_get_coin_or_moon_00F309:
     STA.w AllDragonCoinsCollected_1F2F,Y    ;$00F354 || set the "collected five yoshi coins" flag.
     PLX                                     ;$00F357 |/
 ..not_all_collected                         ;        |
-    LDA.b #$1C                              ;$00F358 |\ Play the yoshi coin sound,
+    LDA.b #!SFXDragonYoshiCoin_1C           ;$00F358 |\ Play the yoshi coin sound,
     STA.w SPCIO0_1DF9                       ;$00F35A |/
     LDA.b #$01                              ;$00F35D |
     JSL CODE_05B330                         ;$00F35F | give the player a coin,
@@ -12461,7 +12461,7 @@ try_enter_pipe_00F40A:
     STX.w SpriteInPipeMode_1419             ;$00F431 |
     STY.b PlayerAnimation_71                ;$00F434 |
     JSR disable_controls_00F62D             ;$00F436 |
-    LDA.b #$04                              ;$00F439 |
+    LDA.b #!SFXPipeOrHurt_04                ;$00F439 |
     STA.w SPCIO0_1DF9                       ;$00F43B |
 .dont_enter_pipe_00F43E:
     PLX
@@ -12738,7 +12738,7 @@ hurt_mario_00F5B7:
     LDA.w FlightPhase_1407                  ;$00F5DD |
     BEQ .power_down_00F5F3                  ;$00F5E0 |
 .cancel_soaring:
-    LDY.b #$0F
+    LDY.b #!SFXFlyHurtNetRotate_0F
     STY.w SPCIO0_1DF9                       ;$00F5E4 |
     LDA.b #$01                              ;$00F5E7 |
     STA.w SpinJumpFlag_140D                 ;$00F5E9 |
@@ -12747,7 +12747,7 @@ hurt_mario_00F5B7:
     BRA cancel_flight_00F622                ;$00F5F1 |
 
 .power_down_00F5F3:
-    LDY.b #$04
+    LDY.b #!SFXPipeOrHurt_04
     STY.w SPCIO0_1DF9                       ;$00F5F5 |
     JSL release_itembox_028008              ;$00F5F8 |
     LDA.b #!AniHurt_01                      ;$00F5FC |
@@ -13162,7 +13162,7 @@ boss_room_collision:
     STA.b PlayerYPos_96                     ;$00F913 |
     SEP #$20                                ;$00F915 | A->8
     STZ.b PlayerYSpeed_7D                   ;$00F917 |
-    LDA.b #$01                              ;$00F919 |
+    LDA.b #!SFXHitHead_01                   ;$00F919 |
     STA.w SPCIO0_1DF9                       ;$00F91B |
 .CODE_00F91E:
     SEP #$20                                ;$00F91E | A->8
@@ -13477,7 +13477,7 @@ LvlEndPowerUp:
     STA.w SpriteXSpeed_B6,Y                 ;$00FB75 |
     LDA.b #$20                              ;$00FB78 |
     STA.w SpritePlayerContact_154C,Y        ;$00FB7A |
-    LDA.b #$0C                              ;$00FB7D |
+    LDA.b #!SFXItemPastGoal_0C              ;$00FB7D |
     STA.w SPCIO0_1DF9                       ;$00FB7F |
     LDX.b #$03                              ;$00FB82 |
 -   LDA.w SmokeSprNumber_17C0,X             ;$00FB84 |

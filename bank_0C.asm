@@ -4773,7 +4773,7 @@ CODE_0CCD62:
     LDA.b Layer1YPos_1C
     CMP.b #$C0                              ;$0CCD64 |
     BNE CODE_0CCD75                         ;$0CCD66 |
-    LDA.b #$22                              ;$0CCD68 |
+    LDA.b #!SFXSilence_22                   ;$0CCD68 |
     STA.w SPCIO0_1DF9                       ;$0CCD6A |
     JSR CODE_0CD1D0                         ;$0CCD6D |
     LDA.b #$08                              ;$0CCD70 |
@@ -5010,7 +5010,7 @@ CODE_0CCF0F:
     STA.w Layer2ScrollCmd_143F              ;$0CCF25 |
     CPX.b #$01                              ;$0CCF28 |
     BNE CODE_0CCF31                         ;$0CCF2A |
-    LDA.b #$08                              ;$0CCF2C |
+    LDA.b #!SFXSpinJumpKill_08              ;$0CCF2C |
     STA.w SPCIO0_1DF9                       ;$0CCF2E |
 CODE_0CCF31:
     CPX.b #$06
@@ -5474,7 +5474,7 @@ CODE_0CD295:
     JSR CODE_0CCBFA                         ;$0CD2AC |
     BRL CODE_0CCC51                         ;$0CD2AF |
 CODE_0CD2B2:
-    LDA.b #$21
+    LDA.b #!SFXVOBAppears_21
     STA.w SPCIO0_1DF9                       ;$0CD2B4 |
     JSR CODE_0CD31A                         ;$0CD2B7 |
     BRL CODE_0CCD23                         ;$0CD2BA |
@@ -6143,7 +6143,7 @@ CODE_0CD7D4:
     TXA
     LSR                                     ;$0CD7D5 |
     BCS return_0CD7DD                       ;$0CD7D6 |
-    LDA.b #$0F                              ;$0CD7D8 |
+    LDA.b #!SFXFlyHurtNetRotate_0F          ;$0CD7D8 |
     STA.w SPCIO0_1DF9                       ;$0CD7DA |
 return_0CD7DD:
     RTS

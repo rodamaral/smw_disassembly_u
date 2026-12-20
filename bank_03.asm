@@ -1,7 +1,13 @@
 ORG $038000
 
-DATA_038000:
-    db $13,$14,$15,$16,$17,$18,$19
+rex_sfx_038000:
+    db !SFXEnemyStomp1_13
+    db !SFXEnemyStomp2_14
+    db !SFXEnemyStomp3_15
+    db !SFXEnemyStomp4_16
+    db !SFXEnemyStomp5_17
+    db !SFXEnemyStomp6_18
+    db !SFXEnemyStomp7_19
 
 DATA_038007:
     db $F0,$F8,$FC,$00,$04,$08,$10
@@ -122,7 +128,7 @@ CODE_0380D5:
     LDA.w BooTransparency_190B              ;$0380E2 |
     CMP.b #$02                              ;$0380E5 |
     BNE CODE_0380EE                         ;$0380E7 |
-    LDY.b #$10                              ;$0380E9 |
+    LDY.b #!SFXMagikoopaMagic_10            ;$0380E9 |
     STY.w SPCIO0_1DF9                       ;$0380EB |
 CODE_0380EE:
     CMP.b #$07
@@ -263,7 +269,7 @@ CODE_0381D3:
     STZ.b SpriteXSpeed_B6,X                 ;$0381D8 |
     LDA.b #$D0                              ;$0381DA |
     STA.b SpriteYSpeed_AA,X                 ;$0381DC |
-    LDA.b #$23                              ;$0381DE |
+    LDA.b #!SFXLemmyWendyFall_23            ;$0381DE |
     STA.w SPCIO0_1DF9                       ;$0381E0 |
     RTS                                     ;$0381E3 |
 
@@ -2886,7 +2892,7 @@ RexSpinKill:
     LDA.b #$1F                              ;$0395E3 |
     STA.w SpriteStun_1540,X                 ;$0395E5 |
     JSL create_4_spinjump_stars_07FC3B      ;$0395E8 |
-    LDA.b #$08                              ;$0395EC |
+    LDA.b #!SFXSpinJumpKill_08              ;$0395EC |
     STA.w SPCIO0_1DF9                       ;$0395EE |
     RTS                                     ;$0395F1 |
 
@@ -2909,7 +2915,7 @@ ADDR_039612:
     LDY.w StarKillCounter_18D2              ;$039616 |
     CPY.b #$08                              ;$039619 |
     BCS return_039623                       ;$03961B |
-    LDA.w $7FFF,Y                           ;$03961D |
+    LDA.w rex_sfx_038000-1,Y                ;$03961D |
     STA.w SPCIO0_1DF9                       ;$039620 |
 return_039623:
     RTS
@@ -2931,7 +2937,7 @@ RexPoints:
     INY                                     ;$039634 |
     CPY.b #$08                              ;$039635 |
     BCS CODE_03963F                         ;$039637 |
-    LDA.w $7FFF,Y                           ;$039639 |
+    LDA.w rex_sfx_038000-1,Y                ;$039639 |
     STA.w SPCIO0_1DF9                       ;$03963C |
 CODE_03963F:
     TYA
@@ -3527,7 +3533,7 @@ HitPlatBottom:
     STA.w SpriteSprContact_1564,X           ;$039A5F |
     LDA.b #$10                              ;$039A62 |
     STA.b PlayerYSpeed_7D                   ;$039A64 |
-    LDA.b #$01                              ;$039A66 |
+    LDA.b #!SFXHitHead_01                   ;$039A66 |
     STA.w SPCIO0_1DF9                       ;$039A68 |
     BRA DrawReznor                          ;$039A6B |
 
@@ -3572,7 +3578,7 @@ ReznorNoFiring:
     CMP.b #$0C                              ;$039AB7 |
     BNE return_039AF7                       ;$039AB9 |
 KillReznor:
-    LDA.b #$03
+    LDA.b #!SFXKickShell_03
     STA.w SPCIO0_1DF9                       ;$039ABD |
     STZ.w SpriteLava_1558,X                 ;$039AC0 |
     INC.w Sprite_151C,X                     ;$039AC3 |
@@ -3609,7 +3615,7 @@ CODE_039AFA:
     RTS                                     ;$039B02 |
 
 FoundRznrFireSlot:
-    LDA.b #$10
+    LDA.b #!SFXMagikoopaMagic_10
     STA.w SPCIO0_1DF9                       ;$039B05 |
     LDA.b #$02                              ;$039B08 |
     STA.w ExtSprNumber_170B,Y               ;$039B0A |
@@ -4285,7 +4291,7 @@ CODE_039FEF:
     BEQ CODE_03A002                         ;$039FF5 |
     DEC A                                   ;$039FF7 |
     BNE CODE_03A038                         ;$039FF8 |
-    LDA.b #$25                              ;$039FFA |
+    LDA.b #!SFXBlarggRoar_25                ;$039FFA |
     STA.w SPCIO0_1DF9                       ;$039FFC |
     JSR CODE_03A045                         ;$039FFF |
 CODE_03A002:
@@ -5488,7 +5494,7 @@ CODE_03A89D:
 CODE_03A8AE:
     CMP.b #$E8
     BNE CODE_03A8B7                         ;$03A8B0 |
-    LDY.b #$2A                              ;$03A8B2 |
+    LDY.b #!SFXPeachExitsCar_2A             ;$03A8B2 |
     STY.w SPCIO0_1DF9                       ;$03A8B4 |
 CODE_03A8B7:
     SEC
@@ -5512,7 +5518,7 @@ CODE_03A8D8:
     RTS                                     ;$03A8E2 |
 
 CODE_03A8E3:
-    LDA.b #$10
+    LDA.b #!SFXMagikoopaMagic_10
     STA.w SPCIO0_1DF9                       ;$03A8E5 |
     LDA.b #!StatusNormal_08                 ;$03A8E8 |
     STA.w SpriteStatus_14C8,Y               ;$03A8EA |
@@ -6454,7 +6460,7 @@ CODE_03B0B3:
     LDA.w DATA_03B074,Y
 CODE_03B0B6:
     STA.b PlayerXSpeed_7B
-    LDA.b #$01                              ;$03B0B8 |
+    LDA.b #!SFXHitHead_01                   ;$03B0B8 |
     STA.w SPCIO0_1DF9                       ;$03B0BA |
 CODE_03B0BD:
     INC.w dscccccc_1662,X
@@ -6583,7 +6589,7 @@ CODE_03B18A:
 CODE_03B1AD:
     CMP.b #$08
     BCC CODE_03B1B6                         ;$03B1AF |
-    LDA.b #$01                              ;$03B1B1 |
+    LDA.b #!SFXHitHead_01                   ;$03B1B1 |
     STA.w SPCIO0_1DF9                       ;$03B1B3 |
 CODE_03B1B6:
     JSR CODE_03B7F8
@@ -7792,7 +7798,7 @@ CODE_03C02F:
     LDY.w Sprite_160E,X
     LDA.b #!StatusEmpty_00                  ;$03C032 |
     STA.w SpriteStatus_14C8,Y               ;$03C034 |
-    LDA.b #$06                              ;$03C037 |
+    LDA.b #!SFXYoshiGulp_06                 ;$03C037 |
     STA.w SPCIO0_1DF9                       ;$03C039 |
     LDA.w Sprite_160E,Y                     ;$03C03C |
     BNE CODE_03C09B                         ;$03C03F |
@@ -8011,7 +8017,7 @@ LightSwitch:
     CMP.b #$05                              ;$03C203 |
     BNE CODE_03C22B                         ;$03C205 |
     STZ.b SpritePhase_C2,X                  ;$03C207 |
-    LDY.b #$0B                              ;$03C209 |
+    LDY.b #!SFXOnOffSwitch_0B               ;$03C209 |
     STY.w SPCIO0_1DF9                       ;$03C20B |
     PHA                                     ;$03C20E |
     LDY.b #$09                              ;$03C20F |
@@ -8637,17 +8643,29 @@ DATA_03C722:
 DATA_03C776:
     db $60,$B0,$40,$80
 
-FireworkSfx1:
-    db $26,$00,$26,$28
+firework_sfx_1_03C77A:
+    db !SFXFireworkWhistle1_26
+    db !SFXNothing_00
+    db !SFXFireworkWhistle1_26
+    db !SFXFireworkWhistle2_28
 
-FireworkSfx2:
-    db $00,$2B,$00,$00
+firework_sfx_2_03C77E:
+    db !SFXNothing_00
+    db !SFXFireworkWhistle_2B
+    db !SFXNothing_00
+    db !SFXNothing_00
 
-FireworkSfx3:
-    db $27,$00,$27,$29
+firework_sfx_3_03C782:
+    db !SFXFireworkBang1_27
+    db !SFXNothing_00
+    db !SFXFireworkBang1_27
+    db !SFXFireworkBang2_29
 
-FireworkSfx4:
-    db $00,$2C,$00,$00
+firework_sfx_4_03C786:
+    db !SFXNothing_00
+    db !SFXFireworkBang_2C
+    db !SFXNothing_00
+    db !SFXNothing_00
 
 DATA_03C78A:
     db $00,$AA,$FF,$AA
@@ -8761,9 +8779,9 @@ CODE_03C845:
     CMP.b #$01                              ;$03C848 |
     BNE CODE_03C85B                         ;$03C84A |
     LDY.w Sprite_1534,X                     ;$03C84C |
-    LDA.w FireworkSfx1,Y                    ;$03C84F |
+    LDA.w firework_sfx_1_03C77A,Y           ;$03C84F |
     STA.w SPCIO0_1DF9                       ;$03C852 |
-    LDA.w FireworkSfx2,Y                    ;$03C855 |
+    LDA.w firework_sfx_2_03C77E,Y           ;$03C855 |
     STA.w SPCIO3_1DFC                       ;$03C858 |
 CODE_03C85B:
     JSL update_y_no_gravity_01801A
@@ -8796,9 +8814,9 @@ CODE_03C88D:
     DEC A                                   ;$03C890 |
     BNE CODE_03C8A2                         ;$03C891 |
     LDY.w Sprite_1534,X                     ;$03C893 |
-    LDA.w FireworkSfx3,Y                    ;$03C896 |
+    LDA.w firework_sfx_3_03C782,Y           ;$03C896 |
     STA.w SPCIO0_1DF9                       ;$03C899 |
-    LDA.w FireworkSfx4,Y                    ;$03C89C |
+    LDA.w firework_sfx_4_03C786,Y           ;$03C89C |
     STA.w SPCIO3_1DFC                       ;$03C89F |
 CODE_03C8A2:
     JSR CODE_03C8B1
@@ -9474,7 +9492,7 @@ CODE_03CE0E:
     LDA.b #$05                              ;$03CE1D |
     STA.w Sprite_151C,X                     ;$03CE1F |
     STZ.b SpriteYSpeed_AA,X                 ;$03CE22 |
-    LDA.b #$23                              ;$03CE24 |
+    LDA.b #!SFXLemmyWendyFall_23            ;$03CE24 |
     STA.w SPCIO0_1DF9                       ;$03CE26 |
     RTS                                     ;$03CE29 |
 
@@ -9559,7 +9577,7 @@ CODE_03CEA7:
     LDA.b #$02                              ;$03CEB7 |
     JSL GivePoints                          ;$03CEB9 |
     JSL BoostMarioSpeed                     ;$03CEBD |
-    LDA.b #$02                              ;$03CEC1 |
+    LDA.b #!SFXSpinJumpSpiky_02             ;$03CEC1 |
     STA.w SPCIO0_1DF9                       ;$03CEC3 |
     LDA.w SpriteAnimationTimer_1570,X       ;$03CEC6 |
     BNE CODE_03CEDB                         ;$03CEC9 |

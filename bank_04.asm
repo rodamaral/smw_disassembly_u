@@ -435,7 +435,7 @@ handle_overworld_048241:
     BEQ ..CODE_04840A                       ;$0483C6 |
     CPX.b #$FE                              ;$0483C8 |
     BNE +                                   ;$0483CA |
-    LDA.b #$21                              ;$0483CC |
+    LDA.b #!SFXVOBAppears_21                ;$0483CC |
     STA.w SPCIO0_1DF9                       ;$0483CE |
     LDA.b #$08                              ;$0483D1 |
     STA.w SPCIO2_1DFB                       ;$0483D3 |
@@ -463,7 +463,7 @@ handle_overworld_048241:
     BNE ..CODE_04840A                       ;$0483FC |/
 +   DEC.w OWEarthquake_1BA0                 ;$0483FE |
     BNE .CODE_04840D                        ;$048401 |
-    LDA.b #$22                              ;$048403 |
+    LDA.b #!SFXSilence_22                   ;$048403 |
     STA.w SPCIO0_1DF9                       ;$048405 |
     BRA .CODE_04840D                        ;$048408 |
 
@@ -1684,7 +1684,7 @@ CODE_049165:
     BNE OWPU_IsOnPipeRTS                    ;$049168 |
     STZ.w StarWarpLaunchSpeed_1DF7          ;$04916A |
     STZ.w StarWarpLaunchTimer_1DF8          ;$04916D |
-    LDA.b #$0D                              ;$049170 |
+    LDA.b #!SFXGetCape_0D                   ;$049170 |
     STA.w SPCIO0_1DF9                       ;$049172 |
     LDA.b #!OwStarWarp_0B                   ;$049175 |
     STA.w OWProcess_13D9                    ;$049177 |
@@ -8182,7 +8182,7 @@ CODE_04FA3E:
     STA.w OWSpriteMisc_0DF5,X               ;$04FA70 |
     LDA.b #$24                              ;$04FA73 |
     STA.w OWSpriteZSpeed_0EB5,X             ;$04FA75 |
-    LDA.b #$0E                              ;$04FA78 |
+    LDA.b #!SFXSwim_0E                      ;$04FA78 |
     STA.w SPCIO0_1DF9                       ;$04FA7A |
 CODE_04FA7D:
     LDA.b #$0F
