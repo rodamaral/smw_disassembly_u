@@ -3013,7 +3013,7 @@ return_009A4D:
 DATA_009A4E:
     db $FF,$01,$18,$30
 
-;; Bowser, Reznor, Morton, Lemmy, Ludwig, Roy, Wendy
+; Bowser, Reznor, Morton, Ludwig, Roy
 non_tilting_platform_boss_009A52:
     LDA.w IRQNMICommand_0D9B
     LSR                                     ;$009A55 | move Bowser-mode flag into carry
@@ -3023,8 +3023,8 @@ non_tilting_platform_boss_009A52:
     LDA.w ActiveBoss_13FC                   ;$009A60 ||
     CMP.b #!BossReznor_04                   ;$009A63 ||
     BEQ .OAM_reset_009A6F                   ;$009A65 ||\ branch if Reznor
-    JSR initialize_boss_OAM_0086C7          ;$009A67 ||| if Morton, Lemmy, Ludwig, Roy, Wendy:
-    JSL morton_lemmy_ludwig_roy_wend_02827D ;$009A6A |||
+    JSR initialize_boss_OAM_0086C7          ;$009A67 ||| if Morton, Ludwig, Roy:
+    JSL morton_roy_ludwig_02827D            ;$009A6A |||
     RTS                                     ;$009A6E ||/
 
 .OAM_reset_009A6F

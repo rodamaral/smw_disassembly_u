@@ -1249,7 +1249,7 @@ struct OAMMortonRoy $7E0200
     .ScoreSpr_0204:        skip $08
     .Pillars_020C:         skip $48
     ._0254:                skip $40
-    .Background_0294:      skip $78
+    .Bg_0294:              skip $78
     ._030C:                skip $84
     .SmokeSprts_0390:      skip $10
     .MarioFire_03A0:       skip $08
@@ -1262,7 +1262,7 @@ endstruct
 
 struct OAMLudwig $7E0200
     .Itembox_0200:         skip $04
-    .Background_0204:      skip $EC
+    .Bg_0204:              skip $EC
     ._02F0:                skip $74
     .BgLeftEdge_0364:      skip $18
     ._037C:                skip $14

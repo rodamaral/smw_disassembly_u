@@ -202,7 +202,7 @@ ExplodeKillSpr:
 return_028177:
     RTS
 
-DATA_028178:
+koopa_kid_bgs_028178:
     db $F8,$38,$78,$B8,$00,$10,$20,$D0
     db $E0,$10,$40,$80,$C0,$10,$10,$20
     db $B0,$20,$50,$60,$C0,$F0,$80,$B0
@@ -215,7 +215,7 @@ DATA_028178:
     db $C0,$40,$50,$80,$90,$C8,$D8,$30
     db $40,$A0,$B0,$58,$68,$B0,$C0
 
-DATA_0281CF:
+koopa_kid_bgs_0281CF:
     db $70,$70,$70,$70,$20,$20,$20,$20
     db $20,$30,$30,$30,$30,$70,$80,$80
     db $80,$90,$90,$90,$A0,$50,$60,$60
@@ -228,7 +228,7 @@ DATA_0281CF:
     db $58,$70,$70,$78,$78,$70,$70,$80
     db $80,$88,$88,$A0,$A0,$A0,$A0
 
-DATA_028226:
+koopa_kid_bgs_028226:
     db $E8,$E8,$E8,$E8,$E4,$E4,$E4,$E4
     db $E4,$E4,$E4,$E4,$E4,$E4,$E4,$E4
     db $E4,$E4,$E4,$E4,$E4,$E4,$E4,$E4
@@ -241,8 +241,7 @@ DATA_028226:
     db $C8,$CC,$CE,$CC,$CE,$CC,$CE,$CC
     db $CE,$CC,$CE,$CC,$CE,$CC,$CE
 
-; Morton, Lemmy, Ludwig, Roy, Wendy
-morton_lemmy_ludwig_roy_wend_02827D:
+morton_roy_ludwig_02827D:
     LDA.b Layer1XPos_1A
     STA.w BossBGSpriteXCalc_188D            ;$02827F |
     EOR.b #$FF                              ;$028282 |
@@ -264,28 +263,28 @@ morton_lemmy_ludwig_roy_wend_02827D:
     INC A                                   ;$0282A0 |
     STA.w BossBGSpriteXCalc_188D            ;$0282A1 |
     REP #$10                                ;$0282A4 | XY->16
-    LDY.w #$0164                            ;$0282A6 |
+    LDY.w #$0164                            ;$0282A6 | Y: loop control
     LDA.b #$66                              ;$0282A9 |
-    STY $03                                 ;$0282AB |
+    STY $03                                 ;$0282AB | $03: ;;;
     LDA.b #$F0                              ;$0282AD |
--   STA.w $020D,Y                           ;$0282AF |\
-    INY                                     ;$0282B2 ||
+-   STA.w OAMLudwig.Bg_0204+9,Y             ;$0282AF |\ $020D,Y
+    INY                                     ;$0282B2 || sets $371..$395, 4 bytes apart
     INY                                     ;$0282B3 ||
     INY                                     ;$0282B4 ||
     INY                                     ;$0282B5 ||
     CPY.w #$018C                            ;$0282B6 ||
-    BCC -                                   ;$0282B9 |/
+    BCC -                                   ;$0282B9 |/ loop if Y < 0x18C
     LDX.w #$0000                            ;$0282BB |
     STX $0C                                 ;$0282BE |
-    LDX.w #$0038                            ;$0282C0 | X: loop counter
-    LDY.w #$00E0                            ;$0282C3 | Y: OAM offset for standard layout
+    LDX.w #$0038                            ;$0282C0 | X: loop counter (56 to 0)
+    LDY.w #$00E0                            ;$0282C3 | Y: OAM offset for layout
     LDA.w SpriteMisc_187B+9                 ;$0282C6 | NOTE: hardcoded slot 9
-    CMP.b #$01                              ;$0282C9 | Mode 7 room to load: 0 = Ludwig, 1 = Morton/Roy
+    CMP.b #$01                              ;$0282C9 | 0 = Ludwig, 1 = Morton/Roy
     BNE .draw_oam_entries_loop_0282D8       ;$0282CB |\ skip if Ludwig
     LDX.w #$0039                            ;$0282CD ||
-    STX $0C                                 ;$0282D0 ||
+    STX $0C                                 ;$0282D0 || For Morton/Roy (less entries):
     LDX.w #$001D                            ;$0282D2 || X: alternative loop counter
-    LDY.w #$00FC                            ;$0282D5 |/ Y: OAM offset for special layout
+    LDY.w #$00FC                            ;$0282D5 |/ Y: alternative OAM offset for layout
 .draw_oam_entries_loop_0282D8               ;        |\
     STX $00                                 ;$0282D8 ||
     REP #$20                                ;$0282DA || A->16
@@ -297,25 +296,25 @@ morton_lemmy_ludwig_roy_wend_02827D:
     LDA $06                                 ;$0282E4 ||
     CLC                                     ;$0282E6 ||
     LDX $0A                                 ;$0282E7 ||
-    ADC.l DATA_028178,X                     ;$0282E9 ||
-    STA.w $020C,Y                           ;$0282ED ||
+    ADC.l koopa_kid_bgs_028178,X            ;$0282E9 ||
+    STA.w OAMLudwig.Bg_0204+$08,Y           ;$0282ED || $020C,Y ($2EC to $308), 4 bytes apart
     STA $02                                 ;$0282F0 ||
     LDA.w ScreenShakeYOffset_1888           ;$0282F2 ||
     STA $07                                 ;$0282F5 ||
     ASL                                     ;$0282F7 ||
     ROR $07                                 ;$0282F8 ||
-    LDA.l DATA_0281CF,X                     ;$0282FA ||
+    LDA.l koopa_kid_bgs_0281CF,X            ;$0282FA ||
     DEC A                                   ;$0282FE ||
     SEC                                     ;$0282FF ||
     SBC $07                                 ;$028300 ||
-    STA.w $020D,Y                           ;$028302 ||
+    STA.w OAMLudwig.Bg_0204+$09,Y           ;$028302 || $020D,Y ($2ED to $309), 4 bytes apart
     LDX $0A                                 ;$028305 ||
     LDA.w BossBGSpriteUpdate_188C           ;$028307 ||
     BNE +                                   ;$02830A ||\ keep existing tile and properties while the OAM update flag is set
-    LDA.l DATA_028226,X                     ;$02830C |||
-    STA.w $020E,Y                           ;$028310 |||
+    LDA.l koopa_kid_bgs_028226,X            ;$02830C |||
+    STA.w OAMLudwig.Bg_0204+$0A,Y           ;$028310 ||| $020E,Y ($2EE or $30A), 4 bytes apart
     LDA.b #$0D                              ;$028313 |||
-    STA.w $020F,Y                           ;$028315 ||/
+    STA.w OAMLudwig.Bg_0204+$0B,Y           ;$028315 ||/ $020F,Y ($2EF or $30B), 4 bytes apart
 +   REP #$20                                ;$028318 || A->16
     PHY                                     ;$02831A ||
     TYA                                     ;$02831B ||
@@ -324,24 +323,24 @@ morton_lemmy_ludwig_roy_wend_02827D:
     TAY                                     ;$02831E ||
     SEP #$20                                ;$02831F || A->8
     LDA.b #$02                              ;$028321 ||
-    STA.w $0423,Y                           ;$028323 ||
+    STA.w WindowTable_04A0-$7D,Y            ;$028323 || $0423,Y $4AB to $51F
     LDA $02                                 ;$028326 ||
     CMP.b #$F0                              ;$028328 ||
     BCC +                                   ;$02832A ||\ skip duplicate OAM entry when the X coordinate is below $F0
     LDA.w SpriteMisc_187B+9                 ;$02832C ||| NOTE: hardcoded slot 9
-    CMP.b #$01                              ;$02832F |||\ Mode 7 room to load: 0 = Ludwig, 1 = Morton/Roy
-    BEQ +                                   ;$028331 |||/ skip duplicate OAM entry for Ludwig
+    CMP.b #$01                              ;$02832F |||\ 0 = Ludwig, 1 = Morton/Roy
+    BEQ +                                   ;$028331 |||/ skip duplicate OAM entry for Morton/Roy
     PLY                                     ;$028333 |||
     PHY                                     ;$028334 |||
     LDX $03                                 ;$028335 |||
-    LDA.w $020C,Y                           ;$028337 |||
-    STA.w $020C,X                           ;$02833A |||
-    LDA.w $020D,Y                           ;$02833D |||
-    STA.w $020D,X                           ;$028340 |||
-    LDA.w $020E,Y                           ;$028343 |||
-    STA.w $020E,X                           ;$028346 |||
-    LDA.w $020F,Y                           ;$028349 |||
-    STA.w $020F,X                           ;$02834C |||
+    LDA.w OAMLudwig.Bg_0204+$08,Y           ;$028337 ||| $020C,Y $294 to $308
+    STA.w OAMLudwig.Bg_0204+$08,X           ;$02833A ||| $020C,X $20C to $244
+    LDA.w OAMLudwig.Bg_0204+$09,Y           ;$02833D ||| $020D,Y $295 to $309
+    STA.w OAMLudwig.Bg_0204+$09,X           ;$028340 ||| $020D,X $20D to $245
+    LDA.w OAMLudwig.Bg_0204+$0A,Y           ;$028343 ||| $020E,Y $296 to $30A
+    STA.w OAMLudwig.Bg_0204+$0A,X           ;$028346 ||| $020E,X $20E to $246
+    LDA.w OAMLudwig.Bg_0204+$0B,Y           ;$028349 ||| $020F,Y $297 to $30B
+    STA.w OAMLudwig.Bg_0204+$0B,X           ;$02834C ||| $020F,X $20F to $247
     REP #$20                                ;$02834F ||| A->16
     TXA                                     ;$028351 |||
     LSR                                     ;$028352 |||
@@ -349,7 +348,7 @@ morton_lemmy_ludwig_roy_wend_02827D:
     TAY                                     ;$028354 |||
     SEP #$20                                ;$028355 ||| A->8
     LDA.b #$03                              ;$028357 |||
-    STA.w $0423,Y                           ;$028359 |||
+    STA.w WindowTable_04A0-$7D,Y            ;$028359 ||| $0423,Y $4AB to $51F
     LDA $03                                 ;$02835C |||
     CLC                                     ;$02835E |||
     ADC.b #$04                              ;$02835F |||
@@ -371,21 +370,21 @@ morton_lemmy_ludwig_roy_wend_02827D:
     LDA.b #$01                              ;$028376 |
     STA.w BossBGSpriteUpdate_188C           ;$028378 |
     LDA.w SpriteMisc_187B+9                 ;$02837B | NOTE: hardcoded slot 9
-    CMP.b #$01                              ;$02837E |
-    BNE .update_normal_piece_flicker_028398 ;$028380 |\ skip if not Ludwig
-    LDA.b #$CD                              ;$028382 || use normal flicker update unless sprite slot 9 is in state 1
-    STA.w OAMLudwig.Background_0204+$BB     ;$028384 ||
-    STA.w OAMLudwig.Background_0204+$BF     ;$028387 ||
-    STA.w OAMLudwig.Background_0204+$C3     ;$02838A ||
-    STA.w OAMLudwig.Background_0204+$C7     ;$02838D ||
-    STA.w OAMLudwig.Background_0204+$CB     ;$028390 ||
-    STA.w OAMLudwig.Background_0204+$CF     ;$028393 ||
-    BRA .update_boss_interaction_0283C4     ;$028396 |/
+    CMP.b #$01                              ;$02837E | 0 = Ludwig, 1 = Morton/Roy
+    BNE ..update_ludwig_background_028398   ;$028380 |\ skip if Ludwig
+    LDA.b #$CD                              ;$028382 || update Morton/Roy tiles
+    STA.w OAMMortonRoy.Bg_0294+$2B          ;$028384 || $02BF
+    STA.w OAMMortonRoy.Bg_0294+$2F          ;$028387 || $02C3
+    STA.w OAMMortonRoy.Bg_0294+$33          ;$02838A || $02C7
+    STA.w OAMMortonRoy.Bg_0294+$37          ;$02838D || $02CB
+    STA.w OAMMortonRoy.Bg_0294+$3B          ;$028390 || $02CF
+    STA.w OAMMortonRoy.Bg_0294+$3F          ;$028393 || $02D3
+    BRA .handle_pillars_0283C4              ;$028396 |/
 
-.update_normal_piece_flicker_028398
+..update_ludwig_background_028398
     LDA.b Frame_14
-    AND.b #$03                              ;$02839A |
-    BNE .update_boss_interaction_0283C4     ;$02839C |
+    AND.b #$03                              ;$02839A |\
+    BNE .handle_pillars_0283C4              ;$02839C |/ skip if frame not multiple of 4
     STZ $00                                 ;$02839E | $00: loop counter (0..3)
 -   LDX $00                                 ;$0283A0 |\
     LDA.l .pillar_OAM_indices_0283C8,X      ;$0283A2 ||
@@ -393,7 +392,7 @@ morton_lemmy_ludwig_roy_wend_02827D:
     JSL get_RNG_01ACF7                      ;$0283A7 ||
     AND.b #$01                              ;$0283AB ||
     BNE +                                   ;$0283AD ||\ skip on odd RNG
-    LDA.w OAMMortonRoy.Pillars_020C+$2,Y    ;$0283AF ||| piece's tile variant
+    LDA.w OAMMortonRoy.Pillars_020C+$2,Y    ;$0283AF ||| 2BF piece's tile variant
     EOR.b #$02                              ;$0283B2 |||
     STA.w OAMMortonRoy.Pillars_020C+$2,Y    ;$0283B4 ||/
 +   LDA.b #$09                              ;$0283B7 ||
@@ -402,39 +401,40 @@ morton_lemmy_ludwig_roy_wend_02827D:
     LDA $00                                 ;$0283BE ||
     CMP.b #$04                              ;$0283C0 ||
     BNE -                                   ;$0283C2 |/
-.update_boss_interaction_0283C4
-    JSR CODE_0283CE
+.handle_pillars_0283C4
+    JSR handle_boss_pillars_0283CE
     RTL                                     ;$0283C7 |
 
 .pillar_OAM_indices_0283C8
     db $00,$04,$08,$0C
 
-DATA_0283CC:
+pillar_OAM_start_offsets_0283CC:
     db $0C,$30
 
-CODE_0283CE:
+handle_boss_pillars_0283CE:
     LDA.w Sprite_1534+9                     ;$0283CE | NOTE: hardcoded slot 9
-    SEC                                     ;$0283D1 |
+    SEC                                     ;$0283D1 | X position of the left wall
     SBC.b #$1E                              ;$0283D2 |
-    STA $0C                                 ;$0283D4 |
+    STA $0C                                 ;$0283D4 | 
     LDA.w Sprite_160E+9                     ;$0283D6 | NOTE: hardcoded slot 9
-    CLC                                     ;$0283D9 |
+    CLC                                     ;$0283D9 | X position of the right wall
     ADC.b #$10                              ;$0283DA |
     STA $0D                                 ;$0283DC |
-    LDX.b #$01                              ;$0283DE | X: loop counter
+    LDX.b #$01                              ;$0283DE | X: pillar counter
 -   STX $0F                                 ;$0283E0 |\
     LDA.w BossPillarFalling_18A8,X          ;$0283E2 ||
     BEQ ++                                  ;$0283E5 ||\ branch if pillar not falling yet
     BMI +                                   ;$0283E7 |||\ branch if pillar is fallen
     STA.w PlayerIsFrozen_13FB               ;$0283E9 |||| if pillar is falling:
-    STA.b SpriteLock_9D                     ;$0283EC ||||
-    JSR CODE_0283F8                         ;$0283EE |||/
-+   JSR CODE_028439                         ;$0283F1 ||/
+    STA.b SpriteLock_9D                     ;$0283EC |||| freeze player and sprites
+    JSR update_falling_pillar_0283F8        ;$0283EE |||/ and make pillars fall
++   JSR draw_falling_boss_pillar_028439     ;$0283F1 ||/
 ++  DEX                                     ;$0283F4 ||
-    BPL -                                   ;$0283F5 |/ repeat once?
+    BPL -                                   ;$0283F5 |/ repeat for the left pillar
     RTS                                     ;$0283F7 |
 
-CODE_0283F8:
+; X: current pillar ($00 = left, $01 = right)
+update_falling_pillar_0283F8:
     LDA.w BossPillarYPos_18AA,X
     LSR                                     ;$0283FB |
     LSR                                     ;$0283FC |
@@ -444,39 +444,40 @@ CODE_0283F8:
     SEC                                     ;$028400 |
     ADC.w BossPillarYPos_18AA,X             ;$028401 |
     CMP.b #$B0                              ;$028404 |
-    BCC .CODE_028435                        ;$028406 |
-    ASL.w BossPillarFalling_18A8,X          ;$028408 |
-    SEC                                     ;$02840B |
-    ROR.w BossPillarFalling_18A8,X          ;$02840C |
-    LDA.b #$30                              ;$02840F |
-    STA.w ScreenShakeTimer_1887             ;$028411 |
-    LDA.b #!SFXBulletBill_09                ;$028414 |
-    STA.w SPCIO3_1DFC                       ;$028416 |
-    CPX.b #$00                              ;$028419 |
-    BNE .CODE_02842A                        ;$02841B |\
-    LDA.w BossPillarFalling_18A8+1          ;$02841D ||
-    BNE .CODE_02842A                        ;$028420 ||
-    INC.w BossPillarFalling_18A8+1          ;$028422 ||
-    STZ.w BossPillarYPos_18AA+1             ;$028425 ||
-    BRA .CODE_028433                        ;$028428 |/
+    BCC .store_pillar_y_028435              ;$028406 |\ branch if pillar Y < 0xB0
+    ASL.w BossPillarFalling_18A8,X          ;$028408 || otherwise, create tremor and SFX
+    SEC                                     ;$02840B ||
+    ROR.w BossPillarFalling_18A8,X          ;$02840C ||
+    LDA.b #$30                              ;$02840F ||
+    STA.w ScreenShakeTimer_1887             ;$028411 ||
+    LDA.b #!SFXBulletBill_09                ;$028414 ||
+    STA.w SPCIO3_1DFC                       ;$028416 ||
+    CPX.b #$00                              ;$028419 ||
+    BNE .right_pillar_landed_02842A         ;$02841B ||\ branch if right pillar
+    LDA.w BossPillarFalling_18A8+1          ;$02841D ||| check the right pillar status
+    BNE .right_pillar_landed_02842A         ;$028420 ||| branch if it is falling or Down (never happens)
+    INC.w BossPillarFalling_18A8+1          ;$028422 ||| make it fall
+    STZ.w BossPillarYPos_18AA+1             ;$028425 |||
+    BRA .set_pillar_on_ground_028433        ;$028428 ||/
 
-.CODE_02842A
-    CPX.b #$01
-    BNE .CODE_028433                        ;$02842C |
-    STZ.b SpriteLock_9D                     ;$02842E |
+.right_pillar_landed_02842A
+    CPX.b #$01                              ;$02842A |
+    BNE .set_pillar_on_ground_028433        ;$02842C | never branch, as X is always 01
+    STZ.b SpriteLock_9D                     ;$02842E | freeze player and sprites
     STZ.w PlayerIsFrozen_13FB               ;$028430 |
-.CODE_028433
+.set_pillar_on_ground_028433
     LDA.b #$B0
-.CODE_028435
+.store_pillar_y_028435
     STA.w BossPillarYPos_18AA,X
     RTS                                     ;$028438 |
 
-CODE_028439:
-    LDA.l DATA_0283CC,X
+; X: current pillar ($00 = left, $01 = right)
+draw_falling_boss_pillar_028439:
+    LDA.l pillar_OAM_start_offsets_0283CC,X ;$028439 |
     TAY                                     ;$02843D |
     STZ $00                                 ;$02843E | $00: loop control
 -   LDA.b #$F0                              ;$028440 |\
-    STA.w $0201,Y                           ;$028442 ||
+    STA.w OAMMortonRoy.Pillars_020C-$0B,Y   ;$028442 || $0201,Y
     LDA.w BossPillarYPos_18AA,X             ;$028445 ||
     SEC                                     ;$028448 ||
     SBC.b Layer1YPos_1C                     ;$028449 ||
@@ -485,19 +486,19 @@ CODE_028439:
     SEC                                     ;$02844F ||
     SBC $00                                 ;$028450 ||
     CMP.b #$20                              ;$028452 ||\
-    BCC .return_02848C                      ;$028454 ||/ return if ;;;
+    BCC .return_02848C                      ;$028454 ||/ return if the pillar is above the screen
     CMP.b #$A4                              ;$028456 ||
-    BCS +                                   ;$028458 ||\ skip if ;;;
-    STA.w $0201,Y                           ;$02845A ||/
-+   LDA $0C,X                               ;$02845D ||
+    BCS +                                   ;$028458 ||\ skip if the tile is below the visible area
+    STA.w OAMMortonRoy.Pillars_020C-$0B,Y   ;$02845A ||/
++   LDA $0C,X                               ;$02845D || X pos of the outermost part of each wall
     STA.w OAMMirror_0200,Y                  ;$02845F ||
     LDA.b #$E6                              ;$028462 ||
     LDX $00                                 ;$028464 ||
-    BEQ +                                   ;$028466 ||\ skip if ;;;
+    BEQ +                                   ;$028466 ||\ keep the first tile's tile number
     LDA.b #$08                              ;$028468 ||/
-+   STA.w $0202,Y                           ;$02846A ||
++   STA.w OAMMortonRoy.Pillars_020C-$0A,Y   ;$02846A || $0202,Y
     LDA.b #$0D                              ;$02846D ||
-    STA.w $0203,Y                           ;$02846F ||
+    STA.w OAMMortonRoy.Pillars_020C-$09,Y   ;$02846F || $0203,Y
     TYA                                     ;$028472 ||
     LSR                                     ;$028473 ||
     LSR                                     ;$028474 ||
