@@ -2083,7 +2083,7 @@ CODE_0CA53A:
     LDA.w Layer3ScrollYSpeed_145A+1         ;$0CA5A8 |
     CMP.b #$08                              ;$0CA5AB |
     BEQ CODE_0CA5B6                         ;$0CA5AD |
-    LDA.b #$0A                              ;$0CA5AF |
+    LDA.b #!SFXEggHatch_0A                  ;$0CA5AF |
     STA.w SPCIO3_1DFC                       ;$0CA5B1 |
     BRA CODE_0CA5CB                         ;$0CA5B4 |
 
@@ -5294,7 +5294,7 @@ CODE_0CD11E:
     BNE CODE_0CD133                         ;$0CD123 |
     LDA.b #$40                              ;$0CD125 |
     STA.w Layer2ScrollCmd_143F              ;$0CD127 |
-    LDA.b #$1A                              ;$0CD12A |
+    LDA.b #!SFXCastleBomb_1A                ;$0CD12A |
     STA.w SPCIO3_1DFC                       ;$0CD12C |
     INC.w Layer1ScrollType_1442             ;$0CD12F |
     RTS                                     ;$0CD132 |
@@ -5462,7 +5462,7 @@ CODE_0CD292:
     RTS                                     ;$0CD294 |
 
 CODE_0CD295:
-    LDA.b #$1A
+    LDA.b #!SFXCastleBomb_1A
     STA.w SPCIO3_1DFC                       ;$0CD297 |
     LDA.b #$FF                              ;$0CD29A |
     STA.w Layer1ScrollBits_1440             ;$0CD29C |
@@ -5479,7 +5479,7 @@ CODE_0CD2B2:
     JSR CODE_0CD31A                         ;$0CD2B7 |
     BRL CODE_0CCD23                         ;$0CD2BA |
 CODE_0CD2BD:
-    LDA.b #$17
+    LDA.b #!SFXFireSpit_17
     STA.w SPCIO3_1DFC                       ;$0CD2BF |
     LDA.b #$77                              ;$0CD2C2 |
     STA.w $0B43                             ;$0CD2C4 |
@@ -5490,7 +5490,7 @@ CODE_0CD2D0:
     LDA.b #$03
     STA.w Layer2ScrollCmd_143F              ;$0CD2D2 |
     STZ.w Layer1ScrollBits_1440             ;$0CD2D5 |
-    LDA.b #$19                              ;$0CD2D8 |
+    LDA.b #!SFXChuckClapBubblePop_19        ;$0CD2D8 |
     STA.w SPCIO3_1DFC                       ;$0CD2DA |
     INC.w Layer1ScrollType_1442             ;$0CD2DD |
     JSR CODE_0CCBFA                         ;$0CD2E0 |
@@ -5617,7 +5617,7 @@ CODE_0CD3B6:
     LDA.b Frame_13                          ;$0CD3E1 |
     AND.b #$02                              ;$0CD3E3 |
     BNE return_0CD3F3                       ;$0CD3E5 |
-    LDA.b #$07                              ;$0CD3E7 |
+    LDA.b #!SFXShatterBlock_07              ;$0CD3E7 |
     STA.w SPCIO3_1DFC                       ;$0CD3E9 |
     BRA return_0CD3F3                       ;$0CD3EC |
 

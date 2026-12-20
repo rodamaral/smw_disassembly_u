@@ -3154,7 +3154,7 @@ CODE_05B31B:
 
 ADDR_05B329:
     PHA
-    LDA.b #$01                              ;$05B32A |
+    LDA.b #!SFXCoin_01                      ;$05B32A |
     STA.w SPCIO3_1DFC                       ;$05B32C | Coin sfx
     PLA                                     ;$05B32F |
 CODE_05B330:
@@ -3173,7 +3173,7 @@ CODE_05B330:
 
 collect_1_coin_05B34A:
     INC.w CoinAdder_13CC
-    LDA.b #$01                              ;$05B34D |
+    LDA.b #!SFXCoin_01                      ;$05B34D |
     STA.w SPCIO3_1DFC                       ;$05B34F | Coin sfx
     LDA.w GreenStarBlockCoins_0DC0          ;$05B352 |
     BEQ return_05B35A                       ;$05B355 |\
@@ -5100,7 +5100,7 @@ CODE_05C74A:
     BNE CODE_05C770                         ;$05C757 |
     CPX.b #$00                              ;$05C759 |
     BNE CODE_05C769                         ;$05C75B |
-    LDA.w #$0009                            ;$05C75D |
+    LDA.w #!SFXBulletBill_09                ;$05C75D |
     STA.w SPCIO3_1DFC                       ;$05C760 |
     LDA.w #$0020                            ;$05C763 |
     STA.w ScreenShakeTimer_1887             ;$05C766 |
@@ -5351,7 +5351,7 @@ CODE_05C9A9:
     ADC.b #$12                              ;$05C9BB |
     CMP.b #$36                              ;$05C9BD |
     BCC CODE_05C9CD                         ;$05C9BF |
-    LDA.b #$09                              ;$05C9C1 |
+    LDA.b #!SFXBulletBill_09                ;$05C9C1 |
     STA.w SPCIO3_1DFC                       ;$05C9C3 |
     LDA.b #$20                              ;$05C9C6 |
     STA.w ScreenShakeTimer_1887             ;$05C9C8 |
@@ -5732,7 +5732,7 @@ CODE_05CDD5:
     LDA.w BonusStarsGained_1900             ;$05CDDA |
     STA.w DisplayBonusStars_1424            ;$05CDDD |
     INC.w OWProcess_13D9                    ;$05CDE0 |
-    LDA.b #$11                              ;$05CDE3 |
+    LDA.b #!SFXDrumrollStart_11             ;$05CDE3 |
     STA.w SPCIO3_1DFC                       ;$05CDE5 |
 return_05CDE8:
     RTS
@@ -5906,7 +5906,7 @@ CODE_05CF36:
     LDX.b #$30                              ;$05CF40 |
     STX.w DrumrollTimer_13D6                ;$05CF42 |
     INC.w OWProcess_13D9                    ;$05CF45 |
-    LDX.b #$12                              ;$05CF48 |
+    LDX.b #!SFXDrumrollEnd_12               ;$05CF48 |
     STX.w SPCIO3_1DFC                       ;$05CF4A |
 CODE_05CF4D:
     LDY.b #$1E

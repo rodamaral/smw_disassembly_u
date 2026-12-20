@@ -530,7 +530,7 @@ init_banzai_018387:
     JMP erase_sprite_offscreen_01AC80       ;$01838D |
 
 CODE_018390:
-    LDA.b #$09
+    LDA.b #!SFXBulletBill_09
     STA.w SPCIO3_1DFC                       ;$018392 |
     RTS                                     ;$018395 |
 
@@ -854,7 +854,7 @@ return_018583:
     RTS
 
 init_bowsers_fire_018584:
-    LDA.b #$17
+    LDA.b #!SFXFireSpit_17
     STA.w SPCIO3_1DFC                       ;$018586 |
     BRA face_mario_01857C                   ;$018589 |
 
@@ -3090,7 +3090,7 @@ CODE_019624:
     LDA.w SpriteStun_1540,X                 ;$01962A |
     CMP.b #$01                              ;$01962D |
     BNE .process_bomb_color_01964E          ;$01962F |\
-    LDA.b #$09                              ;$019631 || Explode Bob-Omb
+    LDA.b #!SFXBulletBill_09                ;$019631 || Explode Bob-Omb
     STA.w SPCIO3_1DFC                       ;$019633 ||
     LDA.b #$01                              ;$019636 ||
     STA.w Sprite_1534,X                     ;$019638 ||
@@ -4698,7 +4698,7 @@ transform_into_yoshi_01A2B5:
     STA.w SpriteNumber_9E,X                 ;$01A2BD |
     LDA.b #!StatusNormal_08                 ;$01A2C0 |
     STA.w SpriteStatus_14C8,X               ;$01A2C2 |
-    LDA.b #$1F                              ;$01A2C5 |
+    LDA.b #!SFXMountYoshi_1F                ;$01A2C5 |
     STA.w SPCIO3_1DFC                       ;$01A2C7 |
     LDA.b SpriteYPosLow_D8,X                ;$01A2CA |
     SBC.b #$10                              ;$01A2CC |
@@ -6457,7 +6457,7 @@ thwomp_falling_01AEFA:
     JSR SetSomeYSpeed                       ;$01AF0F ||
     LDA.b #$18                              ;$01AF12 ||
     STA.w ScreenShakeTimer_1887             ;$01AF14 ||
-    LDA.b #$09                              ;$01AF17 ||
+    LDA.b #!SFXBulletBill_09                ;$01AF17 ||
     STA.w SPCIO3_1DFC                       ;$01AF19 ||
     LDA.b #$40                              ;$01AF1C ||
     STA.w SpriteStun_1540,X                 ;$01AF1E ||
@@ -8985,7 +8985,7 @@ main_goal_tape_01C098:
     INC.w SpriteAnimation_1602,X            ;$01C101 ||
     JSR mario_sprite_interact_01A7E4        ;$01C104 ||
     BCC CODE_01C125                         ;$01C107 ||\ if touching the actual sprite:
-    LDA.b #$09                              ;$01C109 |||
+    LDA.b #!SFXBulletBill_09                ;$01C109 |||
     STA.w SPCIO3_1DFC                       ;$01C10B |||
     INC.w Sprite_160E,X                     ;$01C10E |||
     LDA.w Sprite_1528,X                     ;$01C111 |||
@@ -9568,7 +9568,7 @@ touched_powerup_01C537:
     LDA.w ItemBoxSprite,Y                   ;$01C540 |
     BEQ +                                   ;$01C543 |\
     STA.w PlayerItembox_0DC2                ;$01C545 ||
-    LDA.b #$0B                              ;$01C548 ||
+    LDA.b #!SFXItemboxSet_0B                ;$01C548 ||
     STA.w SPCIO3_1DFC                       ;$01C54A |/
 +   LDA.w GivePowerPtrIndex,Y               ;$01C54D |
     JSL execute_pointer_0086DF              ;$01C550 |
@@ -10899,7 +10899,7 @@ CODE_01CEFD:
     BNE CODE_01CF0F                         ;$01CF03 |
     LDA.w Sprite_160E,X                     ;$01CF05 |
     STA.b SpriteXSpeed_B6,X                 ;$01CF08 |
-    LDA.b #$08                              ;$01CF0A |
+    LDA.b #!SFXSpringboard_08               ;$01CF0A |
     STA.w SPCIO3_1DFC                       ;$01CF0C |
 CODE_01CF0F:
     LDA.b SpriteXSpeed_B6,X
@@ -11096,7 +11096,7 @@ DATA_01D057:
     db $FF,$F1
 
 CODE_01D059:
-    LDA.b #$17
+    LDA.b #!SFXFireSpit_17
     STA.w SPCIO3_1DFC                       ;$01D05B |
     LDY.b #$04                              ;$01D05E |
 CODE_01D060:
@@ -11394,7 +11394,7 @@ CODE_01D286:
     LDA.b #$28                              ;$01D294 |
     STA.w PlayerStunnedTimer_18BD           ;$01D296 |
 CODE_01D299:
-    LDA.b #$09
+    LDA.b #!SFXBulletBill_09
     STA.w SPCIO3_1DFC                       ;$01D29B |
     LDA.b #$28                              ;$01D29E |
     STA.w SpriteStun_1540,X                 ;$01D2A0 |
@@ -11552,7 +11552,7 @@ CODE_01D379:
     STA.w SpriteStun_1540,X                 ;$01D3A3 |
     LDA.b #$03                              ;$01D3A6 |
     STA.w Sprite_151C,X                     ;$01D3A8 |
-    LDA.b #$28                              ;$01D3AB |
+    LDA.b #!SFXEnemyHurt_28                 ;$01D3AB |
     STA.w SPCIO3_1DFC                       ;$01D3AD |
     RTS                                     ;$01D3B0 |
 
@@ -13224,15 +13224,14 @@ CODE_01E035:
     DEC $00
     BPL CODE_01DFDD                         ;$01E037 |
     LDX.w CurrentSprite_15E9                ;$01E039 |
-    LDY.b #$29                              ;$01E03C |
+    LDY.b #!SFXCorrect_29                   ;$01E03C |
     LDA.w BonusGame1UpCount_1890            ;$01E03E |
     STA.w BonusOneUpsRemain_1920            ;$01E041 |
-    BNE CODE_01E04C                         ;$01E044 |
-    LDA.b #$58                              ;$01E046 |
-    STA.w BonusTimer_14AB                   ;$01E048 |
-    INY                                     ;$01E04B |
-CODE_01E04C:
-    STY.w SPCIO3_1DFC
+    BNE +                                   ;$01E044 |\
+    LDA.b #$58                              ;$01E046 ||
+    STA.w BonusTimer_14AB                   ;$01E048 ||
+    INY                                     ;$01E04B |/
++   STY.w SPCIO3_1DFC                       ;$01E04C |
     RTS                                     ;$01E04F |
 
 init_podoboo_01E04F:
@@ -13270,7 +13269,7 @@ main_podoboo_01E091:
     STA.w SpriteOnTongue_15D0,X             ;$01E09B |
     DEC A                                   ;$01E09E |
     BNE return_01E0A6                       ;$01E09F |
-    LDA.b #$27                              ;$01E0A1 |
+    LDA.b #!SFXPodoboo_27                   ;$01E0A1 |
     STA.w SPCIO3_1DFC                       ;$01E0A3 |
 return_01E0A6:
     RTS
@@ -14089,7 +14088,7 @@ main_springboard_01E623:
     STY.w BouncingFlag_1406                 ;$01E6A4 |
 .CODE_01E6A7:
     STY.b PlayerYSpeed_7D
-    LDA.b #$08                              ;$01E6A9 |
+    LDA.b #!SFXSpringboard_08               ;$01E6A9 |
     STA.w SPCIO3_1DFC                       ;$01E6AB |
 .CODE_01E6AE:
     BRA draw_springboard_01E6F0
@@ -14977,7 +14976,7 @@ main_yoshi_01EBCA:
     STA.b SpritePhase_C2,X                  ;$01ED58 |||
     LDA.b #!SFXYoshiDrumOn_02               ;$01ED5A |||
     STA.w SPCIO1_1DFA                       ;$01ED5C |||
-    LDA.b #$1F                              ;$01ED5F |||
+    LDA.b #!SFXMountYoshi_1F                ;$01ED5F |||
     STA.w SPCIO3_1DFC                       ;$01ED61 |||
     JSL DisabledAddSmokeRt                  ;$01ED64 |||
     LDA.b #$20                              ;$01ED68 |||
@@ -15177,7 +15176,7 @@ handle_off_yoshi_01EE61:
     LSR                                     ;$01EF09 |
 +   AND.b #$01                              ;$01EF0A |
     BNE .not_flying_01EF13                  ;$01EF0C |\
-    LDY.b #$21                              ;$01EF0E || play Yoshi's flying sound
+    LDY.b #!SFXYoshiTongue_21               ;$01EF0E || play Yoshi's flying sound
     STY.w SPCIO3_1DFC                       ;$01EF10 |/
 .not_flying_01EF13:
     JSL draw_yoshi_wings_02BB23
@@ -15438,7 +15437,7 @@ process_eaten_berry_01F0D3:
 .green_pink_berry_01F0F9:
     CMP.b #$03
     BNE .pink_berry_01F116                  ;$01F0FB |
-    LDA.b #$29                              ;$01F0FD | Green Berry:
+    LDA.b #!SFXCorrect_29                   ;$01F0FD | Green Berry:
     STA.w SPCIO3_1DFC                       ;$01F0FF | - play Correct sound
     LDA.w InGameTimerTens_0F32              ;$01F102 | - increase clock
     CLC                                     ;$01F105 |
@@ -15631,7 +15630,7 @@ normal_mouth_01F14B:
     JSR spawn_yoshi_fireball_01F295         ;$01F288 |
     JSR spawn_yoshi_fireball_01F295         ;$01F28B |
     PLX                                     ;$01F28E |
-    LDA.b #$17                              ;$01F28F |
+    LDA.b #!SFXFireSpit_17                  ;$01F28F |
     STA.w SPCIO3_1DFC                       ;$01F291 | play the Fire spit sound
     RTS                                     ;$01F294 |
 
@@ -15704,7 +15703,7 @@ DATA_01F307:
 hit_yoshi_to_release_tongue_01F309:
     LDA.b #$12
     STA.w YoshiTongueTimer_14A3             ;$01F30B |
-    LDA.b #$21                              ;$01F30E |
+    LDA.b #!SFXYoshiTongue_21               ;$01F30E |
     STA.w SPCIO3_1DFC                       ;$01F310 |
     RTS                                     ;$01F313 |
 
@@ -15820,7 +15819,7 @@ retracting_tongue_01F332:
     BNE +                                   ;$01F3E6 |\
     LDA.b #!AniYoshiHeaven_08               ;$01F3E8 || if swallowing Wings with sparkles
     STA.b PlayerAnimation_71                ;$01F3EA || Warp to Yoshi Wings game
-    LDA.b #$03                              ;$01F3EC || SFX for collecting wings
+    LDA.b #!SFXHitVineBlock_03              ;$01F3EC || SFX for collecting wings
     STA.w SPCIO3_1DFC                       ;$01F3EE |/
 +   JSR give_yoshi_wings_01F6CD             ;$01F3F1 | REMARK: $C2 = 01 would give wings for 1 frame without warping to the Sky Room
     JMP handle_tongue_01F321                ;$01F3F4 | immediately try to swallow sprites again
@@ -16202,7 +16201,7 @@ yoshi_sprites_interaction_01F622:
     BNE give_yoshi_wings_01F6CD             ;$01F6C2 |\
     LDA.b #!AniYoshiHeaven_08               ;$01F6C4 || Warp to Yoshi Wings game
     STA.b PlayerAnimation_71                ;$01F6C6 ||
-    LDA.b #$03                              ;$01F6C8 || SFX for collecting wings
+    LDA.b #!SFXHitVineBlock_03              ;$01F6C8 || SFX for collecting wings
     STA.w SPCIO3_1DFC                       ;$01F6CA |/
 give_yoshi_wings_01F6CD:
     LDA.b #$40                              ;$01F6CD | 
@@ -16248,7 +16247,7 @@ maybe_hurt_yoshi_01F6DD:
     STA.w Sprite_163E,X                     ;$01F715 | Briefly disable sprite contact
     LDA.b #!SFXYoshiDrumOff_03              ;$01F718 |
     STA.w SPCIO1_1DFA                       ;$01F71A | Turn off Yoshi drums
-    LDA.b #$13                              ;$01F71D |
+    LDA.b #!SFXLoseYoshi_13                 ;$01F71D |
     STA.w SPCIO3_1DFC                       ;$01F71F | SFX for losing Yoshi
     LDA.b #$02                              ;$01F722 |
     STA.b SpritePhase_C2,X                  ;$01F724 | make Yoshi run
@@ -16275,7 +16274,7 @@ normalize_yoshi_egg_01F74C:
 stun_yoshi_egg_01F751:
     LDA.b #$20
     STA.w SpriteStun_1540,X                 ;$01F753 |
-    LDA.b #$0A                              ;$01F756 |
+    LDA.b #!SFXEggHatch_0A                  ;$01F756 |
     STA.w SPCIO3_1DFC                       ;$01F758 |
     RTL                                     ;$01F75B |
 
@@ -16847,7 +16846,7 @@ PlatformKoopaKids:
     BCC .CODE_01FB6E                        ;$01FB5A |
     CMP.b #$80                              ;$01FB5C |
     BCS .CODE_01FB6E                        ;$01FB5E |
-    LDA.b #$20                              ;$01FB60 |
+    LDA.b #!SFXLemmyWendyLava_20            ;$01FB60 |
     STA.w SPCIO3_1DFC                       ;$01FB62 |
     LDA.b #$50                              ;$01FB65 |
     STA.w Sprite_163E,X                     ;$01FB67 |
@@ -17054,7 +17053,7 @@ CODE_01FC84:
     STA.w SpriteLava_1558,X                 ;$01FCC7 |
     LDA.b PlayerInAir_72                    ;$01FCCA |
     BEQ CODE_01FD05                         ;$01FCCC |
-    LDA.b #$28                              ;$01FCCE |
+    LDA.b #!SFXEnemyHurt_28                 ;$01FCCE |
     STA.w SPCIO3_1DFC                       ;$01FCD0 |
     JSL BoostMarioSpeed                     ;$01FCD3 |
     LDA.b SpriteXPosLow_E4,X                ;$01FCD7 |

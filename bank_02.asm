@@ -9,7 +9,7 @@ release_itembox_028008:
     BEQ .no_item_028070                     ;$02800C |
     STZ.w PlayerItembox_0DC2                ;$02800E |
     PHA                                     ;$028011 |
-    LDA.b #$0C                              ;$028012 |
+    LDA.b #!SFXItemboxFalls_0C              ;$028012 |
     STA.w SPCIO3_1DFC                       ;$028014 |
     LDX.b #$0B                              ;$028017 |
 -   LDA.w SpriteStatus_14C8,X               ;$028019 |
@@ -450,7 +450,7 @@ CODE_0283F8:
     ROR.w BossPillarFalling_18A8,X          ;$02840C |
     LDA.b #$30                              ;$02840F |
     STA.w ScreenShakeTimer_1887             ;$028411 |
-    LDA.b #$09                              ;$028414 |
+    LDA.b #!SFXBulletBill_09                ;$028414 |
     STA.w SPCIO3_1DFC                       ;$028416 |
     CPX.b #$00                              ;$028419 |
     BNE .CODE_02842A                        ;$02841B |\
@@ -789,7 +789,7 @@ CODE_02866F:
 CODE_02867C:
     LDX.w MinorSprSlotIdx_185D
 CODE_02867F:
-    LDA.b #$07
+    LDA.b #!SFXShatterBlock_07
     STA.w SPCIO3_1DFC                       ;$028681 |
     LDA.b #$01                              ;$028684 |
     STA.w MinorSprNumber_17F0,X             ;$028686 |
@@ -1405,7 +1405,7 @@ minor_sprites_and_loading_028AB1:
     LDA.b #$23                              ;$028AC8 |
     STA.w GiveLivesTimer_18E5               ;$028ACA |
 .increment_lives_028ACD:
-    LDA.b #$05
+    LDA.b #!SFX1Up_05
     STA.w SPCIO3_1DFC                       ;$028ACF |
     INC.w PlayerLives_0DBE                  ;$028AD2 |
 .process_starman_028AD5:
@@ -2311,7 +2311,7 @@ CODE_02915E:
     LDA.b PlayerYPos_96+1                   ;$029177 |
     SBC.b #$00                              ;$029179 |
     STA.b PlayerYPos_96+1                   ;$02917B |
-    LDA.b #$08                              ;$02917D |
+    LDA.b #!SFXSpringboard_08               ;$02917D |
     STA.w SPCIO3_1DFC                       ;$02917F |
 CODE_029182:
     JSR TileFromBounceSpr0
@@ -3721,7 +3721,7 @@ DATA_029BE2:
 CODE_029BE4:
     LDA.b #$05
     STA.w ScreenShakeTimer_1887             ;$029BE6 |
-    LDA.b #$09                              ;$029BE9 |
+    LDA.b #!SFXBulletBill_09                ;$029BE9 |
     STA.w SPCIO3_1DFC                       ;$029BEB |
     STZ $00                                 ;$029BEE |
     JSR CODE_029BF5                         ;$029BF0 |
@@ -4878,7 +4878,7 @@ hurt_yoshi_02A473:
     STA.w Sprite_163E-1,X                   ;$02A479 | Temporarily disable damage from other sprites for Yoshi
     LDA.b #!SFXYoshiDrumOff_03              ;$02A47C |
     STA.w SPCIO1_1DFA                       ;$02A47E | Turning off Yoshi drums
-    LDA.b #$13                              ;$02A481 |
+    LDA.b #!SFXLoseYoshi_13                 ;$02A481 |
     STA.w SPCIO3_1DFC                       ;$02A483 | SFX for losing Yoshi
     LDA.b #$02                              ;$02A486 |
     STA.b SpritePhase_C2-1,X                ;$02A488 | Set Yoshi to be in a running state
@@ -6456,7 +6456,7 @@ GenerateFire:
     JSL FindFreeSlotLowPri                  ;$02B03C |
     BMI return_02B07B                       ;$02B040 |
     TYX                                     ;$02B042 |
-    LDA.b #$17                              ;$02B043 |
+    LDA.b #!SFXFireSpit_17                  ;$02B043 |
     STA.w SPCIO3_1DFC                       ;$02B045 |
     LDA.b #!StatusNormal_08                 ;$02B048 |
     STA.w SpriteStatus_14C8,X               ;$02B04A |
@@ -6489,7 +6489,7 @@ GenerateBullet:
     BNE return_02B0C8                       ;$02B080 |
     JSL FindFreeSlotLowPri                  ;$02B082 |
     BMI return_02B0C8                       ;$02B086 |
-    LDA.b #$09                              ;$02B088 |
+    LDA.b #!SFXBulletBill_09                ;$02B088 |
     STA.w SPCIO3_1DFC                       ;$02B08A |
     TYX                                     ;$02B08D |
     LDA.b #!StatusNormal_08                 ;$02B08E |
@@ -6536,7 +6536,7 @@ GenMultiBullets:
     CMP.b #$A0                              ;$02B0D8 |
     BNE return_02B0F9                       ;$02B0DA |
     STZ.w DiagonalBulletTimer_18FE          ;$02B0DC |
-    LDA.b #$09                              ;$02B0DF |
+    LDA.b #!SFXBulletBill_09                ;$02B0DF |
     STA.w SPCIO3_1DFC                       ;$02B0E1 |
     LDY.w CurrentGenerator_18B9             ;$02B0E4 |
     LDA.w CODE_02B0BD,Y                     ;$02B0E7 |
@@ -7055,7 +7055,7 @@ ShootBullet:
     BCC return_02B4DD                       ;$02B49F |
     JSL FindFreeSlotLowPri                  ;$02B4A1 |
     BMI return_02B4DD                       ;$02B4A5 |
-    LDA.b #$09                              ;$02B4A7 |
+    LDA.b #!SFXBulletBill_09                ;$02B4A7 |
     STA.w SPCIO3_1DFC                       ;$02B4A9 |
     LDA.b #!StatusInit_01                   ;$02B4AC |
     STA.w SpriteStatus_14C8,Y               ;$02B4AE |
@@ -9127,7 +9127,7 @@ CODE_02C37B:
     LDA.b Frame_14
     AND.b #$3F                              ;$02C37D |
     BNE CODE_02C386                         ;$02C37F |
-    LDA.b #$1E                              ;$02C381 |
+    LDA.b #!SFXWhistlinChuckWhistle_1E      ;$02C381 |
     STA.w SPCIO3_1DFC                       ;$02C383 |
 CODE_02C386:
     LDY.b #$03
@@ -9341,7 +9341,7 @@ CODE_02C4E3:
     BEQ CODE_02C504                         ;$02C4F1 |
     LDA.w SpriteDisableTimer_1FE2,X         ;$02C4F3 |
     BNE CODE_02C502                         ;$02C4F6 |
-    LDA.b #$19                              ;$02C4F8 |
+    LDA.b #!SFXChuckClapBubblePop_19        ;$02C4F8 |
     STA.w SPCIO3_1DFC                       ;$02C4FA |
     LDA.b #$20                              ;$02C4FD |
     STA.w SpriteDisableTimer_1FE2,X         ;$02C4FF |
@@ -9370,7 +9370,7 @@ CODE_02C504:
     STA.b SpriteYSpeed_AA,X                 ;$02C531 |
     INC.w Sprite_160E,X                     ;$02C533 |
 CODE_02C536:
-    LDA.b #$08
+    LDA.b #!SFXSpringboard_08
     STA.w SPCIO3_1DFC                       ;$02C538 |
 return_02C53B:
     RTS
@@ -9754,7 +9754,7 @@ CODE_02C79D:
     BRA .CODE_02C7B1                        ;$02C7F4 |
 
 .CODE_02C7F6:
-    LDA.b #$28
+    LDA.b #!SFXEnemyHurt_28
     STA.w SPCIO3_1DFC                       ;$02C7F8 |
     LDA.b #$03                              ;$02C7FB |
     STA.b SpritePhase_C2,X                  ;$02C7FD |
@@ -10470,7 +10470,7 @@ PeaBouncerMain:
     LDY.w Sprite_151C,X                     ;$02CDE4 ||
     LDA.w .DATA_02CDFF,Y                    ;$02CDE7 ||
     STA.b PlayerYSpeed_7D                   ;$02CDEA ||
-    LDA.b #$08                              ;$02CDEC ||
+    LDA.b #!SFXSpringboard_08               ;$02CDEC ||
     STA.w SPCIO3_1DFC                       ;$02CDEE |/
 +   LDA.w Sprite_1528,X                     ;$02CDF1 |
     JSL execute_pointer_0086DF              ;$02CDF4 |
@@ -11421,7 +11421,7 @@ layer3_smash_smashing_02D455:
     STA.b SpriteYPosLow_D8,X                ;$02D46D ||
     LDA.b #$50                              ;$02D46F ||
     STA.w ScreenShakeTimer_1887             ;$02D471 ||
-    LDA.b #$09                              ;$02D474 ||
+    LDA.b #!SFXBulletBill_09                ;$02D474 ||
     STA.w SPCIO3_1DFC                       ;$02D476 ||
     LDA.b #$30                              ;$02D479 ||
     STA.w SpriteStun_1540,X                 ;$02D47B ||
@@ -12044,7 +12044,7 @@ CODE_02D904:
     LDA.w Sprite_1534,X                     ;$02D911 |
     CMP.b #$04                              ;$02D914 |
     BNE CODE_02D91D                         ;$02D916 |
-    LDA.b #$19                              ;$02D918 |
+    LDA.b #!SFXChuckClapBubblePop_19        ;$02D918 |
     STA.w SPCIO3_1DFC                       ;$02D91A |
 CODE_02D91D:
     LDA.w Sprite_1534,X
@@ -12641,7 +12641,7 @@ sumobro_stomping_02DD4B:
     BNE CODE_02DD6E                         ;$02DD5D |
     LDA.b #$30                              ;$02DD5F |
     STA.w ScreenShakeTimer_1887             ;$02DD61 |
-    LDA.b #$09                              ;$02DD64 |
+    LDA.b #!SFXBulletBill_09                ;$02DD64 |
     STA.w SPCIO3_1DFC                       ;$02DD66 |
     PHY                                     ;$02DD69 |
     JSR GenSumoLightning                    ;$02DD6A |
@@ -12800,7 +12800,7 @@ CODE_02DEB0:
     LDA.w SpriteBlocked_1588,X              ;$02DEC5 |
     AND.b #$04                              ;$02DEC8 |
     BEQ CODE_02DEEA                         ;$02DECA |
-    LDA.b #$17                              ;$02DECC |
+    LDA.b #!SFXFireSpit_17                  ;$02DECC |
     STA.w SPCIO3_1DFC                       ;$02DECE |
     LDA.b #$22                              ;$02DED1 |
     STA.w SpriteStun_1540,X                 ;$02DED3 |
@@ -16072,12 +16072,12 @@ CODE_02F66E:
 CODE_02F676:
     CMP.b #$B0
     BNE CODE_02F67F                         ;$02F678 |
-    LDY.b #$0F                              ;$02F67A |
+    LDY.b #!SFXDoor_0F                      ;$02F67A |
     STY.w SPCIO3_1DFC                       ;$02F67C |
 CODE_02F67F:
     CMP.b #$01
     BNE CODE_02F688                         ;$02F681 |
-    LDY.b #$10                              ;$02F683 |
+    LDY.b #!SFXBulletBill_10                ;$02F683 |
     STY.w SPCIO3_1DFC                       ;$02F685 |
 CODE_02F688:
     CMP.b #$30
@@ -16168,12 +16168,12 @@ CODE_02F759:
 CODE_02F761:
     CMP.b #$76
     BNE CODE_02F76A                         ;$02F763 |
-    LDY.b #$0F                              ;$02F765 |
+    LDY.b #!SFXDoor_0F                      ;$02F765 |
     STY.w SPCIO3_1DFC                       ;$02F767 |
 CODE_02F76A:
     CMP.b #$08
     BNE CODE_02F773                         ;$02F76C |
-    LDY.b #$10                              ;$02F76E |
+    LDY.b #!SFXBulletBill_10                ;$02F76E |
     STY.w SPCIO3_1DFC                       ;$02F770 |
 CODE_02F773:
     LSR

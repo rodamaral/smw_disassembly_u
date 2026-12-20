@@ -317,7 +317,7 @@ CODE_0381F5:
     JSL ShatterBlock                        ;$03822D |
     PLB                                     ;$038231 |
     PLX                                     ;$038232 |
-    LDA.b #$28                              ;$038233 |
+    LDA.b #!SFXEnemyHurt_28                 ;$038233 |
     STA.w SPCIO3_1DFC                       ;$038235 |
     RTS                                     ;$038238 |
 
@@ -1164,7 +1164,7 @@ CODE_0388E4:
     STA.w SpriteDir_157C,X                  ;$0388F8 |
     LDA.b #$20                              ;$0388FB |
     STA.b SpriteYSpeed_AA,X                 ;$0388FD |
-    LDA.b #$26                              ;$0388FF |
+    LDA.b #!SFXSwooper_26                   ;$0388FF |
     STA.w SPCIO3_1DFC                       ;$038901 |
 return_038904:
     RTS
@@ -1439,7 +1439,7 @@ CODE_038ACB:
     BNE return_038B24                       ;$038AD2 |
     JSL FindFreeSprSlot                     ;$038AD4 |
     BMI return_038B24                       ;$038AD8 |
-    LDA.b #$17                              ;$038ADA |
+    LDA.b #!SFXFireSpit_17                  ;$038ADA |
     STA.w SPCIO3_1DFC                       ;$038ADC |
     LDA.b #!StatusNormal_08                 ;$038ADF |
     STA.w SpriteStatus_14C8,Y               ;$038AE1 |
@@ -1755,7 +1755,7 @@ InfoBox:
     LDA.w SpriteLava_1558,X                 ;$038D76 |
     CMP.b #$01                              ;$038D79 |
     BNE CODE_038D93                         ;$038D7B |
-    LDA.b #$22                              ;$038D7D |
+    LDA.b #!SFXSavePrompt_22                ;$038D7D |
     STA.w SPCIO3_1DFC                       ;$038D7F |
     STZ.w SpriteLava_1558,X                 ;$038D82 |
     STZ.b SpritePhase_C2,X                  ;$038D85 |
@@ -3908,7 +3908,7 @@ CODE_039D41:
 DinoFlameTimerSet:
     CMP.b #$C0
     BNE CODE_039D5A                         ;$039D53 |
-    LDY.b #$17                              ;$039D55 |
+    LDY.b #!SFXFireSpit_17                  ;$039D55 |
     STY.w SPCIO3_1DFC                       ;$039D57 |
 CODE_039D5A:
     LSR
@@ -5074,7 +5074,7 @@ CODE_03A5BD:
     CMP.b #$80                              ;$03A5C9 |
     BNE CODE_03A5D5                         ;$03A5CB |
     JSR CODE_03B019                         ;$03A5CD |
-    LDA.b #$08                              ;$03A5D0 |
+    LDA.b #!SFXSpringboard_08               ;$03A5D0 |
     STA.w SPCIO3_1DFC                       ;$03A5D2 |
 CODE_03A5D5:
     PLA
@@ -5103,7 +5103,7 @@ CODE_03A5FC:
     LDA.w BowserSteelieTimer_14B6
     CMP.b #$80                              ;$03A5FF |
     BNE CODE_03A60B                         ;$03A601 |
-    LDA.b #$09                              ;$03A603 |
+    LDA.b #!SFXBulletBill_09                ;$03A603 |
     STA.w SPCIO3_1DFC                       ;$03A605 |
     JSR CODE_03A61D                         ;$03A608 |
 CODE_03A60B:
@@ -5386,7 +5386,7 @@ CODE_03A7EB:
     RTS                                     ;$03A7F5 |
 
 CODE_03A7F6:
-    LDA.b #$17
+    LDA.b #!SFXFireSpit_17
     STA.w SPCIO3_1DFC                       ;$03A7F8 |
     LDA.b #!StatusNormal_08                 ;$03A7FB |
     STA.w SpriteStatus_14C8,Y               ;$03A7FD |
@@ -5419,13 +5419,13 @@ CODE_03A7F6:
     LSR                                     ;$03A837 |
     LSR                                     ;$03A838 |
     TAY                                     ;$03A839 |
-    LDA.w BowserSound,Y                     ;$03A83A |
+    LDA.w bowser_music_03A841,Y             ;$03A83A |
     STA.w SPCIO3_1DFC                       ;$03A83D |
 return_03A840:
     RTS
 
-BowserSound:
-    db $2D
+bowser_music_03A841:
+    db !SFXPodoboo_2D
 
 ; TODO: unknown values
 bowser_musics_03A842:
@@ -5770,7 +5770,7 @@ CODE_03AB64:
     STA.b SpriteYPosLow_D8,X                ;$03AB86 |
     LDA.b #$A0                              ;$03AB88 |
     STA.b SpriteYSpeed_AA,X                 ;$03AB8A |
-    LDA.b #$09                              ;$03AB8C |
+    LDA.b #!SFXBulletBill_09                ;$03AB8C |
     STA.w SPCIO3_1DFC                       ;$03AB8E |
     JSR SubHorzPosBnk3                      ;$03AB91 |
     LDA.w DATA_03AB62,Y                     ;$03AB94 |
@@ -6519,7 +6519,7 @@ CODE_03B0F3:
     STZ.w ClownCarTeardropPos_14B3          ;$03B120 |
     LDA.w Sprite_151C,X                     ;$03B123 |
     STA.w BowserMusicIndex_14B4             ;$03B126 |
-    LDA.b #$28                              ;$03B129 |
+    LDA.b #!SFXEnemyHurt_28                 ;$03B129 |
     STA.w SPCIO3_1DFC                       ;$03B12B |
     LDA.w Sprite_151C,X                     ;$03B12E |
     CMP.b #$09                              ;$03B131 |
@@ -6584,7 +6584,7 @@ CODE_03B18A:
     LDA.b SpriteYSpeed_AA,X                 ;$03B19D |
     CMP.b #$3E                              ;$03B19F |
     BCC CODE_03B1AD                         ;$03B1A1 |
-    LDY.b #$25                              ;$03B1A3 |
+    LDY.b #!SFXYoshiStompsEnemy_25          ;$03B1A3 |
     STY.w SPCIO3_1DFC                       ;$03B1A5 |
     LDY.b #$20                              ;$03B1A8 |
     STY.w ScreenShakeTimer_1887             ;$03B1AA |
@@ -7827,7 +7827,7 @@ ADDR_03C05C:
     STA.w SpriteNumber_9E,X                 ;$03C064 |
     LDA.b #$08                              ;$03C067 |
     STA.w SpriteStatus_14C8,X               ;$03C069 |
-    LDA.b #$1F                              ;$03C06C |
+    LDA.b #!SFXMountYoshi_1F                ;$03C06C |
     STA.w SPCIO3_1DFC                       ;$03C06E |
     LDA.b SpriteYPosLow_D8,X                ;$03C071 |
     SBC.b #$10                              ;$03C073 |
@@ -8192,7 +8192,7 @@ CODE_03C33B:
     STA.w SpriteDir_157C,X
     LDA.b #$C0                              ;$03C33E |
     STA.b SpriteYSpeed_AA,X                 ;$03C340 |
-    LDA.b #$02                              ;$03C342 |
+    LDA.b #!SFXHitQuestBlock_02             ;$03C342 |
     STA.w SPCIO3_1DFC                       ;$03C344 |
 return_03C347:
     RTS
@@ -8763,7 +8763,7 @@ CODE_03C828:
     LDY.w Sprite_1534,X
     LDA.w FireworkSpeedY,Y                  ;$03C82B |
     STA.b SpriteYSpeed_AA,X                 ;$03C82E |
-    LDA.b #$25                              ;$03C830 |
+    LDA.b #!SFXYoshiStompsEnemy_25          ;$03C830 |
     STA.w SPCIO3_1DFC                       ;$03C832 |
     LDA.b #$10                              ;$03C835 |
     STA.w SpriteSprContact_1564,X           ;$03C837 |
@@ -9504,7 +9504,7 @@ CODE_03CE2A:
 CODE_03CE2F:
     CMP.b #$24
     BNE CODE_03CE38                         ;$03CE31 |
-    LDY.b #$29                              ;$03CE33 |
+    LDY.b #!SFXCorrect_29                   ;$03CE33 |
     STY.w SPCIO3_1DFC                       ;$03CE35 |
 CODE_03CE38:
     LDA.b Frame_14
@@ -9517,7 +9517,7 @@ CODE_03CE38:
 CODE_03CE42:
     CMP.b #$10
     BNE CODE_03CE4B                         ;$03CE44 |
-    LDY.b #$2A                              ;$03CE46 |
+    LDY.b #!SFXWrong_2A                     ;$03CE46 |
     STY.w SPCIO3_1DFC                       ;$03CE48 |
 CODE_03CE4B:
     LSR
@@ -9549,7 +9549,7 @@ CODE_03CE69:
     STA.w Sprite_151C,X                     ;$03CE76 |
     LDA.b #$80                              ;$03CE79 |
     STA.w SpriteStun_1540,X                 ;$03CE7B |
-    LDA.b #$20                              ;$03CE7E |
+    LDA.b #!SFXLemmyWendyLava_20            ;$03CE7E |
     STA.w SPCIO3_1DFC                       ;$03CE80 |
     JSL CODE_028528                         ;$03CE83 |
 CODE_03CE87:
@@ -9583,7 +9583,7 @@ CODE_03CEA7:
     STA.w SPCIO0_1DF9                       ;$03CEC3 |
     LDA.w SpriteAnimationTimer_1570,X       ;$03CEC6 |
     BNE CODE_03CEDB                         ;$03CEC9 |
-    LDA.b #$28                              ;$03CECB |
+    LDA.b #!SFXEnemyHurt_28                 ;$03CECB |
     STA.w SPCIO3_1DFC                       ;$03CECD |
     LDA.w Sprite_1534,X                     ;$03CED0 |
     CMP.b #$02                              ;$03CED3 |
@@ -10047,7 +10047,7 @@ CODE_03D74A:
     JSR CODE_03D766
     LDA.b #$40                              ;$03D74D |
     STA.w ReznorBridgeTimer_14A7            ;$03D74F |
-    LDA.b #$07                              ;$03D752 |
+    LDA.b #!SFXShatterBlock_07              ;$03D752 |
     STA.w SPCIO3_1DFC                       ;$03D754 |
 CODE_03D757:
     PLX
@@ -10710,7 +10710,7 @@ CODE_03DFF0:
     TAX                                     ;$03E010 |
     LDA.b #$08                              ;$03E011 |
     STA.w LightningTimer_1FFD               ;$03E013 |
-    LDA.b #$18                              ;$03E016 |
+    LDA.b #!SFXThunder_18                   ;$03E016 |
     STA.w SPCIO3_1DFC                       ;$03E018 |
 CODE_03E01B:
     DEC.w LightningTimer_1FFD

@@ -2363,7 +2363,7 @@ move_OW_certain_dir_04945D:
     BEQ .CODE_0496A5                        ;$049698 |
     CMP.w #$0082                            ;$04969A |
     BEQ .CODE_0496A5                        ;$04969D |
-    LDA.w #$0023                            ;$04969F |
+    LDA.w #!SFXOntoLevelTile_23             ;$04969F |
     STA.w SPCIO3_1DFC                       ;$0496A2 |
 .CODE_0496A5:
     NOP
@@ -6168,7 +6168,7 @@ CODE_04E668:
     LDA.w OWEventProcess_1B86
     CMP.b #$02                              ;$04E66B |
     BEQ CODE_04E674                         ;$04E66D |
-    LDA.b #$16                              ;$04E66F |
+    LDA.b #!SFXCastleCollapsed_16           ;$04E66F |
     STA.w SPCIO3_1DFC                       ;$04E671 |
 CODE_04E674:
     SEP #$30                                ;$04E674 | AXY->8
@@ -6295,7 +6295,7 @@ CODE_04E752:
     STA.l DynStripeImgSize_7F837B           ;$04E75A |
     JSR CODE_04E496                         ;$04E75E |
     SEP #$30                                ;$04E761 | AXY->8
-    LDA.b #$15                              ;$04E763 |
+    LDA.b #!SFXTileRevealed_15              ;$04E763 |
     STA.w SPCIO3_1DFC                       ;$04E765 |
     INC.w OWEventProcess_1B86               ;$04E768 |
     RTS                                     ;$04E76B |
@@ -6878,7 +6878,7 @@ CODE_04EC97:
 
 CODE_04ECA8:
     SEP #$30                                ;$04ECA8 | AXY->8
-    LDA.b #$01                              ;$04ECAA |
+    LDA.b #!SFXCoin_01                      ;$04ECAA |
     STA.w SPCIO3_1DFC                       ;$04ECAC |
     INC.w OWEventProcess_1B86               ;$04ECAF |
     LDA.w OverworldEvent_1DEA               ;$04ECB2 |
@@ -7244,7 +7244,7 @@ CODE_04F29B:
     BNE CODE_04F314                         ;$04F29E |
     CPY.b #$08                              ;$04F2A0 |
     BCS CODE_04F30C                         ;$04F2A2 |
-    LDA.b #$1C                              ;$04F2A4 |
+    LDA.b #!SFXSPBlkEjection_1C             ;$04F2A4 |
     STA.w SPCIO3_1DFC                       ;$04F2A6 |
     LDA.b #$07                              ;$04F2A9 |
     STA $00                                 ;$04F2AB |
@@ -7424,7 +7424,7 @@ CODE_04F3FA:
     RTS                                     ;$04F3FE |
 
 CODE_04F3FF:
-    LDA.b #$22
+    LDA.b #!SFXSavePrompt_22
     STA.w SPCIO3_1DFC                       ;$04F401 |
     INC.w OWPromptProcess_1B87              ;$04F404 |
 CODE_04F407:
@@ -7579,7 +7579,7 @@ CODE_04F513:
     INC A                                   ;$04F560 |
     STA.w SavedPlayerLives_0DB4,Y           ;$04F561 |
     DEC.w SavedPlayerLives_0DB4,X           ;$04F564 |
-    LDA.b #$23                              ;$04F567 |
+    LDA.b #!SFXOntoLevelTile_23             ;$04F567 |
     STA.w SPCIO3_1DFC                       ;$04F569 |
 .CODE_04F56C:
     REP #$20                                ;$04F56C | A->16
@@ -7762,7 +7762,7 @@ CODE_04F708:
     STY.w LightningFlashIndex_1FFB          ;$04F72E |
     LDA.b #$08                              ;$04F731 |
     STA.w LightningTimer_1FFD               ;$04F733 |
-    LDA.b #$18                              ;$04F736 |
+    LDA.b #!SFXThunder_18                   ;$04F736 |
     STA.w SPCIO3_1DFC                       ;$04F738 |
 CODE_04F73B:
     DEC.w LightningTimer_1FFD

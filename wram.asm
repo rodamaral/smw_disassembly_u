@@ -2752,7 +2752,7 @@ SPCIO3_1DFC: skip 1 ;done
 !SFXWhistlinChuckWhistle_1E = $1E
 !SFXMountYoshi_1F = $1F
 !SFXLemmyWendyLava_20 = $20
-!SFXYoshisTongue_21 = $21
+!SFXYoshiTongue_21 = $21
 !SFXSavePrompt_22 = $22
 !SFXOntoLevelTile_23 = $23
 !SFXPowRunningOut_24 = $24

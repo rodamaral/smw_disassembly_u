@@ -2241,7 +2241,7 @@ GM00_nintendo_load_009391:
     BPL -                                   ;$0093B9 |
     LDA.b #$AA                              ;$0093BB |
     STA.w OAMTileBitSize_0400               ;$0093BD |
-    LDA.b #$01                              ;$0093C0 |
+    LDA.b #!SFXCoin_01                      ;$0093C0 |
     STA.w SPCIO3_1DFC                       ;$0093C2 |
     LDA.b #$40                              ;$0093C5 |
     STA.w NintendoPresentsTimer_1DF5        ;$0093C7 |
@@ -3088,7 +3088,7 @@ CODE_009AD0:
     LDA.b axlr0000Press_18                  ;$009ADF |
     BPL CODE_009AEA                         ;$009AE1 |
 CODE_009AE3:
-    LDA.b #$01
+    LDA.b #!SFXCoin_01
     STA.w SPCIO3_1DFC                       ;$009AE5 |
     BRA CODE_009B11                         ;$009AE8 |
 
@@ -3103,7 +3103,7 @@ CODE_009AEA:
     ORA.b byetudlrPress_16                  ;$009AF3 |
     AND.b #!PressUD_0C                      ;$009AF5 |
     BEQ return_009B16                       ;$009AF7 |
-    LDY.b #$06                              ;$009AF9 |
+    LDY.b #!SFXShootFireball_06             ;$009AF9 |
     STY.w SPCIO3_1DFC                       ;$009AFB |
     STZ.w BlinkCursorTimer_1B91             ;$009AFE |
     LSR                                     ;$009B01 |
@@ -7333,7 +7333,7 @@ timers_and_animation_00C47E:
     BEQ +                                   ;$00C551 |
     CPY.b #$1E                              ;$00C553 |
     BNE +                                   ;$00C555 |
-    LDA.b #$24                              ;$00C557 |
+    LDA.b #!SFXPowRunningOut_24             ;$00C557 |
     STA.w SPCIO3_1DFC                       ;$00C559 | P-Switch time running out
 +   LDX.b #$06                              ;$00C55C |
 -   LDA.w UnusedTimer_14A8,X                ;$00C55E |
@@ -7485,7 +7485,7 @@ castle_destroy_animation:
 CODE_00C71C:
     CMP.b #$4C
     BCC CODE_00C73F                         ;$00C71E |
-    LDA.b #$1B                              ;$00C720 |
+    LDA.b #!SFXCastleFuse_1B                ;$00C720 |
     STA.w SPCIO3_1DFC                       ;$00C722 |
     INC.w Layer1ScrollCmd_143E              ;$00C725 |
     LDA.b #$4C                              ;$00C728 |
@@ -7591,7 +7591,7 @@ CODE_00C73F:
 .CODE_00C7CE
     DEC A
     BNE .CODE_00C7DF                        ;$00C7CF |
-    LDA.b #$09                              ;$00C7D1 |
+    LDA.b #!SFXBulletBill_09                ;$00C7D1 |
     STA.w SPCIO3_1DFC                       ;$00C7D3 |
     LDA.b #$D8                              ;$00C7D6 |
     STA.b PlayerXSpeed_7B                   ;$00C7D8 |
@@ -8359,7 +8359,7 @@ CODE_00CE33:
     CMP.b Layer1XPos_1A                     ;$00CE39 |
     SEP #$20                                ;$00CE3B | A->8
     BEQ CODE_00CE44                         ;$00CE3D |
-    LDY.b #$0E                              ;$00CE3F |
+    LDY.b #!SFXScreenScroll_0E              ;$00CE3F |
     STY.w SPCIO3_1DFC                       ;$00CE41 |
 CODE_00CE44:
     TXA
@@ -8666,7 +8666,7 @@ powerup_physics_00D062:                     ;        \
     BNE .return                             ;$00D074 |/
     LDA.b #$12                              ;$00D076 | then set the cape spin timer
     STA.w CapeSpinTimer_14A6                ;$00D078 |
-    LDA.b #$04                              ;$00D07B | and play the cape spin sound.
+    LDA.b #!SFXSpinJump_04                  ;$00D07B | and play the cape spin sound.
     STA.w SPCIO3_1DFC                       ;$00D07D |
     RTS                                     ;$00D080 /
 
@@ -8986,7 +8986,7 @@ CODE_00D29D:
     CMP.b #$18                              ;$00D29F |
     BCC CODE_00D2AA                         ;$00D2A1 |
     BNE CODE_00D2B2                         ;$00D2A3 |
-    LDA.b #$09                              ;$00D2A5 |
+    LDA.b #!SFXBulletBill_09                ;$00D2A5 |
     STA.w SPCIO3_1DFC                       ;$00D2A7 |
 CODE_00D2AA:
     STZ.w PlayerBehindNet_13F9
@@ -9179,7 +9179,7 @@ land_physics_00D5F2:
     BNE ..start_normal_jump_00D65E          ;$00D643 |/ branch if carrying something
     INC A                                   ;$00D645 | pressed A without carrying item:
     STA.w SpinJumpFlag_140D                 ;$00D646 | set spinjump flag, sound and fireball timer
-    LDA.b #$04                              ;$00D649 |
+    LDA.b #!SFXSpinJump_04                  ;$00D649 |
     STA.w SPCIO3_1DFC                       ;$00D64B | play Spin jump SFX
     LDY.b PlayerDir_76                      ;$00D64E |
     LDA.w spin_jump_fireball_timer_00D5F0,Y ;$00D650 |
@@ -10966,7 +10966,7 @@ handle_water_state_00EA34:                  ;        |
     BNE +                                   ;$00EA87 ||
     INC A                                   ;$00EA89 ||
     STA.w SpinJumpFlag_140D                 ;$00EA8A || set spin jump and play
-    LDA.b #$04                              ;$00EA8D || Spin jump SFX
+    LDA.b #!SFXSpinJump_04                  ;$00EA8D || Spin jump SFX
     STA.w SPCIO3_1DFC                       ;$00EA8F |/
 +   LDA.b PlayerBlocked_77                  ;$00EA92 |
     AND.b #!Block_Top_08                    ;$00EA94 |
@@ -11200,7 +11200,7 @@ normal_collision_00EB77:
     LDA.b byetudlrPress_16                  ;$00EC0A || or if the player isn't pressing up,
     AND.b #!PressUp_08                      ;$00EC0C ||
     BEQ .goto_waist_00EC24                  ;$00EC0E |/ don't let him use the door.
-    LDA.b #$0F                              ;$00EC10 |\ Play the door sound,
+    LDA.b #!SFXDoor_0F                      ;$00EC10 |\ Play the door sound,
     STA.w SPCIO3_1DFC                       ;$00EC12 ||
     JSR go_to_sublevel                      ;$00EC15 || go to the sublevel,
     LDA.b #!AniDoor_0D                      ;$00EC18 ||
@@ -11687,7 +11687,7 @@ foot_on_solid_tile_or_sprite_00EEE1:
     LDA.w YoshiCanStomp_18E7                ;$00EF87 ||
     BEQ +                                   ;$00EF8A ||
     JSL YoshiStompRoutine                   ;$00EF8C ||
-    LDA.b #$25                              ;$00EF90 ||
+    LDA.b #!SFXYoshiStompsEnemy_25          ;$00EF90 ||
     STA.w SPCIO3_1DFC                       ;$00EF92 |/
 +   STZ.w SpriteStompCounter_1697           ;$00EF95 |
     RTS                                     ;$00EF98 |
@@ -11708,7 +11708,7 @@ foot_on_solid_tile_or_sprite_00EEE1:
     LDA.b TempPlayerAir_8F                  ;$00EFAE |
     BEQ +                                   ;$00EFB0 |\ branch if in air
     JSL ground_pound_0294C1                 ;$00EFB2 ||
-    LDA.b #$09                              ;$00EFB6 || Ground pound SFX
+    LDA.b #!SFXBulletBill_09                ;$00EFB6 || Ground pound SFX
     STA.w SPCIO3_1DFC                       ;$00EFB8 |/
 +   RTS                                     ;$00EFBB |
 
@@ -11778,7 +11778,7 @@ try_step_on_purple_triangle_00F005:
     BCS .return_00F04C                      ;$00F01D |
     LDA.w RidingYoshi_187A                  ;$00F01F |
     BEQ .CODE_00F035                        ;$00F022 |\
-    LDA.b #$08                              ;$00F024 ||
+    LDA.b #!SFXSpringboard_08               ;$00F024 ||
     STA.w SPCIO3_1DFC                       ;$00F026 || play Springboard sfx
     LDA.b #$80                              ;$00F029 ||
     STA.b PlayerYSpeed_7D                   ;$00F02B ||
@@ -12162,7 +12162,7 @@ CODE_00F1F9:
     AND.b Frame_13                          ;$00F232 |
     BNE .CODE_00F220                        ;$00F234 |
 .CODE_00F236
-    LDA.b #$2A
+    LDA.b #!SFXWrong_2A
     STA.w SPCIO3_1DFC                       ;$00F238 |
     PHY                                     ;$00F23B |
     STZ $05                                 ;$00F23C | $05: type of block to trigger
@@ -13930,7 +13930,7 @@ shoot_fireball:
     RTS                                     ;$00FEB4 /
 
 .spawn_fireball                             ;        \
-    LDA.b #$06                              ;$00FEB5 |\ Play the fireball shoot sound.
+    LDA.b #!SFXShootFireball_06             ;$00FEB5 |\ Play the fireball shoot sound.
     STA.w SPCIO3_1DFC                       ;$00FEB7 |/
     LDA.b #$0A                              ;$00FEBA |\ Set the time to show the shooting pose.
     STA.w ShootFireTimer_149C               ;$00FEBC |/
