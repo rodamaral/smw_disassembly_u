@@ -2378,7 +2378,14 @@ ClusterSprNumber_1892: skip 20 ;done
 ; sets Y, but likely unused
 Empty_18A6: skip 1 ;done
 Map16TileDestroy_18A7: skip 1 ;done
+
 BossPillarFalling_18A8: skip 2 ;done
+; $7E:18A8 left pillar, $7E:18A9  right pillar
+; Valid values
+!PillarUp_00 = $00 
+!PillarFall_01 = $01
+!PillarDown_81 = $81
+
 BossPillarYPos_18AA: skip 2 ;done
 YoshiSwallowTimer_18AC: skip 1 ;done
 YoshiWalkingTimer_18AD: skip 1 ;done
