@@ -437,7 +437,7 @@ handle_overworld_048241:
     BNE +                                   ;$0483CA |
     LDA.b #!SFXVOBAppears_21                ;$0483CC |
     STA.w SPCIO0_1DF9                       ;$0483CE |
-    LDA.b #$08                              ;$0483D1 |
+    LDA.b #!MusicCastle_08                  ;$0483D1 |
     STA.w SPCIO2_1DFB                       ;$0483D3 |
 +   TXA                                     ;$0483D6 |
     LSR                                     ;$0483D7 |
@@ -1227,8 +1227,14 @@ DATA_048D74:
     db $1F,$00,$20,$00,$31,$00,$32,$00
     db $34,$00,$35,$00,$40,$00
 
-DATA_048D8A:
-    db $02,$03,$04,$06,$07,$09,$05
+overworld_musics_048D8A:
+    db !MusicMainOverworld_02
+    db !MusicWater_03
+    db !MusicVanillaDome_04
+    db !MusicFOI_06
+    db !MusicVOB_07
+    db !MusicSpecialWorld_09
+    db !MusicStarRoad_05
 
 CODE_048D91:
     PHB
@@ -1320,7 +1326,7 @@ CODE_048D91:
     LDX.w CurrentPlayer_0DB3                ;$048E3A |
     LDA.w OWPlayerSubmap_1F11,X             ;$048E3D |
     TAX                                     ;$048E40 |
-    LDA.w DATA_048D8A,X                     ;$048E41 |
+    LDA.w overworld_musics_048D8A,X         ;$048E41 |
     STA.w SPCIO2_1DFB                       ;$048E44 |
 .CODE_048E47:
     PLB
@@ -1739,7 +1745,7 @@ CODE_0491B1:
     STA.w PlayerItembox_0DC2                ;$0491D8 |
     LDA.b #$02                              ;$0491DB |
     STA.w KeepModeActive_0DB1               ;$0491DD |
-    LDA.b #$80                              ;$0491E0 |
+    LDA.b #!MusicFade_80                    ;$0491E0 |
     STA.w SPCIO2_1DFB                       ;$0491E2 |
     INC.w GameMode_0100                     ;$0491E5 |
     RTS                                     ;$0491E8 |
@@ -5427,8 +5433,14 @@ submap_swap_palette_loading_04DB9D:
     INC.w OWSubmapSwapProcess_1DE8          ;$04DBC4 |
     RTS                                     ;$04DBC7 |
 
-DATA_04DBC8:
-    db $02,$03,$04,$06,$07,$09,$05
+overworld_musics_04DBC8:
+    db !MusicMainOverworld_02
+    db !MusicWater_03
+    db !MusicVanillaDome_04
+    db !MusicFOI_06
+    db !MusicVOB_07
+    db !MusicSpecialWorld_09
+    db !MusicStarRoad_05
 
 submap_swap_terminate_04DBCF:
     STZ.w OWSubmapSwapProcess_1DE8
@@ -5451,7 +5463,7 @@ submap_swap_terminate_04DBCF:
 CODE_04DBF3:
     LDA.w OWPlayerSubmap_1F11,Y
     TAX                                     ;$04DBF6 |
-    LDA.l DATA_04DBC8,X                     ;$04DBF7 |
+    LDA.l overworld_musics_04DBC8,X         ;$04DBF7 |
     STA.w SPCIO2_1DFB                       ;$04DBFB |
     STZ.w SwapOverworldMusic_1B9E           ;$04DBFE |
 return_04DC01:

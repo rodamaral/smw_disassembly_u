@@ -2354,7 +2354,7 @@ GM19_credits_castle_load_009468:
     BRA .CODE_0094D7                        ;$0094B0 |/
 
 .CODE_0094B2:
-    LDA.b #$15
+    LDA.b #!MusicRescueEgg_15
     STA.w SPCIO2_1DFB                       ;$0094B4 | play Rescue egg SFX
     LDA.w DATA_009460,X                     ;$0094B7 |
     STA.b StripeImage_12                    ;$0094BA |
@@ -2598,7 +2598,7 @@ GM03_title_load_1_0096AE:
     LDA.w OverworldOverride_0109            ;$0096BE |
     BNE +                                   ;$0096C1 |\
     JSR upload_music_bank_1                 ;$0096C3 ||
-    LDA.b #$01                              ;$0096C6 ||
+    LDA.b #!MusicTitleScreen_01             ;$0096C6 ||
     STA.w SPCIO2_1DFB                       ;$0096C8 |/
 +   LDA.b #$EB                              ;$0096CB |
     LDY.b #$00                              ;$0096CD |
@@ -3549,7 +3549,7 @@ GM0A_title_player_select_009DFA:
     JSR copy_from_save_buffer_00A195        ;$009E10 |
     JSL decompress_OW_layer2_04DAAD         ;$009E13 |
 CODE_009E17:
-    LDA.b #$80
+    LDA.b #!MusicFade_80
     STA.w SPCIO2_1DFB                       ;$009E19 |
     LDA.b #$FF                              ;$009E1C |
     STA.w $0DB5                             ;$009E1E |
@@ -7310,9 +7310,9 @@ timers_and_animation_00C47E:
     BEQ .skip_bonus_timer                   ;$00C51C |
     LDA.w BonusTimer_14AB                   ;$00C51E |
     CMP.b #$44                              ;$00C521 |
-    BNE +                                   ;$00C523 |
-    LDY.b #$14                              ;$00C525 |
-    STY.w SPCIO2_1DFB                       ;$00C527 |
+    BNE +                                   ;$00C523 |\
+    LDY.b #!MusicBonusEnd_14                ;$00C525 ||
+    STY.w SPCIO2_1DFB                       ;$00C527 |/
 +   CMP.b #$01                              ;$00C52A |
     BNE .skip_bonus_timer                   ;$00C52C |
     LDY.b #!FadeToOverworld_0B              ;$00C52E |
@@ -7323,12 +7323,12 @@ timers_and_animation_00C47E:
     BCS +                                   ;$00C539 | get the max between the Blue and Silver P-Switch timers
     LDY.w SilverSwitchTimer_14AE            ;$00C53B |
 +   LDA.w MusicBackup_0DDA                  ;$00C53E |
-    BMI +                                   ;$00C541 |
-    CPY.b #$01                              ;$00C543 |
-    BNE +                                   ;$00C545 |
-    LDY.w DirectCoinTimer_190C              ;$00C547 |
-    BNE +                                   ;$00C54A |
-    STA.w SPCIO2_1DFB                       ;$00C54C |
+    BMI +                                   ;$00C541 |\
+    CPY.b #$01                              ;$00C543 ||
+    BNE +                                   ;$00C545 ||
+    LDY.w DirectCoinTimer_190C              ;$00C547 ||
+    BNE +                                   ;$00C54A ||
+    STA.w SPCIO2_1DFB                       ;$00C54C |/
 +   CMP.b #$FF                              ;$00C54F |
     BEQ +                                   ;$00C551 |
     CPY.b #$1E                              ;$00C553 |
@@ -7827,7 +7827,7 @@ CODE_00C9AF:
     BEQ .no_peace_sign_00C9C2               ;$00C9B5 |\
     DEC.w PlayerPeaceSign_1492              ;$00C9B7 ||
     BNE +                                   ;$00C9BA ||\
-    LDA.b #$11                              ;$00C9BC ||| play Iris out SFX
+    LDA.b #!MusicIrisOut_11                 ;$00C9BC ||| play Iris out SFX
     STA.w SPCIO2_1DFB                       ;$00C9BE ||/
 +   RTS                                     ;$00C9C1 |/
 
@@ -8718,7 +8718,7 @@ death_animation:
 .keep_yoshi                                 ;        |/
     DEC.w PlayerLives_0DBE                  ;$00D0D8 |\ Decrease the player's lives.
     BPL .not_game_over                      ;$00D0DB |/ If it's negative, show "GAME OVER"
-    LDA.b #$0A                              ;$00D0DD |\ Play the game over music.
+    LDA.b #!MusicGameOver_0A                ;$00D0DD |\ Play the game over music.
     STA.w SPCIO2_1DFB                       ;$00D0DF |/
     LDX.b #$14                              ;$00D0E2 | Show the "GAME OVER" message.
     BRA .show_message                       ;$00D0E4 /
@@ -11586,7 +11586,7 @@ try_step_on_switch_palace_00EE85:
     STX.w BigSwitchPressTimer_191E          ;$00EEBB ||
     JSR FlatPalaceSwitch                    ;$00EEBE ||
     PLY                                     ;$00EEC1 ||
-    LDA.b #$0C                              ;$00EEC2 ||
+    LDA.b #!MusicStageClear_0C              ;$00EEC2 ||
     STA.w SPCIO2_1DFB                       ;$00EEC4 ||
     LDA.b #$FF                              ;$00EEC7 ||
     STA.w MusicBackup_0DDA                  ;$00EEC9 ||
@@ -12760,7 +12760,7 @@ kill_player_00F606:                         ;        \
     LDA.b #$90                              ;$00F606 |\ Throw the player up.
     STA.b PlayerYSpeed_7D                   ;$00F608 |/
 kill_player_no_speed_00F60A:                ;        |
-    LDA.b #$09                              ;$00F60A |\ Play the death music.
+    LDA.b #!MusicMarioDied_09               ;$00F60A |\ Play the death music.
     STA.w SPCIO2_1DFB                       ;$00F60C |/
     LDA.b #$FF                              ;$00F60F |
     STA.w MusicBackup_0DDA                  ;$00F611 |

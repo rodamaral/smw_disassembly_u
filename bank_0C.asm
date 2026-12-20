@@ -721,7 +721,7 @@ CODE_0C93DD:
     STZ.w LevelLoadObject_1928              ;$0C943C |
     JSL DMA_credits_BG                      ;$0C943F |
     JSR CODE_0CA051                         ;$0C9443 |
-    LDA.b #$09                              ;$0C9446 |
+    LDA.b #!MusicSpecialWorld_09            ;$0C9446 |
     STA.w SPCIO2_1DFB                       ;$0C9448 |
     RTL                                     ;$0C944B |
 
@@ -1879,7 +1879,7 @@ CODE_0CA3C9:
     LDA.b #$E2                              ;$0CA403 |
     STA.w MessageBoxTimer_1B89              ;$0CA405 |
     STA.w LevelLoadObject_1928              ;$0CA408 |
-    LDA.b #$0A                              ;$0CA40B |
+    LDA.b #!MusicGameOver_0A                ;$0CA40B |
     STA.w SPCIO2_1DFB                       ;$0CA40D |
     LDX.b #$0D                              ;$0CA410 |
     LDY.b #$06                              ;$0CA412 |
@@ -2092,7 +2092,7 @@ CODE_0CA5B6:
     LDA.b #$80                              ;$0CA5B9 |
     STA.w $0B52                             ;$0CA5BB |
     STZ.w $0B16                             ;$0CA5BE |
-    LDA.b #$0B                              ;$0CA5C1 |
+    LDA.b #!MusicBossClear_0B               ;$0CA5C1 |
     STA.w SPCIO2_1DFB                       ;$0CA5C3 |
     INC.w Layer1ScrollType_1442             ;$0CA5C6 |
     BRA CODE_0CA5CE                         ;$0CA5C9 |
@@ -5884,7 +5884,7 @@ CODE_0CD5C9:
     STA.w Layer2ScrollType_1443             ;$0CD5CB |
     LDA.b #$D0                              ;$0CD5CE |
     STA.w Layer2ScrollYSpeed_144C+1         ;$0CD5D0 |
-    LDA.b #$13                              ;$0CD5D3 |
+    LDA.b #!MusicWelcome_13                 ;$0CD5D3 |
     STA.w SPCIO2_1DFB                       ;$0CD5D5 |
     RTS                                     ;$0CD5D8 |
 

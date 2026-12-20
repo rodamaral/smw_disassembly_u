@@ -85,7 +85,7 @@ BigBooBoss:
     INC.w CutsceneID_13C6                   ;$038094 ||
     LDA.b #$FF                              ;$038097 ||
     STA.w EndLevelTimer_1493                ;$038099 ||
-    LDA.b #$0B                              ;$03809C ||
+    LDA.b #!MusicBossClear_0B               ;$03809C ||
     STA.w SPCIO2_1DFB                       ;$03809E ||
     RTS                                     ;$0380A1 |/
 
@@ -3331,7 +3331,7 @@ Reznor:
     DEC.w CutsceneID_13C6                   ;$0398DE || $163E == 1
     LDA.b #$FF                              ;$0398E1 || trigger level end
     STA.w EndLevelTimer_1493                ;$0398E3 ||
-    LDA.b #$0B                              ;$0398E6 ||
+    LDA.b #!MusicBossClear_0B               ;$0398E6 ||
     STA.w SPCIO2_1DFB                       ;$0398E8 ||
     RTS                                     ;$0398EB |/
 
@@ -5241,7 +5241,7 @@ CODE_03A6F8:
     BEQ CODE_03A731                         ;$03A6FB |
     CMP.b #$01                              ;$03A6FD |
     BNE CODE_03A706                         ;$03A6FF |
-    LDY.b #$17                              ;$03A701 |
+    LDY.b #!MusicBowserZoomOut_17           ;$03A701 |
     STY.w SPCIO2_1DFB                       ;$03A703 |
 CODE_03A706:
     LSR
@@ -5340,7 +5340,7 @@ CODE_03A794:
     JSL get_RNG_01ACF7                      ;$03A79E |
     AND.b #$F0                              ;$03A7A2 |
     STA.w BowserFireXPos_14B7               ;$03A7A4 |
-    LDA.b #$1D                              ;$03A7A7 |
+    LDA.b #!MusicBowserInterlude_1D         ;$03A7A7 |
     STA.w SPCIO2_1DFB                       ;$03A7A9 |
 return_03A7AC:
     RTS
@@ -5355,7 +5355,7 @@ CODE_03A7AD:
     STA.b SpriteXPosLow_E4,X                ;$03A7BA |
     LDA.w BowserWaitTimer_14B0              ;$03A7BC |
     BNE CODE_03A7DF                         ;$03A7BF |
-    LDA.b #$18                              ;$03A7C1 |
+    LDA.b #!MusicBowserZoomIn_18            ;$03A7C1 |
     STA.w SPCIO2_1DFB                       ;$03A7C3 |
     LDA.b #$02                              ;$03A7C6 |
     STA.w Sprite_151C,X                     ;$03A7C8 |
@@ -5427,9 +5427,11 @@ return_03A840:
 BowserSound:
     db $2D
 
-BowserSoundMusic:
-    db $2E,$2F,$30,$31,$32,$33,$34,$19
-    db $1A
+; TODO: unknown values
+bowser_musics_03A842:
+    db $2E,$2F,$30,$31,$32,$33,$34
+    db !MusicBowserFight3_19
+    db !MusicBowserFight4_1A
 
 CODE_03A84B:
     STZ.b SpriteYSpeed_AA,X
@@ -5469,7 +5471,7 @@ CODE_03A877:
     BNE CODE_03A892                         ;$03A885 |
     PHA                                     ;$03A887 |
     LDY.w BowserMusicIndex_14B4             ;$03A888 |
-    LDA.w BowserSoundMusic,Y                ;$03A88B |
+    LDA.w bowser_musics_03A842,Y            ;$03A88B |
     STA.w SPCIO2_1DFB                       ;$03A88E |
     PLA                                     ;$03A891 |
 CODE_03A892:
@@ -5825,7 +5827,7 @@ CODE_03ABEB:
     BCC return_03AC02                       ;$03ABED |
     CMP.b #$5E                              ;$03ABEF |
     BNE CODE_03ABF8                         ;$03ABF1 |
-    LDY.b #$1B                              ;$03ABF3 |
+    LDY.b #!MusicBowserDeath_1B             ;$03ABF3 |
     STY.w SPCIO2_1DFB                       ;$03ABF5 |
 CODE_03ABF8:
     LDA.w SpriteSprContact_1564,X
@@ -5876,7 +5878,7 @@ return_03AC4C:
 CODE_03AC4D:
     LDA.w SpriteInLiquid_164A,X
     BNE CODE_03AC5A                         ;$03AC50 |
-    LDA.b #$1C                              ;$03AC52 |
+    LDA.b #!MusicPeachKiss_1C               ;$03AC52 |
     STA.w SPCIO2_1DFB                       ;$03AC54 |
     INC.w SpriteInLiquid_164A,X             ;$03AC57 |
 CODE_03AC5A:
@@ -9560,7 +9562,7 @@ pipe_koopa_sinking_03CE89:
     INC.w CutsceneID_13C6                   ;$03CE91 ||
     LDA.b #$FF                              ;$03CE94 ||
     STA.w EndLevelTimer_1493                ;$03CE96 ||
-    LDA.b #$0B                              ;$03CE99 ||
+    LDA.b #!MusicBossClear_0B               ;$03CE99 ||
     STA.w SPCIO2_1DFB                       ;$03CE9B |/
 +   LDA.b #$04                              ;$03CE9E |
     STA.b SpriteYSpeed_AA,X                 ;$03CEA0 |

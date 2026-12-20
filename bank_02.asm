@@ -1207,7 +1207,7 @@ create_sprite_from_block_0288DC:
     JMP create_coin_spr_return_02889D       ;$028964 |/  and spawn a coin sprite instead
 
 .start_directional_coins_028967
-    LDA.b #$0E
+    LDA.b #!MusicPSwitch_0E
     STA.w SPCIO2_1DFB                       ;$028969 | SFX for P-Switch / Directional coin
     INC.w DirectCoinInit_1432               ;$02896C | NOTE: prevents spawning more directional coins from blocks in the level
     STZ.w DirectCoinTimer_190C              ;$02896F |

@@ -1118,7 +1118,7 @@ main_goal_sphere_018763:
     LDA.b #$FF                              ;$01877B || end level
     STA.w EndLevelTimer_1493                ;$01877D ||
     STA.w MusicBackup_0DDA                  ;$018780 ||
-    LDA.b #$0B                              ;$018783 ||
+    LDA.b #!MusicBossClear_0B               ;$018783 ||
     STA.w SPCIO2_1DFB                       ;$018785 ||
 +   RTS                                     ;$018788 |/
 
@@ -5855,7 +5855,7 @@ player_vs_carryable_01AA42:
     STA.w SPCIO0_1DF9                       ;$01AAFF | SFX for pressing a P-switch
     LDA.w MusicBackup_0DDA                  ;$01AB02 |
     BMI +                                   ;$01AB05 |\
-    LDA.b #$0E                              ;$01AB07 || Don't change the music if it's already changed
+    LDA.b #!MusicPSwitch_0E                 ;$01AB07 || Don't change the music if it's already changed
     STA.w SPCIO2_1DFB                       ;$01AB09 |/
 +   LDA.b #$20                              ;$01AB0C |
     STA.w Sprite_163E,X                     ;$01AB0E | Set the P-switch to erase itself
@@ -8975,7 +8975,7 @@ main_goal_tape_01C098:
     LSR                                     ;$01C0EA ||
     LSR                                     ;$01C0EB ||
     STA.w SecretGoalTape_141C               ;$01C0EC ||
-    LDA.b #$0C                              ;$01C0EF ||
+    LDA.b #!MusicStageClear_0C              ;$01C0EF ||
     STA.w SPCIO2_1DFB                       ;$01C0F1 ||
     LDA.b #$FF                              ;$01C0F4 ||
     STA.w MusicBackup_0DDA                  ;$01C0F6 ||
@@ -9603,7 +9603,7 @@ powerup_sfx_and_points_01C56F:
 apply_star_timer_and_music_01C580:
     LDA.b #$FF
     STA.w StarTimer_1490                    ;$01C582 |
-    LDA.b #$0D                              ;$01C585 |
+    LDA.b #!MusicStarman_0D                 ;$01C585 |
     STA.w SPCIO2_1DFB                       ;$01C587 |
     ASL.w MusicBackup_0DDA                  ;$01C58A |
     SEC                                     ;$01C58D |
@@ -11087,7 +11087,7 @@ morton_dead_01D043:
     BNE +                                   ;$01D046 |\
     INC.w CutsceneID_13C6                   ;$01D048 ||
     DEC.w EndLevelTimer_1493                ;$01D04B ||
-    LDA.b #$0B                              ;$01D04E ||
+    LDA.b #!MusicBossClear_0B               ;$01D04E ||
     STA.w SPCIO2_1DFB                       ;$01D050 ||
     STZ.w SpriteStatus_14C8,X               ;$01D053 ||
 +   RTS                                     ;$01D056 |/
@@ -13477,7 +13477,7 @@ main_keyhole_01E1C8:
     BNE .draw_01E23A                        ;$01E20E |\
     LDA.b #$30                              ;$01E210 || if there is contact
     STA.w KeyholeTimer_1434                 ;$01E212 || activate keyhole
-    LDA.b #$10                              ;$01E215 ||
+    LDA.b #!MusicKeyhole_10                 ;$01E215 ||
     STA.w SPCIO2_1DFB                       ;$01E217 ||
     INC.w PlayerIsFrozen_13FB               ;$01E21A ||
     INC.b SpriteLock_9D                     ;$01E21D ||
@@ -16820,7 +16820,7 @@ PlatformKoopaKids:
     INC.w CutsceneID_13C6                   ;$01FB25 |||
     LDA.b #$FF                              ;$01FB28 |||
     STA.w EndLevelTimer_1493                ;$01FB2A |||
-    LDA.b #$0B                              ;$01FB2D |||
+    LDA.b #!MusicBossClear_0B               ;$01FB2D |||
     STA.w SPCIO2_1DFB                       ;$01FB2F |||
     STZ.w SpriteStatus_14C8,X               ;$01FB32 ||/
 +   RTS                                     ;$01FB35 |/

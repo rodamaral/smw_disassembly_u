@@ -2701,7 +2701,6 @@ SPCIO2_1DFB: skip 1 ;done
 !MusicStageClear_0C = $0C
 !MusicStarman_0D = $0D
 !MusicPSwitch_0E = $0E
-!MusicDirCoin_0E = $0E
 !MusicKeyhole_0F = $0F
 !MusicKeyhole_10 = $10
 !MusicIrisOut_11 = $11
