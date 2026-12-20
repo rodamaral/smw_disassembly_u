@@ -2620,10 +2620,161 @@ SwitchPalaceTimer_1DF5: skip 1 ;done
 StarWarpIndex_1DF6: skip 1 ;done
 StarWarpLaunchSpeed_1DF7: skip 1 ;done
 StarWarpLaunchTimer_1DF8: skip 1 ;done
+
 SPCIO0_1DF9: skip 1 ;done
+; Valid values
+!SFXNothing_00 = $00
+!SFXHitHead_01 = $01
+!SFXSpinJumpSpiky_02 = $02
+!SFXKickShell_03 = $03
+!SFXPipeOrHurt_04 = $04
+!SFXMidwayPoint_05 = $05
+!SFXYoshiGulp_06 = $06
+!SFXDryBonesCollapse_07 = $07
+!SFXSpinJumpKill_08 = $08
+!SFXFlyWithCape_09 = $09
+!SFXGetPowerup_0A = $0A
+!SFXOnOffSwitch_0B = $0B
+!SFXItemPastGoal_0C = $0C
+!SFXGetCape_0D = $0D
+!SFXSwim_0E = $0E
+!SFXFlyHurtNetRotate_0F = $0F
+!SFXMagikoopaMagic_10 = $10
+!SFXPause_11 = $11
+!SFXUnpause_12 = $12
+!SFXEnemyStomp1_13 = $13
+!SFXEnemyStomp2_14 = $14
+!SFXEnemyStomp3_15 = $15
+!SFXEnemyStomp4_16 = $16
+!SFXEnemyStomp5_17 = $17
+!SFXEnemyStomp6_18 = $18
+!SFXEnemyStomp7_19 = $19
+!SFXGrinder_1A = $1A
+!SFXGrinder_1B = $1B
+!SFXDragonYoshiCoin_1C = $1C
+!SFXRunOutTime_1D = $1D
+!SFXPBalloon_1E = $1E
+!SFXKoopalingDeath_1F = $1F
+!SFXYoshiSpit_20 = $20
+!SFXVOBAppears_21 = $21
+!SFXSilence_22 = $22
+!SFXLemmyWendyFall_23 = $23
+!SFXSilence_24 = $24
+!SFXBlarggRoar_25 = $25
+!SFXFireworkWhistle1_26 = $26
+!SFXFireworkBang1_27 = $27
+!SFXFireworkWhistle2_28 = $28
+!SFXFireworkBang2_29 = $29
+!SFXPeachExitsCar_2A = $2A
+!SFXTimeOut_80 = $80
+
 SPCIO1_1DFA: skip 1 ;done
+; !SFXNothing_00 = $00
+!SFXJump_01 = $01
+!SFXYoshiDrumOn_02 = $02
+!SFXYoshiDrumOff_03 = $03
+!SFXGrinder_04 = $04
+!SFXSpecialSPC_FF = $FF
+
 SPCIO2_1DFB: skip 1 ;done
+!MusicPiano_01 = $01
+!MusicTitleScreen_01 = $01
+!MusicHereWeGo_02 = $02
+!MusicMainOverworld_02 = $02
+!MusicWater_03 = $03
+!MusicYI_03 = $03
+!MusicBowserFight1_04 = $04
+!MusicVanillaDome_04 = $04
+!MusicBossBattle_05 = $05
+!MusicStarRoad_05 = $05
+!MusicCaveDrums_06 = $06
+!MusicFOI_06 = $06
+!MusicGhostHouse_07 = $07
+!MusicVOB_07 = $07
+!MusicCastle_08 = $08
+!MusicVOBAppears_08 = $08
+!MusicEarthquake_08 = $08
+!MusicMarioDied_09 = $09
+!MusicSpecialWorld_09 = $09
+!MusicGameOver_0A = $0A
+!MusicBossClear_0B = $0B
+!MusicStageClear_0C = $0C
+!MusicStarman_0D = $0D
+!MusicPSwitch_0E = $0E
+!MusicDirCoin_0E = $0E
+!MusicKeyhole_0F = $0F
+!MusicKeyhole_10 = $10
+!MusicIrisOut_11 = $11
+!MusicSP_12 = $12
+!MusicWelcome_13 = $13
+!MusicBonusEnd_14 = $14
+!MusicRescueEgg_15 = $15
+!MusicBowserFight2_16 = $16
+!MusicBowserZoomOut_17 = $17
+!MusicBowserZoomIn_18 = $18
+!MusicBowserFight3_19 = $19
+!MusicBowserFight4_1A = $1A
+!MusicBowserDeath_1B = $1B
+!MusicPeachKiss_1C = $1C
+!MusicBowserInterlude_1D = $1D
+!MusicFade_80 = $80
+
 SPCIO3_1DFC: skip 1 ;done
+; !SFXNothing_00 = $00
+!SFXCoin_01 = $01
+!SFXHitQuestBlock_02 = $02
+!SFXHitVineBlock_03 = $03
+!SFXSpinJump_04 = $04
+!SFX1Up_05 = $05
+!SFXShootFireball_06 = $06
+!SFXShatterBlock_07 = $07
+!SFXSpringboard_08 = $08
+!SFXBulletBill_09 = $09
+!SFXEggHatch_0A = $0A
+!SFXItemboxSet_0B = $0B
+!SFXItemboxFalls_0C = $0C
+!SFXItemboxFallsAgain_0D = $0D
+!SFXScreenScroll_0E = $0E
+!SFXDoor_0F = $0F
+!SFXBulletBill_10 = $10
+!SFXDrumrollStart_11 = $11
+!SFXDrumrollEnd_12 = $12
+!SFXLoseYoshi_13 = $13
+!SFXUnused_14 = $14
+!SFXTileRevealed_15 = $15
+!SFXCastleCollapsed_16 = $16
+!SFXFireSpit_17 = $17
+!SFXThunder_18 = $18
+!SFXChuckClapBubblePop_19 = $19
+!SFXCastleBomb_1A = $1A
+!SFXCastleFuse_1B = $1B
+!SFXSPBlkEjection_1C = $1C
+!SFXRunningOutOfTime_1D = $1D
+!SFXWhistlinChuckWhistle_1E = $1E
+!SFXMountYoshi_1F = $1F
+!SFXLemmyWendyLava_20 = $20
+!SFXYoshisTongue_21 = $21
+!SFXSavePrompt_22 = $22
+!SFXOntoLevelTile_23 = $23
+!SFXPowRunningOut_24 = $24
+!SFXYoshiStompsEnemy_25 = $25
+!SFXSwooper_26 = $26
+!SFXPodoboo_27 = $27
+!SFXEnemyHurt_28 = $28
+!SFXCorrect_29 = $29
+!SFXWrong_2A = $2A
+!SFXFireworkWhistle_2B = $2B
+!SFXFireworkBang_2C = $2C
+!SFXPodoboo_2D = $2D
+!SFXPodoboo_2E = $2E
+!SFXPodoboo_2F = $2F
+!SFXPodoboo_30 = $30
+!SFXPodoboo_31 = $31
+!SFXPodoboo_32 = $32
+!SFXPodoboo_33 = $33
+!SFXPodoboo_34 = $34
+!SFXMirror_35 = $35
+
 ; Empty_1DFD: skip 2
 ; $1DFD is set, but unused
 skip 2 ;done
