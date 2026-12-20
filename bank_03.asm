@@ -2486,7 +2486,7 @@ CreateEatBlock:
     AND.b #$03                              ;$0392B2 |
     ORA.b SpriteLock_9D                     ;$0392B4 |
     BNE CODE_0392BD                         ;$0392B6 |
-    LDA.b #$04                              ;$0392B8 |
+    LDA.b #!SFXGrinder_04                   ;$0392B8 |
     STA.w SPCIO1_1DFA                       ;$0392BA |
 CODE_0392BD:
     LDY.w SpriteDir_157C,X

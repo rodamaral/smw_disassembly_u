@@ -7743,7 +7743,7 @@ castle_enter_animation_00C870:
 keep_yoshi_on_overworld_00C90A:
     LDA.b #$01
     STA.w RemoveYoshiFlag_1B9B              ;$00C90C |
-    LDA.b #$03                              ;$00C90F |
+    LDA.b #!SFXYoshiDrumOff_03              ;$00C90F |
     STA.w SPCIO1_1DFA                       ;$00C911 | Turn off Yoshi Drum channel
     RTS                                     ;$00C914 |
 
@@ -9190,7 +9190,7 @@ land_physics_00D5F2:
     BRA ..common_start_jump_00D663          ;$00D65C |
 
 ..start_normal_jump_00D65E
-    LDA.b #$01                              ;$00D65E |
+    LDA.b #!SFXJump_01                      ;$00D65E |
     STA.w SPCIO1_1DFA                       ;$00D660 | play jump SFX
 ..common_start_jump_00D663                  ;        |
     LDA.w player_jump_speeds_00D2BD,X       ;$00D663 |
@@ -9957,7 +9957,7 @@ handle_climbed_player_00DB17:
     STA.b PlayerInAir_72                    ;$00DB9E ||
     LDA.w climb_jump_speeds_00DABB,Y        ;$00DBA0 || set Y speed based on whether player is in water
     STA.b PlayerYSpeed_7D                   ;$00DBA3 ||
-    LDA.b #$01                              ;$00DBA5 || play jump SFX
+    LDA.b #!SFXJump_01                      ;$00DBA5 || play jump SFX
     STA.w SPCIO1_1DFA                       ;$00DBA7 ||
     BRA ..reset_climb_flag_return_00DC00    ;$00DBAA |/
 
@@ -13609,7 +13609,7 @@ LvlEndSprCoinsRt:
     RTL                                     ;$00FC79 |
 
 spawn_mounted_yoshi_00FC7A:
-    LDA.b #$02
+    LDA.b #!SFXYoshiDrumOn_02
     STA.w SPCIO1_1DFA                       ;$00FC7C | Turn on Yoshi Drum channel
     LDX.b #$00                              ;$00FC7F | X: new Yoshi slot
     LDA.w DisableBonusSprite_1B94           ;$00FC81 | at this point, level sprites have been initialized

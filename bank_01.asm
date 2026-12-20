@@ -12030,7 +12030,7 @@ main_line_grinder_01D73A:                   ;        | Sprite 67
     ORA.w LineSprStationary_1626,X          ;$01D73E | stationary flag
     ORA.b SpriteLock_9D                     ;$01D741 |
     BNE main_line_platforms_fuzzy_01D74A    ;$01D743 |\ skip if frame counter is not a multiple of 8, sprite is stationary or locked
-    LDA.b #$04                              ;$01D745 || play Grinder SFX
+    LDA.b #!SFXGrinder_04                   ;$01D745 || play Grinder SFX
     STA.w SPCIO1_1DFA                       ;$01D747 |/
 main_line_platforms_fuzzy_01D74A:           ;        | Sprites: 62, 63, 68
     JMP line_guided_draw_interact_01D9A7
@@ -12641,7 +12641,7 @@ main_grinder_01DB5C:
     LDA.b Frame_13                          ;$01DB6A |
     AND.b #$03                              ;$01DB6C |
     BNE +                                   ;$01DB6E |\ skip if frame not multiple of 4
-    LDA.b #$04                              ;$01DB70 || play Grinder SFX
+    LDA.b #!SFXGrinder_04                   ;$01DB70 || play Grinder SFX
     STA.w SPCIO1_1DFA                       ;$01DB72 |/
 +   JSR handle_sprite_offscreen_01AC31      ;$01DB75 |
     JSR mario_sprite_interact_01A7E4        ;$01DB78 |
@@ -14975,7 +14975,7 @@ main_yoshi_01EBCA:
     STA.w YoshiDuckTimer_18AF               ;$01ED53 |||
     LDA.b #$01                              ;$01ED56 |||
     STA.b SpritePhase_C2,X                  ;$01ED58 |||
-    LDA.b #$02                              ;$01ED5A |||
+    LDA.b #!SFXYoshiDrumOn_02               ;$01ED5A |||
     STA.w SPCIO1_1DFA                       ;$01ED5C |||
     LDA.b #$1F                              ;$01ED5F |||
     STA.w SPCIO3_1DFC                       ;$01ED61 |||
@@ -15008,7 +15008,7 @@ main_yoshi_01EBCA:
 +   LDA.b #$02                              ;$01ED9E ||
     STA.w SpriteDisableTimer_1FE2,X         ;$01EDA0 ||
     STZ.b SpritePhase_C2,X                  ;$01EDA3 || normal phase
-    LDA.b #$03                              ;$01EDA5 ||
+    LDA.b #!SFXYoshiDrumOff_03              ;$01EDA5 ||
     STA.w SPCIO1_1DFA                       ;$01EDA7 ||
     STZ.w CarryYoshiLevels_0DC1             ;$01EDAA ||
     LDA.b PlayerXSpeed_7B                   ;$01EDAD ||
@@ -16246,7 +16246,7 @@ maybe_hurt_yoshi_01F6DD:
 ;hurt_yoshi:
     LDA.b #$10                              ;$01F713 |
     STA.w Sprite_163E,X                     ;$01F715 | Briefly disable sprite contact
-    LDA.b #$03                              ;$01F718 |
+    LDA.b #!SFXYoshiDrumOff_03              ;$01F718 |
     STA.w SPCIO1_1DFA                       ;$01F71A | Turn off Yoshi drums
     LDA.b #$13                              ;$01F71D |
     STA.w SPCIO3_1DFC                       ;$01F71F | SFX for losing Yoshi

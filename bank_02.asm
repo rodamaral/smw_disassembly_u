@@ -4876,7 +4876,7 @@ hurt_yoshi_02A473:
     LDX.w YoshiSlot_18DF                    ;$02A474 | GLITCH: if Yoshi despaws and $187A is somehow set
     LDA.b #$10                              ;$02A477 | this changes properties of slot B
     STA.w Sprite_163E-1,X                   ;$02A479 | Temporarily disable damage from other sprites for Yoshi
-    LDA.b #$03                              ;$02A47C |
+    LDA.b #!SFXYoshiDrumOff_03              ;$02A47C |
     STA.w SPCIO1_1DFA                       ;$02A47E | Turning off Yoshi drums
     LDA.b #$13                              ;$02A481 |
     STA.w SPCIO3_1DFC                       ;$02A483 | SFX for losing Yoshi
