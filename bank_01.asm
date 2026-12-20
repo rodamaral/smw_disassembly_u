@@ -6189,7 +6189,7 @@ get_RNG_01ACF7:
 ;    01 = player is to the left of the sprite
 get_player_spr_relative_x_01AD30:
     LDY.b #$00
-    LDA.b PlayerXPosMirror_D1               ;$01AD32 |
+    LDA.b PlayerXPosMirror_D1               ;$01AD32 | NOTE: this uses the mirror $D1 position instead of $94
     SEC                                     ;$01AD34 |
     SBC.b SpriteXPosLow_E4,X                ;$01AD35 |
     STA $0F                                 ;$01AD37 | $0F: Low byte of player-sprite X difference

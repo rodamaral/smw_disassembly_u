@@ -519,20 +519,25 @@ draw_falling_boss_pillar_028439:
 .return_02848C
     RTS
 
-SubHorzPosBnk2:
+; Output:
+; $0F: absolute horizontal distance between the player and sprite (low byte)
+; Y: 00 = player is at or to the right of the sprite
+;    01 = player is to the left of the sprite
+get_player_spr_relative_x_02848D:
     LDY.b #$00
-    LDA.b PlayerXPos_94                     ;$02848F |
-    SEC                                     ;$028491 |
+    LDA.b PlayerXPos_94                     ;$02848F | NOTE: unlike get_player_spr_relative_x_01AD30
+    SEC                                     ;$028491 |  this uses $94 instead of $D1
     SBC.b SpriteXPosLow_E4,X                ;$028492 |
-    STA $0F                                 ;$028494 |
+    STA $0F                                 ;$028494 | $0F: Low byte of player-sprite X difference
     LDA.b PlayerXPos_94+1                   ;$028496 |
     SBC.w SpriteXPosHigh_14E0,X             ;$028498 |
-    BPL return_02849E                       ;$02849B |
-    INY                                     ;$02849D |
-return_02849E:
-    RTS
+    BPL +                                   ;$02849B |\ skip if horizontal difference is nonnegative
+    INY                                     ;$02849D |/
++   RTS                                     ;$02849E |
 
-IsOffScreenBnk2:
+; Returns Z flag: set if sprite is on-screen, clear if offscreen
+; A: combined horizontal and vertical offscreen flags
+is_spr_offscreen_02849F:
     LDA.w SpriteOffscreenX_15A0,X
     ORA.w SpriteOffscreenVert_186C,X        ;$0284A2 |
     RTS                                     ;$0284A5 |
@@ -572,7 +577,7 @@ CODE_0284D0:
     BRA CODE_0284A6                         ;$0284D6 |
 
 CODE_0284D8:
-    JSR IsOffScreenBnk2
+    JSR is_spr_offscreen_02849F
     BNE return_0284E7                       ;$0284DB |
     LDY.b #$0B                              ;$0284DD |
 CODE_0284DF:
@@ -612,7 +617,7 @@ DATA_028520:
     db $1F,$13,$10,$1C,$17,$1A,$0F,$1E
 
 CODE_028528:
-    JSR IsOffScreenBnk2
+    JSR is_spr_offscreen_02849F
     LDA.w SpriteOffscreenVert_186C,X        ;$02852B |
     BNE return_0284E7                       ;$02852E |
     LDA.b #$04                              ;$028530 |
@@ -706,7 +711,7 @@ create_sparkle_if_free_0285BA:
     RTL                                     ;$0285DE |
 
 CODE_0285DF:
-    JSR IsOffScreenBnk2
+    JSR is_spr_offscreen_02849F
     BNE return_0285EE                       ;$0285E2 |
     LDY.b #$0B                              ;$0285E4 |
 CODE_0285E6:
@@ -2725,7 +2730,7 @@ quakefy_sprite_029404:
     BNE +                                   ;$0294AC ||
     LDA.b #$C0                              ;$0294AE |/ TODO: this line seems impossible to reach
 +   STA.b SpriteYSpeed_AA,X                 ;$0294B0 |
-    JSR SubHorzPosBnk2                      ;$0294B2 |
+    JSR get_player_spr_relative_x_02848D    ;$0294B2 |
     LDA.w DATA_029392,Y                     ;$0294B5 |
     STA.b SpriteXSpeed_B6,X                 ;$0294B8 |
     TYA                                     ;$0294BA |
@@ -4420,7 +4425,7 @@ ProcessFireball:
     STA.w SpriteStatus_14C8,X               ;$02A10D |
     LDA.b #$D0                              ;$02A110 |
     STA.b SpriteYSpeed_AA,X                 ;$02A112 |
-    JSR SubHorzPosBnk2                      ;$02A114 |
+    JSR get_player_spr_relative_x_02848D    ;$02A114 |
     LDA.w FireKillSpeedX,Y                  ;$02A117 |
     STA.b SpriteXSpeed_B6,X                 ;$02A11A |
     LDA.b #$04                              ;$02A11C |
@@ -4437,7 +4442,7 @@ ProcessFireball:
     JSL InitSpriteTables                    ;$02A132 |
     LDA.b #$D0                              ;$02A136 |
     STA.b SpriteYSpeed_AA,X                 ;$02A138 |
-    JSR SubHorzPosBnk2                      ;$02A13A |
+    JSR get_player_spr_relative_x_02848D    ;$02A13A |
     TYA                                     ;$02A13D |
     EOR.b #$01                              ;$02A13E |
     STA.w SpriteDir_157C,X                  ;$02A140 |
@@ -6405,7 +6410,7 @@ CODE_02AFAF:
     LDA $02                                 ;$02AFEC |
     STA.w SpriteLoadIndex_161A,X            ;$02AFEE |
 CODE_02AFF1:
-    JSR SubHorzPosBnk2
+    JSR get_player_spr_relative_x_02848D
     LDA.w EerieGroupSpeedX,Y                ;$02AFF4 |
     STA.b SpriteXSpeed_B6,X                 ;$02AFF7 |
     DEC $04                                 ;$02AFF9 |
@@ -6981,7 +6986,7 @@ LaunchTorpedo:
     PHX                                     ;$02B40D |
     TYX                                     ;$02B40E |
     JSL InitSpriteTables                    ;$02B40F |
-    JSR SubHorzPosBnk2                      ;$02B413 |
+    JSR get_player_spr_relative_x_02848D    ;$02B413 |
     TYA                                     ;$02B416 |
     STA.w SpriteDir_157C,X                  ;$02B417 |
     STA $00                                 ;$02B41A |
