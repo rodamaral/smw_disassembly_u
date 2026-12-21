@@ -13509,7 +13509,7 @@ level_end_spr_coins_00FBAC:
 +   PHX                                     ;$00FBD5 |
     LDA.b #$04                              ;$00FBD6 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$00FBD8 |
-    JSL GenericSprGfxRt2                    ;$00FBDB |
+    JSL generic_spr_gfx_rt_2_0190B2         ;$00FBDB |
     LDA.w SpriteStun_1540,X                 ;$00FBDF |
     LSR                                     ;$00FBE2 |
     LSR                                     ;$00FBE3 |
@@ -13540,7 +13540,7 @@ level_end_spr_coins_00FBAC:
     STA.w SilverCoinsCollected_18DD         ;$00FC18 |
     STZ.w SpriteStatus_14C8,X               ;$00FC1B |
 .CODE_00FC1E:
-    JSL CoinSprGfx
+    JSL coin_spr_gfx_01C641
     RTS                                     ;$00FC22 |
 
 ..unreachable_00FC23:

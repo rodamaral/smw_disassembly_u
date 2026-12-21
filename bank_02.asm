@@ -2717,7 +2717,7 @@ quakefy_sprite_029404:
     PHX                                     ;$029493 || transform into a new sprite
     LDA.b SpriteNumber_9E,X                 ;$029494 ||
     TAX                                     ;$029496 ||
-    LDA.l SpriteToSpawn,X                   ;$029497 ||
+    LDA.l sprite_to_spawn_01A7C9,X          ;$029497 ||
     PLX                                     ;$02949B ||
     STA.b SpriteNumber_9E,X                 ;$02949C ||
     JSL LoadSpriteTables                    ;$02949E |/
@@ -7324,7 +7324,7 @@ PokeyMainRt:
     JMP CODE_02B726                         ;$02B67E |
 
 CODE_02B681:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDY.w SpriteOAMIndex_15EA,X             ;$02B685 |
     LDA.b SpritePhase_C2,X                  ;$02B688 |
     CMP.b #$01                              ;$02B68A |
@@ -8105,7 +8105,7 @@ CODE_02BC00:
     LSR                                     ;$02BC04 |
     LSR                                     ;$02BC05 |
     STA.w SpriteDir_157C,X                  ;$02BC06 |
-    JSL GenericSprGfxRt1                    ;$02BC09 |
+    JSL generic_spr_gfx_rt_1_019D5F         ;$02BC09 |
     RTS                                     ;$02BC0D |
 
 DolphinTiles1:
@@ -8236,7 +8236,7 @@ WallFollowersMain:
     AND.b #$3F                              ;$02BD15 |
     ORA.w DATA_02BCC7,Y                     ;$02BD17 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$02BD1A |
-    JSL GenericSprGfxRt2                    ;$02BD1D |
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02BD1D |
     BRA .CODE_02BD2F                        ;$02BD21 |
 
 .CODE_02BD23:
@@ -8407,7 +8407,7 @@ CODE_02BE4E:
     LDA.b SpriteNumber_9E,X
     CMP.b #!WallSparkyFuzzy_A5              ;$02BE50 |
     BNE CODE_02BEB5                         ;$02BE52 |
-    JSL GenericSprGfxRt2                    ;$02BE54 |
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02BE54 |
     LDY.w SpriteOAMIndex_15EA,X             ;$02BE58 |
     LDA.w SpriteTileset_192B                ;$02BE5B |
     CMP.b #$02                              ;$02BE5E |
@@ -8613,7 +8613,7 @@ return_02BFCC:
     RTL
 
 RipVanFishMain:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDA.b SpriteLock_9D                     ;$02BFD1 |
     BNE return_02BFCC                       ;$02BFD3 |
     JSR SubOffscreen0Bnk2                   ;$02BFD5 |
@@ -9746,8 +9746,8 @@ CODE_02C79D:
     STA.w SpriteSprContact_1564,X           ;$02C7CF |
     LDA.b #!SFXSpinJumpSpiky_02             ;$02C7D2 |
     STA.w SPCIO0_1DF9                       ;$02C7D4 |
-    JSL DisplayContactGfx                   ;$02C7D7 |
-    JSL BoostMarioSpeed                     ;$02C7DB |
+    JSL display_contact_gfx_01AB99          ;$02C7D7 |
+    JSL boost_mario_speed_01AA33            ;$02C7DB |
     STZ.w Sprite_163E,X                     ;$02C7DF |
     LDA.b SpritePhase_C2,X                  ;$02C7E2 |
     CMP.b #$03                              ;$02C7E4 |
@@ -12007,7 +12007,7 @@ CODE_02D8BB:
     CLC                                     ;$02D8BE |
     ADC.b #$14                              ;$02D8BF |
     STA.w SpriteOAMIndex_15EA,X             ;$02D8C1 |
-    JSL GenericSprGfxRt2                    ;$02D8C4 |
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02D8C4 |
     PHX                                     ;$02D8C8 |
     LDA.b SpritePhase_C2,X                  ;$02D8C9 |
     LDY.w SpriteOAMIndex_15EA,X             ;$02D8CB |
@@ -12820,7 +12820,7 @@ CODE_02DEB0:
     JSL create_puff_of_smoke_028A44         ;$02DEE6 |
 CODE_02DEEA:
     LDA.b #$00
-    JSL GenericSprGfxRt0                    ;$02DEEC |
+    JSL generic_spr_gfx_rt_0_018042         ;$02DEEC |
     LDY.w SpriteOAMIndex_15EA,X             ;$02DEF0 |
     LDA.w $0307,Y                           ;$02DEF3 |
     EOR.b #$C0                              ;$02DEF6 |
@@ -13095,7 +13095,7 @@ CODE_02E0CD:
     LSR                                     ;$02E0DE |
     EOR.b #$02                              ;$02E0DF |
     STA.w SpriteAnimation_1602,X            ;$02E0E1 |
-    JSL GenericSprGfxRt2                    ;$02E0E4 |
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02E0E4 |
     LDA.w SpriteOAMIndex_15EA,X             ;$02E0E8 |
     CLC                                     ;$02E0EB |
     ADC.b #$04                              ;$02E0EC |
@@ -13118,7 +13118,7 @@ CODE_02E0CD:
     LDA.b #$0A                              ;$02E10D |
     STA.w SpriteYXPPCCCT_15F6,X             ;$02E10F |
     LDA.b #$01                              ;$02E112 |
-    JSL GenericSprGfxRt0                    ;$02E114 |
+    JSL generic_spr_gfx_rt_0_018042         ;$02E114 |
     PLA                                     ;$02E118 |
     STA.w SpriteYPosHigh_14D4,X             ;$02E119 |
     PLA                                     ;$02E11C |
@@ -13279,11 +13279,11 @@ CODE_02E22B:
     STA.b Layer1YPos_1C+1                   ;$02E238 |
     LDA.w BlueSwitchTimer_14AD              ;$02E23A |
     BNE CODE_02E245                         ;$02E23D |
-    JSL CoinSprGfx                          ;$02E23F |
+    JSL coin_spr_gfx_01C641                 ;$02E23F |
     BRA CODE_02E259                         ;$02E243 |
 
 CODE_02E245:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDY.w SpriteOAMIndex_15EA,X             ;$02E249 |
     LDA.b #$2E                              ;$02E24C |
     STA.w $0302,Y                           ;$02E24E |
@@ -13526,7 +13526,7 @@ ExplodingBlkMain:
     RTL                                     ;$02E41E |
 
 CODE_02E41F:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDA.b SpriteLock_9D                     ;$02E423 |
     BNE return_02E462                       ;$02E425 |
     BRA CODE_02E42D                         ;$02E427 |
@@ -13941,7 +13941,7 @@ SwimJumpFishMain:
     RTL                                     ;$02E726 |
 
 CODE_02E727:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDA.b SpriteLock_9D                     ;$02E72B |
     BNE .return_02E74B                      ;$02E72D |
     JSR SubOffscreen0Bnk2                   ;$02E72F |
@@ -14036,7 +14036,7 @@ CODE_02E7BD:
     LDA.b #!Priority1_10                    ;$02E7C5 |
     STA.b SpriteYXPPCCCT_64                 ;$02E7C7 |
 CODE_02E7C9:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     PLA                                     ;$02E7CD |
     STA.b SpriteYXPPCCCT_64                 ;$02E7CE |
     LDA.b SpriteLock_9D                     ;$02E7D0 |
@@ -14861,7 +14861,7 @@ return_02EDF5:
     RTS
 
 CODE_02EDF6:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDY.w SpriteOAMIndex_15EA,X             ;$02EDFA |
     LDA.b Frame_14                          ;$02EDFD |
     LSR                                     ;$02EDFF |
@@ -15028,7 +15028,7 @@ ADDR_02EF1C:
     CLC                                     ;$02EF20 |
     ADC.b #$04                              ;$02EF21 |
     STA.w SpriteOAMIndex_15EA,X             ;$02EF23 |
-    JSL GenericSprGfxRt2                    ;$02EF26 |
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02EF26 |
     LDY.w SpriteOAMIndex_15EA,X             ;$02EF2A |
     LDA.b #$60                              ;$02EF2D |
     STA.w $0302,Y                           ;$02EF2F |
@@ -15489,11 +15489,11 @@ CODE_02F247:
 CODE_02F26B:
     LDA.b #!SFXKickShell_03
     STA.w SPCIO0_1DF9                       ;$02F26D |
-    JSL BoostMarioSpeed                     ;$02F270 |
+    JSL boost_mario_speed_01AA33            ;$02F270 |
     LDA.w Sprite_151C,X                     ;$02F274 |
     ORA.w SpriteOnTongue_15D0,X             ;$02F277 |
     BNE return_02F295                       ;$02F27A |
-    JSL DisplayContactGfx                   ;$02F27C |
+    JSL display_contact_gfx_01AB99          ;$02F27C |
     LDA.w SpriteStompCounter_1697           ;$02F280 |
     INC.w SpriteStompCounter_1697           ;$02F283 |
     JSL GivePoints                          ;$02F286 |

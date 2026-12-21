@@ -16,7 +16,7 @@ DATA_03800E:
     db $A0,$D0,$C0,$D0
 
 Football:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDA.b SpriteLock_9D                     ;$038016 |
     BNE return_038086                       ;$038018 |
     JSR SubOffscreen0Bnk3                   ;$03801A |
@@ -426,7 +426,7 @@ CODE_0383A0:
     ADC.b #$02                              ;$0383B8 |
 .CODE_0383BA:
     STA.w SpriteAnimation_1602,X
-    JSL GenericSprGfxRt2                    ;$0383BD |
+    JSL generic_spr_gfx_rt_2_0190B2         ;$0383BD |
     RTS                                     ;$0383C1 |
 
 .CODE_0383C2:
@@ -583,7 +583,7 @@ BlurpAccelY:
     db $01,$FF
 
 Blurp:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDY.w SpriteOAMIndex_15EA,X             ;$0384CE |
     LDA.w Frame_14                          ;$0384D1 |
     LSR                                     ;$0384D4 |
@@ -1113,7 +1113,7 @@ BatTiles:
     db $AE,$C0,$E8
 
 Swooper:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDY.w SpriteOAMIndex_15EA,X             ;$0388A7 |
     PHX                                     ;$0388AA |
     LDA.w SpriteAnimation_1602,X            ;$0388AB |
@@ -1230,7 +1230,7 @@ SlidingKoopa:
 CODE_038961:
     STA.w SpriteDir_157C,X
 CODE_038964:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDY.w SpriteOAMIndex_15EA,X             ;$038968 |
     LDA.w SpriteLava_1558,X                 ;$03896B |
     CMP.b #$01                              ;$03896E |
@@ -1780,7 +1780,7 @@ CODE_038D93:
     PHA                                     ;$038DA3 |
     ADC.b #$00                              ;$038DA4 |
     STA.b Layer1YPos_1C+1                   ;$038DA6 |
-    JSL GenericSprGfxRt2                    ;$038DA8 |
+    JSL generic_spr_gfx_rt_2_0190B2         ;$038DA8 |
     LDY.w SpriteOAMIndex_15EA,X             ;$038DAC |
     LDA.b #$C0                              ;$038DAF |
     STA.w $0302,Y                           ;$038DB1 |
@@ -2054,7 +2054,7 @@ BooStream:
     INC A                                   ;$038F80 |
 CODE_038F81:
     STA.w SpriteDir_157C,X
-    JSL GenericSprGfxRt2                    ;$038F84 |
+    JSL generic_spr_gfx_rt_2_0190B2         ;$038F84 |
     LDY.w SpriteOAMIndex_15EA,X             ;$038F88 |
     LDA.b Frame_14                          ;$038F8B |
     LSR                                     ;$038F8D |
@@ -2113,7 +2113,7 @@ return_038FF1:
     RTS
 
 CODE_038FF2:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDA.b Frame_14                          ;$038FF6 |
     LSR                                     ;$038FF8 |
     LSR                                     ;$038FF9 |
@@ -2403,7 +2403,7 @@ CODE_0391DC:
     RTS                                     ;$039213 |
 
 FallingSpike:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDY.w SpriteOAMIndex_15EA,X             ;$039218 |
     LDA.b #$E0                              ;$03921B |
     STA.w $0302,Y                           ;$03921D |
@@ -2465,7 +2465,7 @@ DATA_039279:
     db $03,$00,$00
 
 CreateEatBlock:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDY.w SpriteOAMIndex_15EA,X             ;$039288 |
     LDA.w $0301,Y                           ;$03928B |
     DEC A                                   ;$03928E |
@@ -2856,8 +2856,8 @@ CODE_039581:
     BMI RexWins                             ;$03959E |
 MarioBeatsRex:
     JSR RexPoints
-    JSL BoostMarioSpeed                     ;$0395A3 |
-    JSL DisplayContactGfx                   ;$0395A7 |
+    JSL boost_mario_speed_01AA33            ;$0395A3 |
+    JSL display_contact_gfx_01AB99          ;$0395A7 |
     LDA.w SpinJumpFlag_140D                 ;$0395AB |
     ORA.w RidingYoshi_187A                  ;$0395AE |
     BNE RexSpinKill                         ;$0395B1 |
@@ -3133,7 +3133,7 @@ FishboneTailTiles:
     db $A3,$A3,$B3,$B3
 
 FishboneGfx:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDY.w SpriteOAMIndex_15EA,X             ;$039790 |
     LDA.w SpriteLava_1558,X                 ;$039793 |
     CMP.b #$01                              ;$039796 |
@@ -4350,7 +4350,7 @@ CODE_03A062:
     BEQ CODE_03A038                         ;$03A067 |
     CMP.b #$04                              ;$03A069 |
     BEQ CODE_03A09D                         ;$03A06B |
-    JSL GenericSprGfxRt2                    ;$03A06D |
+    JSL generic_spr_gfx_rt_2_0190B2         ;$03A06D |
     LDY.w SpriteOAMIndex_15EA,X             ;$03A071 |
     LDA.b #$A0                              ;$03A074 |
     STA.w $0302,Y                           ;$03A076 |
@@ -8050,7 +8050,7 @@ CODE_03C22B:
     PHA                                     ;$03C23B |
     ADC.b #$00                              ;$03C23C |
     STA.b Layer1YPos_1C+1                   ;$03C23E |
-    JSL GenericSprGfxRt2                    ;$03C240 |
+    JSL generic_spr_gfx_rt_2_0190B2         ;$03C240 |
     LDY.w SpriteOAMIndex_15EA,X             ;$03C244 |
     LDA.b #$2A                              ;$03C247 |
     STA.w $0302,Y                           ;$03C249 |
@@ -8201,7 +8201,7 @@ NinjiSpeedY:
     db $D0,$C0,$B0,$D0
 
 Ninji:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     LDA.b SpriteLock_9D                     ;$03C350 |
     BNE return_03C38F                       ;$03C352 |
     JSR SubHorzPosBnk3                      ;$03C354 |
@@ -8254,7 +8254,7 @@ CODE_03C3A5:
     RTL                                     ;$03C3AD |
 
 CODE_03C3AE:
-    JSL GenericSprGfxRt2
+    JSL generic_spr_gfx_rt_2_0190B2
     RTS                                     ;$03C3B2 |
 
 DryBonesTileDispX:
@@ -9575,10 +9575,10 @@ CODE_03CEA7:
     LDA.b PlayerYSpeed_7D                   ;$03CEAD |
     CMP.b #$10                              ;$03CEAF |
     BMI CODE_03CEED                         ;$03CEB1 |
-    JSL DisplayContactGfx                   ;$03CEB3 |
+    JSL display_contact_gfx_01AB99          ;$03CEB3 |
     LDA.b #$02                              ;$03CEB7 |
     JSL GivePoints                          ;$03CEB9 |
-    JSL BoostMarioSpeed                     ;$03CEBD |
+    JSL boost_mario_speed_01AA33            ;$03CEBD |
     LDA.b #!SFXSpinJumpSpiky_02             ;$03CEC1 |
     STA.w SPCIO0_1DF9                       ;$03CEC3 |
     LDA.w SpriteAnimationTimer_1570,X       ;$03CEC6 |

@@ -22,7 +22,7 @@ update_y_no_gravity_01801A:
     PHB
     PHK                                     ;$01801B |
     PLB                                     ;$01801C |
-    JSR SubSprYPosNoGrvty                   ;$01801D |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01801D |
     PLB                                     ;$018020 |
     RTL                                     ;$018021 |
 
@@ -30,7 +30,7 @@ update_x_no_gravity_018022:
     PHB
     PHK                                     ;$018023 |
     PLB                                     ;$018024 |
-    JSR SubSprXPosNoGrvty                   ;$018025 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$018025 |
     PLB                                     ;$018028 |
     RTL                                     ;$018029 |
 
@@ -58,7 +58,7 @@ sprite_vs_sprite_or_mario_01803A:
     PLB                                     ;$018040 |
     RTL                                     ;$018041 |
 
-GenericSprGfxRt0:
+generic_spr_gfx_rt_0_018042:
     PHB
     PHK                                     ;$018043 |
     PLB                                     ;$018044 |
@@ -220,7 +220,7 @@ handle_goal_powerup_018157:
     DEC.b SpriteYSpeed_AA,X                 ;$018162 |
     JSR is_on_ground_01800E                 ;$018164 |
     BEQ +                                   ;$018167 |
-    JSR SetSomeYSpeed                       ;$018169 |
+    JSR set_some_y_speed_019A04             ;$018169 |
 +   RTS                                     ;$01816C |
 
 handle_sprite_level_end_01816D:
@@ -462,7 +462,7 @@ init_timed_lift_018326:
     STA.w SpriteAnimationTimer_1570,X       ;$018331 |
     RTS                                     ;$018334 |
 
-YoshiPal:
+yoshi_pal_018335:
     db $09,$07,$05,$07
 
 init_yoshi_egg_018339:
@@ -473,7 +473,7 @@ init_yoshi_egg_018339:
     LSR                                     ;$01833E |
     AND.b #$03                              ;$01833F |
     TAY                                     ;$018341 |
-    LDA.w YoshiPal,Y                        ;$018342 |
+    LDA.w yoshi_pal_018335,Y                ;$018342 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$018345 |
     INC.w SpriteMisc_187B,X                 ;$018348 |
     RTS                                     ;$01834B |
@@ -544,7 +544,7 @@ CODE_01839C:
     STA.w SpriteMisc_187B,X
     RTS                                     ;$01839F |
 
-ExplodingBlkSpr:
+exploding_blk_spr_0183A0:
     db $15,$0F,$00,$04
 
 init_exploding_block_0183A4:
@@ -555,7 +555,7 @@ init_exploding_block_0183A4:
     LSR                                     ;$0183A9 |
     AND.b #$03                              ;$0183AA |
     TAY                                     ;$0183AC |
-    LDA.w ExplodingBlkSpr,Y                 ;$0183AD |
+    LDA.w exploding_blk_spr_0183A0,Y        ;$0183AD |
     STA.b SpritePhase_C2,X                  ;$0183B0 |
     RTS                                     ;$0183B2 |
 
@@ -675,13 +675,13 @@ init_pswitch_01844D:
     AND.b #$01                              ;$018454 |
     STA.w Sprite_151C,X                     ;$018456 |
     TAY                                     ;$018459 |
-    LDA.w PSwitchPal,Y                      ;$01845A |
+    LDA.w p_switch_pal_018466,Y             ;$01845A |
     STA.w SpriteYXPPCCCT_15F6,X             ;$01845D |
     LDA.b #!StatusCarryable_09              ;$018460 |
     STA.w SpriteStatus_14C8,X               ;$018462 |
     RTS                                     ;$018465 |
 
-PSwitchPal:
+p_switch_pal_018466:
     db $06,$02
 
 erase_lakitu_018468:
@@ -1344,7 +1344,7 @@ main_moving_ledge_018893:
     JSL MovingLedgeMain
     RTS                                     ;$018897 |
 
-JumpOverShells:
+jump_over_shells_018898:
     TXA
     EOR.b Frame_13                          ;$018899 |
     AND.b #$03                              ;$01889B |
@@ -1387,10 +1387,10 @@ JumpOverShells:
     STZ.w Sprite_163E,X                     ;$0188E8 |
 +   RTS                                     ;$0188EB |
 
-Spr0to13SpeedX:
+spr_0_to_13_speed_x_0188EC:
     db $08,$F8,$0C,$F4
 
-Spr0to13Prop:
+spr_0_to_13_prop_0188F0:
     db $00,$02,$03,$0D,$40,$42,$43,$45
     db $50,$50,$50,$5C,$DD,$05,$00,$20
     db $20,$00,$00,$00
@@ -1405,7 +1405,7 @@ handle_frozen_koopa_018908:
     LDA.b SpriteLock_9D                     ;$01890F |
     BNE CODE_01891F                         ;$018911 |
 set_koopa_animation_018913:
-    JSR SetAnimationFrame
+    JSR set_animation_frame_018E5F
     LDA.w SpriteAnimation_1602,X            ;$018916 |
     CLC                                     ;$018919 |
     ADC.b #$05                              ;$01891A |
@@ -1465,7 +1465,7 @@ animated_shelless_koopa_018952:
     ADC.b #$12                              ;$018980 |
     CMP.b #$24                              ;$018982 |
     BCS handle_frozen_koopa_018908          ;$018984 |\
-    JSR PlayKickSfx                         ;$018986 || kick sprite Y
+    JSR play_kick_sfx_01A728                ;$018986 || kick sprite Y
     JSR set_kicking_timers_01A755           ;$018989 ||
     LDY.w SpriteDir_157C,X                  ;$01898C ||
     LDA.w kick_x_speeds_01A6D7,Y            ;$01898F ||
@@ -1609,7 +1609,7 @@ animated_shelless_koopa_018952:
 .not_flipping_shell_018A9B:
     LDA.w SpriteLava_1558,X
     CMP.b #$01                              ;$018A9E |
-    BNE Spr0to13Main                        ;$018AA0 |
+    BNE spr_0_to_13_main_018B0A             ;$018AA0 |
     LDY.w Sprite_1594,X                     ;$018AA2 |
     LDA.w SpriteStatus_14C8,Y               ;$018AA5 |
     CMP.b #!StatusNormal_08                 ;$018AA8 |
@@ -1634,7 +1634,7 @@ animated_shelless_koopa_018952:
     STA.w Sprite_160E,Y                     ;$018AD6 |
 +   RTS                                     ;$018AD9 |
 
-ExplodeBomb:
+explode_bomb_018ADA:
     PHB
     LDA.b #$02                              ;$018ADB |
     PHA                                     ;$018ADD |
@@ -1645,7 +1645,7 @@ ExplodeBomb:
 
 main_bobomb_018AE5:
     LDA.w Sprite_1534,X
-    BNE ExplodeBomb                         ;$018AE8 |
+    BNE explode_bomb_018ADA                 ;$018AE8 |
     LDA.w SpriteStun_1540,X                 ;$018AEA |
     BNE main_spr_0to13_start_018AFC         ;$018AED |
     LDA.b #!StatusCarryable_09              ;$018AEF |
@@ -1656,28 +1656,28 @@ main_bobomb_018AE5:
 
 main_spr_0to13_start_018AFC:
     LDA.b SpriteLock_9D
-    BEQ Spr0to13Main                        ;$018AFE |
+    BEQ spr_0_to_13_main_018B0A             ;$018AFE |
 CODE_018B00:
     JSR mario_sprite_interact_01A7E4
 CODE_018B03:
     JSR subsprite_sprite_interact_01A40D
-    JSR Spr0to13Gfx                         ;$018B06 |
+    JSR spr_0_to_13_gfx_018BC3              ;$018B06 |
     RTS                                     ;$018B09 |
 
-Spr0to13Main:
+spr_0_to_13_main_018B0A:
     JSR is_on_ground_01800E
     BEQ .CODE_018B2E                        ;$018B0D |
     LDY.b SpriteNumber_9E,X                 ;$018B0F |
-    LDA.w Spr0to13Prop,Y                    ;$018B11 |
+    LDA.w spr_0_to_13_prop_0188F0,Y         ;$018B11 |
     LSR                                     ;$018B14 |
     LDY.w SpriteDir_157C,X                  ;$018B15 |
     BCC +                                   ;$018B18 |
     INY                                     ;$018B1A |
     INY                                     ;$018B1B |
-+   LDA.w Spr0to13SpeedX,Y                  ;$018B1C |
++   LDA.w spr_0_to_13_speed_x_0188EC,Y      ;$018B1C |
     EOR.w SpriteSlope_15B8,X                ;$018B1F |
     ASL                                     ;$018B22 |
-    LDA.w Spr0to13SpeedX,Y                  ;$018B23 |
+    LDA.w spr_0_to_13_speed_x_0188EC,Y      ;$018B23 |
     BCC +                                   ;$018B26 |
     CLC                                     ;$018B28 |
     ADC.w SpriteSlope_15B8,X                ;$018B29 |
@@ -1696,14 +1696,14 @@ Spr0to13Main:
 CODE_018B43:
     JSR handle_sprite_offscreen_01AC31
     JSR update_sprite_pos_019032            ;$018B46 |
-    JSR SetAnimationFrame                   ;$018B49 |
+    JSR set_animation_frame_018E5F          ;$018B49 |
     JSR is_on_ground_01800E                 ;$018B4C |
     BEQ .SpriteInAir                        ;$018B4F |
 .SpriteOnGround:
-    JSR SetSomeYSpeed
+    JSR set_some_y_speed_019A04
     STZ.w Sprite_151C,X                     ;$018B54 |
     LDY.b SpriteNumber_9E,X                 ;$018B57 |
-    LDA.w Spr0to13Prop,Y                    ;$018B59 |
+    LDA.w spr_0_to_13_prop_0188F0,Y         ;$018B59 |
     PHA                                     ;$018B5C |
     AND.b #$04                              ;$018B5D |
     BEQ .DontFollowMario                    ;$018B5F |
@@ -1722,20 +1722,20 @@ CODE_018B43:
     PLA
     AND.b #$08                              ;$018B7B |
     BEQ +                                   ;$018B7D |
-    JSR JumpOverShells                      ;$018B7F |
+    JSR jump_over_shells_018898             ;$018B7F |
 +   BRA .CODE_018BB0                        ;$018B82 |
 
 .SpriteInAir:
     LDY.b SpriteNumber_9E,X
-    LDA.w Spr0to13Prop,Y                    ;$018B86 |
+    LDA.w spr_0_to_13_prop_0188F0,Y         ;$018B86 |
     BPL .CODE_018B90                        ;$018B89 |
-    JSR SetAnimationFrame                   ;$018B8B |
+    JSR set_animation_frame_018E5F          ;$018B8B |
     BRA .CODE_018B93                        ;$018B8E |
 
 .CODE_018B90:
     STZ.w SpriteAnimationTimer_1570,X
 .CODE_018B93:
-    LDA.w Spr0to13Prop,Y
+    LDA.w spr_0_to_13_prop_0188F0,Y
     AND.b #$02                              ;$018B96 |
     BEQ .CODE_018BB0                        ;$018B98 |
     LDA.w Sprite_151C,X                     ;$018B9A |
@@ -1743,7 +1743,7 @@ CODE_018B43:
     ORA.w Sprite_1528,X                     ;$018BA0 |
     ORA.w Sprite_1534,X                     ;$018BA3 |
     BNE .CODE_018BB0                        ;$018BA6 |
-    JSR FlipSpriteDir                       ;$018BA8 |
+    JSR flip_sprite_dir_019098              ;$018BA8 |
     LDA.b #$01                              ;$018BAB |
     STA.w Sprite_151C,X                     ;$018BAD |
 .CODE_018BB0:
@@ -1756,8 +1756,8 @@ CODE_018B43:
     JSR mario_sprite_interact_01A7E4
 .CODE_018BBD:
     JSR subsprite_sprite_interact_01A40D
-    JSR FlipIfTouchingObj                   ;$018BC0 |
-Spr0to13Gfx:
+    JSR flip_if_touching_obj_019089         ;$018BC0 |
+spr_0_to_13_gfx_018BC3:
     LDA.w SpriteDir_157C,X
     PHA                                     ;$018BC6 |
     LDY.w SpriteTurnTimer_15AC,X            ;$018BC7 |
@@ -1772,7 +1772,7 @@ Spr0to13Gfx:
     STA.w SpriteDir_157C,X                  ;$018BDB |
 .CODE_018BDE:
     LDY.b SpriteNumber_9E,X
-    LDA.w Spr0to13Prop,Y                    ;$018BE0 |
+    LDA.w spr_0_to_13_prop_0188F0,Y         ;$018BE0 |
     AND.b #$40                              ;$018BE3 |
     BNE .CODE_018BEC                        ;$018BE5 |
     JSR draw_16x16_sprite_019F0D            ;$018BE7 |
@@ -1797,7 +1797,7 @@ Spr0to13Gfx:
     LDA.b SpriteNumber_9E,X                 ;$018C0A |
     CMP.b #!GreenShellFly_08                ;$018C0C |
     BCC .DoneWithSprite                     ;$018C0E |
-    JSR KoopaWingGfxRt                      ;$018C10 |
+    JSR koopa_wing_gfx_rt_019E28            ;$018C10 |
 .DoneWithSprite:
     PLA
     STA.w SpriteDir_157C,X                  ;$018C14 |
@@ -1809,7 +1809,7 @@ main_spiny_egg_018C18:
     LDA.w SpriteStatus_14C8,X               ;$018C1C |
     CMP.b #!StatusNormal_08                 ;$018C1F |
     BNE .CODE_018C44                        ;$018C21 |
-    JSR SetAnimationFrame                   ;$018C23 |
+    JSR set_animation_frame_018E5F          ;$018C23 |
     JSR update_sprite_pos_019032            ;$018C26 |
     DEC.b SpriteYSpeed_AA,X                 ;$018C29 |
     JSR is_on_ground_01800E                 ;$018C2B |
@@ -1819,7 +1819,7 @@ main_spiny_egg_018C18:
     JSL InitSpriteTables                    ;$018C34 |
     JSR face_mario_01857C                   ;$018C38 |
     JSR CODE_0197D5                         ;$018C3B |
-+   JSR FlipIfTouchingObj                   ;$018C3E |
++   JSR flip_if_touching_obj_019089         ;$018C3E |
     JSR sprite_vs_sprite_or_mario_018FC1    ;$018C41 |
 .CODE_018C44:
     JSR handle_sprite_offscreen_01AC31
@@ -1831,10 +1831,10 @@ main_green_parakoopa_018C4D:
     LDA.b SpriteLock_9D
     BNE CODE_018CB7                         ;$018C4F |
     LDY.w SpriteDir_157C,X                  ;$018C51 |
-    LDA.w Spr0to13SpeedX,Y                  ;$018C54 |
+    LDA.w spr_0_to_13_speed_x_0188EC,Y      ;$018C54 |
     EOR.w SpriteSlope_15B8,X                ;$018C57 |
     ASL                                     ;$018C5A |
-    LDA.w Spr0to13SpeedX,Y                  ;$018C5B |
+    LDA.w spr_0_to_13_speed_x_0188EC,Y      ;$018C5B |
     BCC +                                   ;$018C5E |
     CLC                                     ;$018C60 |
     ADC.w SpriteSlope_15B8,X                ;$018C61 |
@@ -1849,14 +1849,14 @@ main_green_parakoopa_018C4D:
     LDA.b SpriteNumber_9E,X
     CMP.b #!GreenShellFly_08                ;$018C73 |
     BNE .CODE_018C8C                        ;$018C75 |
-    JSR SubSprXPosNoGrvty                   ;$018C77 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$018C77 |
     LDY.b #$FC                              ;$018C7A |
     LDA.w SpriteAnimationTimer_1570,X       ;$018C7C |
     AND.b #$20                              ;$018C7F |
     BEQ +                                   ;$018C81 |
     LDY.b #$04                              ;$018C83 |
 +   STY.b SpriteYSpeed_AA,X                 ;$018C85 |
-    JSR SubSprYPosNoGrvty                   ;$018C87 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$018C87 |
     BRA .CODE_018C91                        ;$018C8A |
 
 .CODE_018C8C:
@@ -1869,18 +1869,18 @@ main_green_parakoopa_018C4D:
     STZ.b SpriteYSpeed_AA,X                 ;$018C99 |
 +   JSR is_on_ground_01800E                 ;$018C9B |
     BEQ .CODE_018CAE                        ;$018C9E |
-    JSR SetSomeYSpeed                       ;$018CA0 |
+    JSR set_some_y_speed_019A04             ;$018CA0 |
     LDA.b #$D0                              ;$018CA3 |
     LDY.w Sprite_160E,X                     ;$018CA5 |
     BNE +                                   ;$018CA8 |
     LDA.b #$B0                              ;$018CAA |
 +   STA.b SpriteYSpeed_AA,X                 ;$018CAC |
 .CODE_018CAE:
-    JSR FlipIfTouchingObj
-    JSR SetAnimationFrame                   ;$018CB1 |
+    JSR flip_if_touching_obj_019089
+    JSR set_animation_frame_018E5F          ;$018CB1 |
     JSR handle_sprite_offscreen_01AC31      ;$018CB4 |
 CODE_018CB7:
-    JMP Spr0to13Gfx
+    JMP spr_0_to_13_gfx_018BC3
 
 DATA_018CBA:
     db $FF,$01
@@ -1899,17 +1899,17 @@ CODE_018CC6:
     BNE .CODE_018D2A                        ;$018CC8 |
     LDA.w SpriteDir_157C,X                  ;$018CCA |
     PHA                                     ;$018CCD |
-    JSR UpdateDirection                     ;$018CCE |
+    JSR update_direction_019A15             ;$018CCE |
     PLA                                     ;$018CD1 |
     CMP.w SpriteDir_157C,X                  ;$018CD2 |
     BEQ +                                   ;$018CD5 |
     LDA.b #$08                              ;$018CD7 |
     STA.w SpriteTurnTimer_15AC,X            ;$018CD9 |
-+   JSR SetAnimationFrame                   ;$018CDC |
++   JSR set_animation_frame_018E5F          ;$018CDC |
     LDA.b SpriteNumber_9E,X                 ;$018CDF |
     CMP.b #!RedShellFlyV_0A                 ;$018CE1 |
     BNE .CODE_018CEA                        ;$018CE3 |
-    JSR SubSprYPosNoGrvty                   ;$018CE5 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$018CE5 |
     BRA .CODE_018CFD                        ;$018CE8 |
 
 .CODE_018CEA:
@@ -1920,8 +1920,8 @@ CODE_018CC6:
     LDY.b #$04                              ;$018CF3 |
 .CODE_018CF5:
     STY.b SpriteYSpeed_AA,X
-    JSR SubSprYPosNoGrvty                   ;$018CF7 |
-    JSR SubSprXPosNoGrvty                   ;$018CFA |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$018CF7 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$018CFA |
 .CODE_018CFD:
     LDA.w SpriteStun_1540,X
     BNE .CODE_018D27                        ;$018D00 |
@@ -1983,7 +1983,7 @@ main_winged_goomba_018D2D:
     AND.b #$3F                              ;$018D70 |
     BNE +                                   ;$018D72 |
     JSR face_mario_01857C                   ;$018D74 |
-+   JSR SetSomeYSpeed                       ;$018D77 |
++   JSR set_some_y_speed_019A04             ;$018D77 |
     LDA.w Sprite_151C,X                     ;$018D7A |
     BNE +                                   ;$018D7D |
     STZ.w SpriteAnimationTimer_1570,X       ;$018D7F |
@@ -2002,12 +2002,12 @@ main_winged_goomba_018D2D:
     LDY.b #$D0                              ;$018DA1 |
 +   STY.b SpriteYSpeed_AA,X                 ;$018DA3 |
 .CODE_018DA5:
-    JSR FlipIfTouchingObj
+    JSR flip_if_touching_obj_019089
     JSR sprite_vs_sprite_or_mario_018FC1    ;$018DA8 |
     RTS                                     ;$018DAB |
 
 CODE_018DAC:
-    JSR GoombaWingGfxRt
+    JSR goomba_wing_gfx_rt_018DE9
     LDA.w SpriteOAMIndex_15EA,X             ;$018DAF |
     CLC                                     ;$018DB2 |
     ADC.b #$04                              ;$018DB3 |
@@ -2027,16 +2027,16 @@ DATA_018DC7:
     db $0B,$F5,$0A,$F3,$0B,$FC,$0C,$FB
 DATA_018DD7:
     db $F7,$F7,$F8,$F8,$01,$01,$02,$02
-GoombaWingGfxProp:
+goomba_wing_gfx_prop_018DDF:
     db $46,$06
 
-GoombaWingTiles:
+goomba_wing_tiles_018DE1:
     db $C6,$C6,$5D,$5D
 
-GoombaWingTileSize:
+goomba_wing_tile_size_018DE5:
     db $02,$02,$00,$00
 
-GoombaWingGfxRt:
+goomba_wing_gfx_rt_018DE9:
     JSR get_draw_info_bnk1_01A365
     LDA.w SpriteAnimationTimer_1570,X       ;$018DEC |
     LSR                                     ;$018DEF |
@@ -2073,20 +2073,20 @@ GoombaWingGfxRt:
     ADC.w DATA_018DD7,X                     ;$018E23 |
     STA.w $0301,Y                           ;$018E26 |
     LDX $05                                 ;$018E29 |
-    LDA.w GoombaWingTiles,X                 ;$018E2B |
+    LDA.w goomba_wing_tiles_018DE1,X        ;$018E2B |
     STA.w $0302,Y                           ;$018E2E |
     PHY                                     ;$018E31 |
     TYA                                     ;$018E32 |
     LSR                                     ;$018E33 |
     LSR                                     ;$018E34 |
     TAY                                     ;$018E35 |
-    LDA.w GoombaWingTileSize,X              ;$018E36 |
+    LDA.w goomba_wing_tile_size_018DE5,X    ;$018E36 |
     STA.w $0460,Y                           ;$018E39 |
     PLY                                     ;$018E3C |
     LDX $03                                 ;$018E3D |
     LDA $04                                 ;$018E3F |
     LSR                                     ;$018E41 |
-    LDA.w GoombaWingGfxProp,X               ;$018E42 |
+    LDA.w goomba_wing_gfx_prop_018DDF,X     ;$018E42 |
     BCS +                                   ;$018E45 |
     EOR.b #$40                              ;$018E47 |
 +   ORA.b SpriteYXPPCCCT_64                 ;$018E49 |
@@ -2103,7 +2103,7 @@ GoombaWingGfxRt:
     JSR finish_OAM_write_01B7BB             ;$018E5B |
     RTS                                     ;$018E5E |
 
-SetAnimationFrame:
+set_animation_frame_018E5F:
     INC.w SpriteAnimationTimer_1570,X
     LDA.w SpriteAnimationTimer_1570,X       ;$018E62 |
     LSR                                     ;$018E65 |
@@ -2113,10 +2113,10 @@ SetAnimationFrame:
     STA.w SpriteAnimation_1602,X            ;$018E6A |
     RTS                                     ;$018E6D |
 
-PiranhaSpeed:
+piranha_speed_018E6E:
     db $00,$F0,$00,$10
 
-PiranTimeInState:
+piran_time_in_state_018E72:
     db $20,$30,$20,$30
 
 main_classic_piranhas_018E76:
@@ -2140,7 +2140,7 @@ main_classic_piranhas_018E76:
     JSR handle_sprite_offscreen_01AC31
     LDA.b SpriteLock_9D                     ;$018E9D |
     BNE return_018EC7                       ;$018E9F |
-    JSR SetAnimationFrame                   ;$018EA1 |
+    JSR set_animation_frame_018E5F          ;$018EA1 |
     LDA.w Sprite_1594,X                     ;$018EA4 |
     BNE +                                   ;$018EA7 |
     JSR sprite_vs_sprite_or_mario_018FC1    ;$018EA9 |
@@ -2148,19 +2148,19 @@ main_classic_piranhas_018E76:
     AND.b #$03                              ;$018EAE |
     TAY                                     ;$018EB0 |
     LDA.w SpriteStun_1540,X                 ;$018EB1 |
-    BEQ ChangePiranhaState                  ;$018EB4 |
-    LDA.w PiranhaSpeed,Y                    ;$018EB6 |
+    BEQ change_piranha_state_018EC8         ;$018EB4 |
+    LDA.w piranha_speed_018E6E,Y            ;$018EB6 |
     LDY.b SpriteNumber_9E,X                 ;$018EB9 |
     CPY.b #!DownPiranhaPlant_2A             ;$018EBB |
     BNE +                                   ;$018EBD |\
     EOR.b #$FF                              ;$018EBF ||
     INC A                                   ;$018EC1 |/
 +   STA.b SpriteYSpeed_AA,X                 ;$018EC2 |
-    JSR SubSprYPosNoGrvty                   ;$018EC4 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$018EC4 |
 return_018EC7:
     RTS
 
-ChangePiranhaState:
+change_piranha_state_018EC8:
     LDA.b SpritePhase_C2,X
     AND.b #$03                              ;$018ECA |
     STA $00                                 ;$018ECC |
@@ -2175,7 +2175,7 @@ ChangePiranhaState:
     BCC .return_018EEE                      ;$018EDF |
 +   STZ.w Sprite_1594,X                     ;$018EE1 |
     LDY $00                                 ;$018EE4 |
-    LDA.w PiranTimeInState,Y                ;$018EE6 |
+    LDA.w piran_time_in_state_018E72,Y      ;$018EE6 |
     STA.w SpriteStun_1540,X                 ;$018EE9 |
     INC.b SpritePhase_C2,X                  ;$018EEC |
 .return_018EEE:
@@ -2204,7 +2204,7 @@ main_hopping_flame_018F0D:
     LDA.b SpriteLock_9D
     BNE .CODE_018F49                        ;$018F0F |
     INC.w SpriteAnimation_1602,X            ;$018F11 |
-    JSR SetAnimationFrame                   ;$018F14 |
+    JSR set_animation_frame_018E5F          ;$018F14 |
     JSR update_sprite_pos_019032            ;$018F17 |
     DEC.b SpriteYSpeed_AA,X                 ;$018F1A |
     JSR CODE_018DBB                         ;$018F1C |
@@ -2212,7 +2212,7 @@ main_hopping_flame_018F0D:
     JSR is_on_ground_01800E                 ;$018F21 |
     BEQ .CODE_018F43                        ;$018F24 |
     STZ.b SpriteXSpeed_B6,X                 ;$018F26 |
-    JSR SetSomeYSpeed                       ;$018F28 |
+    JSR set_some_y_speed_019A04             ;$018F28 |
     LDA.w SpriteStun_1540,X                 ;$018F2B |
     BEQ .CODE_018F38                        ;$018F2E |
     DEC A                                   ;$018F30 |
@@ -2226,7 +2226,7 @@ main_hopping_flame_018F0D:
     ORA.b #$20                              ;$018F3E |
     STA.w SpriteStun_1540,X                 ;$018F40 |
 .CODE_018F43:
-    JSR FlipIfTouchingObj
+    JSR flip_if_touching_obj_019089
     JSR mario_sprite_interact_01A7E4        ;$018F46 |
 .CODE_018F49:
     JSR handle_sprite_offscreen_01AC31
@@ -2287,13 +2287,13 @@ sprite_vs_sprite_or_mario_018FC1:           ;        |
     JSR subsprite_sprite_interact_01A40D    ;$018FC1 |
     JMP mario_sprite_interact_01A7E4        ;$018FC4 |
 
-BulletGfxProp:
+bullet_gfx_prop_018FC7:
     db $42,$02,$03,$83,$03,$43,$03,$43
 DATA_018FCF:
     db $00,$00,$01,$01,$02,$03,$03,$02
-BulletSpeedX:
+bullet_speed_x_018FD7:
     db $20,$E0,$00,$00,$18,$18,$E8,$E8
-BulletSpeedY:
+bullet_speed_y_018FDF:
     db $00,$00,$E0,$20,$E8,$18,$18,$E8
 
 main_bullet_bill_018FE7:
@@ -2302,16 +2302,16 @@ main_bullet_bill_018FE7:
     LDA.b SpriteLock_9D                     ;$018FEC |
     BNE +                                   ;$018FEE |
     LDY.b SpritePhase_C2,X                  ;$018FF0 |
-    LDA.w BulletGfxProp,Y                   ;$018FF2 |
+    LDA.w bullet_gfx_prop_018FC7,Y          ;$018FF2 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$018FF5 |
     LDA.w DATA_018FCF,Y                     ;$018FF8 |
     STA.w SpriteAnimation_1602,X            ;$018FFB |
-    LDA.w BulletSpeedX,Y                    ;$018FFE |
+    LDA.w bullet_speed_x_018FD7,Y           ;$018FFE |
     STA.b SpriteXSpeed_B6,X                 ;$019001 |
-    LDA.w BulletSpeedY,Y                    ;$019003 |
+    LDA.w bullet_speed_y_018FDF,Y           ;$019003 |
     STA.b SpriteYSpeed_AA,X                 ;$019006 |
-    JSR SubSprXPosNoGrvty                   ;$019008 |
-    JSR SubSprYPosNoGrvty                   ;$01900B |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$019008 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01900B |
     JSR sprite_layers_interaction_019140    ;$01900E |
     JSR sprite_vs_sprite_or_mario_018FC1    ;$019011 |
 +   JSR handle_sprite_offscreen_01AC31      ;$019014 |
@@ -2335,7 +2335,7 @@ DATA_019030:
     db $03,$01
 
 update_sprite_pos_019032:
-    JSR SubSprYPosNoGrvty
+    JSR sub_spr_y_pos_no_grvty_01ABD8
     LDY.b #$00                              ;$019035 |
     LDA.w SpriteInLiquid_164A,X             ;$019037 |
     BEQ +                                   ;$01903A |
@@ -2370,7 +2370,7 @@ update_sprite_pos_019032:
     CLC                                     ;$019071 |
     ADC $00                                 ;$019072 |
     STA.b SpriteXSpeed_B6,X                 ;$019074 |
-+   JSR SubSprXPosNoGrvty                   ;$019076 |
++   JSR sub_spr_x_pos_no_grvty_01ABCC       ;$019076 |
     PLA                                     ;$019079 |
     STA.b SpriteXSpeed_B6,X                 ;$01907A |
     LDA.w SpriteDisableObjInt_15DC,X        ;$01907C |
@@ -2381,16 +2381,16 @@ update_sprite_pos_019032:
 +   STZ.w SpriteBlocked_1588,X              ;$019085 |
     RTS                                     ;$019088 |
 
-FlipIfTouchingObj:
+flip_if_touching_obj_019089:
     LDA.w SpriteDir_157C,X
     INC A                                   ;$01908C |
     AND.w SpriteBlocked_1588,X              ;$01908D |
     AND.b #$03                              ;$019090 |
     BEQ +                                   ;$019092 |
-    JSR FlipSpriteDir                       ;$019094 |
+    JSR flip_sprite_dir_019098              ;$019094 |
 +   RTS                                     ;$019097 |
 
-FlipSpriteDir:
+flip_sprite_dir_019098:
     LDA.w SpriteTurnTimer_15AC,X
     BNE +                                   ;$01909B |
     LDA.b #$08                              ;$01909D |
@@ -2405,7 +2405,7 @@ flip_sprite_dir_0190A2:
     STA.w SpriteDir_157C,X                  ;$0190AE |
 +   RTS                                     ;$0190B1 |
 
-GenericSprGfxRt2:
+generic_spr_gfx_rt_2_0190B2:
     PHB
     PHK                                     ;$0190B3 |
     PLB                                     ;$0190B4 |
@@ -2413,7 +2413,7 @@ GenericSprGfxRt2:
     PLB                                     ;$0190B8 |
     RTL                                     ;$0190B9 |
 
-SpriteObjClippingX:
+sprite_obj_clipping_x_0190BA:
     db $0E,$02,$08,$08,$0E,$02,$07,$07
     db $07,$07,$07,$07,$0E,$02,$08,$08
     db $10,$00,$08,$08,$0D,$02,$08,$08
@@ -2423,7 +2423,7 @@ SpriteObjClippingX:
     db $0D,$02,$08,$08,$10,$00,$08,$08
     db $1F,$00,$10,$10,$08
 
-SpriteObjClippingY:
+sprite_obj_clipping_y_0190F7:
     db $08,$08,$10,$02,$12,$12,$20,$02
     db $07,$07,$07,$07,$10,$10,$20,$0B
     db $12,$12,$20,$02,$18,$18,$20,$10
@@ -2730,7 +2730,7 @@ check_non_lava_tile_01933B:                 ;        | Touching a non-lava tile
     BPL .CODE_019380                        ;$019377 |
     LDA.b SpriteXSpeed_B6,X                 ;$019379 |
     BEQ .CODE_019380                        ;$01937B |
-    JSR FlipSpriteDir                       ;$01937D |
+    JSR flip_sprite_dir_019098              ;$01937D |
 .CODE_019380
     JSL CODE_03C1CA
 .CODE_019384
@@ -2861,7 +2861,7 @@ get_map16_without_clipping_019441:          ;        | Routine to use a specifie
     BEQ .horizontal_level_0194BF            ;$019453 | branch if horizontal level
     LDA.b SpriteYPosLow_D8,X                ;$019455 | if vertical level:
     CLC                                     ;$019457 |
-    ADC.w SpriteObjClippingY,Y              ;$019458 |
+    ADC.w sprite_obj_clipping_y_0190F7,Y    ;$019458 |
     STA $0C                                 ;$01945B |
     AND.b #$F0                              ;$01945D |
     STA $00                                 ;$01945F |
@@ -2872,7 +2872,7 @@ get_map16_without_clipping_019441:          ;        | Routine to use a specifie
     STA $0D                                 ;$01946A |
     LDA.b SpriteXPosLow_E4,X                ;$01946C |
     CLC                                     ;$01946E |
-    ADC.w SpriteObjClippingX,Y              ;$01946F |
+    ADC.w sprite_obj_clipping_x_0190BA,Y    ;$01946F |
     STA $0A                                 ;$019472 |
     STA $01                                 ;$019474 |
     LDA.w SpriteXPosHigh_14E0,X             ;$019476 |
@@ -2914,7 +2914,7 @@ get_map16_without_clipping_019441:          ;        | Routine to use a specifie
 .horizontal_level_0194BF
     LDA.b SpriteYPosLow_D8,X
     CLC                                     ;$0194C1 |
-    ADC.w SpriteObjClippingY,Y              ;$0194C2 |
+    ADC.w sprite_obj_clipping_y_0190F7,Y    ;$0194C2 |
     STA $0C                                 ;$0194C5 |
     AND.b #$F0                              ;$0194C7 |
     STA $00                                 ;$0194C9 |
@@ -2928,7 +2928,7 @@ get_map16_without_clipping_019441:          ;        | Routine to use a specifie
     BCS .point_outside_level_0194B4         ;$0194DB |
     LDA.b SpriteXPosLow_E4,X                ;$0194DD |
     CLC                                     ;$0194DF |
-    ADC.w SpriteObjClippingX,Y              ;$0194E0 |
+    ADC.w sprite_obj_clipping_x_0190BA,Y    ;$0194E0 |
     STA $0A                                 ;$0194E3 |
     STA $01                                 ;$0194E5 |
     LDA.w SpriteXPosHigh_14E0,X             ;$0194E7 |
@@ -3080,7 +3080,7 @@ most_carryable_sprites_01956A:
     db $00,$00,$00,$00,$04,$05,$06,$07
     db $00,$00,$00,$00,$04,$05,$06,$07
     db $00,$00,$00,$00,$04,$05,$06,$07
-SpriteKoopasSpawn:
+sprite_koopas_spawn_01961C:
     db $00,$00,$00,$00,$00,$01,$02,$03
 
 CODE_019624:
@@ -3187,7 +3187,7 @@ CODE_019624:
     STA.w SpriteStatus_14C8,Y               ;$0196E9 |
     LDA.b SpriteNumber_9E,X                 ;$0196EC |
     TAX                                     ;$0196EE |
-    LDA.w SpriteKoopasSpawn,X               ;$0196EF |
+    LDA.w sprite_koopas_spawn_01961C,X      ;$0196EF |
     STA.w SpriteNumber_9E,Y                 ;$0196F2 |
     TYX                                     ;$0196F5 |
     JSL InitSpriteTables                    ;$0196F6 |
@@ -3220,7 +3220,7 @@ CODE_019624:
     STA.w SpriteDir_157C,Y                  ;$01973A ||
     PHX                                     ;$01973D ||
     TAX                                     ;$01973E ||
-    LDA.w Spr0to13SpeedX,X                  ;$01973F ||
+    LDA.w spr_0_to_13_speed_x_0188EC,X      ;$01973F ||
     STA.w SpriteXSpeed_B6,Y                 ;$019742 ||
     PLX                                     ;$019745 ||
     RTS                                     ;$019746 |/
@@ -3298,7 +3298,7 @@ CODE_0197E4:
     STA.b SpriteXSpeed_B6,X
     LDA.b SpriteYSpeed_AA,X                 ;$0197E6 |
     PHA                                     ;$0197E8 |
-    JSR SetSomeYSpeed                       ;$0197E9 |
+    JSR set_some_y_speed_019A04             ;$0197E9 |
     PLA                                     ;$0197EC |
     LSR                                     ;$0197ED |
     LSR                                     ;$0197EE |
@@ -3441,7 +3441,7 @@ disco_shell_0198A9:
 .CODE_0198EA:
     JSR is_on_ground_01800E
     BEQ .CODE_0198F6                        ;$0198ED |
-    JSR SetSomeYSpeed                       ;$0198EF |
+    JSR set_some_y_speed_019A04             ;$0198EF |
     LDA.b #$10                              ;$0198F2 |
     STA.b SpriteYSpeed_AA,X                 ;$0198F4 |
 .CODE_0198F6:
@@ -3491,7 +3491,7 @@ handle_kicked_sprite_019913:
     JMP CODE_01998F                         ;$019943 |
 
 .CODE_019946:
-    JSR UpdateDirection
+    JSR update_direction_019A15
     LDA.w SpriteSlope_15B8,X                ;$019949 |
     PHA                                     ;$01994C |
     JSR update_sprite_pos_019032            ;$01994D |
@@ -3511,7 +3511,7 @@ handle_kicked_sprite_019913:
 .CODE_019969:
     JSR is_on_ground_01800E
     BEQ .CODE_019984                        ;$01996C |
-    JSR SetSomeYSpeed                       ;$01996E |
+    JSR set_some_y_speed_019A04             ;$01996E |
     LDA.b #$10                              ;$019971 |
     STA.b SpriteYSpeed_AA,X                 ;$019973 |
 .CODE_019975:
@@ -3537,7 +3537,7 @@ CODE_01998F:
     JMP CODE_019A2A                         ;$019998 |
 
 .CODE_01999B:
-    JMP StunThrowBlock
+    JMP stun_throw_block_01A1D4
 
 CODE_01999E:
     LDA.b #!SFXHitHead_01
@@ -3567,10 +3567,10 @@ CODE_01999E:
 +   LDA.b SpriteNumber_9E,X                 ;$0199D4 |
     CMP.b #!Throwblock_53                   ;$0199D4 |
     BNE +                                   ;$0199D6 |
-    JSR BreakThrowBlock                     ;$0199D8 |
+    JSR break_throw_block_0199DC            ;$0199D8 |
 +   RTS                                     ;$0199DB |
 
-BreakThrowBlock:
+break_throw_block_0199DC:
     STZ.w SpriteStatus_14C8,X
     LDY.b #$FF                              ;$0199DF |
 CODE_0199E1:
@@ -3593,7 +3593,7 @@ CODE_0199E1:
     PLB                                     ;$019A02 |
 +   RTS                                     ;$019A03 |
 
-SetSomeYSpeed:
+set_some_y_speed_019A04:
     LDA.w SpriteBlocked_1588,X
     BMI +                                   ;$019A07 |\ branch if blocked by Layer 2 above
     LDA.b #$00                              ;$019A09 ||
@@ -3603,7 +3603,7 @@ SetSomeYSpeed:
 ++  STA.b SpriteYSpeed_AA,X                 ;$019A11 |
     RTS                                     ;$019A14 |
 
-UpdateDirection:
+update_direction_019A15:
     LDA.b #$00
     LDY.b SpriteXSpeed_B6,X                 ;$019A17 |
     BEQ ++                                  ;$019A19 |\
@@ -3612,10 +3612,10 @@ UpdateDirection:
 +   STA.w SpriteDir_157C,X                  ;$019A1E ||/
 ++  RTS                                     ;$019A21 |/
 
-ShellAniTiles:
+shell_ani_tiles_019A22:
     db $06,$07,$08,$07
 
-ShellGfxProp:
+shell_gfx_prop_019A26:
     db $00,$00,$00,$40
 
 CODE_019A2A:
@@ -3627,22 +3627,22 @@ CODE_019A2A:
     AND.b #$03                              ;$019A33 |
     TAY                                     ;$019A35 |
     PHY                                     ;$019A36 |
-    LDA.w ShellAniTiles,Y                   ;$019A37 |
+    LDA.w shell_ani_tiles_019A22,Y          ;$019A37 |
     JSR CODE_01980F                         ;$019A3A |
     STZ.w SpriteLava_1558,X                 ;$019A3D |
     PLY                                     ;$019A40 |
-    LDA.w ShellGfxProp,Y                    ;$019A41 |
+    LDA.w shell_gfx_prop_019A26,Y           ;$019A41 |
     LDY.w SpriteOAMIndex_15EA,X             ;$019A44 |
     EOR.w $030B,Y                           ;$019A47 |
     STA.w $030B,Y                           ;$019A4A |
     RTS                                     ;$019A4D |
 
-SpinJumpSmokeTiles:
+spin_jump_smoke_tiles_019A4E:
     db $64,$62,$60,$62
 
 handle_spin_killed_sprite_019A52:
     LDA.w SpriteStun_1540,X
-    BEQ SpinJumpEraseSpr                    ;$019A55 |
+    BEQ spin_jump_erase_spr_019A77          ;$019A55 |
     JSR draw_16x16_sprite_019F0D            ;$019A57 |
     LDY.w SpriteOAMIndex_15EA,X             ;$019A5A |
     LDA.w SpriteStun_1540,X                 ;$019A5D |
@@ -3652,7 +3652,7 @@ handle_spin_killed_sprite_019A52:
     AND.b #$03                              ;$019A63 |
     PHX                                     ;$019A65 |
     TAX                                     ;$019A66 |
-    LDA.w SpinJumpSmokeTiles,X              ;$019A67 |
+    LDA.w spin_jump_smoke_tiles_019A4E,X    ;$019A67 |
     PLX                                     ;$019A6A |
     STA.w $0302,Y                           ;$019A6B |
     STA.w $0303,Y                           ;$019A6E |
@@ -3660,13 +3660,13 @@ handle_spin_killed_sprite_019A52:
     STA.w $0303,Y                           ;$019A73 |
     RTS                                     ;$019A76 |
 
-SpinJumpEraseSpr:
+spin_jump_erase_spr_019A77:
     JSR erase_sprite_offscreen_01AC80
     RTS                                     ;$019A7A |
 
 handle_lava_killed_sprite_019A7B:
     LDA.w SpriteLava_1558,X
-    BEQ SpinJumpEraseSpr                    ;$019A7E |
+    BEQ spin_jump_erase_spr_019A77          ;$019A7E |
     LDA.b #$04                              ;$019A80 |
     STA.b SpriteYSpeed_AA,X                 ;$019A82 |
     ASL.w wcdj5sDp_190F,X                   ;$019A84 |
@@ -3699,7 +3699,7 @@ handle_killed_sprite_falling_019AA2:
 .CODE_019AB4:
     CMP.b #!Throwblock_53
     BNE .CODE_019ABC                        ;$019AB6 |
-    JSR BreakThrowBlock                     ;$019AB8 |
+    JSR break_throw_block_0199DC            ;$019AB8 |
     RTS                                     ;$019ABB |
 
 .CODE_019ABC:
@@ -3723,22 +3723,22 @@ CODE_019AD6:
     JSR update_sprite_pos_019032            ;$019ADA |
 CODE_019ADD:
     JSR handle_sprite_offscreen_01AC31
-    JSR HandleSpriteDeath                   ;$019AE0 |
+    JSR handle_sprite_death_019B13          ;$019AE0 |
     RTS                                     ;$019AE3 |
 
 handle_smushed_sprite_019AE4:
     LDA.b SpriteLock_9D
     BNE CODE_019AFE                         ;$019AE6 |
     LDA.w SpriteStun_1540,X                 ;$019AE8 |
-    BNE ShowSmushedGfx                      ;$019AEB |
+    BNE show_smushed_gfx_019AF1             ;$019AEB |
     STZ.w SpriteStatus_14C8,X               ;$019AED |
     RTS                                     ;$019AF0 |
 
-ShowSmushedGfx:
+show_smushed_gfx_019AF1:
     JSR update_sprite_pos_019032
     JSR is_on_ground_01800E                 ;$019AF4 |
     BEQ CODE_019AFE                         ;$019AF7 |
-    JSR SetSomeYSpeed                       ;$019AF9 |
+    JSR set_some_y_speed_019A04             ;$019AF9 |
     STZ.b SpriteXSpeed_B6,X                 ;$019AFC |
 CODE_019AFE:
     LDA.b SpriteNumber_9E,X
@@ -3751,9 +3751,9 @@ CODE_019AFE:
     RTS                                     ;$019B0F |
 
 CODE_019B10:
-    JMP SmushedGfxRt
+    JMP smushed_gfx_rt_01E700
 
-HandleSpriteDeath:
+handle_sprite_death_019B13:
     LDA.w dpmksPiS_167A,X
     AND.b #$01                              ;$019B16 |
     BEQ .CODE_019B1D                        ;$019B18 |
@@ -3819,7 +3819,7 @@ CODE_019B78:
     STA.b SpriteYXPPCCCT_64                 ;$019B80 |
     RTS                                     ;$019B82 |
 
-SprTilemap:
+spr_tilemap_019B83:
     db $82,$A0,$82,$A2,$84,$A4,$8C,$8A
     db $8E,$C8,$CA,$CA,$CE,$CC,$86,$4E
     db $E0,$E2,$E2,$CE,$E4,$E0,$E0,$A3
@@ -3853,7 +3853,7 @@ SprTilemap:
     db $88,$89,$CE,$CE,$89,$88,$F3,$CE
     db $F3,$CE,$A7,$A9
 
-SprTilemapOffset:
+spr_tilemap_offset_019C7F:
     db $09,$09,$10,$09,$00,$00,$00,$00
     db $00,$00,$00,$00,$00,$37,$00,$25
     db $25,$5A,$00,$4B,$4E,$8A,$8A,$8A
@@ -3866,13 +3866,13 @@ SprTilemapOffset:
     db $E8,$00,$ED,$EA,$7F,$EA,$EA,$3A
     db $3A,$FA,$71,$7F
 
-GeneralSprDispX:
+general_spr_disp_x_019CD3:
     db $00,$08,$00,$08
 
-GeneralSprDispY:
+general_spr_disp_y_019CD7:
     db $00,$00,$08,$08
 
-GeneralSprGfxProp:
+general_spr_gfx_prop_019CDB:
     db $00,$00,$00,$00,$00,$40,$00,$40
     db $00,$40,$80,$C0,$40,$40,$00,$00
     db $40,$00,$C0,$80,$40,$40,$40,$40
@@ -3892,7 +3892,7 @@ draw_4_8x8_sprite_019CF5:
     LDA.w SpriteAnimation_1602,X            ;$019D06 |
     ASL                                     ;$019D09 |
     ASL                                     ;$019D0A |
-    ADC.w SprTilemapOffset,Y                ;$019D0B |
+    ADC.w spr_tilemap_offset_019C7F,Y       ;$019D0B |
     STA $02                                 ;$019D0E |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$019D10 |
     ORA.b SpriteYXPPCCCT_64                 ;$019D13 |
@@ -3904,24 +3904,24 @@ draw_4_8x8_sprite_019CF5:
 -   LDX $04                                 ;$019D1F |\
     LDA $00                                 ;$019D21 ||
     CLC                                     ;$019D23 ||
-    ADC.w GeneralSprDispX,X                 ;$019D24 ||
+    ADC.w general_spr_disp_x_019CD3,X       ;$019D24 ||
     STA.w $0300,Y                           ;$019D27 ||
     LDA $01                                 ;$019D2A ||
     CLC                                     ;$019D2C ||
-    ADC.w GeneralSprDispY,X                 ;$019D2D ||
+    ADC.w general_spr_disp_y_019CD7,X       ;$019D2D ||
     STA.w $0301,Y                           ;$019D30 ||
     LDA $02                                 ;$019D33 ||
     CLC                                     ;$019D35 ||
     ADC $04                                 ;$019D36 ||
     TAX                                     ;$019D38 ||
-    LDA.w SprTilemap,X                      ;$019D39 ||
+    LDA.w spr_tilemap_019B83,X              ;$019D39 ||
     STA.w $0302,Y                           ;$019D3C ||
     LDA $05                                 ;$019D3F ||
     ASL                                     ;$019D41 ||
     ASL                                     ;$019D42 ||
     ADC $04                                 ;$019D43 ||
     TAX                                     ;$019D45 ||
-    LDA.w GeneralSprGfxProp,X               ;$019D46 ||
+    LDA.w general_spr_gfx_prop_019CDB,X     ;$019D46 ||
     ORA $03                                 ;$019D49 ||
     STA.w $0303,Y                           ;$019D4B ||
     INY                                     ;$019D4E ||
@@ -3936,7 +3936,7 @@ draw_4_8x8_sprite_019CF5:
     JSR finish_OAM_write_01B7BB             ;$019D5B |
     RTS                                     ;$019D5E |
 
-GenericSprGfxRt1:
+generic_spr_gfx_rt_1_019D5F:
     PHB
     PHK                                     ;$019D60 |
     PLB                                     ;$019D61 |
@@ -3965,12 +3965,12 @@ draw_2_16x16_sprite_019D67:
     LDA.w SpriteAnimation_1602,X            ;$019D85 |
     ASL                                     ;$019D88 |
     CLC                                     ;$019D89 |
-    ADC.w SprTilemapOffset,Y                ;$019D8A |
+    ADC.w spr_tilemap_offset_019C7F,Y       ;$019D8A |
     TAX                                     ;$019D8D |
     PLY                                     ;$019D8E |
-    LDA.w SprTilemap,X                      ;$019D8F |
+    LDA.w spr_tilemap_019B83,X              ;$019D8F |
     STA.w $0302,Y                           ;$019D92 |
-    LDA.w SprTilemap+1,X                    ;$019D95 |
+    LDA.w spr_tilemap_019B83+1,X            ;$019D95 |
     STA.w $0306,Y                           ;$019D98 |
     LDX.w CurrentSprite_15E9                ;$019D9B |
     LDA $01                                 ;$019D9E |
@@ -4015,12 +4015,12 @@ dra_sprite_vert_flipped_019DD9:
     LDA.w SpriteAnimation_1602,X            ;$019DE9 |
     ASL                                     ;$019DEC |
     CLC                                     ;$019DED |
-    ADC.w SprTilemapOffset,Y                ;$019DEE |
+    ADC.w spr_tilemap_offset_019C7F,Y       ;$019DEE |
     TAX                                     ;$019DF1 |
     PLY                                     ;$019DF2 |
-    LDA.w SprTilemap,X                      ;$019DF3 |
+    LDA.w spr_tilemap_019B83,X              ;$019DF3 |
     STA.w $0306,Y                           ;$019DF6 |
-    LDA.w SprTilemap+1,X                    ;$019DF9 |
+    LDA.w spr_tilemap_019B83+1,X            ;$019DF9 |
     STA.w $0302,Y                           ;$019DFC |
     LDX.w CurrentSprite_15E9                ;$019DFF |
     LDA $01                                 ;$019E02 |
@@ -4030,25 +4030,25 @@ dra_sprite_vert_flipped_019DD9:
     STA.w $0305,Y                           ;$019E0A |
     JMP CODE_019DA9                         ;$019E0D |
 
-KoopaWingDispXLo:
+koopa_wing_disp_x_lo_019E10:
     db $FF,$F7,$09,$09
 
-KoopaWingDispXHi:
+koopa_wing_disp_x_hi_019E14:
     db $FF,$FF,$00,$00
 
-KoopaWingDispY:
+koopa_wing_disp_y_019E18:
     db $FC,$F4,$FC,$F4
 
-KoopaWingTiles:
+koopa_wing_tiles_019E1C:
     db $5D,$C6,$5D,$C6
 
-KoopaWingGfxProp:
+koopa_wing_gfx_prop_019E20:
     db $46,$46,$06,$06
 
-KoopaWingTileSize:
+koopa_wing_tile_size_019E24:
     db $00,$02,$00,$02
 
-KoopaWingGfxRt:
+koopa_wing_gfx_rt_019E28:
     LDY.b #$00
     JSR is_on_ground_01800E                 ;$019E2A |
     BNE CODE_019E35                         ;$019E2D |
@@ -4074,10 +4074,10 @@ CODE_019E37:
     TAX                                     ;$019E53 |
     LDA $00                                 ;$019E54 |
     CLC                                     ;$019E56 |
-    ADC.w KoopaWingDispXLo,X                ;$019E57 |
+    ADC.w koopa_wing_disp_x_lo_019E10,X     ;$019E57 |
     STA $00                                 ;$019E5A |
     LDA $04                                 ;$019E5C |
-    ADC.w KoopaWingDispXHi,X                ;$019E5E |
+    ADC.w koopa_wing_disp_x_hi_019E14,X     ;$019E5E |
     PHA                                     ;$019E61 |
     LDA $00                                 ;$019E62 |
     SEC                                     ;$019E64 |
@@ -4090,18 +4090,18 @@ CODE_019E37:
     SEC                                     ;$019E71 ||
     SBC.b Layer1YPos_1C                     ;$019E72 ||
     CLC                                     ;$019E74 ||
-    ADC.w KoopaWingDispY,X                  ;$019E75 ||
+    ADC.w koopa_wing_disp_y_019E18,X        ;$019E75 ||
     STA.w $0301,Y                           ;$019E78 ||
-    LDA.w KoopaWingTiles,X                  ;$019E7B ||
+    LDA.w koopa_wing_tiles_019E1C,X         ;$019E7B ||
     STA.w $0302,Y                           ;$019E7E ||
     LDA.b SpriteYXPPCCCT_64                 ;$019E81 ||
-    ORA.w KoopaWingGfxProp,X                ;$019E83 ||
+    ORA.w koopa_wing_gfx_prop_019E20,X      ;$019E83 ||
     STA.w $0303,Y                           ;$019E86 ||
     TYA                                     ;$019E89 ||
     LSR                                     ;$019E8A ||
     LSR                                     ;$019E8B ||
     TAY                                     ;$019E8C ||
-    LDA.w KoopaWingTileSize,X               ;$019E8D ||
+    LDA.w koopa_wing_tile_size_019E24,X     ;$019E8D ||
     STA.w $0460,Y                           ;$019E90 |/
 +   PLX                                     ;$019E93 |
 .return_019E94
@@ -4182,10 +4182,10 @@ CODE_019F0F:
     LDY.b SpriteNumber_9E,X                 ;$019F17 |
     LDA.w SpriteAnimation_1602,X            ;$019F19 |
     CLC                                     ;$019F1C |
-    ADC.w SprTilemapOffset,Y                ;$019F1D |
+    ADC.w spr_tilemap_offset_019C7F,Y       ;$019F1D |
     LDY.w SpriteOAMIndex_15EA,X             ;$019F20 | Y = Index into sprite OAM
     TAX                                     ;$019F23 |
-    LDA.w SprTilemap,X                      ;$019F24 |
+    LDA.w spr_tilemap_019B83,X              ;$019F24 |
     STA.w $0302,Y                           ;$019F27 |
     LDX.w CurrentSprite_15E9                ;$019F2A | X = Sprite index
     LDA $00                                 ;$019F2D |
@@ -4223,7 +4223,7 @@ DATA_019F67:
 DATA_019F69:
     db $FF,$00
 
-ShellSpeedX:
+shell_speed_x_019F6B:
     db $D2,$2E,$CC,$34,$00,$10
 
 handle_carried_sprite_019F71:
@@ -4383,7 +4383,7 @@ handle_carryable_sprite_019F9B:
     BEQ +                                   ;$01A08C |
     INY                                     ;$01A08E |
     INY                                     ;$01A08F |
-+   LDA.w ShellSpeedX,Y                     ;$01A090 |
++   LDA.w shell_speed_x_019F6B,Y            ;$01A090 |
     STA.b SpriteXSpeed_B6,X                 ;$01A093 |
     EOR.b PlayerXSpeed_7B                   ;$01A095 |
     BMI .CODE_01A0A6                        ;$01A097 |
@@ -4392,7 +4392,7 @@ handle_carryable_sprite_019F9B:
     ASL $00                                 ;$01A09D |
     ROR                                     ;$01A09F |
     CLC                                     ;$01A0A0 |
-    ADC.w ShellSpeedX,Y                     ;$01A0A1 |
+    ADC.w shell_speed_x_019F6B,Y            ;$01A0A1 |
     STA.b SpriteXSpeed_B6,X                 ;$01A0A4 |
 .CODE_01A0A6:
     LDA.b #$10
@@ -4472,7 +4472,7 @@ CODE_01A11A:
     STA.w CarryingFlag_1470                 ;$01A12B |
     RTS                                     ;$01A12E |
 
-StunGoomba:
+stun_goomba_01A12F:
     LDA.b Frame_14
     LSR                                     ;$01A131 |
     LSR                                     ;$01A132 |
@@ -4493,7 +4493,7 @@ CODE_01A14D:
     LDA.b #$80
     JMP draw_16x16_sprite_019F09            ;$01A14F |
 
-StunMechaKoopa:
+stun_mecha_koopa_01A152:
     LDA.b Layer1XPos_1A
     PHA                                     ;$01A154 |
     LDA.w SpriteStun_1540,X                 ;$01A155 |
@@ -4516,8 +4516,8 @@ CODE_01A169:
 return_01A177:
     RTS
 
-StunFish:
-    JSR SetAnimationFrame
+stun_fish_01A178:
+    JSR set_animation_frame_018E5F
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01A17B |
     ORA.b #$80                              ;$01A17E |
     STA.w SpriteYXPPCCCT_15F6,X             ;$01A180 |
@@ -4531,29 +4531,29 @@ specific_carryable_sprite_01A187:
     BEQ .other_sprites_01A1D0               ;$01A18C |
     LDA.b SpriteNumber_9E,X                 ;$01A18E |
     CMP.b #!MechaKoopa_A2                   ;$01A190 |
-    BEQ StunMechaKoopa                      ;$01A192 |
+    BEQ stun_mecha_koopa_01A152             ;$01A192 |
     CMP.b #!FishH_15                        ;$01A194 |
-    BEQ StunFish                            ;$01A196 |
+    BEQ stun_fish_01A178                    ;$01A196 |
     CMP.b #!FishV_16                        ;$01A198 |
-    BEQ StunFish                            ;$01A19A |
+    BEQ stun_fish_01A178                    ;$01A19A |
     CMP.b #!Goomba_0F                       ;$01A19C |
-    BEQ StunGoomba                          ;$01A19E |
+    BEQ stun_goomba_01A12F                  ;$01A19E |
     CMP.b #!Throwblock_53                   ;$01A1A0 |
-    BEQ StunThrowBlock                      ;$01A1A2 |
+    BEQ stun_throw_block_01A1D4             ;$01A1A2 |
     CMP.b #!YoshiEgg_2C                     ;$01A1A4 |
-    BEQ StunYoshiEgg                        ;$01A1A6 |
+    BEQ stun_yoshi_egg_01A1E8               ;$01A1A6 |
     CMP.b #!Key_80                          ;$01A1A8 |
-    BEQ StunKey                             ;$01A1AA |
+    BEQ stun_key_01A1F3                     ;$01A1AA |
     CMP.b #!PBalloon_7D                     ;$01A1AC | do nothing for P Balloon
     BEQ .return_01A1D3                      ;$01A1AE |
     CMP.b #!PSwitch_3E                      ;$01A1B0 |
-    BEQ StunPow                             ;$01A1B2 |
+    BEQ stun_pow_01A1FD                     ;$01A1B2 |
     CMP.b #!Springboard_2F                  ;$01A1B4 |
-    BEQ StunSpringBoard                     ;$01A1B6 |
+    BEQ stun_spring_board_01A229            ;$01A1B6 |
     CMP.b #!BobOmb_0D                       ;$01A1B8 |
-    BEQ StunBomb                            ;$01A1BA |
+    BEQ stun_bomb_01A1EC                    ;$01A1BA |
     CMP.b #!BabyYoshi_2D                    ;$01A1BC |
-    BEQ StunBabyYoshi                       ;$01A1BE |
+    BEQ stun_baby_yoshi_01A22C              ;$01A1BE |
     CMP.b #!Unused_85                       ;$01A1C0 |
     BNE .other_sprites_01A1D0               ;$01A1C2 |
     JSR draw_16x16_sprite_019F0D            ;$01A1C4 |
@@ -4567,34 +4567,34 @@ specific_carryable_sprite_01A187:
 .return_01A1D3:
     RTS
 
-StunThrowBlock:
+stun_throw_block_01A1D4:
     LDA.w SpriteStun_1540,X
     CMP.b #$40                              ;$01A1D7 |
     BCS CODE_01A1DE                         ;$01A1D9 |
     LSR                                     ;$01A1DB |
-    BCS StunYoshiEgg                        ;$01A1DC |
+    BCS stun_yoshi_egg_01A1E8               ;$01A1DC |
 CODE_01A1DE:
     LDA.w SpriteYXPPCCCT_15F6,X
     INC A                                   ;$01A1E1 |
     INC A                                   ;$01A1E2 |
     AND.b #$0F                              ;$01A1E3 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$01A1E5 |
-StunYoshiEgg:
+stun_yoshi_egg_01A1E8:
     JSR draw_16x16_sprite_019F0D
     RTS                                     ;$01A1EB |
 
-StunBomb:
+stun_bomb_01A1EC:
     JSR draw_16x16_sprite_019F0D
     LDA.b #$CA                              ;$01A1EF |
     BRA CODE_01A222                         ;$01A1F1 |
 
-StunKey:
+stun_key_01A1F3:
     JSR CODE_01A169
     JSR draw_16x16_sprite_019F0D            ;$01A1F6 |
     LDA.b #$EC                              ;$01A1F9 |
     BRA CODE_01A222                         ;$01A1FB |
 
-StunPow:
+stun_pow_01A1FD:
     LDY.w Sprite_163E,X
     BEQ .CODE_01A218                        ;$01A200 |
     CPY.b #$01                              ;$01A202 |
@@ -4602,7 +4602,7 @@ StunPow:
     JMP spin_kill_sprite_019ACB             ;$01A206 |
 
 .CODE_01A209:
-    JSR SmushedGfxRt
+    JSR smushed_gfx_rt_01E700
     LDY.w SpriteOAMIndex_15EA,X             ;$01A20C |
     LDA.w $0303,Y                           ;$01A20F |
     AND.b #$FE                              ;$01A212 |
@@ -4619,10 +4619,10 @@ CODE_01A222:
     STA.w $0302,Y                           ;$01A225 |
     RTS                                     ;$01A228 |
 
-StunSpringBoard:
+stun_spring_board_01A229:
     JMP draw_springboard_01E6F0
 
-StunBabyYoshi:
+stun_baby_yoshi_01A22C:
     LDA.b SpriteLock_9D
     BNE .CODE_01A27B                        ;$01A22E |
     LDA.b SpriteXPosLow_E4,X                ;$01A230 |
@@ -4686,7 +4686,7 @@ StunBabyYoshi:
     LSR                                     ;$01A2A6 |
     AND.b #$03                              ;$01A2A7 |
     TAY                                     ;$01A2A9 |
-    LDA.w ChangingItemSprite,Y              ;$01A2AA |
+    LDA.w changing_item_sprite_01C313,Y     ;$01A2AA |
 +   CMP.b #!Mushroom_74                     ;$01A2AD |
     BCC CODE_01A2F4                         ;$01A2AF |
     CMP.b #!1Up_78                          ;$01A2B1 |
@@ -5130,7 +5130,7 @@ sprites_are_colliding_01A4BA:
     SBC.b #!FlyingBlockL_83                 ;$01A5C8 |
     CMP.b #$02                              ;$01A5CA |
     BCS CODE_01A5DA                         ;$01A5CC |\
-    JSR FlipSpriteDir                       ;$01A5CE || If 1st sprite is a flying ? block, set misc RAM to mark as hit and clear sprite B's Y speed.
+    JSR flip_sprite_dir_019098              ;$01A5CE || If 1st sprite is a flying ? block, set misc RAM to mark as hit and clear sprite B's Y speed.
     STZ.b SpriteYSpeed_AA,X                 ;$01A5D1 |/
 CODE_01A5D3:
     PHX
@@ -5192,7 +5192,7 @@ CODE_01A625:
     BCS CODE_01A63D                         ;$01A62C |\
     PHX                                     ;$01A62E || hit Flying Block
     TYX                                     ;$01A62F ||
-    JSR FlipSpriteDir                       ;$01A630 ||
+    JSR flip_sprite_dir_019098              ;$01A630 ||
     PLX                                     ;$01A633 ||
     LDA.b #$00                              ;$01A634 ||
     STA.w SpriteYSpeed_AA,Y                 ;$01A636 ||
@@ -5326,7 +5326,7 @@ try_hop_kick_sprite_01A6D9:
     STA.w Sprite_160E,X                     ;$01A724 || save slot of sprite being kicked for later
     RTS                                     ;$01A727 |/
 
-PlayKickSfx:
+play_kick_sfx_01A728:
     LDA.b #!SFXKickShell_03
     STA.w SPCIO0_1DF9                       ;$01A72A |
 return_01A72D:
@@ -5415,7 +5415,7 @@ CODE_01A7C2:
     LDY.w CurrentSprite_15E9                ;$01A7C5 |
     RTS                                     ;$01A7C8 |
 
-SpriteToSpawn:
+sprite_to_spawn_01A7C9:
     db $00,$01,$02,$03,$04,$05,$06,$07
     db $04,$04,$05,$05,$07,$00,$00,$0F
     db $0F,$0F,$0D
@@ -5472,7 +5472,7 @@ check_player_spr_collision_01A80F:          ;        | Returns: carry set if pla
     JSL check_for_contact_03B72B            ;$01A82C |
     BCC return_no_contact_01A87C            ;$01A830 |\ return if there is no contact
     LDA.w dpmksPiS_167A,X                   ;$01A832 || get Don't use default interaction with player tweaker
-    BPL process_default_interact            ;$01A835 ||\ branch if tweaker is clear
+    BPL process_default_interact_01A83B     ;$01A835 ||\ branch if tweaker is clear
     SEC                                     ;$01A837 |||
     RTS                                     ;$01A838 ||| return contact
 
@@ -5481,7 +5481,7 @@ death_X_speed_01A839:
 
 ; handle the default interaction between the player and a sprite
 ; used only when Don't use default interaction with player is clear
-process_default_interact:
+process_default_interact_01A83B:
     LDA.w StarTimer_1490
     BEQ interaction_without_star_01A87E     ;$01A83E | branch if no Starman
     LDA.w dpmksPiS_167A,X                   ;$01A840 | Starman:
@@ -5560,8 +5560,8 @@ interaction_without_star_01A87E:
 bounce_off_enemy_01A8D8:
     LDA.b #!SFXSpinJumpSpiky_02             ;$01A8D8 |
     STA.w SPCIO0_1DF9                       ;$01A8DA | play Spin jump Contact SFX
-    JSL BoostMarioSpeed                     ;$01A8DD |
-    JSL DisplayContactGfx                   ;$01A8E1 |
+    JSL boost_mario_speed_01AA33            ;$01A8DD |
+    JSL display_contact_gfx_01AB99          ;$01A8E1 |
     RTS                                     ;$01A8E5 |
 
 lateral_contact_01A8E6:
@@ -5570,7 +5570,7 @@ lateral_contact_01A8E6:
     LDA.w wcdj5sDp_190F,X                   ;$01A8EB ||
     AND.b #$04                              ;$01A8EE || get Can't be killed by sliding tweaker
     BNE .try_bump_01A8F9                    ;$01A8F0 ||\ branch if cannot be killed by sliding
-    JSR PlayKickSfx                         ;$01A8F2 ||| can be killed:
+    JSR play_kick_sfx_01A728                ;$01A8F2 ||| can be killed:
     JSR starman_or_slide_death_01A847       ;$01A8F5 |||
     RTS                                     ;$01A8F8 ||/
 
@@ -5596,12 +5596,12 @@ player_jumping_on_sprite_01A91C:
     ORA.w RidingYoshi_187A                  ;$01A91F |
     BEQ normal_jump_on_sprite_01A947        ;$01A922 |
 spin_kill_sprite_effects_01A924:
-    JSL DisplayContactGfx
+    JSL display_contact_gfx_01AB99
     LDA.b #$F8                              ;$01A928 | Hurt sprite with spinjump or Yoshi stomp
     STA.b PlayerYSpeed_7D                   ;$01A92A |
     LDA.w RidingYoshi_187A                  ;$01A92C |
     BEQ +                                   ;$01A92F |\
-    JSL BoostMarioSpeed                     ;$01A931 |/
+    JSL boost_mario_speed_01AA33            ;$01A931 |/
 +   JSR spin_kill_sprite_019ACB             ;$01A935 |
     JSL create_4_spinjump_stars_07FC3B      ;$01A938 |
     JSR CODE_01AB46                         ;$01A93C |
@@ -5656,7 +5656,7 @@ normal_jump_on_sprite_01A947:
     BRA .CODE_01A99B                        ;$01A996 |
 
 .CODE_01A998:
-    LDA.w SpriteToSpawn,Y
+    LDA.w sprite_to_spawn_01A7C9,Y
 .CODE_01A99B:
     STA.b SpriteNumber_9E,X
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01A99D |
@@ -5740,7 +5740,7 @@ make_carryable_01AA2D:
     STA.w SpriteStatus_14C8,X               ;$01AA2F |
     RTS                                     ;$01AA32 |
 
-BoostMarioSpeed:
+boost_mario_speed_01AA33:
     LDA.b PlayerClimb_74
     BNE .return_01AA41                      ;$01AA35 |
     LDA.b #$D0                              ;$01AA37 |
@@ -5798,7 +5798,7 @@ player_vs_carryable_01AA42:
 .other_sprites_01AA94:
     JSR CODE_01AB46
 .kick_sprite_01AA97:
-    JSR PlayKickSfx
+    JSR play_kick_sfx_01A728
     LDA.w SpriteStun_1540,X                 ;$01AA9A |
     STA.b SpritePhase_C2,X                  ;$01AA9D |
     LDA.b #!StatusKicked_0A                 ;$01AA9F |
@@ -5806,7 +5806,7 @@ player_vs_carryable_01AA42:
     LDA.b #$10                              ;$01AAA4 |
     STA.w SpritePlayerContact_154C,X        ;$01AAA6 |
     JSR get_player_spr_relative_x_01AD30    ;$01AAA9 |
-    LDA.w ShellSpeedX,Y                     ;$01AAAC |
+    LDA.w shell_speed_x_019F6B,Y            ;$01AAAC |
     STA.b SpriteXSpeed_B6,X                 ;$01AAAF |
     RTS                                     ;$01AAB1 |
 
@@ -5915,7 +5915,7 @@ DATA_01AB6A:
     db $0C,$FC,$EC,$DC,$CC
 
 kick_sfx_smoke_effect_01AB6F:
-    JSR PlayKickSfx
+    JSR play_kick_sfx_01A728
 try_create_contact_smoke_01AB72:
     JSR is_spr_offscreen_0180CB
     BNE .return_01AB98                      ;$01AB75 |
@@ -5938,7 +5938,7 @@ try_create_contact_smoke_01AB72:
 .return_01AB98:
     RTL
 
-DisplayContactGfx:
+display_contact_gfx_01AB99:
     JSR is_spr_offscreen_0180CB
     BNE return_01ABCB                       ;$01AB9C |
     PHY                                     ;$01AB9E |
@@ -5969,16 +5969,16 @@ CODE_01ABBF:
 return_01ABCB:
     RTL
 
-SubSprXPosNoGrvty:
+sub_spr_x_pos_no_grvty_01ABCC:
     TXA
     CLC                                     ;$01ABCD |
     ADC.b #$0C                              ;$01ABCE |
     TAX                                     ;$01ABD0 |
-    JSR SubSprYPosNoGrvty                   ;$01ABD1 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01ABD1 |
     LDX.w CurrentSprite_15E9                ;$01ABD4 |
     RTS                                     ;$01ABD7 |
 
-SubSprYPosNoGrvty:
+sub_spr_y_pos_no_grvty_01ABD8:
     LDA.b SpriteYSpeed_AA,X
     BEQ CODE_01AC09                         ;$01ABDA |
     ASL                                     ;$01ABDC |
@@ -6267,7 +6267,7 @@ main_flying_blocks_01AD6E:
     CMP.w DATA_01AD6A,Y                     ;$01ADAF ||
     BNE +                                   ;$01ADB2 ||
     INC.w Sprite_1594,X                     ;$01ADB4 |/
-+   JSR SubSprYPosNoGrvty                   ;$01ADB7 |
++   JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01ADB7 |
     LDA.b SpriteNumber_9E,X                 ;$01ADBA |
     CMP.b #!FlyingBlockL_83                 ;$01ADBC |\ branch if only flies left
     BEQ .fly_left_01ADE8                    ;$01ADBE |/
@@ -6294,7 +6294,7 @@ main_flying_blocks_01AD6E:
     LDA.b #$F4
     STA.b SpriteXSpeed_B6,X                 ;$01ADEA |
 .skip_forcing_fly_left_01ADEC:
-    JSR SubSprXPosNoGrvty
+    JSR sub_spr_x_pos_no_grvty_01ABCC
     LDA.w SpriteXMovement_1491              ;$01ADEF |
     STA.w Sprite_1528,X                     ;$01ADF2 |
     INC.w SpriteAnimationTimer_1570,X       ;$01ADF5 |
@@ -6398,7 +6398,7 @@ return_01AEA2:
     RTS
 
 main_thwomp_01AEA3:
-    JSR ThwompGfx
+    JSR thwomp_gfx_01AF54
     LDA.w SpriteStatus_14C8,X               ;$01AEA6 |
     CMP.b #!StatusNormal_08                 ;$01AEA9 |
     BNE return_01AEA2                       ;$01AEAB |
@@ -6445,7 +6445,7 @@ thwomp_waiting_01AEC3:
     RTS
 
 thwomp_falling_01AEFA:
-    JSR SubSprYPosNoGrvty
+    JSR sub_spr_y_pos_no_grvty_01ABD8
     LDA.b SpriteYSpeed_AA,X                 ;$01AEFD |
     CMP.b #$3E                              ;$01AEFF |
     BCS +                                   ;$01AF01 |\
@@ -6454,7 +6454,7 @@ thwomp_falling_01AEFA:
 +   JSR sprite_layers_interaction_019140    ;$01AF07 |
     JSR is_on_ground_01800E                 ;$01AF0A |
     BEQ +                                   ;$01AF0D |\
-    JSR SetSomeYSpeed                       ;$01AF0F ||
+    JSR set_some_y_speed_019A04             ;$01AF0F ||
     LDA.b #$18                              ;$01AF12 ||
     STA.w ScreenShakeTimer_1887             ;$01AF14 ||
     LDA.b #!SFXBulletBill_09                ;$01AF17 ||
@@ -6478,23 +6478,23 @@ thwomp_rising_01AF24:
 .CODE_01AF38:
     LDA.b #$F0
     STA.b SpriteYSpeed_AA,X                 ;$01AF3A |
-    JSR SubSprYPosNoGrvty                   ;$01AF3C |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01AF3C |
 .return_01AF3F:
     RTS
 
-ThwompDispX:
+thwomp_disp_x_01AF40:
     db $FC,$04,$FC,$04,$00
 
-ThwompDispY:
+thwomp_disp_y_01AF45:
     db $00,$00,$10,$10,$08
 
-ThwompTiles:
+thwomp_tiles_01AF4A:
     db $8E,$8E,$AE,$AE,$C8
 
-ThwompGfxProp:
+thwomp_gfx_prop_01AF4F:
     db $03,$43,$03,$43,$03
 
-ThwompGfx:
+thwomp_gfx_01AF54:
     JSR get_draw_info_bnk1_01A365
     LDA.w Sprite_1528,X                     ;$01AF57 |
     STA $02                                 ;$01AF5A |
@@ -6506,16 +6506,16 @@ ThwompGfx:
 .loop_01AF64:
     LDA $00
     CLC                                     ;$01AF66 |
-    ADC.w ThwompDispX,X                     ;$01AF67 |
+    ADC.w thwomp_disp_x_01AF40,X            ;$01AF67 |
     STA.w $0300,Y                           ;$01AF6A |
     LDA $01                                 ;$01AF6D |
     CLC                                     ;$01AF6F |
-    ADC.w ThwompDispY,X                     ;$01AF70 |
+    ADC.w thwomp_disp_y_01AF45,X            ;$01AF70 |
     STA.w $0301,Y                           ;$01AF73 |
-    LDA.w ThwompGfxProp,X                   ;$01AF76 |
+    LDA.w thwomp_gfx_prop_01AF4F,X          ;$01AF76 |
     ORA.b SpriteYXPPCCCT_64                 ;$01AF79 |
     STA.w $0303,Y                           ;$01AF7B |
-    LDA.w ThwompTiles,X                     ;$01AF7E |
+    LDA.w thwomp_tiles_01AF4A,X             ;$01AF7E |
     CPX.b #$04                              ;$01AF81 |
     BNE .CODE_01AF8F                        ;$01AF83 |\
     PHX                                     ;$01AF85 ||
@@ -6544,8 +6544,8 @@ main_thwimp_01AF9F:
     BNE .CODE_01B006                        ;$01AFA8 |
     JSR handle_sprite_offscreen_01AC31      ;$01AFAA |
     JSR mario_sprite_interact_01A7E4        ;$01AFAD |
-    JSR SubSprXPosNoGrvty                   ;$01AFB0 |
-    JSR SubSprYPosNoGrvty                   ;$01AFB3 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01AFB0 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01AFB3 |
     JSR sprite_layers_interaction_019140    ;$01AFB6 |
     LDA.b SpriteYSpeed_AA,X                 ;$01AFB9 |
     BMI +                                   ;$01AFBB |\
@@ -6566,7 +6566,7 @@ main_thwimp_01AF9F:
     STA.b SpriteYSpeed_AA,X                 ;$01AFD3 |/
 +   JSR is_on_ground_01800E                 ;$01AFD5 |
     BEQ .CODE_01B006                        ;$01AFD8 |
-    JSR SetSomeYSpeed                       ;$01AFDA |
+    JSR set_some_y_speed_019A04             ;$01AFDA |
     STZ.b SpriteXSpeed_B6,X                 ;$01AFDD |
     STZ.b SpriteYSpeed_AA,X                 ;$01AFDF |
     LDA.w SpriteStun_1540,X                 ;$01AFE1 |
@@ -6635,13 +6635,13 @@ CODE_01B03E:
     JMP CODE_01B10A
 
 CODE_01B041:
-    JSR SetAnimationFrame
+    JSR set_animation_frame_018E5F
     LDA.w SpriteInLiquid_164A,X             ;$01B044 |
     BNE CODE_01B0A7                         ;$01B047 |
     JSR update_sprite_pos_019032            ;$01B049 |
     JSR is_touching_obj_side_018008         ;$01B04C |
     BEQ CODE_01B054                         ;$01B04F |
-    JSR FlipSpriteDir                       ;$01B051 |
+    JSR flip_sprite_dir_019098              ;$01B051 |
 CODE_01B054:
     JSR is_on_ground_01800E
     BEQ CODE_01B09C                         ;$01B057 |
@@ -6672,7 +6672,7 @@ CODE_01B08E:
     LDA.w RandomNumber_148D                 ;$01B092 |
     AND.b #$80                              ;$01B095 |
     BNE CODE_01B09C                         ;$01B097 |
-    JSR UpdateDirection                     ;$01B099 |
+    JSR update_direction_019A15             ;$01B099 |
 CODE_01B09C:
     LDA.w SpriteAnimation_1602,X
     CLC                                     ;$01B09F |
@@ -6682,7 +6682,7 @@ CODE_01B09C:
 
 CODE_01B0A7:
     JSR sprite_layers_interaction_019140
-    JSR UpdateDirection                     ;$01B0AA |
+    JSR update_direction_019A15             ;$01B0AA |
     ASL.w SpriteYXPPCCCT_15F6,X             ;$01B0AD |
     LSR.w SpriteYXPPCCCT_15F6,X             ;$01B0B0 |
     LDA.w SpriteBlocked_1588,X              ;$01B0B3 |
@@ -6708,10 +6708,10 @@ CODE_01B0D6:
     STA.b SpriteXSpeed_B6,X                 ;$01B0D9 |
     LDA.w DATA_01B01F,Y                     ;$01B0DB |
     STA.b SpriteYSpeed_AA,X                 ;$01B0DE |
-    JSR SubSprXPosNoGrvty                   ;$01B0E0 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01B0E0 |
     AND.b #$0C                              ;$01B0E3 |
     BNE CODE_01B0EA                         ;$01B0E5 |
-    JSR SubSprYPosNoGrvty                   ;$01B0E7 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01B0E7 |
 CODE_01B0EA:
     JSR subsprite_sprite_interact_01A40D
     JSR mario_sprite_interact_01A7E4        ;$01B0ED |
@@ -6802,9 +6802,9 @@ main_generated_fish_01B192:
     JSR CODE_01B209
     LDA.b SpriteLock_9D                     ;$01B195 |
     BNE return_01B1B0                       ;$01B197 |
-    JSR SetAnimationFrame                   ;$01B199 |
-    JSR SubSprXPosNoGrvty                   ;$01B19C |
-    JSR SubSprYPosNoGrvty                   ;$01B19F |
+    JSR set_animation_frame_018E5F          ;$01B199 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01B19C |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01B19F |
     JSR sprite_layers_interaction_019140    ;$01B1A2 |
     LDA.b SpriteYSpeed_AA,X                 ;$01B1A5 |
     CMP.b #$20                              ;$01B1A7 |
@@ -6862,10 +6862,10 @@ CODE_01B1EA:
     LDA.b #$D0                              ;$01B202 |
     STA.b SpriteYSpeed_AA,X                 ;$01B204 |
 CODE_01B206:
-    JSR SetAnimationFrame
+    JSR set_animation_frame_018E5F
 CODE_01B209:
     JSR sprite_vs_sprite_or_mario_018FC1
-    JSR UpdateDirection                     ;$01B20C |
+    JSR update_direction_019A15             ;$01B20C |
     JMP CODE_01B10A                         ;$01B20F |
 
 DATA_01B212:
@@ -6963,11 +6963,11 @@ main_moving_platforms_01B26C:
     LDA.b SpriteNumber_9E,X
     CMP.b #!CheckerboardPlatV_57            ;$01B2A7 |
     BCS .CODE_01B2B0                        ;$01B2A9 |\
-    JSR SubSprXPosNoGrvty                   ;$01B2AB ||
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01B2AB ||
     BRA .CODE_01B2B6                        ;$01B2AE |/
 
 .CODE_01B2B0
-    JSR SubSprYPosNoGrvty
+    JSR sub_spr_y_pos_no_grvty_01ABD8
     STZ.w SpriteXMovement_1491              ;$01B2B3 |
 .CODE_01B2B6
     LDA.w SpriteXMovement_1491
@@ -7068,11 +7068,11 @@ CODE_01B37E:
     LDY.b #$02
     JMP finish_OAM_write_01B7BB             ;$01B380 |
 
-DiagPlatTiles:
+diag_plat_tiles_01B383:
     db $CB,$E4,$CC,$E5,$CC,$E5,$CC,$E4
     db $CB
 
-FlyRockPlatTiles:
+fly_rock_plat_tiles_01B38C:
     db $85,$88,$86,$89,$86,$89,$86,$88
     db $85
 
@@ -7134,7 +7134,7 @@ CODE_01B3F6:
     CLC                                     ;$01B3F9 |
     ADC.b #$08                              ;$01B3FA |
     PHA                                     ;$01B3FC |
-    LDA.w DiagPlatTiles,X                   ;$01B3FD |
+    LDA.w diag_plat_tiles_01B383,X          ;$01B3FD |
     STA.w $0302,Y                           ;$01B400 |
     LDA.b SpriteYXPPCCCT_64                 ;$01B403 |
     ORA $03                                 ;$01B405 |
@@ -7329,7 +7329,7 @@ main_large_orange_plat_01B536:
     JSR CODE_01B2D1                         ;$01B53A |
     LDA.b SpriteLock_9D                     ;$01B53D |
     BNE return_01B558                       ;$01B53F |
-    JSR SubSprXPosNoGrvty                   ;$01B541 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01B541 |
     LDA.w SpriteXMovement_1491              ;$01B544 |
     STA.w Sprite_1528,X                     ;$01B547 |
     JSR player_solid_spr_interact_01B457    ;$01B54A |
@@ -7356,13 +7356,13 @@ CODE_01B56A:
     LDA.w SpriteBlocked_1588,X
     AND.b #$0C                              ;$01B56D |
     BNE CODE_01B574                         ;$01B56F |
-    JSR SubSprYPosNoGrvty                   ;$01B571 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01B571 |
 CODE_01B574:
     STZ.w SpriteXMovement_1491
     LDA.b SpriteNumber_9E,X                 ;$01B577 |
     CMP.b #!SpikeBall_A4                    ;$01B579 |
     BNE CODE_01B580                         ;$01B57B |
-    JSR SubSprXPosNoGrvty                   ;$01B57D |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01B57D |
 CODE_01B580:
     LDA.b SpriteYSpeed_AA,X
     CMP.b #$40                              ;$01B582 |
@@ -7496,7 +7496,7 @@ DATA_01B65A:
 DATA_01B65E:
     db $F8,$F8,$08,$08
 
-FloatMineGfxProp:
+float_mine_gfx_prop_01B662:
     db $31,$71,$A1,$F1
 
 CODE_01B666:
@@ -7519,7 +7519,7 @@ CODE_01B66C:
     LSR                                     ;$01B684 |
     ADC.b #$AA                              ;$01B685 |
     STA.w $0302,Y                           ;$01B687 |
-    LDA.w FloatMineGfxProp,X                ;$01B68A |
+    LDA.w float_mine_gfx_prop_01B662,X      ;$01B68A |
     STA.w $0303,Y                           ;$01B68D |
     INY                                     ;$01B690 |
     INY                                     ;$01B691 |
@@ -7532,13 +7532,13 @@ CODE_01B66C:
     LDA.b #$03                              ;$01B69A |
     JMP finish_OAM_write_01B7BB             ;$01B69C |
 
-BlkBridgeLength:
+blk_bridge_length_01B69F:
     db $20,$00
 
-TurnBlkBridgeSpeed:
+turn_blk_bridge_speed_01B6A1:
     db $01,$FF
 
-BlkBridgeTiming:
+blk_bridge_timing_01B6A3:
     db $40,$40
 
 main_turn_block_bridge_01B6A5:
@@ -7553,20 +7553,20 @@ CODE_01B6B2:
     AND.b #$01                              ;$01B6B4 |
     TAY                                     ;$01B6B6 |
     LDA.w Sprite_151C,X                     ;$01B6B7 |
-    CMP.w BlkBridgeLength,Y                 ;$01B6BA |
+    CMP.w blk_bridge_length_01B69F,Y        ;$01B6BA |
     BEQ CODE_01B6D1                         ;$01B6BD |
     LDA.w SpriteStun_1540,X                 ;$01B6BF |
     ORA.b SpriteLock_9D                     ;$01B6C2 |
     BNE return_01B6D0                       ;$01B6C4 |
     LDA.w Sprite_151C,X                     ;$01B6C6 |
     CLC                                     ;$01B6C9 |
-    ADC.w TurnBlkBridgeSpeed,Y              ;$01B6CA |
+    ADC.w turn_blk_bridge_speed_01B6A1,Y    ;$01B6CA |
     STA.w Sprite_151C,X                     ;$01B6CD |
 return_01B6D0:
     RTS
 
 CODE_01B6D1:
-    LDA.w BlkBridgeTiming,Y
+    LDA.w blk_bridge_timing_01B6A3,Y
     STA.w SpriteStun_1540,X                 ;$01B6D4 |
     INC.b SpritePhase_C2,X                  ;$01B6D7 |
     RTS                                     ;$01B6D9 |
@@ -7581,20 +7581,20 @@ main_horz_turn_block_bridge_01B6DA:
 CODE_01B6E7:
     LDY.b SpritePhase_C2,X
     LDA.w Sprite_151C,X                     ;$01B6E9 |
-    CMP.w BlkBridgeLength,Y                 ;$01B6EC |
+    CMP.w blk_bridge_length_01B69F,Y        ;$01B6EC |
     BEQ CODE_01B703                         ;$01B6EF |
     LDA.w SpriteStun_1540,X                 ;$01B6F1 |
     ORA.b SpriteLock_9D                     ;$01B6F4 |
     BNE return_01B702                       ;$01B6F6 |
     LDA.w Sprite_151C,X                     ;$01B6F8 |
     CLC                                     ;$01B6FB |
-    ADC.w TurnBlkBridgeSpeed,Y              ;$01B6FC |
+    ADC.w turn_blk_bridge_speed_01B6A1,Y    ;$01B6FC |
     STA.w Sprite_151C,X                     ;$01B6FF |
 return_01B702:
     RTS
 
 CODE_01B703:
-    LDA.w BlkBridgeTiming,Y
+    LDA.w blk_bridge_timing_01B6A3,Y
     STA.w SpriteStun_1540,X                 ;$01B706 |
     LDA.b SpritePhase_C2,X                  ;$01B709 |
     EOR.b #$01                              ;$01B70B |
@@ -7924,12 +7924,12 @@ CODE_01B8FF:
     JSL check_for_contact_03B72B            ;$01B937 |
     RTS                                     ;$01B93B |
 
-HorzNetKoopaSpeed:
+horz_net_koopa_speed_01B93C:
     db $08,$F8
 
 init_horizontal_net_koopa_01B93A:
     JSR get_player_spr_relative_x_01AD30
-    LDA.w HorzNetKoopaSpeed,Y               ;$01B941 |
+    LDA.w horz_net_koopa_speed_01B93C,Y     ;$01B941 |
     STA.b SpriteXSpeed_B6,X                 ;$01B944 |
     BRA CODE_01B950                         ;$01B946 |
 
@@ -7979,7 +7979,7 @@ main_climbing_koopa_01B97F:
     LDA.w SpriteBehindScene_1632,X          ;$01B992 |
     EOR.b #$01                              ;$01B995 |
     STA.w SpriteBehindScene_1632,X          ;$01B997 |
-    JSR FlipSpriteDir                       ;$01B99A |
+    JSR flip_sprite_dir_019098              ;$01B99A |
     JSR CODE_01BA7F                         ;$01B99D |
 CODE_01B9A0:
     JMP CODE_01BA37
@@ -8044,7 +8044,7 @@ CODE_01B9FB:
     AND.w DATA_01B97D,Y                     ;$01BA07 |
     BEQ CODE_01BA14                         ;$01BA0A |
 CODE_01BA0C:
-    JSR FlipSpriteDir
+    JSR flip_sprite_dir_019098
     JSR CODE_01BA7F                         ;$01BA0F |
     BRA CODE_01BA37                         ;$01BA12 |
 
@@ -8073,14 +8073,14 @@ CODE_01BA37:
     LDA.b SpriteLock_9D
     BNE CODE_01BA53                         ;$01BA39 |
     INC.w SpriteAnimationTimer_1570,X       ;$01BA3B |
-    JSR UpdateDirection                     ;$01BA3E |
+    JSR update_direction_019A15             ;$01BA3E |
     LDA.b SpritePhase_C2,X                  ;$01BA41 |
     BNE CODE_01BA4A                         ;$01BA43 |
-    JSR SubSprXPosNoGrvty                   ;$01BA45 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01BA45 |
     BRA CODE_01BA4D                         ;$01BA48 |
 
 CODE_01BA4A:
-    JSR SubSprYPosNoGrvty
+    JSR sub_spr_y_pos_no_grvty_01ABD8
 CODE_01BA4D:
     JSR mario_sprite_interact_01A7E4
     JSR handle_sprite_offscreen_01AC31      ;$01BA50 |
@@ -8327,7 +8327,7 @@ CODE_01BC1D:
     STA $09                                 ;$01BC31 |
     RTS                                     ;$01BC33 |
 
-MagiKoopasMagicPals:
+magi_koopas_magic_pals_01BC34:
     db $05,$07,$09,$0B
 
 main_magikoopas_magic_01BC38:
@@ -8337,8 +8337,8 @@ main_magikoopas_magic_01BC38:
 
 .not_fronzen_01BC3F:
     JSR try_create_sparkle_01B14E
-    JSR SubSprYPosNoGrvty                   ;$01BC42 |
-    JSR SubSprXPosNoGrvty                   ;$01BC45 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01BC42 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01BC45 |
     LDA.b SpriteYSpeed_AA,X                 ;$01BC48 |
     PHA                                     ;$01BC4A |
     LDA.b #$FF                              ;$01BC4B |
@@ -8400,9 +8400,9 @@ main_magikoopas_magic_01BC38:
     LSR                                     ;$01BCC3 |
     AND.b #$03                              ;$01BCC4 |
     TAY                                     ;$01BCC6 |
-    LDA.w MagiKoopasMagicPals,Y             ;$01BCC7 |
+    LDA.w magi_koopas_magic_pals_01BC34,Y   ;$01BCC7 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$01BCCA |
-    JSR MagiKoopasMagicGfx                  ;$01BCCD |
+    JSR magi_koopas_magic_gfx_01BCF0        ;$01BCCD |
     JSR handle_sprite_offscreen_01AC31      ;$01BCD0 |
     LDA.b SpriteYPosLow_D8,X                ;$01BCD3 |
     SEC                                     ;$01BCD5 |
@@ -8412,11 +8412,11 @@ main_magikoopas_magic_01BC38:
     STZ.w SpriteStatus_14C8,X               ;$01BCDC |
 +   RTS                                     ;$01BCDF |
 
-MagiKoopasMagicDisp:
+magi_koopas_magic_disp_01BCE0:
     db $00,$01,$02,$05,$08,$0B,$0E,$0F
     db $10,$0F,$0E,$0B,$08,$05,$02,$01
 
-MagiKoopasMagicGfx:
+magi_koopas_magic_gfx_01BCF0:
     JSR get_draw_info_bnk1_01A365
     LDA.b Frame_14                          ;$01BCF3 |
     LSR                                     ;$01BCF5 |
@@ -8437,12 +8437,12 @@ MagiKoopasMagicGfx:
     LDX $02                                 ;$01BD0F |
     LDA $01                                 ;$01BD11 |
     CLC                                     ;$01BD13 |
-    ADC.w MagiKoopasMagicDisp,X             ;$01BD14 |
+    ADC.w magi_koopas_magic_disp_01BCE0,X   ;$01BD14 |
     STA.w $0301,Y                           ;$01BD17 |
     LDX $03                                 ;$01BD1A |
     LDA $00                                 ;$01BD1C |
     CLC                                     ;$01BD1E |
-    ADC.w MagiKoopasMagicDisp,X             ;$01BD1F |
+    ADC.w magi_koopas_magic_disp_01BCE0,X   ;$01BD1F |
     STA.w $0300,Y                           ;$01BD22 |
     LDA $02                                 ;$01BD25 |
     CLC                                     ;$01BD27 |
@@ -8452,7 +8452,7 @@ MagiKoopasMagicGfx:
     TAX                                     ;$01BD2E |
     LDA $01                                 ;$01BD2F |
     CLC                                     ;$01BD31 |
-    ADC.w MagiKoopasMagicDisp,X             ;$01BD32 |
+    ADC.w magi_koopas_magic_disp_01BCE0,X   ;$01BD32 |
     STA.w $0305,Y                           ;$01BD35 |
     LDA $03                                 ;$01BD38 |
     CLC                                     ;$01BD3A |
@@ -8462,7 +8462,7 @@ MagiKoopasMagicGfx:
     TAX                                     ;$01BD41 |
     LDA $00                                 ;$01BD42 |
     CLC                                     ;$01BD44 |
-    ADC.w MagiKoopasMagicDisp,X             ;$01BD45 |
+    ADC.w magi_koopas_magic_disp_01BCE0,X   ;$01BD45 |
     STA.w $0304,Y                           ;$01BD48 |
     LDA $02                                 ;$01BD4B |
     CLC                                     ;$01BD4D |
@@ -8472,7 +8472,7 @@ MagiKoopasMagicGfx:
     TAX                                     ;$01BD54 |
     LDA $01                                 ;$01BD55 |
     CLC                                     ;$01BD57 |
-    ADC.w MagiKoopasMagicDisp,X             ;$01BD58 |
+    ADC.w magi_koopas_magic_disp_01BCE0,X   ;$01BD58 |
     STA.w $0309,Y                           ;$01BD5B |
     LDA $03                                 ;$01BD5E |
     CLC                                     ;$01BD60 |
@@ -8482,7 +8482,7 @@ MagiKoopasMagicGfx:
     TAX                                     ;$01BD67 |
     LDA $00                                 ;$01BD68 |
     CLC                                     ;$01BD6A |
-    ADC.w MagiKoopasMagicDisp,X             ;$01BD6B |
+    ADC.w magi_koopas_magic_disp_01BCE0,X   ;$01BD6B |
     STA.w $0308,Y                           ;$01BD6E |
     LDX.w CurrentSprite_15E9                ;$01BD71 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01BD74 |
@@ -8550,7 +8550,7 @@ CODE_01BDE2:
     AND.b #$03                              ;$01BDE4 |
     JSL execute_pointer_0086DF              ;$01BDE6 |
 
-MagiKoopaPtrs:
+magi_koopa_ptrs_01BDEA:
     dw magikoopa_find_spot_01BDF2           ;$01BDEA | 0 find spot
     dw magikoopa_fade_in_01BE5F             ;$01BDEC | 1 fade in
     dw magikoopa_shoot_magic_01BE6E         ;$01BDEE | 2 shooting magic
@@ -8953,7 +8953,7 @@ main_goal_tape_01C098:
     TAY                                     ;$01C0B9 |
     LDA.w .DATA_01C0A5,Y                    ;$01C0BA |
     STA.b SpriteYSpeed_AA,X                 ;$01C0BD |
-    JSR SubSprYPosNoGrvty                   ;$01C0BF |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01C0BF |
     LDA.b SpritePhase_C2,X                  ;$01C0C2 |
     STA $00                                 ;$01C0C4 |
     LDA.w Sprite_151C,X                     ;$01C0C6 |
@@ -9074,7 +9074,7 @@ CODE_01C1A3:
     BNE return_01C1ED                       ;$01C1AB |
     LDA.b #$F0                              ;$01C1AD |
     STA.b SpriteYSpeed_AA,X                 ;$01C1AF |
-    JSR SubSprYPosNoGrvty                   ;$01C1B1 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01C1B1 |
     LDA.w SpriteStun_1540,X                 ;$01C1B4 |
     CMP.b #$20                              ;$01C1B7 |
     BCS CODE_01C1CB                         ;$01C1B9 |
@@ -9131,7 +9131,7 @@ main_balloon_key_fly_spr_01C1F2:
     STA.b SpriteYXPPCCCT_64                 ;$01C213 ||
     LDA.b #$F8                              ;$01C215 ||
     STA.b SpriteYSpeed_AA,X                 ;$01C217 ||
-    JSR SubSprYPosNoGrvty                   ;$01C219 ||
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01C219 ||
     RTS                                     ;$01C21C |/
 
 .not_stunned_balloon_01C21D:
@@ -9150,14 +9150,14 @@ main_balloon_key_fly_spr_01C1F2:
     INC.w Sprite_151C,X                     ;$01C236 |/
 +   LDA.b #$0C                              ;$01C239 |
     STA.b SpriteXSpeed_B6,X                 ;$01C23B |
-    JSR SubSprXPosNoGrvty                   ;$01C23D |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01C23D |
     LDA.b SpriteYSpeed_AA,X                 ;$01C240 |
     PHA                                     ;$01C242 |
     CLC                                     ;$01C243 |
     SEC                                     ;$01C244 |
     SBC.b #$02                              ;$01C245 |
     STA.b SpriteYSpeed_AA,X                 ;$01C247 |
-    JSR SubSprYPosNoGrvty                   ;$01C249 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01C249 |
     PLA                                     ;$01C24C |
     STA.b SpriteYSpeed_AA,X                 ;$01C24D |
     JSR handle_sprite_offscreen_01AC31      ;$01C24F |
@@ -9208,7 +9208,7 @@ main_balloon_key_fly_spr_01C1F2:
 .CODE_01C2A6:
     CMP.b #!GoldenMushroom_7F
     BNE .CODE_01C2AF                        ;$01C2A8 |
-    JSR GiveMario1Up                        ;$01C2AA |\ handle Golden Mushroom
+    JSR give_mario_1_up_01C5FE              ;$01C2AA |\ handle Golden Mushroom
     BRA .erase_flying_sprite_01C30F         ;$01C2AD |/
 
 .CODE_01C2AF:
@@ -9266,7 +9266,7 @@ main_balloon_key_fly_spr_01C1F2:
     STZ.w SpriteStatus_14C8,X
     RTS                                     ;$01C312 |
 
-ChangingItemSprite:
+changing_item_sprite_01C313:
     db $74,$75,$77,$76
 
 main_changing_item_01C317:
@@ -9285,7 +9285,7 @@ CODE_01C324:
     LSR                                     ;$01C32C |
     AND.b #$03                              ;$01C32D |
     TAY                                     ;$01C32F |
-    LDA.w ChangingItemSprite,Y              ;$01C330 |
+    LDA.w changing_item_sprite_01C313,Y     ;$01C330 |
     STA.b SpriteNumber_9E,X                 ;$01C333 |
     JSL LoadSpriteTables                    ;$01C335 |
     JSR main_powerup_01C353                 ;$01C339 |
@@ -9294,7 +9294,7 @@ CODE_01C324:
     JSL LoadSpriteTables                    ;$01C340 |
     RTS                                     ;$01C344 |
 
-EatenBerryGfxProp:
+eaten_berry_gfx_prop_01C345:
     db $02,$02,$04,$06
 
 main_fireflower_01C349:
@@ -9307,14 +9307,14 @@ main_fireflower_01C349:
 main_powerup_01C353:
     LDA.w Sprite_160E,X
     BEQ CODE_01C371                         ;$01C356 |
-DrawBerryGfx:
+draw_berry_gfx_01C358:
     JSR draw_16x16_sprite_019F0D
     LDY.w SpriteOAMIndex_15EA,X             ;$01C35B |
     LDA.b #$80                              ;$01C35E |
     STA.w $0302,Y                           ;$01C360 |
     PHX                                     ;$01C363 |
     LDX.w EatenBerryType_18D6               ;$01C364 |
-    LDA.w EatenBerryGfxProp,X               ;$01C367 |
+    LDA.w eaten_berry_gfx_prop_01C345,X     ;$01C367 |
     ORA.b SpriteYXPPCCCT_64                 ;$01C36A |
     STA.w $0303,Y                           ;$01C36C |
     PLX                                     ;$01C36F |
@@ -9330,7 +9330,7 @@ CODE_01C371:
     BNE CODE_01C387                         ;$01C37E |
     LDA.b #$10                              ;$01C380 |
     STA.b SpriteYSpeed_AA,X                 ;$01C382 |
-    JSR SubSprYPosNoGrvty                   ;$01C384 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01C384 |
 CODE_01C387:
     LDA.b Frame_14
     AND.b #$0C                              ;$01C389 |
@@ -9351,7 +9351,7 @@ CODE_01C3A0:
     BNE CODE_01C3AB                         ;$01C3A2 |
     LDA.b #$FC                              ;$01C3A4 |
     STA.b SpriteYSpeed_AA,X                 ;$01C3A6 |
-    JSR SubSprYPosNoGrvty                   ;$01C3A8 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01C3A8 |
 CODE_01C3AB:
     JMP CODE_01C48D
 
@@ -9412,8 +9412,8 @@ CODE_01C3F3:
     STA.w SpriteBlocked_1588,X              ;$01C418 |
     JSR CODE_018DBB                         ;$01C41B |
 ADDR_01C41E:
-    JSR SubSprXPosNoGrvty
-    JSR SubSprYPosNoGrvty                   ;$01C421 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01C421 |
     INC.b SpriteYSpeed_AA,X                 ;$01C424 |
     INC.b SpriteYSpeed_AA,X                 ;$01C426 |
     INC.b SpriteYSpeed_AA,X                 ;$01C428 |
@@ -9445,7 +9445,7 @@ CODE_01C44A:
     LDA.b SpriteYSpeed_AA,X                 ;$01C453 |
     INC A                                   ;$01C455 |
     PHA                                     ;$01C456 |
-    JSR SetSomeYSpeed                       ;$01C457 |
+    JSR set_some_y_speed_019A04             ;$01C457 |
     PLA                                     ;$01C45A |
     LSR                                     ;$01C45B |
     JSR CODE_01CCEC                         ;$01C45C |
@@ -9458,7 +9458,7 @@ CODE_01C46A:
     BRA CODE_01C47E
 
 CODE_01C46C:
-    JSR SetSomeYSpeed
+    JSR set_some_y_speed_019A04
     LDA.w Sprite_151C,X                     ;$01C46F |
     BNE CODE_01C47A                         ;$01C472 |
     LDA.b SpriteNumber_9E,X                 ;$01C474 |
@@ -9473,7 +9473,7 @@ CODE_01C47E:
     BNE CODE_01C48D                         ;$01C483 |
     JSR is_touching_obj_side_018008         ;$01C485 |
     BEQ CODE_01C48D                         ;$01C488 |
-    JSR FlipSpriteDir                       ;$01C48A |
+    JSR flip_sprite_dir_019098              ;$01C48A |
 CODE_01C48D:
     LDA.w SpriteStun_1540,X
     CMP.b #$36                              ;$01C490 |
@@ -9548,12 +9548,12 @@ create_glitter_sprite_01C4FB:
     STA.w SmokeSprTimer_17CC,Y              ;$01C50C |
     RTS                                     ;$01C50F |
 
-ItemBoxSprite:
+item_box_sprite_01C510:
     db $00,$01,$01,$01,$00,$01,$04,$02
     db $00,$00,$00,$00,$00,$01,$04,$02
     db $00,$00,$00,$00
 
-GivePowerPtrIndex:
+give_power_ptr_index_01C524:
     db $00,$01,$01,$01,$04,$04,$04,$01
     db $02,$02,$02,$02,$03,$03,$01,$03
     db $05,$05,$05,$05
@@ -9565,25 +9565,25 @@ touched_powerup_01C537:
     ASL                                     ;$01C53C |
     ORA.b Powerup_19                        ;$01C53D |
     TAY                                     ;$01C53F |
-    LDA.w ItemBoxSprite,Y                   ;$01C540 |
+    LDA.w item_box_sprite_01C510,Y          ;$01C540 |
     BEQ +                                   ;$01C543 |\
     STA.w PlayerItembox_0DC2                ;$01C545 ||
     LDA.b #!SFXItemboxSet_0B                ;$01C548 ||
     STA.w SPCIO3_1DFC                       ;$01C54A |/
-+   LDA.w GivePowerPtrIndex,Y               ;$01C54D |
++   LDA.w give_power_ptr_index_01C524,Y     ;$01C54D |
     JSL execute_pointer_0086DF              ;$01C550 |
 
 .HandlePowerUpPtrs:
-    dw GiveMarioMushroom                    ;$01C554 | 0
+    dw give_mario_mushroom_01C561           ;$01C554 | 0
     dw powerup_sfx_and_points_01C56F        ;$01C556 | 1
-    dw GiveMarioStar                        ;$01C558 | 2
-    dw GiveMarioCape                        ;$01C55A | 3
-    dw GiveMarioFire                        ;$01C55C | 4
-    dw GiveMario1Up                         ;$01C55E | 5
+    dw give_mario_star_01C592               ;$01C558 | 2
+    dw give_mario_cape_01C598               ;$01C55A | 3
+    dw give_mario_fire_01C5EC               ;$01C55C | 4
+    dw give_mario_1_up_01C5FE               ;$01C55E | 5
 
     RTS                                     ;$01C560 |
 
-GiveMarioMushroom:
+give_mario_mushroom_01C561:
     LDA.b #!AniGrowing_02                   ;$01C561 |
     STA.b PlayerAnimation_71                ;$01C563 |
     LDA.b #$2F                              ;$01C565 |
@@ -9610,11 +9610,11 @@ apply_star_timer_and_music_01C580:
     ROR.w MusicBackup_0DDA                  ;$01C58E |
     RTL                                     ;$01C591 |
 
-GiveMarioStar:
+give_mario_star_01C592:
     JSL apply_star_timer_and_music_01C580
     BRA powerup_sfx_and_points_01C56F       ;$01C596 |
 
-GiveMarioCape:
+give_mario_cape_01C598:
     LDA.b #$02
     STA.b Powerup_19                        ;$01C59A |
     LDA.b #!SFXGetCape_0D                   ;$01C59C |
@@ -9657,7 +9657,7 @@ create_feather_smoke_01C5AE:
 .return_01C5EB:
     RTL
 
-GiveMarioFire:
+give_mario_fire_01C5EC:
     LDA.b #$20
     STA.w CyclePaletteTimer_149B            ;$01C5EE |
     STA.b SpriteLock_9D                     ;$01C5F1 |
@@ -9667,18 +9667,18 @@ GiveMarioFire:
     STA.b Powerup_19                        ;$01C5F9 |
     JMP powerup_sfx_and_points_01C56F       ;$01C5FB |
 
-GiveMario1Up:
+give_mario_1_up_01C5FE:
     LDA.b #$08
     CLC                                     ;$01C600 |
     ADC.w Sprite_1594,X                     ;$01C601 |
     JSL GivePoints                          ;$01C604 |
     RTS                                     ;$01C608 |
 
-PowerUpTiles:
+power_up_tiles_01C609:
     db $24,$26,$48,$0E,$24,$00,$00,$00
     db $00,$E4,$E8,$24,$EC
 
-StarPalValues:
+star_pal_values_01C616:
     db $00,$04,$08,$04
 
 CODE_01C61A:
@@ -9697,15 +9697,15 @@ CODE_01C61A:
 CODE_01C636:
     LDA.b SpriteNumber_9E,X
     CMP.b #!Coin_21                         ;$01C638 |
-    BNE PowerUpGfxRt                        ;$01C63A |
-    JSL CoinSprGfx                          ;$01C63C |
+    BNE power_up_gfx_rt_01C6A1              ;$01C63A |
+    JSL coin_spr_gfx_01C641                 ;$01C63C |
     RTS                                     ;$01C640 |
 
-CoinSprGfx:
-    JSR CoinSprGfxSub
+coin_spr_gfx_01C641:
+    JSR coin_spr_gfx_sub_01C645
     RTL                                     ;$01C644 |
 
-CoinSprGfxSub:
+coin_spr_gfx_sub_01C645:
     JSR get_draw_info_bnk1_01A365
     LDA $00                                 ;$01C648 |
     STA.w $0300,Y                           ;$01C64A |
@@ -9726,7 +9726,7 @@ CoinSprGfxSub:
     LDY.b #$02                              ;$01C669 |
     BRA CODE_01C69A                         ;$01C66B |
 
-MovingCoinTiles:
+moving_coin_tiles_01C66D:
     db $EA,$FA,$EA
 
 CODE_01C670:
@@ -9741,7 +9741,7 @@ CODE_01C670:
     CLC                                     ;$01C67F |
     ADC.b #$08                              ;$01C680 |
     STA.w $0305,Y                           ;$01C682 |
-    LDA.l MovingCoinTiles-1,X               ;$01C685 |
+    LDA.l moving_coin_tiles_01C66D-1,X      ;$01C685 |
     STA.w $0302,Y                           ;$01C689 |
     STA.w $0306,Y                           ;$01C68C |
     LDA.w $0303,Y                           ;$01C68F |
@@ -9754,18 +9754,18 @@ CODE_01C69A:
     JSL finish_OAM_write_01B7B3             ;$01C69C |
     RTS                                     ;$01C6A0 |
 
-PowerUpGfxRt:
+power_up_gfx_rt_01C6A1:
     CMP.b #$76
-    BNE NoFlashingPal                       ;$01C6A3 |
+    BNE no_flashing_pal_01C6B2              ;$01C6A3 |
     LDA.b Frame_13                          ;$01C6A5 |
     LSR                                     ;$01C6A7 |
     AND.b #$03                              ;$01C6A8 |
     PHY                                     ;$01C6AA |
     TAY                                     ;$01C6AB |
-    LDA.w StarPalValues,Y                   ;$01C6AC |
+    LDA.w star_pal_values_01C616,Y          ;$01C6AC |
     PLY                                     ;$01C6AF |
     STA $0A                                 ;$01C6B0 |
-NoFlashingPal:
+no_flashing_pal_01C6B2:
     LDA $00
     STA.w $0300,Y                           ;$01C6B4 |
     LDA $01                                 ;$01C6B7 |
@@ -9785,7 +9785,7 @@ CODE_01C6C7:
     SEC                                     ;$01C6D3 |
     SBC.b #!Mushroom_74                     ;$01C6D4 |
     TAX                                     ;$01C6D6 |
-    LDA.w PowerUpTiles,X                    ;$01C6D7 |
+    LDA.w power_up_tiles_01C609,X           ;$01C6D7 |
     STA.w $0302,Y                           ;$01C6DA |
     LDX.w CurrentSprite_15E9                ;$01C6DD |
     LDA.b #$00                              ;$01C6E0 |
@@ -9819,7 +9819,7 @@ CODE_01C701:
     BEQ CODE_01C744                         ;$01C706 |
     LDA.w SpritePlayerContact_154C,X        ;$01C708 |
     BEQ CODE_01C715                         ;$01C70B |
-    JSR SubSprYPosNoGrvty                   ;$01C70D |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01C70D |
     INC.b SpriteYSpeed_AA,X                 ;$01C710 |
     JMP CODE_01C741                         ;$01C712 |
 
@@ -9844,10 +9844,10 @@ CODE_01C730:
     ADC.b #$06                              ;$01C734 |
     STA.b SpriteYSpeed_AA,X                 ;$01C736 |
     JSR handle_sprite_offscreen_01AC31      ;$01C738 |
-    JSR SubSprXPosNoGrvty                   ;$01C73B |
-    JSR SubSprYPosNoGrvty                   ;$01C73E |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01C73B |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01C73E |
 CODE_01C741:
-    JSR UpdateDirection
+    JSR update_direction_019A15
 CODE_01C744:
     JSR CODE_01C4AC
     JMP CODE_01C61A                         ;$01C747 |
@@ -10626,7 +10626,7 @@ DATA_01CD1E:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF
 
-PipeKoopaKids:
+pipe_koopa_kids_01CD2A:
     JSL CODE_03CC09
     RTS                                     ;$01CD2E |
 
@@ -10703,7 +10703,7 @@ CODE_01CDA7:
     JSR get_draw_info_bnk1_01A365
     RTS                                     ;$01CDAA |
 
-WallKoopaKids:
+wall_koopa_kids_01CDAB:
     STZ.w PlayerIsFrozen_13FB
     LDA.w SpriteAnimation_1602,X            ;$01CDAE |
     CMP.b #$1B                              ;$01CDB1 |
@@ -10779,7 +10779,7 @@ return_01CE3D:
 
 CODE_01CE3E:
     STZ.b PlayerXSpeed_7B
-    JSR SubSprYPosNoGrvty                   ;$01CE40 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01CE40 |
     LDA.b SpriteYSpeed_AA,X                 ;$01CE43 |
     CMP.b #$40                              ;$01CE45 |
     BPL CODE_01CE4C                         ;$01CE47 |
@@ -10882,7 +10882,7 @@ CODE_01CEDC:
     ADC.w DATA_01D4E7,Y                     ;$01CEE7 |
     STA.b SpriteXSpeed_B6,X                 ;$01CEEA |
 CODE_01CEEC:
-    JSR SubSprXPosNoGrvty
+    JSR sub_spr_x_pos_no_grvty_01ABCC
     LDA.b Frame_14                          ;$01CEEF |
     LSR                                     ;$01CEF1 |
     LSR                                     ;$01CEF2 |
@@ -10923,8 +10923,8 @@ CODE_01CF1C:
     JMP CODE_01CEA8                         ;$01CF2C |
 
 CODE_01CF2F:
-    JSR SubSprXPosNoGrvty
-    JSR SubSprYPosNoGrvty                   ;$01CF32 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01CF32 |
     LDA.b Frame_13                          ;$01CF35 |
     LSR                                     ;$01CF37 |
     BCS CODE_01CF44                         ;$01CF38 |
@@ -10971,7 +10971,7 @@ CODE_01CF79:
     RTS                                     ;$01CF7C |
 
 CODE_01CF7D:
-    JSR SubSprYPosNoGrvty
+    JSR sub_spr_y_pos_no_grvty_01ABD8
     INC.b SpriteYSpeed_AA,X                 ;$01CF80 |
     JSR CODE_01D0C0                         ;$01CF82 |
     LDA.w SpriteStun_1540,X                 ;$01CF85 |
@@ -11299,8 +11299,8 @@ CODE_01D1E1:
     STA.b SpriteXSpeed_B6,X                 ;$01D1EA |
     LDA.w DATA_01D12E,Y                     ;$01D1EC |
     STA.b SpriteYSpeed_AA,X                 ;$01D1EF |
-    JSR SubSprXPosNoGrvty                   ;$01D1F1 |
-    JSR SubSprYPosNoGrvty                   ;$01D1F4 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01D1F1 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01D1F4 |
     LDA.w Sprite_1594,X                     ;$01D1F7 |
     LDY.w SpriteDir_157C,X                  ;$01D1FA |
     BNE CODE_01D201                         ;$01D1FD |
@@ -11365,7 +11365,7 @@ CODE_01D23F:
 CODE_01D25E:
     LDA.b #$06
     STA.w SpriteAnimation_1602,X            ;$01D260 |
-    JSR SubSprYPosNoGrvty                   ;$01D263 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01D263 |
     LDA.b SpriteYSpeed_AA,X                 ;$01D266 |
     CMP.b #$70                              ;$01D268 |
     BCS CODE_01D271                         ;$01D26A |
@@ -11516,7 +11516,7 @@ CODE_01D351:
     CLC                                     ;$01D365 |
     ADC.b #$08                              ;$01D366 |
     STA.b SpriteYPosLow_D8,X                ;$01D368 |
-    JSL DisplayContactGfx                   ;$01D36A |
+    JSL display_contact_gfx_01AB99          ;$01D36A |
     PLA                                     ;$01D36E |
     STA.b SpriteYPosLow_D8,X                ;$01D36F |
     PLA                                     ;$01D371 |
@@ -11635,7 +11635,7 @@ DATA_01D439:
 DATA_01D442:
     db $00,$F0,$00,$10
 
-LudwigFireTiles:
+ludwig_fire_tiles_01D446:
     db $4A,$4C,$6A,$6C
 
 DATA_01D44A:
@@ -11650,11 +11650,11 @@ main_boss_fireball_01D44E:
     BCS CODE_01D487                         ;$01D45A |
     TAY                                     ;$01D45C |
     BNE CODE_01D468                         ;$01D45D |
-    JSR SetAnimationFrame                   ;$01D45F |
-    JSR SetAnimationFrame                   ;$01D462 |
+    JSR set_animation_frame_018E5F          ;$01D45F |
+    JSR set_animation_frame_018E5F          ;$01D462 |
     JSR mario_sprite_interact_01A7E4        ;$01D465 |
 CODE_01D468:
-    JSR SubSprXPosNoGrvty
+    JSR sub_spr_x_pos_no_grvty_01ABCC
     LDA.b SpriteXPosLow_E4,X                ;$01D46B |
     CLC                                     ;$01D46D |
     ADC.b #$20                              ;$01D46E |
@@ -11711,7 +11711,7 @@ CODE_01D4A8:
     CLC                                     ;$01D4CD |
     ADC $03                                 ;$01D4CE |
     TAX                                     ;$01D4D0 |
-    LDA.w LudwigFireTiles,X                 ;$01D4D1 |
+    LDA.w ludwig_fire_tiles_01D446,X        ;$01D4D1 |
     STA.w $0302,Y                           ;$01D4D4 |
     PLX                                     ;$01D4D7 |
     INY                                     ;$01D4D8 |
@@ -11782,7 +11782,7 @@ main_parachute_sprites_01D4FB:
     CLC
     ADC.b SpriteXSpeed_B6,X                 ;$01D54C |
     STA.b SpriteXSpeed_B6,X                 ;$01D54E |
-    JSR SubSprXPosNoGrvty                   ;$01D550 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01D550 |
     PLA                                     ;$01D553 |
     STA.b SpriteXSpeed_B6,X                 ;$01D554 |
     BRA .CODE_01D558                        ;$01D556 |
@@ -11917,9 +11917,9 @@ CODE_01D681:
     JSR sprite_layers_interaction_019140
     JSR is_on_ground_01800E                 ;$01D684 |
     BEQ CODE_01D68C                         ;$01D687 |
-    JSR SetSomeYSpeed                       ;$01D689 |
+    JSR set_some_y_speed_019A04             ;$01D689 |
 CODE_01D68C:
-    JSR SubSprYPosNoGrvty
+    JSR sub_spr_y_pos_no_grvty_01ABD8
     INC.b SpriteYSpeed_AA,X                 ;$01D68F |
     BRA CODE_01D6B5                         ;$01D691 |
 
@@ -12654,7 +12654,7 @@ main_grinder_01DB5C:
     STZ.b SpriteYSpeed_AA,X                 ;$01DB8B |/
 +   JSR is_touching_obj_side_018008         ;$01DB8D |
     BEQ .return_01DB95                      ;$01DB90 |\ return if not touching the sides of a wall
-    JSR FlipSpriteDir                       ;$01DB92 |/ otherwise change direction
+    JSR flip_sprite_dir_019098              ;$01DB92 |/ otherwise change direction
 .return_01DB95
     RTS
 
@@ -12762,10 +12762,10 @@ DATA_01DC3F:
 DATA_01DC43:
     db $33,$73,$B3,$F3
 
-RopeMotorTiles:
+rope_motor_tiles_01DC47:
     db $C0,$C2,$E0,$C2
 
-LineGuideRopeTiles:
+line_guide_rope_tiles_01DC4B:
     db $C0,$CE,$CE,$CE,$CE,$CE,$CE,$CE
     db $CE
 
@@ -12804,12 +12804,12 @@ draw_rope_mechanism_01DC54:
     CLC                                     ;$01DC8F ||
     ADC.b #$10                              ;$01DC90 ||
     STA $01                                 ;$01DC92 ||
-    LDA.w LineGuideRopeTiles,X              ;$01DC94 ||
+    LDA.w line_guide_rope_tiles_01DC4B,X    ;$01DC94 ||
     CPX.b #$00                              ;$01DC97 ||
     BNE +                                   ;$01DC99 ||\
     PHX                                     ;$01DC9B |||
     LDX $02                                 ;$01DC9C |||
-    LDA.w RopeMotorTiles,X                  ;$01DC9E |||
+    LDA.w rope_motor_tiles_01DC47,X         ;$01DC9E |||
     PLX                                     ;$01DCA1 ||/
 +   STA.w $0302,Y                           ;$01DCA2 ||
     LDA.b #$37                              ;$01DCA5 ||
@@ -13021,8 +13021,8 @@ CODE_01DE9F:
     STA.b SpriteXSpeed_B6,X                 ;$01DEA2 |
     LDA.w DATA_01DE15,Y                     ;$01DEA4 |
     STA.b SpriteYSpeed_AA,X                 ;$01DEA7 |
-    JSR SubSprXPosNoGrvty                   ;$01DEA9 |
-    JSR SubSprYPosNoGrvty                   ;$01DEAC |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01DEA9 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01DEAC |
 return_01DEAF:
     RTS
 
@@ -13281,8 +13281,8 @@ CODE_01E0A7:
 
 .CODE_01E0AE:
     JSR mario_sprite_interact_01A7E4
-    JSR SetAnimationFrame                   ;$01E0B1 |
-    JSR SetAnimationFrame                   ;$01E0B4 |
+    JSR set_animation_frame_018E5F          ;$01E0B1 |
+    JSR set_animation_frame_018E5F          ;$01E0B4 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01E0B7 |
     AND.b #$7F                              ;$01E0BA |
     LDY.b SpriteYSpeed_AA,X                 ;$01E0BC |
@@ -13323,7 +13323,7 @@ podoboo_calculate_jump_speed_01E0E2:
     RTS                                     ;$01E105 |
 
 CODE_01E106:
-    JSR SubSprYPosNoGrvty
+    JSR sub_spr_y_pos_no_grvty_01ABD8
     LDA.b Frame_14                          ;$01E109 |
     AND.b #$07                              ;$01E10B |
     ORA.b SpritePhase_C2,X                  ;$01E10D |
@@ -13376,7 +13376,7 @@ CODE_01E151:
     LDY.b #$10                              ;$01E15D |
 CODE_01E15F:
     STY.b SpriteXSpeed_B6,X
-    JSR SubSprXPosNoGrvty                   ;$01E161 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01E161 |
 CODE_01E164:
     LDA.b SpriteYPosLow_D8,X
     CMP.b #$F0                              ;$01E166 |
@@ -13393,7 +13393,7 @@ CODE_01E16D:
     LSR                                     ;$01E17C |
     AND.b #$03                              ;$01E17D |
     TAX                                     ;$01E17F |
-    LDA.w BowserFlameTiles,X                ;$01E180 |
+    LDA.w bowser_flame_tiles_01E190,X       ;$01E180 |
     STA.w $0302,Y                           ;$01E183 |
     LDA.w DATA_01E194,X                     ;$01E186 |
     ORA.b SpriteYXPPCCCT_64                 ;$01E189 |
@@ -13401,7 +13401,7 @@ CODE_01E16D:
     PLX                                     ;$01E18E |
     RTS                                     ;$01E18F |
 
-BowserFlameTiles:
+bowser_flame_tiles_01E190:
     db $2A,$2C,$2A,$2C
 
 DATA_01E194:
@@ -13676,8 +13676,8 @@ CODE_01E393:
     JSR CODE_01E3EF
     LDA.w Sprite_151C,X                     ;$01E396 |
     BNE CODE_01E3C7                         ;$01E399 |
-    JSR SetAnimationFrame                   ;$01E39B |
-    JSR SetAnimationFrame                   ;$01E39E |
+    JSR set_animation_frame_018E5F          ;$01E39B |
+    JSR set_animation_frame_018E5F          ;$01E39E |
     JSL get_RNG_01ACF7                      ;$01E3A1 |
     AND.b #$01                              ;$01E3A5 |
     BNE return_01E3C6                       ;$01E3A7 |
@@ -13694,15 +13694,15 @@ CODE_01E393:
     EOR.b SpriteXSpeed_B6,X                 ;$01E3BC |
     BPL return_01E3C6                       ;$01E3BE |
     JSR try_create_smoke_01804E             ;$01E3C0 |
-    JSR SetAnimationFrame                   ;$01E3C3 |
+    JSR set_animation_frame_018E5F          ;$01E3C3 |
 return_01E3C6:
     RTS
 
 CODE_01E3C7:
     JSR is_on_ground_01800E
     BEQ CODE_01E3E9                         ;$01E3CA |
-    JSR SetAnimationFrame                   ;$01E3CC |
-    JSR SetAnimationFrame                   ;$01E3CF |
+    JSR set_animation_frame_018E5F          ;$01E3CC |
+    JSR set_animation_frame_018E5F          ;$01E3CF |
     LDY.w SpriteDir_157C,X                  ;$01E3D2 |
     LDA.w DATA_01E38F,Y                     ;$01E3D5 |
     STA.b SpriteXSpeed_B6,X                 ;$01E3D8 |
@@ -13737,11 +13737,11 @@ CODE_01E3FB:
     JSR update_sprite_pos_019032            ;$01E408 |
     JSR is_on_ground_01800E                 ;$01E40B |
     BEQ CODE_01E413                         ;$01E40E |
-    JSR SetSomeYSpeed                       ;$01E410 |
+    JSR set_some_y_speed_019A04             ;$01E410 |
 CODE_01E413:
     JSR is_touching_obj_side_018008
     BEQ return_01E41B                       ;$01E416 |
-    JSR FlipSpriteDir                       ;$01E418 |
+    JSR flip_sprite_dir_019098              ;$01E418 |
 return_01E41B:
     RTS
 
@@ -13905,8 +13905,8 @@ CODE_01E53A:
 CODE_01E542:
     JSR is_on_ground_01800E
     BEQ CODE_01E563                         ;$01E545 |
-    JSR SetSomeYSpeed                       ;$01E547 |
-    JSR SetAnimationFrame                   ;$01E54A |
+    JSR set_some_y_speed_019A04             ;$01E547 |
+    JSR set_animation_frame_018E5F          ;$01E54A |
     LDA.b SpriteNumber_9E,X                 ;$01E54D |
     CMP.b #!DryBonesLedge_32                ;$01E54F |
     BNE CODE_01E557                         ;$01E551 |
@@ -13929,9 +13929,9 @@ CODE_01E563:
     LDA.b SpritePhase_C2,X                  ;$01E56C |
     BNE CODE_01E57B                         ;$01E56E |
     INC.b SpritePhase_C2,X                  ;$01E570 |
-    JSR FlipSpriteDir                       ;$01E572 |
-    JSR SubSprXPosNoGrvty                   ;$01E575 |
-    JSR SubSprXPosNoGrvty                   ;$01E578 |
+    JSR flip_sprite_dir_019098              ;$01E572 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01E575 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01E578 |
 CODE_01E57B:
     LDA.b SpriteNumber_9E,X
     CMP.b #!BonyBeetle_31                   ;$01E57D |
@@ -13967,7 +13967,7 @@ CODE_01E5A7:
 CODE_01E5B6:
     JSR CODE_01E5C4
     JSR subsprite_sprite_interact_01A40D    ;$01E5B9 |
-    JSR FlipIfTouchingObj                   ;$01E5BC |
+    JSR flip_if_touching_obj_019089         ;$01E5BC |
 CODE_01E5BF:
     JSL CODE_03C390
     RTS                                     ;$01E5C3 |
@@ -13995,10 +13995,10 @@ CODE_01E5DB:
     BCC CODE_01E604                         ;$01E5E9 |
 CODE_01E5EB:
     JSR CODE_01AB46
-    JSL DisplayContactGfx                   ;$01E5EE |
+    JSL display_contact_gfx_01AB99          ;$01E5EE |
     LDA.b #!SFXDryBonesCollapse_07          ;$01E5F2 |
     STA.w SPCIO0_1DF9                       ;$01E5F4 |
-    JSL BoostMarioSpeed                     ;$01E5F7 |
+    JSL boost_mario_speed_01AA33            ;$01E5F7 |
     INC.w Sprite_1534,X                     ;$01E5FB |
     LDA.b #$FF                              ;$01E5FE |
     STA.w SpriteStun_1540,X                 ;$01E600 |
@@ -14033,7 +14033,7 @@ main_springboard_01E623:
     JSR CODE_0197D5                         ;$01E635 |/
 +   JSR is_touching_obj_side_018008         ;$01E638 |
     BEQ +                                   ;$01E63B |\
-    JSR FlipSpriteDir                       ;$01E63D ||
+    JSR flip_sprite_dir_019098              ;$01E63D ||
     LDA.b SpriteXSpeed_B6,X                 ;$01E640 ||
     ASL                                     ;$01E642 ||
     PHP                                     ;$01E643 ||
@@ -14138,7 +14138,7 @@ draw_springboard_01E6F0:
 DATA_01E6FD:
     db $00,$02,$00
 
-SmushedGfxRt:
+smushed_gfx_rt_01E700:
     JSR get_draw_info_bnk1_01A365
     JSR is_spr_offscreen_0180CB             ;$01E703 |
     BNE return_01E75A                       ;$01E706 |
@@ -14259,8 +14259,8 @@ main_lakitu_cloud_01E7A4:
     BNE .CODE_01E840                        ;$01E7F7 |
     LDA.w Sprite_151C,X                     ;$01E7F9 |
     BEQ +                                   ;$01E7FC |\
-    JSR SubSprXPosNoGrvty                   ;$01E7FE ||
-    JSR SubSprYPosNoGrvty                   ;$01E801 |/
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01E7FE ||
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01E801 |/
 +   LDA.w SpritePlayerContact_154C,X        ;$01E804 |
     BNE .CODE_01E83D                        ;$01E807 |
     JSR try_player_spr_collision_01A7F7     ;$01E809 |
@@ -14415,7 +14415,7 @@ main_lakitu_cloud_01E7A4:
     LSR                                     ;$01E92C ||
     LSR                                     ;$01E92D ||
     TAX                                     ;$01E92E ||
-    LDA.w CloudTiles,X                      ;$01E92F ||
+    LDA.w cloud_tiles_01E985,X              ;$01E92F ||
     STA.w $0302,Y                           ;$01E932 |/
 +   LDA.b SpriteYXPPCCCT_64                 ;$01E935 |
     STA.w $0303,Y                           ;$01E937 |
@@ -14455,7 +14455,7 @@ main_lakitu_cloud_01E7A4:
 return_01E984:
     RTS
 
-CloudTiles:
+cloud_tiles_01E985:
     db $66,$64,$62,$60
 
 DATA_01E989:
@@ -14521,10 +14521,10 @@ CODE_01E98D:
     CLC                                     ;$01E9F4 ||
     ADC.b SpriteXSpeed_B6,X                 ;$01E9F5 ||
     STA.b SpriteXSpeed_B6,X                 ;$01E9F7 |/
-+   JSR SubSprXPosNoGrvty                   ;$01E9F9 |
++   JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01E9F9 |
     PLA                                     ;$01E9FC |
     STA.b SpriteXSpeed_B6,X                 ;$01E9FD |
-    JSR SubSprYPosNoGrvty                   ;$01E9FF |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01E9FF |
     LDY.w Sprite_160E,X                     ;$01EA02 |
     LDA.b Frame_13                          ;$01EA05 |
     AND.b #$7F                              ;$01EA07 |
@@ -14640,7 +14640,7 @@ draw_yoshi_01EA70:
     LDA.b #$02                              ;$01EACB |
     STA.w YoshiWalkingTimer_18AD            ;$01EACD |
 +   LDY.w YoshiWalkingTimer_18AD            ;$01EAD0 |
-    LDA.w YoshiWalkFrames,Y                 ;$01EAD3 |
+    LDA.w yoshi_walk_frames_01EDEE,Y        ;$01EAD3 |
     TAY                                     ;$01EAD6 |
     LDA.b SpritePhase_C2,X                  ;$01EAD7 |
     CMP.b #$02                              ;$01EAD9 |
@@ -14714,7 +14714,7 @@ draw_yoshi_01EA70:
     LDY.w SpriteDir_157C,X                  ;$01EB4E || - adjust Yoshi positions
     LDA.b PlayerXPos_94                     ;$01EB51 || - make Yoshi able to appear in another room and overworld, with the same color
     CLC                                     ;$01EB53 || - possibly turn Yoshi around, making the player follow the direction
-    ADC.w YoshiPositionX,Y                  ;$01EB54 ||
+    ADC.w yoshi_position_x_01EDF1,Y         ;$01EB54 ||
     STA.b SpriteXPosLow_E4,X                ;$01EB57 ||
     LDA.b PlayerXPos_94+1                   ;$01EB59 ||
     ADC.w DATA_01EDF3,Y                     ;$01EB5B ||
@@ -14769,7 +14769,7 @@ DATA_01EBBE:
 DATA_01EBC0:
     db $10,$F0
 
-GrowingAniSequence:
+growing_ani_sequence_01EBC2:
     db $0C,$0B,$0C,$0B,$0A,$0B,$0A,$0B
 
 main_yoshi_01EBCA:
@@ -14828,7 +14828,7 @@ main_yoshi_01EBCA:
     LSR                                     ;$01EC42 ||
     LSR                                     ;$01EC43 ||
     TAY                                     ;$01EC44 ||
-    LDA.w GrowingAniSequence,Y              ;$01EC45 ||
+    LDA.w growing_ani_sequence_01EBC2,Y     ;$01EC45 ||
     STA.w SpriteAnimation_1602,X            ;$01EC48 || set growing animation frame
     RTS                                     ;$01EC4B |/
 
@@ -14927,14 +14927,14 @@ main_yoshi_01EBCA:
     JSR update_sprite_pos_019032
     JSR is_on_ground_01800E                 ;$01ECED |
     BEQ +                                   ;$01ECF0 |\
-    JSR SetSomeYSpeed                       ;$01ECF2 || if Yoshi is on the ground
+    JSR set_some_y_speed_019A04             ;$01ECF2 || if Yoshi is on the ground
     LDA.b SpritePhase_C2,X                  ;$01ECF5 ||
     CMP.b #$02                              ;$01ECF7 ||
     BCS +                                   ;$01ECF9 |\
     STZ.b SpriteXSpeed_B6,X                 ;$01ECFB || if Yoshi is also normal, hop
     LDA.b #$F0                              ;$01ECFD || 
     STA.b SpriteYSpeed_AA,X                 ;$01ECFF |/
-+   JSR UpdateDirection                     ;$01ED01 |
++   JSR update_direction_019A15             ;$01ED01 |
     JSR is_touching_obj_side_018008         ;$01ED04 |
     BEQ +                                   ;$01ED07 |\ if hitting wall, turn around
     JSR flip_sprite_dir_0190A2              ;$01ED09 |/
@@ -15047,10 +15047,10 @@ DATA_01EDE4:
     db $06,$05,$05,$05,$0A,$05,$05,$0A
     db $0A,$0B
 
-YoshiWalkFrames:
+yoshi_walk_frames_01EDEE:
     db $02,$01,$00
 
-YoshiPositionX:
+yoshi_position_x_01EDF1:
     db $02,$FE
 
 DATA_01EDF3:
@@ -15059,15 +15059,15 @@ DATA_01EDF3:
 DATA_01EDF5:
     db $03,$02,$01,$00
 
-YoshiHeadTiles:
+yoshi_head_tiles_01EDF9:
     db $00,$01,$02,$03,$02,$10,$04,$05
     db $00,$00,$FF,$FF,$00
 
-YoshiBodyTiles:
+yoshi_body_tiles_01EE06:
     db $06,$07,$08,$09,$0A,$0B,$06,$0C
     db $0A,$0D,$0E,$0F,$0C
 
-YoshiHeadDispX:
+yoshi_head_disp_x_01EE13:
     db $0A,$09,$0A,$06,$0A,$0A,$0A,$10
     db $0A,$0A,$00,$00,$0A,$F6,$F7,$F6
     db $FA,$F6,$F6,$F6,$F0,$F6,$F6,$00
@@ -15079,11 +15079,11 @@ DATA_01EE2D:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$00
     db $00,$FF
 
-YoshiPositionY:
+yoshi_position_y_01EE47:
     db $00,$01,$01,$00,$04,$00,$00,$04
     db $03,$03,$00,$00,$04
 
-YoshiHeadDispY:
+yoshi_head_disp_y_01EE54:
     db $00,$00,$01,$00,$00,$00,$00,$08
     db $00,$00,$00,$00,$05
 
@@ -15191,13 +15191,13 @@ handle_off_yoshi_01EE61:
 process_yoshi_head_01EF18:
     LDY.w SpriteAnimation_1602,X
     STY.w YoshiAnimationMirror_185E         ;$01EF1B |
-    LDA.w YoshiHeadTiles,Y                  ;$01EF1E |
+    LDA.w yoshi_head_tiles_01EDF9,Y         ;$01EF1E |
     STA.w SpriteAnimation_1602,X            ;$01EF21 |
     STA $0F                                 ;$01EF24 |
     LDA.b SpriteYPosLow_D8,X                ;$01EF26 |
     PHA                                     ;$01EF28 |
     CLC                                     ;$01EF29 |
-    ADC.w YoshiPositionY,Y                  ;$01EF2A |
+    ADC.w yoshi_position_y_01EE47,Y         ;$01EF2A |
     STA.b SpriteYPosLow_D8,X                ;$01EF2D | temporarilly shift Yoshi's Y position
     LDA.w SpriteYPosHigh_14D4,X             ;$01EF2F |
     PHA                                     ;$01EF32 |
@@ -15212,7 +15212,7 @@ process_yoshi_head_01EF18:
     LDA.b SpriteXPosLow_E4,X                ;$01EF42 |
     PHA                                     ;$01EF44 |
     CLC                                     ;$01EF45 |
-    ADC.w YoshiHeadDispX,Y                  ;$01EF46 |
+    ADC.w yoshi_head_disp_x_01EE13,Y        ;$01EF46 |
     STA.b SpriteXPosLow_E4,X                ;$01EF49 | temporarilly shift Yoshi's X position
     LDA.w SpriteXPosHigh_14E0,X             ;$01EF4B |
     PHA                                     ;$01EF4E |
@@ -15233,7 +15233,7 @@ process_yoshi_head_01EF18:
     LDX.w YoshiAnimationMirror_185E         ;$01EF72 |
     LDA.w $0301,Y                           ;$01EF75 |
     CLC                                     ;$01EF78 |
-    ADC.w YoshiHeadDispY,X                  ;$01EF79 |
+    ADC.w yoshi_head_disp_y_01EE54,X        ;$01EF79 |
     STA.w $0301,Y                           ;$01EF7C |
     PLX                                     ;$01EF7F |
     PLA                                     ;$01EF80 |
@@ -15245,7 +15245,7 @@ process_yoshi_head_01EF18:
     PLA                                     ;$01EF8B |
     STA.b SpriteXPosLow_E4,X                ;$01EF8C | restore Yoshi's X position
     LDY.w YoshiAnimationMirror_185E         ;$01EF8E |
-    LDA.w YoshiBodyTiles,Y                  ;$01EF91 |
+    LDA.w yoshi_body_tiles_01EE06,Y         ;$01EF91 |
     STA.w SpriteAnimation_1602,X            ;$01EF94 |
     LDA.b SpriteYPosLow_D8,X                ;$01EF97 |
     CLC                                     ;$01EF99 |
@@ -15469,11 +15469,11 @@ spitting_01F12E:
     STZ.w Sprite_1594,X                     ;$01F133 |/ emporarily disable tongue before returning to normal
 +   RTS                                     ;$01F136 |
 
-YoshiShellAbility:
+yoshi_shell_ability_01F137:
     db $00,$00,$01,$02,$00,$00,$01,$02
     db $01,$01,$01,$03,$02,$02
 
-YoshiAbilityIndex:
+yoshi_ability_index_01F145:
     db $03,$02,$02,$03,$01,$00
 
 normal_mouth_01F14B:
@@ -15499,7 +15499,7 @@ normal_mouth_01F14B:
     LSR                                     ;$01F178 ||||
     AND.b #$07                              ;$01F179 ||||
     TAY                                     ;$01F17B ||||
-    LDA.w YoshiAbilityIndex,Y               ;$01F17C ||||
+    LDA.w yoshi_ability_index_01F145,Y      ;$01F17C ||||
     ASL                                     ;$01F17F ||||
     ASL                                     ;$01F180 ||||
     STA $00                                 ;$01F181 ||||
@@ -15509,10 +15509,10 @@ normal_mouth_01F14B:
     LSR                                     ;$01F188 ||||
     AND.b #$07                              ;$01F189 ||||
     TAY                                     ;$01F18B ||||
-    LDA.w YoshiAbilityIndex,Y               ;$01F18C ||||
+    LDA.w yoshi_ability_index_01F145,Y      ;$01F18C ||||
     ORA $00                                 ;$01F18F ||||
     TAY                                     ;$01F191 ||||
-    LDA.w YoshiShellAbility,Y               ;$01F192 |||/
+    LDA.w yoshi_shell_ability_01F137,Y      ;$01F192 |||/
 +   PHA                                     ;$01F195 |||
     AND.b #$02                              ;$01F196 |||
     STA.w YoshiHasWings_141E                ;$01F198 ||| set wings flag accordingly
@@ -15679,7 +15679,7 @@ spit_sprite_01F2DF:
     BEQ +                                   ;$01F2E9 |\ if spat sprite has the Spawns a new sprite tweaker
     PHX                                     ;$01F2EB ||
     LDX.w SpriteNumber_9E,Y                 ;$01F2EC ||
-    LDA.l SpriteToSpawn,X                   ;$01F2EF || transform it into the new sprite
+    LDA.l sprite_to_spawn_01A7C9,X          ;$01F2EF || transform it into the new sprite
     PLX                                     ;$01F2F3 ||
     STA.w SpriteNumber_9E,Y                 ;$01F2F4 ||
     PHX                                     ;$01F2F7 ||
@@ -15751,7 +15751,7 @@ retracting_tongue_01F332:
     BCS +                                   ;$01F365 |\
     PHX                                     ;$01F367 ||
     TAX                                     ;$01F368 ||
-    LDA.w SpriteToSpawn,X                   ;$01F369 || transform sprite ID for 00-0C
+    LDA.w sprite_to_spawn_01A7C9,X          ;$01F369 || transform sprite ID for 00-0C
     STA.w SpriteNumber_9E,Y                 ;$01F36C ||
     PLX                                     ;$01F36F |/
 +   JMP .handle_tongue_01F3FA               ;$01F370 | immediately try to reposition swallowed sprite again
@@ -15787,7 +15787,7 @@ retracting_tongue_01F332:
     LSR                                     ;$01F3AE ||
     AND.b #$03                              ;$01F3AF ||
     TAY                                     ;$01F3B1 ||
-    LDA.w ChangingItemSprite,Y              ;$01F3B2 ||
+    LDA.w changing_item_sprite_01C313,Y     ;$01F3B2 ||
     LDY $00                                 ;$01F3B5 ||
     STA.w SpriteNumber_9E,Y                 ;$01F3B7 |/
 +   PHA                                     ;$01F3BA |
@@ -16281,7 +16281,7 @@ stun_yoshi_egg_01F751:
 DATA_01F75C:
     db $00,$01,$01,$01
 
-YoshiEggTiles:
+yoshi_egg_tiles_01F760:
     db $62,$02,$02,$00
 
 main_yoshi_egg_01F764:
@@ -16316,7 +16316,7 @@ main_yoshi_egg_01F764:
     LSR                                     ;$01F79F |
     LSR                                     ;$01F7A0 |
     TAY                                     ;$01F7A1 |
-    LDA.w YoshiEggTiles,Y                   ;$01F7A2 |
+    LDA.w yoshi_egg_tiles_01F760,Y          ;$01F7A2 |
     PHA                                     ;$01F7A5 |
     LDA.w DATA_01F75C,Y                     ;$01F7A6 |
     PHA                                     ;$01F7A9 |
@@ -16444,17 +16444,17 @@ return_01F87B:
 
 init_eerie_01F87C:
     JSR get_player_spr_relative_x_01AD30
-    LDA.w EerieSpeedX,Y                     ;$01F87F |
+    LDA.w eerie_speed_x_01F88C,Y            ;$01F87F |
     STA.b SpriteXSpeed_B6,X                 ;$01F882 |
 init_boo_big_boo_01F884:
     JSL get_RNG_01ACF7
     STA.w SpriteAnimationTimer_1570,X       ;$01F888 |
     RTS                                     ;$01F88B |
 
-EerieSpeedX:
+eerie_speed_x_01F88C:
     db $10,$F0
 
-EerieSpeedY:
+eerie_speed_y_01F88E:
     db $18,$E8
 
 main_eerie_01F890:
@@ -16463,7 +16463,7 @@ main_eerie_01F890:
     BNE CODE_01F8C9                         ;$01F895 |
     LDA.b SpriteLock_9D                     ;$01F897 |
     BNE CODE_01F8C9                         ;$01F899 |
-    JSR SubSprXPosNoGrvty                   ;$01F89B |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01F89B |
     LDA.b SpriteNumber_9E,X                 ;$01F89E |
     CMP.b #!EerieWave_39                    ;$01F8A0 |
     BNE CODE_01F8C0                         ;$01F8A2 |
@@ -16474,10 +16474,10 @@ main_eerie_01F890:
     CLC                                     ;$01F8AB |
     ADC.w DATA_01EBB4,Y                     ;$01F8AC |
     STA.b SpriteYSpeed_AA,X                 ;$01F8AF |
-    CMP.w EerieSpeedY,Y                     ;$01F8B1 |
+    CMP.w eerie_speed_y_01F88E,Y            ;$01F8B1 |
     BNE +                                   ;$01F8B4 |\
     INC.b SpritePhase_C2,X                  ;$01F8B6 |/
-+   JSR SubSprYPosNoGrvty                   ;$01F8B8 |
++   JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01F8B8 |
     JSR handle_eerie_offscreen_01AC21       ;$01F8BB |
     BRA CODE_01F8C3                         ;$01F8BE |
 
@@ -16485,9 +16485,9 @@ CODE_01F8C0:
     JSR handle_sprite_offscreen_01AC31
 CODE_01F8C3:
     JSR mario_sprite_interact_01A7E4
-    JSR SetAnimationFrame                   ;$01F8C6 |
+    JSR set_animation_frame_018E5F          ;$01F8C6 |
 CODE_01F8C9:
-    JSR UpdateDirection
+    JSR update_direction_019A15
     JMP draw_16x16_sprite_019F0D            ;$01F8CC |
 
 DATA_01F8CF:
@@ -16639,8 +16639,8 @@ CODE_01F9A2:
     ADC.w DATA_01EBB4,Y                     ;$01F9C3 |
     STA.b SpriteYSpeed_AA,X                 ;$01F9C6 |
 CODE_01F9C8:
-    JSR SubSprXPosNoGrvty
-    JSR SubSprYPosNoGrvty                   ;$01F9CB |
+    JSR sub_spr_x_pos_no_grvty_01ABCC
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01F9CB |
 CODE_01F9CE:
     LDA.b SpriteNumber_9E,X
     CMP.b #!BooBlock_AF                     ;$01F9D0 |
@@ -16689,19 +16689,19 @@ CODE_01FA15:
     LDY.w SpriteOAMIndex_15EA,X             ;$01FA1F |
     PHX                                     ;$01FA22 |
     TAX                                     ;$01FA23 |
-    LDA.w BooBlockTiles,X                   ;$01FA24 |
+    LDA.w boo_block_tiles_01FA37,X          ;$01FA24 |
     STA.w $0302,Y                           ;$01FA27 |
     LDA.w $0303,Y                           ;$01FA2A |
     AND.b #$F1                              ;$01FA2D |
-    ORA.w BooBlockGfxProp,X                 ;$01FA2F |
+    ORA.w boo_block_gfx_prop_01FA3A,X       ;$01FA2F |
     STA.w $0303,Y                           ;$01FA32 |
     PLX                                     ;$01FA35 |
     RTS                                     ;$01FA36 |
 
-BooBlockTiles:
+boo_block_tiles_01FA37:
     db $8C,$C8,$CA
 
-BooBlockGfxProp:
+boo_block_gfx_prop_01FA3A:
     db $0E,$02,$02
 
 CODE_01FA3D:
@@ -16715,7 +16715,7 @@ CODE_01FA3D:
 DATA_01FA4C:
     db $40,$00
 
-IggyBallTiles:
+iggy_ball_tiles_01FA4E:
     db $4A,$4C,$4A,$4C
 
 DATA_01FA52:
@@ -16736,7 +16736,7 @@ main_iggys_ball_01FA58:
     AND.b #$03                              ;$01FA6A |
     PHX                                     ;$01FA6C |
     TAX                                     ;$01FA6D |
-    LDA.w IggyBallTiles,X                   ;$01FA6E |
+    LDA.w iggy_ball_tiles_01FA4E,X          ;$01FA6E |
     STA.w $0302,Y                           ;$01FA71 |
     LDA.w DATA_01FA52,X                     ;$01FA74 |
     EOR $00                                 ;$01FA77 |
@@ -16747,8 +16747,8 @@ main_iggys_ball_01FA58:
     LDY.w SpriteDir_157C,X                  ;$01FA81 |
     LDA.w DATA_01FA56,Y                     ;$01FA84 |
     STA.b SpriteXSpeed_B6,X                 ;$01FA87 |
-    JSR SubSprXPosNoGrvty                   ;$01FA89 |
-    JSR SubSprYPosNoGrvty                   ;$01FA8C |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01FA89 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01FA8C |
     LDA.b SpriteYSpeed_AA,X                 ;$01FA8F |
     CMP.b #$40                              ;$01FA91 |
     BPL +                                   ;$01FA93 |\
@@ -16777,13 +16777,13 @@ main_koopa_kid_01FAC1:
     JSL execute_pointer_0086DF              ;$01FAC3 |
 
 .KoopaKidPtrs:
-    dw WallKoopaKids                        ;$01FAC7 | 0 Morton
-    dw WallKoopaKids                        ;$01FAC9 | 1 Roy
-    dw WallKoopaKids                        ;$01FACB | 2 Ludwig
-    dw PlatformKoopaKids                    ;$01FACD | 3 Iggy
-    dw PlatformKoopaKids                    ;$01FACF | 4 Larry
-    dw PipeKoopaKids                        ;$01FAD1 | 5 Lemmy
-    dw PipeKoopaKids                        ;$01FAD3 | 6 Wendy
+    dw wall_koopa_kids_01CDAB               ;$01FAC7 | 0 Morton
+    dw wall_koopa_kids_01CDAB               ;$01FAC9 | 1 Roy
+    dw wall_koopa_kids_01CDAB               ;$01FACB | 2 Ludwig
+    dw platform_koopa_kids_01FAF5           ;$01FACD | 3 Iggy
+    dw platform_koopa_kids_01FAF5           ;$01FACF | 4 Larry
+    dw pipe_koopa_kids_01CD2A               ;$01FAD1 | 5 Lemmy
+    dw pipe_koopa_kids_01CD2A               ;$01FAD3 | 6 Wendy
 
 DATA_01FAD5:
     db $00,$FC,$F8,$F8,$F8,$F8,$F8,$F8
@@ -16793,7 +16793,7 @@ DATA_01FAE5:
     db $00,$01,$02,$00,$01,$02,$00,$01
     db $02,$00,$01,$02,$00,$01,$02,$01
 
-PlatformKoopaKids:
+platform_koopa_kids_01FAF5:
     LDA.b SpriteLock_9D
     ORA.w SpritePlayerContact_154C,X        ;$01FAF7 |
     BNE +                                   ;$01FAFA |\
@@ -16833,8 +16833,8 @@ PlatformKoopaKids:
 .CODE_01FB41:
     LDA.w Sprite_160E,X
     BEQ .CODE_01FB7B                        ;$01FB44 |
-    JSR SubSprXPosNoGrvty                   ;$01FB46 |
-    JSR SubSprYPosNoGrvty                   ;$01FB49 |
+    JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01FB46 |
+    JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01FB49 |
     LDA.b SpriteYSpeed_AA,X                 ;$01FB4C |
     CMP.b #$40                              ;$01FB4E |
     BPL .CODE_01FB56                        ;$01FB50 |
@@ -16859,7 +16859,7 @@ PlatformKoopaKids:
     JMP .CODE_01FC0E                        ;$01FB78 |
 
 .CODE_01FB7B:
-    JSR SubSprXPosNoGrvty
+    JSR sub_spr_x_pos_no_grvty_01ABCC
     LDA.b Frame_13                          ;$01FB7E |
     AND.b #$1F                              ;$01FB80 |
     ORA.w SpriteSprContact_1564,X           ;$01FB82 |
@@ -16977,7 +16977,7 @@ PlatformKoopaKids:
     BNE .CODE_01FC46                        ;$01FC3D |
     LDA.b SpriteLock_9D                     ;$01FC3F |
     BNE .CODE_01FC46                        ;$01FC41 |
-    JSR ThrowBall                           ;$01FC43 |
+    JSR throw_ball_01FDA7                   ;$01FC43 |
 .CODE_01FC46:
     JSR CODE_01FEBC
     PLA                                     ;$01FC49 |
@@ -17055,7 +17055,7 @@ CODE_01FC84:
     BEQ CODE_01FD05                         ;$01FCCC |
     LDA.b #!SFXEnemyHurt_28                 ;$01FCCE |
     STA.w SPCIO3_1DFC                       ;$01FCD0 |
-    JSL BoostMarioSpeed                     ;$01FCD3 |
+    JSL boost_mario_speed_01AA33            ;$01FCD3 |
     LDA.b SpriteXPosLow_E4,X                ;$01FCD7 |
     PHA                                     ;$01FCD9 |
     LDA.b SpriteYPosLow_D8,X                ;$01FCDA |
@@ -17069,7 +17069,7 @@ CODE_01FC84:
     SBC.b #$10                              ;$01FCE9 |
     STA.b SpriteYPosLow_D8,X                ;$01FCEB |
     STZ.w SpriteOffscreenX_15A0,X           ;$01FCED |
-    JSL DisplayContactGfx                   ;$01FCF0 |
+    JSL display_contact_gfx_01AB99          ;$01FCF0 |
     PLA                                     ;$01FCF4 |
     STA.b SpriteYPosLow_D8,X                ;$01FCF5 |
     PLA                                     ;$01FCF7 |
@@ -17158,19 +17158,19 @@ koopa_kid_plat_interact_01FD50:
 DATA_01FD95:
     db $04,$0B,$0B,$0B,$0B,$0A,$0A,$09
     db $09,$08,$08,$07,$04,$05,$05,$05
-BallPositionDispX:
+ball_position_disp_x_01FDA5:
     db $08,$F8
 
-ThrowBall:
+throw_ball_01FDA7:
     LDY.b #$05
 CODE_01FDA9:
     LDA.w SpriteStatus_14C8,Y
-    BEQ GenerateBall                        ;$01FDAC |
+    BEQ generate_ball_01FDB2                ;$01FDAC |
     DEY                                     ;$01FDAE |
     BPL CODE_01FDA9                         ;$01FDAF |
     RTS                                     ;$01FDB1 |
 
-GenerateBall:
+generate_ball_01FDB2:
     LDA.b #!SFXYoshiSpit_20
     STA.w SPCIO0_1DF9                       ;$01FDB4 |
     LDA.b #!StatusNormal_08                 ;$01FDB7 |
@@ -17188,7 +17188,7 @@ GenerateBall:
     LDA.w IggyLarryTempXPos_14B8            ;$01FDD0 |
     SEC                                     ;$01FDD3 |
     SBC.b #$08                              ;$01FDD4 |
-    ADC.w BallPositionDispX,X               ;$01FDD6 |
+    ADC.w ball_position_disp_x_01FDA5,X     ;$01FDD6 |
     STA.w SpriteXPosLow_E4,Y                ;$01FDD9 |
     LDA.b #$00                              ;$01FDDC |
     STA.w SpriteXPosHigh_14E0,Y             ;$01FDDE |
