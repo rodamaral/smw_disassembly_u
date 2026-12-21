@@ -224,7 +224,7 @@ handle_goal_powerup_018157:
 +   RTS                                     ;$01816C |
 
 handle_sprite_level_end_01816D:
-    JSL LvlEndSprCoins
+    JSL level_end_spr_coins_00FBAC
     RTS                                     ;$018171 |
 
 initialize_sprite_018172:
@@ -9000,7 +9000,7 @@ main_goal_tape_01C098:
 CODE_01C125:
     STZ.w dnctswye_1686,X
 CODE_01C128:
-    JSL TriggerGoalTape
+    JSL trigger_goal_tape_00FA80
 return_01C12C:
     RTS
 

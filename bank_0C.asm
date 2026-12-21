@@ -2855,7 +2855,7 @@ CODE_0CABB2:
     AND.w #$000F                            ;$0CABD2 |
     ASL                                     ;$0CABD5 |
     TAX                                     ;$0CABD6 |
-    LDA.l Palettes,X                        ;$0CABD7 |
+    LDA.l palettes_00B0A0,X                 ;$0CABD7 |
     STA.w $0701                             ;$0CABDB |
     LDA.w #$B0B0                            ;$0CABDE |
     STA $00                                 ;$0CABE1 |
@@ -4640,11 +4640,11 @@ CODE_0CCC51:
     BPL CODE_0CCC82                         ;$0CCC63 |
     JSR CODE_0CD373                         ;$0CCC65 |
     LDX.w CutsceneID_13C6                   ;$0CCC68 |
-    LDA.l CutsceneBgColor-1,X               ;$0CCC6B |
+    LDA.l cutscene_BG_color_009451-1,X      ;$0CCC6B |
     ASL                                     ;$0CCC6F |
     TAX                                     ;$0CCC70 |
     REP #$20                                ;$0CCC71 | A->16
-    LDA.l Palettes,X                        ;$0CCC73 |
+    LDA.l palettes_00B0A0,X                 ;$0CCC73 |
     STA.w $0701                             ;$0CCC77 |
     SEP #$20                                ;$0CCC7A | A->8
     INC.w Layer1ScrollType_1442             ;$0CCC7C |

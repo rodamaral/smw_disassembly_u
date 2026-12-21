@@ -141,7 +141,7 @@ upload_SPC_samples_0080FD:
     STA.w $0002                             ;$008109 |
     BRA start_SPC_upload_00811D             ;$00810C /
 
-upload_music_bank_1:
+upload_music_bank_1_00810E:
     LDA.b #music_bank_1                     ;$00810E \ Set up pointer at $00 to the SPC data ($0E98B1)
     STA.w $0000                             ;$008110 |
     LDA.b #music_bank_1>>8                  ;$008113 | Map Music
@@ -158,19 +158,19 @@ start_SPC_upload_00811D:                    ;        \
     STZ.w LastUsedMusic_1DFF-2,X            ;$00812D ||
     DEX                                     ;$008130 ||
     BPL -                                   ;$008131 |/
-SPC_upload_return:                          ;        |
+SPC_upload_return_008133:                   ;        |
     RTS                                     ;$008133 /
 
 upload_level_music_008134:
     LDA.w BonusGameFlag_1425                ;$008134 \ Load bank 2 music if you are going to a bonus game
-    BNE upload_music_bank_2                 ;$008137 |
+    BNE upload_music_bank_2_008148          ;$008137 |
     LDA.w OverworldOverride_0109            ;$008139 | Load bank 2 music if this is the intro level
     CMP.b #$E9                              ;$00813C |
-    BEQ upload_music_bank_2                 ;$00813E |
+    BEQ upload_music_bank_2_008148          ;$00813E |
     ORA.w SublevelCount_141A                ;$008140 | If you are transitioning levels reupload music
     ORA.w DisableMarioStart_141D            ;$008143 |
-    BNE SPC_upload_return                   ;$008146 /
-upload_music_bank_2:
+    BNE SPC_upload_return_008133            ;$008146 /
+upload_music_bank_2_008148:
     LDA.b #music_bank_2                     ;$008148 \ Set up pointer at $00 to the SPC data ($0EAED6)
     STA.w $0000                             ;$00814A |
     LDA.b #music_bank_2>>8                  ;$00814D |
@@ -179,7 +179,7 @@ upload_music_bank_2:
     STA.w $0002                             ;$008154 |
     BRA start_SPC_upload_00811D             ;$008157 /
 
-upload_music_bank_3:
+upload_music_bank_3_008159:
     LDA.b #music_bank_3                     ;$008159 \ Set up pointer at $00 to the SPC data ($03E400)
     STA.w $0000                             ;$00815B |
     LDA.b #music_bank_3>>8                  ;$00815E |
@@ -264,7 +264,7 @@ NMI_start_00816A:                           ;        \
 +   JSL upload_map16_strip_VRAM_0087AD      ;$008209 | Primary level data DMA
     LDA.w UploadMarioStart_143A             ;$00820D | Check if the transition screens need DMAed
     BEQ +                                   ;$008210 |\
-    JSR DMA_transition_screen               ;$008212 || DMA start/bonus/game over/time up transition screens
+    JSR DMA_transition_screen_00A7C2        ;$008212 || DMA start/bonus/game over/time up transition screens
     BRA .skip_OW_NMI                        ;$008215 |/ Skip past regular and OW NMI
 
 +   JSR DMA_animated_level_tiles_00A390     ;$008217 | DMA animated level tiles (plus animated palettes)
@@ -282,10 +282,10 @@ NMI_start_00816A:                           ;        \
     DEY                                     ;$00822D ||  and handle the regular OW routines
     CPY.b #!SubmapUpdate_04                 ;$00822E ||
     BCS +                                   ;$008230 ||\
-    JSR DMA_OW_tilemap                      ;$008232 ||/ OW layer 1 and 2 DMA
+    JSR DMA_OW_tilemap_00A529               ;$008232 ||/ OW layer 1 and 2 DMA
     BRA .regular_OW_bypass                  ;$008235 |/ Skip over various unneeded OW DMAs
 
-+   JSR DMA_animated_OW_tiles               ;$008237 | DMA animated OW tiles (plus animated palettes)
++   JSR DMA_animated_OW_tiles_00A4E3        ;$008237 | DMA animated OW tiles (plus animated palettes)
     JSR dynamic_sprite_DMA_00A300           ;$00823A | DMA Mario/Yoshi/Vertical fireball
 .skip_OW_NMI:                               ;        |
     JSR load_stripe_image_0085D2            ;$00823D | Upload Stripe image data
@@ -357,7 +357,7 @@ NMI_start_00816A:                           ;        \
     INC.b LagFlag_10                        ;$0082C8 | Otherwise increment the lag counter
     LDA.w UploadMarioStart_143A             ;$0082CA | Check if the transition screens need DMAed
     BEQ +                                   ;$0082CD |\
-    JSR DMA_transition_screen               ;$0082CF || DMA start/bonus/game over/time up transition screens
+    JSR DMA_transition_screen_00A7C2        ;$0082CF || DMA start/bonus/game over/time up transition screens
     BRA ..mode_7_draw_status_bar            ;$0082D2 |/ Skip dynamic graphics DMA
 
 +   JSR restore_SP1_tiles_00A436            ;$0082D4 | DMA $0BF6 to VRAM, redundant due to graphics upload
@@ -424,7 +424,7 @@ NMI_start_00816A:                           ;        \
     LDA.w ActiveBoss_13FC                   ;$008363 || If we are fighting Morton or Roy
     ASL                                     ;$008366 ||
     TAX                                     ;$008367 ||
-    LDA.w boss_ceiling_height,X             ;$008368 || Check against the boss ceiling height
+    LDA.w boss_ceiling_height_00F8E8,X      ;$008368 || Check against the boss ceiling height
     CMP.b #$2A                              ;$00836B || Instead of something simple like CMP #$02 : BCC
     BNE +                                   ;$00836D || Skip the VTimer change
     LDY.b #$2D                              ;$00836F |/ Load alternative VTimer trigger position
@@ -442,7 +442,7 @@ IRQ_start_008374:                           ;        \
     PLB                                     ;$00837D |
     SEP #$30                                ;$00837E | AXY->8
     LDA.w $4211                             ;$008380 |
-    BPL IRQ_return                          ;$008383 | return if the IRQ status flag is not triggered
+    BPL IRQ_return_0083B2                   ;$008383 | return if the IRQ status flag is not triggered
     LDA.b #$81                              ;$008385 | Load NMI enabled, autojoy enabled
     LDY.w IRQNMICommand_0D9B                ;$008387 |
     BMI mode_7_IRQ_0083DA                   ;$00838A | branch if we are in a mode 7 level
@@ -458,12 +458,12 @@ IRQ_NMI_finish_00838C:                      ;        |
     STA.w $2112                             ;$0083A0 |
     LDA.b Layer3YPos_24+1                   ;$0083A3 |
     STA.w $2112                             ;$0083A5 |
-mode_7_IRQ_return:                          ;        |
+mode_7_IRQ_return_0083A8:                   ;        |
     LDA.b MainBGMode_3E                     ;$0083A8 | Set the BG mode
     STA.w $2105                             ;$0083AA |
     LDA.b ColorSettings_40                  ;$0083AD | Set any color math settings
     STA.w $2131                             ;$0083AF |
-IRQ_return:                                 ;        |
+IRQ_return_0083B2:                          ;        |
     REP #$30                                ;$0083B2 | Restore everything saved at the beginning of NMI
     PLB                                     ;$0083B4 |
     PLY                                     ;$0083B5 |
@@ -481,7 +481,7 @@ mode_7_IRQ_0083DA:                          ;        \
     LDY.b #$14                              ;$0083C6 |\ short wait for HBlank, use a short wait to
     JSR wait_for_hblank_00843B              ;$0083C8 |/ account for the JSR of the scroll routine
     JSR mode_7_static_BG_scroll_008416      ;$0083CB | Set the status bar scroll
-    BRA mode_7_IRQ_return                   ;$0083CE /
+    BRA mode_7_IRQ_return_0083A8            ;$0083CE /
 
 .first_IRQ                                  ;        \ 
     INC.b IRQType_11                        ;$0083D0 | Set first IRQ as triggered
@@ -516,7 +516,7 @@ mode_7_scroll_0083F3:                       ;        \
     STA.w $210E                             ;$00840C |
     LDA.b Mode7YPos_3C+1                    ;$00840F |
     STA.w $210E                             ;$008411 |
-    BRA IRQ_return                          ;$008414 /
+    BRA IRQ_return_0083B2                   ;$008414 /
 
 mode_7_static_BG_scroll_008416:             ;        \ 
     LDA.b #$59                              ;$008416 | set layer 1 tilemap address to $5800, mirror X
@@ -612,7 +612,7 @@ load_stripe_image_0084C8:                   ;        \
     PLB                                     ;$0084CE | Restore bank
     RTL                                     ;$0084CF / Done with stripe image uploading
 
-stripe_images:
+stripe_images_0084D0:
     dl DynamicStripeImage_7F837D            ;$7F837D
     dl DATA_05B375                          ;$05B375
     dl DATA_04A400                          ;$04A400
@@ -702,11 +702,11 @@ stripe_images:
 
 load_stripe_image_0085D2:                   ;        \
     LDY.b StripeImage_12                    ;$0085D2 | Load the stripe index pointer
-    LDA.w stripe_images,Y                   ;$0085D4 | Load and store the low byte
+    LDA.w stripe_images_0084D0,Y            ;$0085D4 | Load and store the low byte
     STA $00                                 ;$0085D7 |
-    LDA.w stripe_images+1,Y                 ;$0085D9 | Load and store the high byte
+    LDA.w stripe_images_0084D0+1,Y          ;$0085D9 | Load and store the high byte
     STA $01                                 ;$0085DC |
-    LDA.w stripe_images+2,Y                 ;$0085DE | Load and store the bank byte
+    LDA.w stripe_images_0084D0+2,Y          ;$0085DE | Load and store the bank byte
     STA $02                                 ;$0085E1 |
     JSR DMA_stripe_image_00871E             ;$0085E3 | DMA the actual stripe image
     LDA.b StripeImage_12                    ;$0085E6 |
@@ -1409,7 +1409,7 @@ DATA_008B58:
     db $FC,$3A,$38,$3B,$38,$3B,$38,$3A
     db $78
 
-DATA_008C89:
+default_status_bar_tiles_008C89:
     db $30,$28,$31,$28,$32,$28,$33,$28
     db $34,$28,$FC,$38,$FC,$3C,$FC,$3C
     db $FC,$3C,$FC,$3C,$FC,$38,$FC,$38
@@ -1426,19 +1426,18 @@ DATA_008C89:
     db $FC,$38,$FC,$38,$00,$38,$3A,$B8
     db $3B,$B8,$3B,$B8,$3A,$F8
 
-GM04DoDMA:
+base_statusbar_to_VRAM_008CFF:
     LDA.b #$80
     STA.w $2115                             ;$008D01 |
     LDA.b #$2E                              ;$008D04 |
     STA.w $2116                             ;$008D06 |
     LDA.b #$50                              ;$008D09 |
     STA.w $2117                             ;$008D0B |
-    LDX.b #$06                              ;$008D0E |
-CODE_008D10:
-    LDA.w DATA_008D90,X
-    STA.w $4310,X                           ;$008D13 |
-    DEX                                     ;$008D16 |
-    BPL CODE_008D10                         ;$008D17 |
+    LDX.b #$06                              ;$008D0E | X: loop counter
+-   LDA.w .DMA_dest_502E_008D90,X           ;$008D10 |\ execute DMA for the top line
+    STA.w $4310,X                           ;$008D13 ||
+    DEX                                     ;$008D16 ||
+    BPL -                                   ;$008D17 |/ loop while X is nonnegative
     LDA.b #$02                              ;$008D19 |
     STA.w DMAEnable_420B                    ;$008D1B |
     LDA.b #$80                              ;$008D1E |
@@ -1447,12 +1446,11 @@ CODE_008D10:
     STA.w $2116                             ;$008D25 |
     LDA.b #$50                              ;$008D28 |
     STA.w $2117                             ;$008D2A |
-    LDX.b #$06                              ;$008D2D |
-CODE_008D2F:
-    LDA.w DATA_008D97,X
-    STA.w $4310,X                           ;$008D32 |
-    DEX                                     ;$008D35 |
-    BPL CODE_008D2F                         ;$008D36 |
+    LDX.b #$06                              ;$008D2D | X: loop counter
+-   LDA.w .DMA_dest_5042_008D97,X           ;$008D2F |\ execute DMA for the second line
+    STA.w $4310,X                           ;$008D32 ||
+    DEX                                     ;$008D35 ||
+    BPL -                                   ;$008D36 |/ loop while X is nonnegative
     LDA.b #$02                              ;$008D38 |
     STA.w DMAEnable_420B                    ;$008D3A |
     LDA.b #$80                              ;$008D3D |
@@ -1461,12 +1459,11 @@ CODE_008D2F:
     STA.w $2116                             ;$008D44 |
     LDA.b #$50                              ;$008D47 |
     STA.w $2117                             ;$008D49 |
-    LDX.b #$06                              ;$008D4C |
-CODE_008D4E:
-    LDA.w DATA_008D9E,X
-    STA.w $4310,X                           ;$008D51 |
-    DEX                                     ;$008D54 |
-    BPL CODE_008D4E                         ;$008D55 |
+    LDX.b #$06                              ;$008D4C | X: loop counter
+-   LDA.w .DMA_dest_5063_008D9E,X           ;$008D4E |\ execute DMA for the third line
+    STA.w $4310,X                           ;$008D51 ||
+    DEX                                     ;$008D54 ||
+    BPL -                                   ;$008D55 |/ loop while X is nonnegative
     LDA.b #$02                              ;$008D57 |
     STA.w DMAEnable_420B                    ;$008D59 |
     LDA.b #$80                              ;$008D5C |
@@ -1475,37 +1472,35 @@ CODE_008D4E:
     STA.w $2116                             ;$008D63 |
     LDA.b #$50                              ;$008D66 |
     STA.w $2117                             ;$008D68 |
-    LDX.b #$06                              ;$008D6B |
-CODE_008D6D:
-    LDA.w DATA_008DA5,X
-    STA.w $4310,X                           ;$008D70 |
-    DEX                                     ;$008D73 |
-    BPL CODE_008D6D                         ;$008D74 |
+    LDX.b #$06                              ;$008D6B | X: loop counter
+-   LDA.w .DMA_dest_508E_008DA5,X           ;$008D6D |\ execute DMA for the last line
+    STA.w $4310,X                           ;$008D70 ||
+    DEX                                     ;$008D73 ||
+    BPL -                                   ;$008D74 |/ loop while X is nonnegative
     LDA.b #$02                              ;$008D76 |
     STA.w DMAEnable_420B                    ;$008D78 |
-    LDX.b #$36                              ;$008D7B |
+    LDX.b #$36                              ;$008D7B | X: loop counter
     LDY.b #$6C                              ;$008D7D |
-CODE_008D7F:
-    LDA.w DATA_008C89,Y
-    STA.w StatusBar_0EF9,X                  ;$008D82 |
-    DEY                                     ;$008D85 |
-    DEY                                     ;$008D86 |
-    DEX                                     ;$008D87 |
-    BPL CODE_008D7F                         ;$008D88 |
+-   LDA.w default_status_bar_tiles_008C89,Y ;$008D7F |\ clear status bar
+    STA.w StatusBar_0EF9,X                  ;$008D82 ||
+    DEY                                     ;$008D85 ||
+    DEY                                     ;$008D86 ||
+    DEX                                     ;$008D87 ||
+    BPL -                                   ;$008D88 |/ loop while X is nonnegative
     LDA.b #$28                              ;$008D8A |
-    STA.w InGameTimerFrames_0F30            ;$008D8C |
+    STA.w InGameTimerFrames_0F30            ;$008D8C | reset level clock frame
     RTS                                     ;$008D8F |
 
-DATA_008D90:
+.DMA_dest_502E_008D90
     db $01,$18,$81,$8C,$00,$08,$00
 
-DATA_008D97:
+.DMA_dest_5042_008D97
     db $01,$18,$89,$8C,$00,$38,$00
 
-DATA_008D9E:
+.DMA_dest_5063_008D9E
     db $01,$18,$C1,$8C,$00,$36,$00
 
-DATA_008DA5:
+.DMA_dest_508E_008DA5
     db $01,$18,$F7,$8C,$00,$08,$00
 
 draw_status_bar_008DAC:
@@ -2213,10 +2208,10 @@ turn_off_IO_00937D:
     STA.w $2100                             ;$009385 |
     RTS                                     ;$009388 |
 
-nintendo_positions:
+nintendo_positions_009389:
     db $60,$70,$80,$90
 
-nintendo_tiles:
+nintendo_tiles_00938D:
     db $02,$04,$06,$08
 
 GM00_nintendo_load_009391:
@@ -2225,11 +2220,11 @@ GM00_nintendo_load_009391:
     JSR CODE_00A993                         ;$009397 |
     LDY.b #$0C                              ;$00939A |
     LDX.b #$03                              ;$00939C |
--   LDA.w nintendo_positions,X              ;$00939E |
+-   LDA.w nintendo_positions_009389,X       ;$00939E |
     STA.w OAMMirror_0200,Y                  ;$0093A1 |
     LDA.b #$70                              ;$0093A4 |
     STA.w $0201,Y                           ;$0093A6 |
-    LDA.w nintendo_tiles,X                  ;$0093A9 |
+    LDA.w nintendo_tiles_00938D,X           ;$0093A9 |
     STA.w $0202,Y                           ;$0093AC |
     LDA.b #$30                              ;$0093AF |
     STA.w $0203,Y                           ;$0093B1 |
@@ -2316,26 +2311,26 @@ CODE_009443:
     STA $01                                 ;$00944C |
     JMP CODE_00CA88                         ;$00944E |
 
-CutsceneBgColor:
+cutscene_BG_color_009451:
     db $02,$00,$04,$01,$00,$06,$04
 
-CutsceneCastlePal:
+cutscene_castle_pal_009458:
     db $03,$06,$05,$06,$03,$03,$06,$06
 DATA_009460:
     db $03,$FF,$FF,$C9,$0F,$FF,$CC,$C9
 
 GM19_credits_castle_load_009468:
     JSR clear_out_layer3_0085FA
-    JSR Clear_1A_13D3                       ;$00946B |
+    JSR clear_level_WRAM_00A1A6             ;$00946B |
     JSR set_up_screen_008A79                ;$00946E |
     LDX.w CutsceneID_13C6                   ;$009471 |
     LDA.b #!TilesetCastleDestruction_18     ;$009474 |
     STA.w ObjectTileset_1931                ;$009476 |
     LDA.b #$14                              ;$009479 |
     STA.w SpriteTileset_192B                ;$00947B |
-    LDA.w CutsceneBgColor-1,X               ;$00947E |
+    LDA.w cutscene_BG_color_009451-1,X      ;$00947E |
     STA.w BackAreaColor_192F                ;$009481 |
-    LDA.w CutsceneCastlePal,X               ;$009484 |
+    LDA.w cutscene_castle_pal_009458,X      ;$009484 |
     STA.w BackgroundPalette_1930            ;$009487 |
     STZ.w SpritePalette_192E                ;$00948A |
     LDA.b #$01                              ;$00948D |
@@ -2346,7 +2341,7 @@ GM19_credits_castle_load_009468:
     LDA.b #$D2                              ;$009499 ||
     STA.b StripeImage_12                    ;$00949B ||
     JSR load_stripe_image_0085D2            ;$00949D ||
-    JSR upload_music_bank_3                 ;$0094A0 ||
+    JSR upload_music_bank_3_008159          ;$0094A0 ||
     JSL CODE_0C93DD                         ;$0094A3 ||
     JSR disable_HDMA_009260                 ;$0094A7 ||
     INC.w ObjectTileset_1931                ;$0094AA ||
@@ -2370,7 +2365,7 @@ GM19_credits_castle_load_009468:
     SEP #$20                                ;$0094D2 | A->8
     INC.w CarryingFlagMirror_148F           ;$0094D4 |
 .CODE_0094D7:
-    JSR upload_sprite_gfx_00A9DA
+    JSR upload_sprite_GFX_00A9DA
     JSR load_palette_00ABED                 ;$0094DA |
     JSR upload_palettes_to_CGRAM_00922F     ;$0094DD |
     LDX.b #$0B                              ;$0094E0 | X: loop counter
@@ -2485,7 +2480,7 @@ GM21_ending_enemy_load_0095BC:
 
 GM23_ending_enemy_scene_0095C1:
     JSR clear_out_layer3_0085FA
-    JSR Clear_1A_13D3                       ;$0095C4 |
+    JSR clear_level_WRAM_00A1A6             ;$0095C4 |
     JSR set_up_screen_008A79                ;$0095C7 |
     JSL CODE_0CAD8C                         ;$0095CA |
     JSL load_layer2_and_sprites_05801E      ;$0095CE |
@@ -2502,7 +2497,7 @@ GM23_ending_enemy_scene_0095C1:
     LDA.b #$17                              ;$0095E4 |
     STA.w SpriteTileset_192B                ;$0095E6 |
 .CODE_0095E9:
-    JSR upload_sprite_gfx_00A9DA
+    JSR upload_sprite_GFX_00A9DA
     JSR load_palette_00ABED                 ;$0095EC |
     JSL load_level_layers_05809E            ;$0095EF |
     JSR set_animated_tiles_00A5F9           ;$0095F3 |
@@ -2511,7 +2506,7 @@ GM23_ending_enemy_scene_0095C1:
     CMP.b #$0C                              ;$0095FD |
     BNE +                                   ;$0095FF |
     LDX.b #$0B                              ;$009601 |
--   LDA.w BowserEndPalette,X                ;$009603 |\
+-   LDA.w bowser_end_palette_00B3C0,X       ;$009603 |\
     STA.w $0807,X                           ;$009606 ||
     LDA.w DATA_00B3CC,X                     ;$009609 ||
     STA.w $0827,X                           ;$00960C ||
@@ -2539,7 +2534,7 @@ GM25_ending_enemy_main_00962C:
 
 GM27_the_end_load_00963D:
     JSR clear_out_layer3_0085FA
-    JSR Clear_1A_13D3                       ;$009640 |
+    JSR clear_level_WRAM_00A1A6             ;$009640 |
     JSR set_up_screen_008A79                ;$009643 |
     JSR CODE_00955E                         ;$009646 |
     LDA.b #$19                              ;$009649 |
@@ -2548,10 +2543,10 @@ GM27_the_end_load_00963D:
     STA.w BackAreaColor_192F                ;$009650 |
     LDA.b #$03                              ;$009653 |
     STA.w BackgroundPalette_1930            ;$009655 |
-    JSR upload_sprite_gfx_00A9DA            ;$009658 |
+    JSR upload_sprite_GFX_00A9DA            ;$009658 |
     JSR load_palette_00ABED                 ;$00965B |
     LDX.b #$0B                              ;$00965E |
--   LDA.w TheEndPalettes,X                  ;$009660 |\
+-   LDA.w the_end_palettes_00B70E,X         ;$009660 |\
     STA.w $08A7,X                           ;$009663 ||
     LDA.w DATA_00B71A,X                     ;$009666 ||
     STA.w $08C7,X                           ;$009669 ||
@@ -2597,7 +2592,7 @@ GM03_title_load_1_0096AE:
     BPL -                                   ;$0096BC |/
     LDA.w OverworldOverride_0109            ;$0096BE |
     BNE +                                   ;$0096C1 |\
-    JSR upload_music_bank_1                 ;$0096C3 ||
+    JSR upload_music_bank_1_00810E          ;$0096C3 ||
     LDA.b #!MusicTitleScreen_01             ;$0096C6 ||
     STA.w SPCIO2_1DFB                       ;$0096C8 |/
 +   LDA.b #$EB                              ;$0096CB |
@@ -2776,7 +2771,7 @@ load_boss_room_0097BC:
 .reznor_00983b
     LDA.b #$13
 +   STA.w SpriteTileset_192B                ;$00983D |
-    JSR upload_sprite_gfx_00A9DA            ;$009840 |
+    JSR upload_sprite_GFX_00A9DA            ;$009840 |
     LDA.b #$11                              ;$009843 |
     STA.w $212E                             ;$009845 |
     STZ.w $212D                             ;$009848 |
@@ -2787,7 +2782,7 @@ load_boss_room_0097BC:
     STA.b OBJCWWindow_43                    ;$009854 |
     LDA.b #$20                              ;$009856 |
     STA.b ColorAddition_44                  ;$009858 |
-    JSR GM04DoDMA                           ;$00985A |
+    JSR base_statusbar_to_VRAM_008CFF       ;$00985A |
     JSR set_mode7_params_008ACD             ;$00985D |
 run_level_physics_009860:
     JSL draw_mario_and_yoshi_00E2BD
@@ -2907,7 +2902,7 @@ CODE_009925:
     ASL                                     ;$009963 |
     TAX                                     ;$009964 |
     LDY.w #$02C0                            ;$009965 |
-    LDA.w boss_ceiling_height,X             ;$009968 |
+    LDA.w boss_ceiling_height_00F8E8,X      ;$009968 |
     BPL +                                   ;$00996B |\
     LDY.w #$FB80                            ;$00996D |/
 +   CMP.w #$0012                            ;$009970 |
@@ -3286,10 +3281,10 @@ CODE_009C13:
     JSR CODE_009D29                         ;$009C1B |
     RTL                                     ;$009C1E |
 
-IntroControlData:
+intro_control_data_009C1F:
     db $41
 
-ItrCntrlrSqnc:
+itr_cntrlr_sqnc_009C20:
     db $0F,$C1,$30,$00,$10,$42,$20,$41
     db $70,$81,$11,$00,$80,$82,$0C,$00
     db $30,$C1,$30,$41,$60,$C1,$10,$00
@@ -3308,7 +3303,7 @@ GM07_title_main_009C64:
     LDX.w TitleInputIndex_1DF4              ;$009C6F |
     DEC.w IntroSequenceTimer_1DF5           ;$009C72 |
     BNE +                                   ;$009C75 |
-    LDA.w ItrCntrlrSqnc,X                   ;$009C77 |
+    LDA.w itr_cntrlr_sqnc_009C20,X          ;$009C77 |
     STA.w IntroSequenceTimer_1DF5           ;$009C7A |
     INX                                     ;$009C7D |
     INX                                     ;$009C7E |
@@ -3858,7 +3853,7 @@ GM0C_overworld_load_00A087:
     LDA.w EnteringStarWarp_1B9C             ;$00A08A |
     BEQ +                                   ;$00A08D |
     JSL star_warp_to_submap_04853B          ;$00A08F |
-+   JSR Clear_1A_13D3                       ;$00A093 |
++   JSR clear_level_WRAM_00A1A6             ;$00A093 |
     LDA.w OverworldOverride_0109            ;$00A096 |
     BEQ .not_intro_level_00A0B0             ;$00A099 |
     LDA.b #$B0                              ;$00A09B | Entering Intro Level:
@@ -3872,7 +3867,7 @@ GM0C_overworld_load_00A087:
 
 .not_intro_level_00A0B0:
     JSR clear_out_layer3_0085FA
-    JSR upload_music_bank_1                 ;$00A0B3 |
+    JSR upload_music_bank_1_00810E          ;$00A0B3 |
     JSR set_up_screen_008A79                ;$00A0B6 |
     STZ.w MusicBackup_0DDA                  ;$00A0B9 |
     LDX.w CurrentPlayer_0DB3                ;$00A0BC |
@@ -3932,7 +3927,7 @@ GM0C_overworld_load_00A087:
     STA.b Layer1YPos_1C                     ;$00A13E |
     STA.b Layer2YPos_20                     ;$00A140 |
     SEP #$20                                ;$00A142 | A->8
-    JSR upload_sprite_gfx_00A9DA            ;$00A144 |
+    JSR upload_sprite_GFX_00A9DA            ;$00A144 |
     LDY.b #$14                              ;$00A147 |
     JSL CODE_00BA28                         ;$00A149 |
     JSR CODE_00AD25                         ;$00A14D |
@@ -3973,17 +3968,19 @@ copy_from_save_buffer_00A195:
     SEP #$10                                ;$00A1A3 | XY->8
     RTS                                     ;$00A1A5 |
 
-Clear_1A_13D3:
+; clears most level WRAM
+; clears $1A-$D7 and $13D3-$1BA1
+clear_level_WRAM_00A1A6:
     REP #$10                                ;$00A1A6 | XY->16
     SEP #$20                                ;$00A1A8 | A->8
     LDX.w #$00BD                            ;$00A1AA |
--   STZ.b Layer1XPos_1A,X                   ;$00A1AD |
-    DEX                                     ;$00A1AF |
-    BPL -                                   ;$00A1B0 |
+-   STZ.b Layer1XPos_1A,X                   ;$00A1AD |\
+    DEX                                     ;$00A1AF ||
+    BPL -                                   ;$00A1B0 |/
     LDX.w #$07CE                            ;$00A1B2 |
--   STZ.w RamLevelReset_13D3,X              ;$00A1B5 |
-    DEX                                     ;$00A1B8 |
-    BPL -                                   ;$00A1B9 |
+-   STZ.w RamLevelReset_13D3,X              ;$00A1B5 |\
+    DEX                                     ;$00A1B8 ||
+    BPL -                                   ;$00A1B9 |/
     SEP #$10                                ;$00A1BB | XY->8
     RTS                                     ;$00A1BD |
 
@@ -3994,10 +3991,10 @@ GM0E_overworld_main_00A1BE:
     JSL handle_overworld_048241             ;$00A1C7 |
     JMP consolidate_OAM_008494              ;$00A1CB |
 
-GrndShakeDispYLo:
+grnd_shake_disp_y_lo_00A1CE:
     db $FE,$00,$02,$00
 
-GrndShakeDispYHi:
+grnd_shake_disp_y_hi_00A1D2:
     db $FF,$00,$00,$00
 
 DATA_00A1D6:
@@ -4019,7 +4016,7 @@ GM14_main_level_00A1DA:
     JSR disable_controls_00F62D             ;$00A1F2 ||
     CMP.b #$1C                              ;$00A1F5 ||
     BCS +                                   ;$00A1F7 ||
-    JSR SetMarioPeaceImg                    ;$00A1F9 ||
+    JSR set_mario_peace_img_00ca30          ;$00A1F9 ||
     LDA.b #!AniDoor_0D                      ;$00A1FC ||
     STA.b PlayerAnimation_71                ;$00A1FE |/
 +   ORA.b PlayerAnimation_71                ;$00A200 |
@@ -4119,12 +4116,12 @@ GM14_main_level_00A1DA:
     DEC.w ScreenShakeTimer_1887             ;$00A2BA || If there is time for shaking layer 1
     AND.b #$03                              ;$00A2BD || slightly shift the camera vertically
     TAY                                     ;$00A2BF ||
-    LDA.w GrndShakeDispYLo,Y                ;$00A2C0 ||
+    LDA.w grnd_shake_disp_y_lo_00A1CE,Y     ;$00A2C0 ||
     STA.w ScreenShakeYOffset_1888           ;$00A2C3 ||
     CLC                                     ;$00A2C6 ||
     ADC.b Layer1YPos_1C                     ;$00A2C7 ||
     STA.b Layer1YPos_1C                     ;$00A2C9 ||
-    LDA.w GrndShakeDispYHi,Y                ;$00A2CB ||
+    LDA.w grnd_shake_disp_y_hi_00A1D2,Y     ;$00A2CB ||
     STA.w ScreenShakeYOffset_1888+1         ;$00A2CE ||
     ADC.b Layer1YPos_1C+1                   ;$00A2D1 ||
     STA.b Layer1YPos_1C+1                   ;$00A2D3 |/
@@ -4267,18 +4264,18 @@ DMA_animated_level_tiles_00A390:            ;        \
 .skip_slot_2                                ;$00A418 |
     SEP #$20                                ;        | 8 bit AXY
     LDA.b #$64                              ;$00A41A | Use color address #$64 (yoshi coin color)
-animate_yellow_level_tile:                  ;        |
+animate_yellow_level_tile_00A41C:           ;        |
     STZ $00                                 ;$00A41C | Clear the palette offset
-animate_red_level_tile:                     ;        |
+animate_red_level_tile_00A41E:              ;        |
     STA.w $2121                             ;$00A41E | Store the color address
     LDA.b Frame_14                          ;$00A421 | Use the frame counter to cycle the colors
     AND.b #$1C                              ;$00A423 |
     LSR                                     ;$00A425 | (($14) & #$1C) >> 1  (0 to 14 decimal)
     ADC $00                                 ;$00A426 |  Add the palette offset
     TAY                                     ;$00A428 |
-    LDA.w animated_palettes,Y               ;$00A429 | Store the animate color to CGRAM
+    LDA.w animated_palettes_00B60C,Y        ;$00A429 | Store the animate color to CGRAM
     STA.w $2122                             ;$00A42C |
-    LDA.w animated_palettes+1,Y             ;$00A42F |
+    LDA.w animated_palettes_00B60C+1,Y      ;$00A42F |
     STA.w $2122                             ;$00A432 |
     RTS                                     ;$00A435 /
 
@@ -4312,19 +4309,19 @@ restore_SP1_tiles_00A436:                   ;        \ (This routine is pretty m
 .return                                     ;        |
     RTS                                     ;$00A47E /
 
-RAM_color_pointers:
+RAM_color_pointers_00A47F:
     db $82,$06,$00,$05,$09,$00,$03,$07,$00
 
 upload_palette_CGRAM_00A488:
     LDY.w $0680                             ;$00A488 \ Load the RAM palette pointer index
-    LDX.w RAM_color_pointers+2,Y            ;$00A48B | Load and store the pointers bank
+    LDX.w RAM_color_pointers_00A47F+2,Y     ;$00A48B | Load and store the pointers bank
     STX $02                                 ;$00A48E |
     STZ $01                                 ;$00A490 | Zero out the low and high byte of the pointer
     STZ $00                                 ;$00A492 |
     STZ $04                                 ;$00A494 | Clear $04 for 16 bit access of $03
-    LDA.w RAM_color_pointers+1,Y            ;$00A496 | Load the low and high byte into A
+    LDA.w RAM_color_pointers_00A47F+1,Y     ;$00A496 | Load the low and high byte into A
     XBA                                     ;$00A499 |
-    LDA.w RAM_color_pointers,Y              ;$00A49A |
+    LDA.w RAM_color_pointers_00A47F,Y       ;$00A49A |
     REP #$10                                ;$00A49D | XY->16
     TAY                                     ;$00A49F | Use Y as the pointer index
 -   LDA [$00],Y                             ;$00A4A0 |\ If number of bytes to transfer is zero
@@ -4352,7 +4349,7 @@ upload_palette_CGRAM_00A488:
 
 .finished_upload:                           ;        |
     SEP #$10                                ;$00A4CF | XY->8
-    JSR set_BG_color                        ;$00A4D1 | Upload the BG color
+    JSR set_BG_color_00AE47                 ;$00A4D1 | Upload the BG color
     LDA.w $0680                             ;$00A4D4 | if not special upload, don't clear the special
     BNE +                                   ;$00A4D7 | upload index or number of bytes to transfer
     STZ.w $0681                             ;$00A4D9 |\ Reset special palette index
@@ -4361,7 +4358,7 @@ upload_palette_CGRAM_00A488:
 palette_upload_return_00A4E2:               ;        |
     RTS                                     ;$00A4E2 /
 
-DMA_animated_OW_tiles:                      ;        \ 
+DMA_animated_OW_tiles_00A4E3:               ;        \
     REP #$10                                ;$00A4E3 | XY->16
     LDA.b #$80                              ;$00A4E5 | Set VRAM increment after writing to $2119
     STA.w $2115                             ;$00A4E7 |
@@ -4381,25 +4378,25 @@ DMA_animated_OW_tiles:                      ;        \
     CMP.b #!OwSubmap_0A                     ;$00A50F |  updating the level tile palette animation
     BEQ palette_upload_return_00A4E2        ;$00A511 |
     LDA.b #$6D                              ;$00A513 | Load CGRAM color address
-    JSR animate_yellow_level_tile           ;$00A515 | Set the yellow level tile palette animation
+    JSR animate_yellow_level_tile_00A41C    ;$00A515 | Set the yellow level tile palette animation
     LDA.b #$10                              ;$00A518 | Set the palette table offset as #$10 (16 bytes)
     STA $00                                 ;$00A51A |
     LDA.b #$7D                              ;$00A51C | Load CGRAM color address
-    JMP animate_red_level_tile              ;$00A51E / Set the red level tile palette animation and return
+    JMP animate_red_level_tile_00A41E       ;$00A51E / Set the red level tile palette animation and return
 
-OW_VRAM_DMA_offset:
+OW_VRAM_DMA_offset_00A521:
     db $00,$04,$08,$0C
 
-OW_layer_2_DMA_offsets:
+OW_layer_2_DMA_offsets_00A525:
     db $00,$08,$10,$18
 
-DMA_OW_tilemap:                             ;        \ 
+DMA_OW_tilemap_00A529:                      ;        \
     LDA.b #$80                              ;$00A529 | Set VRAM mode increment after $2119 writes
     STA.w $2115                             ;$00A52B |
     STZ.w $2116                             ;$00A52E | Set the VRAM address to $3000 plus the block
     LDA.b #$30                              ;$00A531 |  Offset, $3000 is the layer 2 tilemap
     CLC                                     ;$00A533 |
-    ADC.w OW_VRAM_DMA_offset,Y              ;$00A534 |
+    ADC.w OW_VRAM_DMA_offset_00A521,Y       ;$00A534 |
     STA.w $2117                             ;$00A537 |
     LDX.b #$06                              ;$00A53A | Number of settings to load
 .layer_2_DMA_copy_loop                      ;        |\ DMA copy loop
@@ -4418,7 +4415,7 @@ DMA_OW_tilemap:                             ;        \
 .main_OW_DMA                                ;        |
     LDA.w $4313                             ;$00A555 | Offset the DMA source high byte to the current 
     CLC                                     ;$00A558 |  Block of layer 2 data
-    ADC.w OW_layer_2_DMA_offsets,Y          ;$00A559 |
+    ADC.w OW_layer_2_DMA_offsets_00A525,Y   ;$00A559 |
     STA.w $4313                             ;$00A55C |
     LDA.b #$02                              ;$00A55F | Run DMA on channel 1
     STA.w DMAEnable_420B                    ;$00A561 |
@@ -4427,7 +4424,7 @@ DMA_OW_tilemap:                             ;        \
     STZ.w $2116                             ;$00A569 | Set the VRAM address to $2000 plus the block
     LDA.b #$20                              ;$00A56C |  Offset, $2000 is the layer 1 tilemap
     CLC                                     ;$00A56E |
-    ADC.w OW_VRAM_DMA_offset,Y              ;$00A56F |
+    ADC.w OW_VRAM_DMA_offset_00A521,Y       ;$00A56F |
     STA.w $2117                             ;$00A572 |
     LDX.b #$06                              ;$00A575 | Number of settings to load
 .layer_1_DMA_copy_loop                      ;        |\ DMA copy loop
@@ -4458,7 +4455,7 @@ GM12_level_load_2_00A59C:
     JSR disable_controls_00F62D             ;$00A59F |
     STZ.w UploadMarioStart_143A             ;$00A5A2 |
     JSR set_up_screen_008A79                ;$00A5A5 |
-    JSR GM04DoDMA                           ;$00A5A8 |
+    JSR base_statusbar_to_VRAM_008CFF       ;$00A5A8 |
     JSL load_level_layers_05809E            ;$00A5AB |
     LDA.w IRQNMICommand_0D9B                ;$00A5AF |
     BPL .load_regular_level_00A5B9          ;$00A5B2 |
@@ -4466,7 +4463,7 @@ GM12_level_load_2_00A59C:
     BRA .common_level_00A5CF                ;$00A5B7 |
 
 .load_regular_level_00A5B9:
-    JSR upload_sprite_gfx_00A9DA
+    JSR upload_sprite_GFX_00A9DA
     JSR load_palette_00ABED                 ;$00A5BC |
     JSL reset_layer3_05BE8A                 ;$00A5BF |
     JSR load_layer3_009FB8                  ;$00A5C3 |
@@ -4747,7 +4744,7 @@ CODE_00A7B9:
     SEP #$20                                ;$00A7BF | A->8
     RTS                                     ;$00A7C1 |
 
-DMA_transition_screen:                      ;        \ 
+DMA_transition_screen_00A7C2:               ;        \
     REP #$20                                ;$00A7C2 | A->16, 8 bit XY
     LDX.b #$80                              ;$00A7C4 | Set VRAM to increment after writing $2119
     STX.w $2115                             ;$00A7C6 |
@@ -4865,7 +4862,7 @@ CODE_00A8B3:
     STA.w MarioStartFlag_1935               ;$00A8BF |
     RTS                                     ;$00A8C2 |
 
-SPRITEGFXLIST:
+sprite_GFX_list_00A8C3:
     db $00,$01,$13,$02,$00,$01,$12,$03
     db $00,$01,$13,$05,$00,$01,$13,$04
     db $00,$01,$13,$06,$00,$01,$13,$09
@@ -4879,7 +4876,8 @@ SPRITEGFXLIST:
     db $00,$22,$13,$2D,$00,$01,$0F,$22
     db $00,$26,$2E,$22,$21,$0B,$25,$0A
     db $00,$0D,$24,$22,$2C,$30,$2D,$0E
-OBJECTGFXLIST:
+
+object_GFX_list_00A92B:
     db $14,$17,$19,$15,$14,$17,$1B,$18
     db $14,$17,$1B,$16,$14,$17,$0C,$1A
     db $14,$17,$1B,$08,$14,$17,$0C,$07
@@ -4924,7 +4922,7 @@ CODE_00A9B2:
     LDA.b #$60                              ;$00A9C7 |
     STA.w $2117                             ;$00A9C9 |
     LDY.b #$00                              ;$00A9CC |
-    JSR UploadGFXFile                       ;$00A9CE |
+    JSR upload_GFX_file_00AA6B              ;$00A9CE |
     RTS                                     ;$00A9D1 |
 
 DATA_00A9D2:
@@ -4933,7 +4931,7 @@ DATA_00A9D2:
 DATA_00A9D6:
     db $18,$10,$08,$00
 
-upload_sprite_gfx_00A9DA:
+upload_sprite_GFX_00A9DA:
     LDA.b #$80
     STA.w $2115                             ;$00A9DC |
     LDX.b #$03                              ;$00A9DF |
@@ -4941,83 +4939,78 @@ upload_sprite_gfx_00A9DA:
     ASL                                     ;$00A9E4 |
     ASL                                     ;$00A9E5 |
     TAY                                     ;$00A9E6 |
-CODE_00A9E7:
-    LDA.w SPRITEGFXLIST,Y
-    STA $04,X                               ;$00A9EA |
-    INY                                     ;$00A9EC |
-    DEX                                     ;$00A9ED |
-    BPL CODE_00A9E7                         ;$00A9EE |
+-   LDA.w sprite_GFX_list_00A8C3,Y          ;$00A9E7 |\
+    STA $04,X                               ;$00A9EA ||
+    INY                                     ;$00A9EC ||
+    DEX                                     ;$00A9ED ||
+    BPL -                                   ;$00A9EE |/
     LDA.b #$03                              ;$00A9F0 |
     STA $0F                                 ;$00A9F2 |
-GFXTransferLoop:
-    LDX $0F
-    STZ.w $2116                             ;$00A9F6 |
-    LDA.w DATA_00A9D2,X                     ;$00A9F9 |
-    STA.w $2117                             ;$00A9FC |
-    LDY $04,X                               ;$00A9FF |
-    LDA.w SpriteGFXFile_0101,X              ;$00AA01 |
-    CMP $04,X                               ;$00AA04 |
-    BEQ DontUploadSpr                       ;$00AA06 |
-    JSR UploadGFXFile                       ;$00AA08 |
-DontUploadSpr:
-    DEC $0F
-    BPL GFXTransferLoop                     ;$00AA0D |
+.GFX_transfer_loop_00A9F4                   ;        |\
+    LDX $0F                                 ;$00A9F4 ||
+    STZ.w $2116                             ;$00A9F6 ||
+    LDA.w DATA_00A9D2,X                     ;$00A9F9 ||
+    STA.w $2117                             ;$00A9FC ||
+    LDY $04,X                               ;$00A9FF ||
+    LDA.w SpriteGFXFile_0101,X              ;$00AA01 ||
+    CMP $04,X                               ;$00AA04 ||
+    BEQ +                                   ;$00AA06 ||\
+    JSR upload_GFX_file_00AA6B              ;$00AA08 ||/
++   DEC $0F                                 ;$00AA0B ||
+    BPL .GFX_transfer_loop_00A9F4           ;$00AA0D |/
     LDX.b #$03                              ;$00AA0F |
-UpdtCrrntSpritGFX:
-    LDA $04,X
-    STA.w SpriteGFXFile_0101,X              ;$00AA13 |
-    DEX                                     ;$00AA16 |
-    BPL UpdtCrrntSpritGFX                   ;$00AA17 |
+.update_current_sprt_GFX_00AA11             ;        |\
+    LDA $04,X                               ;$00AA11 ||
+    STA.w SpriteGFXFile_0101,X              ;$00AA13 ||
+    DEX                                     ;$00AA16 ||
+    BPL .update_current_sprt_GFX_00AA11     ;$00AA17 |/
     LDA.w ObjectTileset_1931                ;$00AA19 |
     CMP.b #!TilesetMode7_FE                 ;$00AA1C |
-    BCS SetallFGBG80                        ;$00AA1E |
+    BCS .SetallFGBG80                       ;$00AA1E |
     LDX.b #$03                              ;$00AA20 |
     LDA.w ObjectTileset_1931                ;$00AA22 |
     ASL                                     ;$00AA25 |
     ASL                                     ;$00AA26 |
     TAY                                     ;$00AA27 |
-PrepLoadFGBG:
-    LDA.w OBJECTGFXLIST,Y
-    STA $04,X                               ;$00AA2B |
-    INY                                     ;$00AA2D |
-    DEX                                     ;$00AA2E |
-    BPL PrepLoadFGBG                        ;$00AA2F |
+.prepare_load_FGBG_00AA28                   ;        |\
+    LDA.w object_GFX_list_00A92B,Y          ;$00AA28 ||
+    STA $04,X                               ;$00AA2B ||
+    INY                                     ;$00AA2D ||
+    DEX                                     ;$00AA2E ||
+    BPL .prepare_load_FGBG_00AA28           ;$00AA2F |/
     LDA.b #$03                              ;$00AA31 |
     STA $0F                                 ;$00AA33 |
-CODE_00AA35:
-    LDX $0F
-    STZ.w $2116                             ;$00AA37 |
-    LDA.w DATA_00A9D6,X                     ;$00AA3A |
-    STA.w $2117                             ;$00AA3D |
-    LDY $04,X                               ;$00AA40 |
-    LDA.w BackgroundGFXFile_0105,X          ;$00AA42 |
-    CMP $04,X                               ;$00AA45 |
-    BEQ NoUploadFGBG                        ;$00AA47 |
-    JSR UploadGFXFile                       ;$00AA49 |
-NoUploadFGBG:
-    DEC $0F
-    BPL CODE_00AA35                         ;$00AA4E |
+-   LDX $0F                                 ;$00AA35 |\
+    STZ.w $2116                             ;$00AA37 ||
+    LDA.w DATA_00A9D6,X                     ;$00AA3A ||
+    STA.w $2117                             ;$00AA3D ||
+    LDY $04,X                               ;$00AA40 ||
+    LDA.w BackgroundGFXFile_0105,X          ;$00AA42 ||
+    CMP $04,X                               ;$00AA45 ||
+    BEQ +                                   ;$00AA47 ||\
+    JSR upload_GFX_file_00AA6B              ;$00AA49 ||/
++   DEC $0F                                 ;$00AA4C ||
+    BPL -                                   ;$00AA4E |/
     LDX.b #$03                              ;$00AA50 |
-UpdateCurrentFGBG:
-    LDA $04,X
-    STA.w BackgroundGFXFile_0105,X          ;$00AA54 |
-    DEX                                     ;$00AA57 |
-    BPL UpdateCurrentFGBG                   ;$00AA58 |
+.update_current_FGBG_00AA52                 ;        |\
+    LDA $04,X                               ;$00AA52 ||
+    STA.w BackgroundGFXFile_0105,X          ;$00AA54 ||
+    DEX                                     ;$00AA57 ||
+    BPL .update_current_FGBG_00AA52         ;$00AA58 |/
     RTS                                     ;$00AA5A |
 
-SetallFGBG80:
-    BEQ NoUpdateVRAM80
+.SetallFGBG80
+    BEQ .NoUpdateVRAM80
     JSR CODE_00AB42                         ;$00AA5D |
-NoUpdateVRAM80:
+.NoUpdateVRAM80
     LDX.b #$03
     LDA.b #$80                              ;$00AA62 |
-Store80:
-    STA.w BackgroundGFXFile_0105,X
-    DEX                                     ;$00AA67 |
-    BPL Store80                             ;$00AA68 |
+-   STA.w BackgroundGFXFile_0105,X          ;$00AA64 |\
+    DEX                                     ;$00AA67 ||
+    BPL -                                   ;$00AA68 |/
     RTS                                     ;$00AA6A |
 
-UploadGFXFile:
+upload_GFX_file_00AA6B:
     JSL CODE_00BA28
     CPY.b #$01                              ;$00AA6F |
     BNE .skip_special                       ;$00AA71 |\
@@ -5215,11 +5208,11 @@ load_palette_00ABED:
     LDA.w #$7FDD                            ;$00ABEF |
     STA $04                                 ;$00ABF2 |
     LDX.w #$0002                            ;$00ABF4 |
-    JSR LoadCol8Pal                         ;$00ABF7 |
+    JSR load_col8_palette_00ACED            ;$00ABF7 |
     LDA.w #$7FFF                            ;$00ABFA |
     STA $04                                 ;$00ABFD |
     LDX.w #$0102                            ;$00ABFF |
-    JSR LoadCol8Pal                         ;$00AC02 |
+    JSR load_col8_palette_00ACED            ;$00AC02 |
     LDA.w #$B170                            ;$00AC05 |
     STA $00                                 ;$00AC08 |
     LDA.w #$0010                            ;$00AC0A |
@@ -5228,7 +5221,7 @@ load_palette_00ABED:
     STA $06                                 ;$00AC12 |
     LDA.w #$0001                            ;$00AC14 |
     STA $08                                 ;$00AC17 |
-    JSR LoadColors                          ;$00AC19 |
+    JSR load_colors_00ACFE                  ;$00AC19 |
     LDA.w #$B250                            ;$00AC1C |
     STA $00                                 ;$00AC1F |
     LDA.w #$0084                            ;$00AC21 |
@@ -5237,12 +5230,12 @@ load_palette_00ABED:
     STA $06                                 ;$00AC29 |
     LDA.w #$0009                            ;$00AC2B |
     STA $08                                 ;$00AC2E |
-    JSR LoadColors                          ;$00AC30 |
+    JSR load_colors_00ACFE                  ;$00AC30 |
     LDA.w BackAreaColor_192F                ;$00AC33 |
     AND.w #$000F                            ;$00AC36 |
     ASL                                     ;$00AC39 |
     TAY                                     ;$00AC3A |
-    LDA.w Palettes,Y                        ;$00AC3B |
+    LDA.w palettes_00B0A0,Y                 ;$00AC3B |
     STA.w $0701                             ;$00AC3E |
     LDA.w #$B190                            ;$00AC41 |
     STA $00                                 ;$00AC44 |
@@ -5260,7 +5253,7 @@ load_palette_00ABED:
     STA $06                                 ;$00AC60 |
     LDA.w #$0001                            ;$00AC62 |
     STA $08                                 ;$00AC65 |
-    JSR LoadColors                          ;$00AC67 |
+    JSR load_colors_00ACFE                  ;$00AC67 |
     LDA.w #$B318                            ;$00AC6A |
     STA $00                                 ;$00AC6D |
     LDA.w SpritePalette_192E                ;$00AC6F |
@@ -5277,7 +5270,7 @@ load_palette_00ABED:
     STA $06                                 ;$00AC89 |
     LDA.w #$0001                            ;$00AC8B |
     STA $08                                 ;$00AC8E |
-    JSR LoadColors                          ;$00AC90 |
+    JSR load_colors_00ACFE                  ;$00AC90 |
     LDA.w #$B0B0                            ;$00AC93 |
     STA $00                                 ;$00AC96 |
     LDA.w BackgroundPalette_1930            ;$00AC98 |
@@ -5294,7 +5287,7 @@ load_palette_00ABED:
     STA $06                                 ;$00ACB2 |
     LDA.w #$0001                            ;$00ACB4 |
     STA $08                                 ;$00ACB7 |
-    JSR LoadColors                          ;$00ACB9 |
+    JSR load_colors_00ACFE                  ;$00ACB9 |
     LDA.w #$B674                            ;$00ACBC |
     STA $00                                 ;$00ACBF |
     LDA.w #$0052                            ;$00ACC1 |
@@ -5303,7 +5296,7 @@ load_palette_00ABED:
     STA $06                                 ;$00ACC9 |
     LDA.w #$0002                            ;$00ACCB |
     STA $08                                 ;$00ACCE |
-    JSR LoadColors                          ;$00ACD0 |
+    JSR load_colors_00ACFE                  ;$00ACD0 |
     LDA.w #$B674                            ;$00ACD3 |
     STA $00                                 ;$00ACD6 |
     LDA.w #$0132                            ;$00ACD8 |
@@ -5312,41 +5305,39 @@ load_palette_00ABED:
     STA $06                                 ;$00ACE0 |
     LDA.w #$0002                            ;$00ACE2 |
     STA $08                                 ;$00ACE5 |
-    JSR LoadColors                          ;$00ACE7 |
+    JSR load_colors_00ACFE                  ;$00ACE7 |
     SEP #$30                                ;$00ACEA | AXY->8
     RTS                                     ;$00ACEC |
 
-LoadCol8Pal:
-    LDY.w #$0007
-CODE_00ACF0:
-    LDA $04
-    STA.w $0703,X                           ;$00ACF2 |
-    TXA                                     ;$00ACF5 |
-    CLC                                     ;$00ACF6 |
-    ADC.w #$0020                            ;$00ACF7 |
-    TAX                                     ;$00ACFA |
-    DEY                                     ;$00ACFB |
-    BPL CODE_00ACF0                         ;$00ACFC |
+load_col8_palette_00ACED:
+    LDY.w #$0007                            ;$00ACED | Y: loop counter
+-   LDA $04                                 ;$00ACF0 |\
+    STA.w $0703,X                           ;$00ACF2 ||
+    TXA                                     ;$00ACF5 ||
+    CLC                                     ;$00ACF6 ||
+    ADC.w #$0020                            ;$00ACF7 ||
+    TAX                                     ;$00ACFA ||
+    DEY                                     ;$00ACFB ||
+    BPL -                                   ;$00ACFC |/
     RTS                                     ;$00ACFE |
 
-LoadColors:
-    LDX $04
-    LDY $06                                 ;$00AD01 |
-CODE_00AD03:
-    LDA ($00)
-    STA.w $0703,X                           ;$00AD05 |
-    INC $00                                 ;$00AD08 |
-    INC $00                                 ;$00AD0A |
-    INX                                     ;$00AD0C |
-    INX                                     ;$00AD0D |
-    DEY                                     ;$00AD0E |
-    BPL CODE_00AD03                         ;$00AD0F |
-    LDA $04                                 ;$00AD11 |
-    CLC                                     ;$00AD13 |
-    ADC.w #$0020                            ;$00AD14 |
-    STA $04                                 ;$00AD17 |
-    DEC $08                                 ;$00AD19 |
-    BPL LoadColors                          ;$00AD1B |
+load_colors_00ACFE:
+    LDX $04                                 ;$00ACFE |\
+    LDY $06                                 ;$00AD01 ||
+-   LDA ($00)                               ;$00AD03 ||\
+    STA.w $0703,X                           ;$00AD05 |||
+    INC $00                                 ;$00AD08 |||
+    INC $00                                 ;$00AD0A |||
+    INX                                     ;$00AD0C |||
+    INX                                     ;$00AD0D |||
+    DEY                                     ;$00AD0E |||
+    BPL -                                   ;$00AD0F ||/
+    LDA $04                                 ;$00AD11 ||
+    CLC                                     ;$00AD13 ||
+    ADC.w #$0020                            ;$00AD14 ||
+    STA $04                                 ;$00AD17 ||
+    DEC $08                                 ;$00AD19 || $08: loop counter
+    BPL load_colors_00ACFE                  ;$00AD1B |/
     RTS                                     ;$00AD1D |
 
 DATA_00AD1E:
@@ -5378,7 +5369,7 @@ CODE_00AD32:
     STA $06                                 ;$00AD54 |
     LDA.w #$0003                            ;$00AD56 |
     STA $08                                 ;$00AD59 |
-    JSR LoadColors                          ;$00AD5B |
+    JSR load_colors_00ACFE                  ;$00AD5B |
     LDA.w #$B528                            ;$00AD5E |
     STA $00                                 ;$00AD61 |
     LDA.w #$0052                            ;$00AD63 |
@@ -5387,7 +5378,7 @@ CODE_00AD32:
     STA $06                                 ;$00AD6B |
     LDA.w #$0005                            ;$00AD6D |
     STA $08                                 ;$00AD70 |
-    JSR LoadColors                          ;$00AD72 |
+    JSR load_colors_00ACFE                  ;$00AD72 |
     LDA.w #$B57C                            ;$00AD75 |
     STA $00                                 ;$00AD78 |
     LDA.w #$0102                            ;$00AD7A |
@@ -5396,7 +5387,7 @@ CODE_00AD32:
     STA $06                                 ;$00AD82 |
     LDA.w #$0007                            ;$00AD84 |
     STA $08                                 ;$00AD87 |
-    JSR LoadColors                          ;$00AD89 |
+    JSR load_colors_00ACFE                  ;$00AD89 |
     LDA.w #$B5EC                            ;$00AD8C |
     STA $00                                 ;$00AD8F |
     LDA.w #$0010                            ;$00AD91 |
@@ -5405,7 +5396,7 @@ CODE_00AD32:
     STA $06                                 ;$00AD99 |
     LDA.w #$0001                            ;$00AD9B |
     STA $08                                 ;$00AD9E |
-    JSR LoadColors                          ;$00ADA0 |
+    JSR load_colors_00ACFE                  ;$00ADA0 |
     SEP #$30                                ;$00ADA3 | AXY->8
     RTS                                     ;$00ADA5 |
 
@@ -5419,7 +5410,7 @@ CODE_00ADA6:
     STA $06                                 ;$00ADB5 |
     LDA.w #$0000                            ;$00ADB7 |
     STA $08                                 ;$00ADBA |
-    JSR LoadColors                          ;$00ADBC |
+    JSR load_colors_00ACFE                  ;$00ADBC |
     LDA.w #$B62C                            ;$00ADBF |
     STA $00                                 ;$00ADC2 |
     LDA.w #$0030                            ;$00ADC4 |
@@ -5428,7 +5419,7 @@ CODE_00ADA6:
     STA $06                                 ;$00ADCC |
     LDA.w #$0000                            ;$00ADCE |
     STA $08                                 ;$00ADD1 |
-    JSR LoadColors                          ;$00ADD3 |
+    JSR load_colors_00ACFE                  ;$00ADD3 |
     SEP #$30                                ;$00ADD6 | AXY->8
     RTS                                     ;$00ADD8 |
 
@@ -5445,7 +5436,7 @@ CODE_00ADD9:
     STA $06                                 ;$00ADF1 |
     LDA.w #$0001                            ;$00ADF3 |
     STA $08                                 ;$00ADF6 |
-    JSR LoadColors                          ;$00ADF8 |
+    JSR load_colors_00ACFE                  ;$00ADF8 |
     LDA.w #$B65C                            ;$00ADFB |
     STA $00                                 ;$00ADFE |
     LDA.w #$0000                            ;$00AE00 |
@@ -5454,7 +5445,7 @@ CODE_00ADD9:
     STA $06                                 ;$00AE08 |
     LDA.w #$0000                            ;$00AE0A |
     STA $08                                 ;$00AE0D |
-    JSR LoadColors                          ;$00AE0F |
+    JSR load_colors_00ACFE                  ;$00AE0F |
     SEP #$30                                ;$00AE12 | AXY->8
     RTS                                     ;$00AE14 |
 
@@ -5474,22 +5465,22 @@ CODE_00AE15:
     LDA.w #$0003                            ;$00AE34 |
     STA $06                                 ;$00AE37 |
     STZ $08                                 ;$00AE39 |
-    JSR LoadColors                          ;$00AE3B |
+    JSR load_colors_00ACFE                  ;$00AE3B |
     SEP #$30                                ;$00AE3E | AXY->8
     RTS                                     ;$00AE40 |
 
-RGB_offsets:
+RGB_offsets_00AE41:
     db $00,$05,$0A
 
-channel_intensity:
+channel_intensity_00AE44:
     db $20,$40,$80
 
-set_BG_color:                               ;        \ 
+set_BG_color_00AE47:                        ;        \
     LDX.b #$02                              ;$00AE47 | Load number of color channels to process
 .next_channel                               ;        |
     REP #$20                                ;$00AE49 | Use 16 bit A to get the full color
     LDA.w $0701                             ;$00AE4B | Load the current BG color
-    LDY.w RGB_offsets,X                     ;$00AE4E | Get the number of bits to shift
+    LDY.w RGB_offsets_00AE41,X              ;$00AE4E | Get the number of bits to shift
 .loop                                       ;        |\ Get the current channel to the last 5 bits of A
     DEY                                     ;$00AE51 ||
     BMI .set_channel_intensity              ;$00AE52 ||
@@ -5498,7 +5489,7 @@ set_BG_color:                               ;        \
 .set_channel_intensity                      ;        |
     SEP #$20                                ;$00AE57 |\ A->8, isolate color channel bits
     AND.b #$1F                              ;$00AE59 |/
-    ORA.w channel_intensity,X               ;$00AE5B | Set which color channel to set
+    ORA.w channel_intensity_00AE44,X        ;$00AE5B | Set which color channel to set
     STA.w $2132                             ;$00AE5E | Store color intensity
     DEX                                     ;$00AE61 |\ Decrement to do the next color channel
     BPL .next_channel                       ;$00AE62 |/
@@ -5745,7 +5736,7 @@ DATA_00B091:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF
 
-Palettes:
+palettes_00B0A0:
     db $9F,$5B,$FB,$6F,$80,$5D,$00,$00
     db $22,$1D,$C3,$24,$93,$73,$FF,$7F
     db $49,$3A,$8B,$42,$CD,$4A,$0F,$53
@@ -5846,7 +5837,7 @@ Palettes:
     db $00,$00,$DF,$4E,$DE,$5A,$BD,$66
     db $7C,$72,$1F,$40,$00,$00,$F5,$7F
     db $F7,$7F,$F9,$7F,$FC,$7F,$FF,$7F
-BowserEndPalette:
+bowser_end_palette_00B3C0:
     db $00,$00,$FB,$63,$0C,$03,$0B,$02
     db $35,$15,$5F,$1A
 
@@ -5927,7 +5918,7 @@ DATA_00B5DE:
     db $3B,$57,$FF,$7F,$00,$00,$93,$73
     db $00,$00,$3B,$57,$6C,$7E
 
-animated_palettes:
+animated_palettes_00B60C:
     db $DF,$02,$5F,$03,$FF,$27,$FF,$5F
     db $FF,$73,$FF,$5F,$FF,$27,$5F,$03
     db $BF,$01,$1F,$00,$1B,$00,$18,$00
@@ -5966,7 +5957,7 @@ DATA_00B69E:
     db $A3,$31,$C0,$00,$00,$00,$00,$00
     db $07,$00,$43,$45,$00,$00,$40,$29
     db $60,$00,$00,$00,$00,$00,$03,$00
-TheEndPalettes:
+the_end_palettes_00B70E:
     db $C4,$44,$20,$03,$DF,$4A,$00,$02
     db $3B,$01,$08,$4E
 
@@ -6038,56 +6029,54 @@ CODE_00B888:
     LDA.w #$ACFE                            ;$00B8A5 |
     STA $8D                                 ;$00B8A8 |
     LDX.w #$23FF                            ;$00B8AA |
-CODE_00B8AD:
-    LDY.w #$0008
-CODE_00B8B0:
-    LDA.l MarioGraphics_2000,X
-    AND.w #$00FF                            ;$00B8B4 |
-    STA [$8D]                               ;$00B8B7 |
-    DEX                                     ;$00B8B9 |
-    DEC $8D                                 ;$00B8BA |
-    DEC $8D                                 ;$00B8BC |
-    DEY                                     ;$00B8BE |
-    BNE CODE_00B8B0                         ;$00B8BF |
-    LDY.w #$0008                            ;$00B8C1 |
-CODE_00B8C4:
-    DEX
-    LDA.l MarioGraphics_2000,X              ;$00B8C5 |
-    STA [$8D]                               ;$00B8C9 |
-    DEX                                     ;$00B8CB |
-    BMI CODE_00B8D7                         ;$00B8CC |
-    DEC $8D                                 ;$00B8CE |
-    DEC $8D                                 ;$00B8D0 |
-    DEY                                     ;$00B8D2 |
-    BNE CODE_00B8C4                         ;$00B8D3 |
-    BRA CODE_00B8AD                         ;$00B8D5 |
+.outer_loop_00B8AD                          ;        |\
+    LDY.w #$0008                            ;$00B8AD || Y: loop counter
+-   LDA.l MarioGraphics_2000,X              ;$00B8B0 ||\
+    AND.w #$00FF                            ;$00B8B4 |||
+    STA [$8D]                               ;$00B8B7 |||
+    DEX                                     ;$00B8B9 |||
+    DEC $8D                                 ;$00B8BA |||
+    DEC $8D                                 ;$00B8BC |||
+    DEY                                     ;$00B8BE |||
+    BNE -                                   ;$00B8BF ||/
+    LDY.w #$0008                            ;$00B8C1 || Y: loop counter
+-   DEX                                     ;$00B8C4 ||\
+    LDA.l MarioGraphics_2000,X              ;$00B8C5 |||
+    STA [$8D]                               ;$00B8C9 |||
+    DEX                                     ;$00B8CB |||
+    BMI .break_00B8D7                       ;$00B8CC |||
+    DEC $8D                                 ;$00B8CE |||
+    DEC $8D                                 ;$00B8D0 |||
+    DEY                                     ;$00B8D2 |||
+    BNE -                                   ;$00B8D3 ||/
+    BRA .outer_loop_00B8AD                  ;$00B8D5 |/
 
-CODE_00B8D7:
+.break_00B8D7
     LDA.w #$8000
     STA $8A                                 ;$00B8DA |
     SEP #$20                                ;$00B8DC | A->8
 CODE_00B8DE:
     REP #$10                                ;$00B8DE | XY->16
     LDY.w #$0000                            ;$00B8E0 |
-CODE_00B8E3:
-    JSR ReadByte
+.outer_loop_00B8E3
+    JSR read_byte_00B983
     CMP.b #$FF                              ;$00B8E6 |
-    BNE CODE_00B8ED                         ;$00B8E8 |
-    SEP #$10                                ;$00B8EA | XY->8
-    RTS                                     ;$00B8EC |
+    BNE .continue_00B8ED                    ;$00B8E8 |\
+    SEP #$10                                ;$00B8EA || XY->8
+    RTS                                     ;$00B8EC |/
 
-CODE_00B8ED:
+.continue_00B8ED
     STA $8F
     AND.b #$E0                              ;$00B8EF |
     CMP.b #$E0                              ;$00B8F1 |
-    BEQ CODE_00B8FF                         ;$00B8F3 |
-    PHA                                     ;$00B8F5 |
-    LDA $8F                                 ;$00B8F6 |
-    REP #$20                                ;$00B8F8 | A->16
-    AND.w #$001F                            ;$00B8FA |
-    BRA CODE_00B911                         ;$00B8FD |
+    BEQ .CODE_00B8FF                        ;$00B8F3 |\
+    PHA                                     ;$00B8F5 ||
+    LDA $8F                                 ;$00B8F6 ||
+    REP #$20                                ;$00B8F8 || A->16
+    AND.w #$001F                            ;$00B8FA ||
+    BRA .CODE_00B911                        ;$00B8FD |/
 
-CODE_00B8FF:
+.CODE_00B8FF
     LDA $8F
     ASL                                     ;$00B901 |
     ASL                                     ;$00B902 |
@@ -6097,97 +6086,91 @@ CODE_00B8FF:
     LDA $8F                                 ;$00B907 |
     AND.b #$03                              ;$00B909 |
     XBA                                     ;$00B90B |
-    JSR ReadByte                            ;$00B90C |
+    JSR read_byte_00B983                    ;$00B90C |
     REP #$20                                ;$00B90F | A->16
-CODE_00B911:
+.CODE_00B911
     INC A
     STA $8D                                 ;$00B912 |
     SEP #$20                                ;$00B914 | A->8
     PLA                                     ;$00B916 |
-    BEQ CODE_00B930                         ;$00B917 |
-    BMI CODE_00B966                         ;$00B919 |
+    BEQ .CODE_00B930                        ;$00B917 |
+    BMI .CODE_00B966                        ;$00B919 |
     ASL                                     ;$00B91B |
-    BPL CODE_00B93F                         ;$00B91C |
+    BPL .CODE_00B93F                        ;$00B91C |
     ASL                                     ;$00B91E |
-    BPL CODE_00B94C                         ;$00B91F |
-    JSR ReadByte                            ;$00B921 |
-    LDX $8D                                 ;$00B924 |
-CODE_00B926:
-    STA [$00],Y
-    INC A                                   ;$00B928 |
-    INY                                     ;$00B929 |
-    DEX                                     ;$00B92A |
-    BNE CODE_00B926                         ;$00B92B |
-    JMP CODE_00B8E3                         ;$00B92D |
+    BPL .CODE_00B94C                        ;$00B91F |
+    JSR read_byte_00B983                    ;$00B921 |
+    LDX $8D                                 ;$00B924 | X: loop counter
+-   STA [$00],Y                             ;$00B926 |\
+    INC A                                   ;$00B928 ||
+    INY                                     ;$00B929 ||
+    DEX                                     ;$00B92A ||
+    BNE -                                   ;$00B92B |/
+    JMP .outer_loop_00B8E3                  ;$00B92D |
 
-CODE_00B930:
-    JSR ReadByte
-    STA [$00],Y                             ;$00B933 |
-    INY                                     ;$00B935 |
-    LDX $8D                                 ;$00B936 |
-    DEX                                     ;$00B938 |
-    STX $8D                                 ;$00B939 |
-    BNE CODE_00B930                         ;$00B93B |
-    BRA CODE_00B8E3                         ;$00B93D |
+.CODE_00B930
+    JSR read_byte_00B983                    ;$00B930 |\
+    STA [$00],Y                             ;$00B933 ||
+    INY                                     ;$00B935 ||
+    LDX $8D                                 ;$00B936 ||
+    DEX                                     ;$00B938 ||
+    STX $8D                                 ;$00B939 ||
+    BNE .CODE_00B930                        ;$00B93B |/
+    BRA .outer_loop_00B8E3                  ;$00B93D |
 
-CODE_00B93F:
-    JSR ReadByte
-    LDX $8D                                 ;$00B942 |
-CODE_00B944:
-    STA [$00],Y
-    INY                                     ;$00B946 |
-    DEX                                     ;$00B947 |
-    BNE CODE_00B944                         ;$00B948 |
-    BRA CODE_00B8E3                         ;$00B94A |
+.CODE_00B93F
+    JSR read_byte_00B983
+    LDX $8D                                 ;$00B942 | X: loop counter
+-   STA [$00],Y                             ;$00B944 |\
+    INY                                     ;$00B946 ||
+    DEX                                     ;$00B947 ||
+    BNE -                                   ;$00B948 |/
+    BRA .outer_loop_00B8E3                  ;$00B94A |
 
-CODE_00B94C:
-    JSR ReadByte
+.CODE_00B94C
+    JSR read_byte_00B983
     XBA                                     ;$00B94F |
-    JSR ReadByte                            ;$00B950 |
-    LDX $8D                                 ;$00B953 |
-CODE_00B955:
-    XBA
-    STA [$00],Y                             ;$00B956 |
-    INY                                     ;$00B958 |
-    DEX                                     ;$00B959 |
-    BEQ CODE_00B963                         ;$00B95A |
-    XBA                                     ;$00B95C |
-    STA [$00],Y                             ;$00B95D |
-    INY                                     ;$00B95F |
-    DEX                                     ;$00B960 |
-    BNE CODE_00B955                         ;$00B961 |
-CODE_00B963:
-    JMP CODE_00B8E3
+    JSR read_byte_00B983                    ;$00B950 |
+    LDX $8D                                 ;$00B953 | X: loop counter
+-   XBA                                     ;$00B955 |\
+    STA [$00],Y                             ;$00B956 ||
+    INY                                     ;$00B958 ||
+    DEX                                     ;$00B959 ||
+    BEQ +                                   ;$00B95A ||\ break if counter reached zero
+    XBA                                     ;$00B95C |||
+    STA [$00],Y                             ;$00B95D |||
+    INY                                     ;$00B95F |||
+    DEX                                     ;$00B960 ||/
+    BNE -                                   ;$00B961 |/ branch if counter is not zero
++   JMP .outer_loop_00B8E3                  ;$00B963 | otherwise, start outer loop
 
-CODE_00B966:
-    JSR ReadByte
+.CODE_00B966
+    JSR read_byte_00B983
     XBA                                     ;$00B969 |
-    JSR ReadByte                            ;$00B96A |
+    JSR read_byte_00B983                    ;$00B96A |
     TAX                                     ;$00B96D |
-CODE_00B96E:
-    PHY
-    TXY                                     ;$00B96F |
-    LDA [$00],Y                             ;$00B970 |
-    TYX                                     ;$00B972 |
-    PLY                                     ;$00B973 |
-    STA [$00],Y                             ;$00B974 |
-    INY                                     ;$00B976 |
-    INX                                     ;$00B977 |
-    REP #$20                                ;$00B978 | A->16
-    DEC $8D                                 ;$00B97A |
-    SEP #$20                                ;$00B97C | A->8
-    BNE CODE_00B96E                         ;$00B97E |
-    JMP CODE_00B8E3                         ;$00B980 |
+-   PHY                                     ;$00B96E |\
+    TXY                                     ;$00B96F ||
+    LDA [$00],Y                             ;$00B970 ||
+    TYX                                     ;$00B972 ||
+    PLY                                     ;$00B973 ||
+    STA [$00],Y                             ;$00B974 ||
+    INY                                     ;$00B976 ||
+    INX                                     ;$00B977 ||
+    REP #$20                                ;$00B978 || A->16
+    DEC $8D                                 ;$00B97A ||
+    SEP #$20                                ;$00B97C || A->8
+    BNE -                                   ;$00B97E |/
+    JMP .outer_loop_00B8E3                  ;$00B980 |
 
-ReadByte:
+read_byte_00B983:
     LDA.b [GFXFilePtr_8A]
     LDX.b GFXFilePtr_8A                     ;$00B985 |
     INX                                     ;$00B987 |
-    BNE CODE_00B98F                         ;$00B988 |
-    LDX.w #$8000                            ;$00B98A |
-    INC.b GFXFilePtr_8A+2                   ;$00B98D |
-CODE_00B98F:
-    STX.b GFXFilePtr_8A
+    BNE +                                   ;$00B988 |\
+    LDX.w #$8000                            ;$00B98A ||
+    INC.b GFXFilePtr_8A+2                   ;$00B98D |/
++   STX.b GFXFilePtr_8A                     ;$00B98F |
     RTS                                     ;$00B991 |
 
 DATA_00B992:
@@ -6392,7 +6375,7 @@ DATA_00BD7E:
     db $7F,$00,$FA,$7F,$00,$FC,$7F,$00
     db $FE,$7F
 
-Ptrs00BDA8:
+ptrs_00BDA8:
     dw DATA_00BAD8
     dw DATA_00BAD8
     dw DATA_00BAD8
@@ -6426,7 +6409,7 @@ Ptrs00BDA8:
     dw DATA_00BAD8
     dw DATA_00BAD8
 
-Ptrs00BDE8:
+ptrs_00BDE8:
     dw DATA_00BB08
     dw DATA_00BB08
     dw DATA_00BB08
@@ -6460,7 +6443,7 @@ Ptrs00BDE8:
     dw DATA_00BB08
     dw DATA_00BB08
 
-Ptrs00BE28:
+ptrs_00BE28:
     dw DATA_00BC40
     dw DATA_00BC40
     dw DATA_00BC40
@@ -6494,7 +6477,7 @@ Ptrs00BE28:
     dw DATA_00BC40
     dw DATA_00BC40
 
-Ptrs00BE68:
+ptrs_00BE68:
     dw DATA_00BC70
     dw DATA_00BC70
     dw DATA_00BC70
@@ -6528,12 +6511,12 @@ Ptrs00BE68:
     dw DATA_00BC70
     dw DATA_00BC70
 
-LoadBlkPtrs:
-    dw Ptrs00BDA8
-    dw Ptrs00BDE8
-LoadBlkTable2:
-    dw Ptrs00BE28
-    dw Ptrs00BE68
+load_blk_ptrs_00BEA8:
+    dw ptrs_00BDA8
+    dw ptrs_00BDE8
+load_blk_table2_00BEAC:
+    dw ptrs_00BE28
+    dw ptrs_00BE68
 
 generate_tile_00BEB0:
     PHP
@@ -6573,9 +6556,9 @@ generate_tile_00BEB0:
     LDA.w LayerProcessing_1933              ;$00BEF1 |
     ASL                                     ;$00BEF4 |
     TAX                                     ;$00BEF5 |
-    LDA.l LoadBlkPtrs,X                     ;$00BEF6 |
+    LDA.l load_blk_ptrs_00BEA8,X            ;$00BEF6 |
     STA.b Layer1DataPtr_65                  ;$00BEFA |
-    LDA.l LoadBlkPtrs+1,X                   ;$00BEFC |
+    LDA.l load_blk_ptrs_00BEA8+1,X          ;$00BEFC |
     STA.b Layer1DataPtr_65+1                ;$00BF00 |
     STZ.b Layer1DataPtr_65+2                ;$00BF02 |
     LDA.w LevelModeSetting_1925             ;$00BF04 |
@@ -6784,7 +6767,7 @@ CODE_00C03A:
 
 DATA_00C063:
     db $7F,$BF,$DF,$EF,$F7,$FB,$FD,$FE
-TileToGeneratePg0:
+tile_to_generate_pg0_00C06B:
     db $25,$25,$25,$06,$49,$48,$2B,$A2
     db $C6
 
@@ -6810,7 +6793,7 @@ generate_empty_to_hole_00C077:
     LDA.b [Map16HighPtr_6E],Y               ;$00C094 |
     AND.b #$FE                              ;$00C096 |
     STA.b [Map16HighPtr_6E],Y               ;$00C098 |
-    LDA.l TileToGeneratePg0,X               ;$00C09A |
+    LDA.l tile_to_generate_pg0_00C06B,X     ;$00C09A |
     STA.b [Map16LowPtr_6B],Y                ;$00C09E |
     REP #$20                                ;$00C0A0 | A->16
     AND.w #$00FF                            ;$00C0A2 |
@@ -6820,7 +6803,7 @@ generate_empty_to_hole_00C077:
 
 DATA_00C0AA:
     db $80,$40,$20,$10,$08,$04,$02,$01
-TileToGeneratePg1:
+tile_to_generate_pg1_00C0B2:
     db $52,$1B,$23,$1E,$32,$13,$15,$16
     db $2B,$2C,$12,$68,$69,$32,$5E
 
@@ -6848,7 +6831,7 @@ generate_tile_152_to_pipe_00C0C4:
     LDA.b [Map16HighPtr_6E],Y               ;$00C0E5 |
     ORA.b #$01                              ;$00C0E7 |
     STA.b [Map16HighPtr_6E],Y               ;$00C0E9 |
-    LDA.l TileToGeneratePg1,X               ;$00C0EB |
+    LDA.l tile_to_generate_pg1_00C0B2,X     ;$00C0EB |
     STA.b [Map16LowPtr_6B],Y                ;$00C0EF |
     REP #$20                                ;$00C0F1 | A->16
     AND.w #$00FF                            ;$00C0F3 |
@@ -7048,7 +7031,7 @@ generate_tile_dragon_00C1AC:
     STA.l DynStripeImgSize_7F837B           ;$00C299 |
     RTS                                     ;$00C29D |
 
-FlippedGateBgTiles:
+flipped_gate_BG_tiles_00C29E:
     db $99,$9C,$8B,$1C,$8B,$1C,$8B,$1C
     db $8B,$1C,$99,$DC,$9B,$1C,$F8,$1C
     db $F8,$1C,$F8,$1C,$F8,$1C,$9B,$5C
@@ -7376,19 +7359,19 @@ execute_player_animation_00C593:
     JSL execute_pointer_0086DF              ;$00C595 /
 
 .animation_pointers:
-    dw no_animation                         ;$00C599 | 00 Normal, the player is able to move freely
-    dw hurt_animation                       ;$00C59B | 01 Being hurt and reducing to small Mario/Luigi
-    dw mushroom_animation                   ;$00C99D | 02
-    dw cape_animation                       ;$00C59F | 03 Get Feather animation (note: to make it work, also write to $1496)
-    dw flower_animation                     ;$00C5A1 | 04 Get Fire Flower animation (note: to make it work, also write to $149B)
-    dw horizontal_pipe_animation            ;$00C5A3 | 05
-    dw vertical_pipe_animation              ;$00C5A5 | 06
-    dw slanted_pipe_animation               ;$00C5A7 | 07
-    dw yoshi_wings_animation                ;$00C5A9 | 08 Shooting up into the sky (Yoshi Wings)
-    dw death_animation                      ;$00C5AB | 09
+    dw no_animation_00CC68                  ;$00C599 | 00 Normal, the player is able to move freely
+    dw hurt_animation_00D129                ;$00C59B | 01 Being hurt and reducing to small Mario/Luigi
+    dw mushroom_animation_00D147            ;$00C99D | 02
+    dw cape_animation_00D15F                ;$00C59F | 03 Get Feather animation (note: to make it work, also write to $1496)
+    dw flower_animation_00D16F              ;$00C5A1 | 04 Get Fire Flower animation (note: to make it work, also write to $149B)
+    dw horizontal_pipe_animation_00D197     ;$00C5A3 | 05
+    dw vertical_pipe_animation_00D203       ;$00C5A5 | 06
+    dw slanted_pipe_animation_00D287        ;$00C5A7 | 07
+    dw yoshi_wings_animation_00C7FD         ;$00C5A9 | 08 Shooting up into the sky (Yoshi Wings)
+    dw death_animation_00D0B6               ;$00C5AB | 09
     dw castle_enter_animation_00C870        ;$00C5AD | 0A No-Yoshi" entrance
     dw .bowser_defeated_animation_00C5B5    ;$00C5AF | 0B Freeze player (used during the bowser defeated cutscene, and also disables HDMA)
-    dw castle_destroy_animation             ;$00C5B1 | 0C
+    dw castle_destroy_animation_00C6E7      ;$00C5B1 | 0C
     dw return_00C592                        ;$00C5B3 | 0D Disable animation (used when entering doors or after a bonus game)
 
 .bowser_defeated_animation_00C5B5:
@@ -7410,7 +7393,7 @@ execute_player_animation_00C593:
     LDA.b #$07                              ;$00C5D6 |
     STA.w CreditsBgPointer_1928             ;$00C5D8 |
     JSR disable_controls_00F62D             ;$00C5DB |
-    JMP no_special_collision                ;$00C5DE |
+    JMP no_special_collision_00CD24         ;$00C5DE |
 
 DATA_00C5E1:
     db $10,$30,$31,$32,$33,$34,$0E
@@ -7454,7 +7437,7 @@ DATA_00C5E9:
 DATA_00C6DF:
     db $01,$00,$10,$A0,$84,$50,$BC,$D8
 
-castle_destroy_animation:
+castle_destroy_animation_00C6E7:
     JSR disable_controls_00F62D
     STZ.w PlayerOverworldPose_13DE          ;$00C6EA |
     JSR calculate_player_positions_00DC2D   ;$00C6ED |
@@ -7618,7 +7601,7 @@ CODE_00C73F:
 wings_transitions_pos_00C7F9:
     dw $FFC0,$00A0
 
-yoshi_wings_animation:
+yoshi_wings_animation_00C7FD:
     JSR disable_controls_00F62D
     LDA.b #$0B                              ;$00C800 |
     STA.b PlayerInAir_72                    ;$00C802 |
@@ -7653,7 +7636,7 @@ yoshi_wings_animation:
     INY                                     ;$00C83D || which should never occur
     INY                                     ;$00C83E ||
     STY.w YoshiHeavenFlag_1B95              ;$00C83F ||
-    JSR go_to_sublevel                      ;$00C842 ||
+    JSR go_to_sublevel_00D273               ;$00C842 ||
 +   JMP set_yoshi_pose_if_mounted_00CD8F    ;$00C845 |/
 
 ; even: input
@@ -7747,7 +7730,7 @@ keep_yoshi_on_overworld_00C90A:
     STA.w SPCIO1_1DFA                       ;$00C911 | Turn off Yoshi Drum channel
     RTS                                     ;$00C914 |
 
-ending_level:
+ending_level_00C915:
     JSR disable_controls_00F62D
     STZ.w PlayerInCloud_18C2                ;$00C918 |
     STZ.w PlayerOverworldPose_13DE          ;$00C91B |
@@ -7816,13 +7799,13 @@ ending_normal_level_00C96B:
     ASL                                     ;$00C99D ||
     STA.w ColorFadeDir_1494                 ;$00C99E ||
     STZ.w ColorFadeTimer_1495               ;$00C9A1 |/
-+   JMP no_special_collision                ;$00C9A4 |
++   JMP no_special_collision_00CD24         ;$00C9A4 |
 
 levels_with_cutscene_00C9A7:
     db $25,$07,$40,$0E,$20,$1A,$34,$32
 
 CODE_00C9AF:
-    JSR SetMarioPeaceImg
+    JSR set_mario_peace_img_00ca30
     LDA.w PlayerPeaceSign_1492              ;$00C9B2 |
     BEQ .no_peace_sign_00C9C2               ;$00C9B5 |\
     DEC.w PlayerPeaceSign_1492              ;$00C9B7 ||
@@ -7835,7 +7818,7 @@ CODE_00C9AF:
     JSR CODE_00CA44
     LDA.b #!HeldRight_01                    ;$00C9C5 |
     STA.b byetudlrHold_15                   ;$00C9C7 | press right
-    JSR no_special_collision                ;$00C9C9 |
+    JSR no_special_collision_00CD24         ;$00C9C9 |
     LDA.w SpotlightSize_1433                ;$00C9CC |
     BNE return_00CA30                       ;$00C9CF |
     LDA.w SecretGoalTape_141C               ;$00C9D1 |
@@ -7886,13 +7869,12 @@ trigger_midway_00CA2B:
 return_00CA30:
     RTS
 
-SetMarioPeaceImg:
+set_mario_peace_img_00ca30:
     LDA.b #$26
     LDY.w RidingYoshi_187A                  ;$00CA33 |
-    BEQ CODE_00CA3A                         ;$00CA36 |
-    LDA.b #$14                              ;$00CA38 |
-CODE_00CA3A:
-    STA.w PlayerPose_13E0
+    BEQ +                                   ;$00CA36 |\ skip if riding Yoshi
+    LDA.b #$14                              ;$00CA38 |/
++   STA.w PlayerPose_13E0                   ;$00CA3A |
     RTS                                     ;$00CA3D |
 
 CODE_00CA3E:
@@ -8102,11 +8084,11 @@ CODE_00CC14:
     PLY                                     ;$00CC5A |
     RTS                                     ;$00CC5B |
 
-free_roaming_speeds:
+free_roaming_speeds_00CC5C:
     dw $0000,$0000,$0002,$0006
     dw $FFFE,$FFFA
 
-no_animation:                               ;        \
+no_animation_00CC68:                        ;        \
     LDA.b axlr0000Hold_17                   ;$00CC68 | If L isn't held, don't cycle the debug action.
     AND.b #!HeldL_20                        ;$00CC6A |
     BEQ .no_cycle                           ;$00CC6C |\
@@ -8144,7 +8126,7 @@ no_animation:                               ;        \
     REP #$20                                ;$00CCA6 | A->16
     LDA.b PlayerXPos_94,X                   ;$00CCA8 | Move the player's X or Y position by
     CLC                                     ;$00CCAA |
-    ADC.w free_roaming_speeds,Y             ;$00CCAB |  the free roaming speed.
+    ADC.w free_roaming_speeds_00CC5C,Y      ;$00CCAB |  the free roaming speed.
     STA.b PlayerXPos_94,X                   ;$00CCAE |
     SEP #$20                                ;$00CCB0 | A->8
     RTS                                     ;$00CCB2 /
@@ -8156,10 +8138,10 @@ no_animation:                               ;        \
 .skip_debug                                 ;        |
     LDA.w EndLevelTimer_1493                ;$00CCBB | If $1493 is non-zero,
     BEQ .not_ending_level                   ;$00CCBE |
-    JMP ending_level                        ;$00CCC0 / run level ending code.
+    JMP ending_level_00C915                 ;$00CCC0 / run level ending code.
 
 .not_ending_level
-    JSR screen_scrolling                    ;$00CCC3 \ Process screen scrolling.
+    JSR screen_scrolling_00CDDD             ;$00CCC3 \ Process screen scrolling.
     LDA.b SpriteLock_9D                     ;$00CCC6 | If sprites are locked, return
     BNE .return                             ;$00CCC8 |\
     STZ.w CapeInteracts_13E8                ;$00CCCA || Clear the cape spin interaction flag
@@ -8175,9 +8157,9 @@ no_animation:                               ;        \
 
 not_frozen_physics_00CCD3:                  ;        \
     LDA.w IRQNMICommand_0D9B                ;$00CCE0 |\ If fighting the mode 7 koopalings,
-    BPL no_special_collision                ;$00CCE3 || use special collision.
+    BPL no_special_collision_00CD24         ;$00CCE3 || use special collision.
     LSR                                     ;$00CCE5 ||
-    BCS no_special_collision                ;$00CCE6 |/
+    BCS no_special_collision_00CD24         ;$00CCE6 |/
     BIT.w IRQNMICommand_0D9B                ;$00CCE8 |\ If fighting Morton, Roy, or Ludwig,
     BVS .not_platform                       ;$00CCEB |/ don't use the platform collision
     LDA.b PlayerInAir_72                    ;$00CCED |\ If in the air,
@@ -8197,16 +8179,16 @@ not_frozen_physics_00CCD3:                  ;        \
     AND.w #$FFF0                            ;$00CD0E ||
     STA.w KeyholeYPos_1438                  ;$00CD11 ||
     STA.w IggyLarryPlatIntYPos_14B6         ;$00CD14 |/
-    JSR boss_platform_collision             ;$00CD17 | Apply the platform collision.
+    JSR boss_platform_collision_00F9C9      ;$00CD17 | Apply the platform collision.
     BRA .apply_boss_room_collision          ;$00CD1A /
 
 .not_platform                               ;        \
     JSR calculate_player_positions_00DC2D   ;$00CD1C | Apply the player's speeds.
 .apply_boss_room_collision                  ;        |
-    JSR boss_room_collision                 ;$00CD1F | Apply boss room collision.
-    BRA skip_standard_collision             ;$00CD22 / 
+    JSR boss_room_collision_00F8F2          ;$00CD1F | Apply boss room collision.
+    BRA skip_standard_collision_00CD36      ;$00CD22 /
 
-no_special_collision:                       ;        \
+no_special_collision_00CD24:                ;        \
     LDA.b PlayerYSpeed_7D                   ;$00CD24 | If the player is rising
     BPL .no_hit_ceiling                     ;$00CD26 |\
     LDA.b PlayerBlocked_77                  ;$00CD28 ||
@@ -8216,7 +8198,7 @@ no_special_collision:                       ;        \
 .no_hit_ceiling                             ;        |
     JSR calculate_player_positions_00DC2D   ;$00CD30 | Apply the player's speeds.
     JSR player_level_collision_00E92B       ;$00CD33 | Apply standard level collision.
-skip_standard_collision:                    ;        |
+skip_standard_collision_00CD36:             ;        |
     JSR process_player_y_position_00F595    ;$00CD36 | Process the player's Y position.
 apply_player_physics_00CD39:                ;        |
     STZ.w PlayerTurningPose_13DD            ;$00CD39 | Clear the turning around pose.
@@ -8278,7 +8260,7 @@ update_p_balloon_state_00CD95:
 +   STA.w PlayerPose_13E0                   ;$00CDA5 |
     RTS                                     ;$00CDA8 |
 
-yoshi_poses:
+yoshi_poses_00CDA9:
     db $20,$21,$27,$28
 
 set_yoshi_pose_00CDAD:                      ;        \
@@ -8289,7 +8271,7 @@ set_yoshi_pose_00CDAD:                      ;        \
     BCS .load_pose                          ;$00CDB6 ||
     LDY.b #$04                              ;$00CDB8 |/ Use pose $28
 .load_pose                                  ;        |
-    LDA.w yoshi_poses-1,Y                   ;$00CDBA | Load the pose
+    LDA.w yoshi_poses_00CDA9-1,Y            ;$00CDBA | Load the pose
     DEY                                     ;$00CDBD | If the player isn't turning around or sticking
     BNE .set_pose                           ;$00CDBE |\ Yoshi's tongue out,
     LDY.b PlayerIsDucking_73                ;$00CDC0 || and the player is ducking,
@@ -8304,11 +8286,11 @@ set_yoshi_pose_00CDAD:                      ;        \
     BVC return_00CDDC                       ;$00CDD2 ||
     LDA.b #$08                              ;$00CDD4 || NOTE: normally unreachable
     STA.w Unread_18DB                       ;$00CDD6 ||
-    JSR shoot_fireball                      ;$00CDD9 |/ then shoot a fireball.
+    JSR shoot_fireball_00FEA8               ;$00CDD9 |/ then shoot a fireball.
 return_00CDDC:                              ;        |
     RTS                                     ;$00CDDC /
 
-screen_scrolling:
+screen_scrolling_00CDDD:
     LDA.w HorizLayer1Setting_1411
     BEQ return_00CDDC                       ;$00CDE0 |
     LDY.w CameraScrollDir_13FE              ;$00CDE2 |
@@ -8330,7 +8312,7 @@ CODE_00CDF6:
     BEQ CODE_00CE49                         ;$00CE02 |
     CMP.b #!HeldLR_30                       ;$00CE04 |
     BEQ CODE_00CE49                         ;$00CE06 |
-ScrollScreen:
+scroll_screen_00CE08:
     LSR
     LSR                                     ;$00CE09 |
     LSR                                     ;$00CE0A |
@@ -8591,7 +8573,7 @@ no_abs1_animation_00CFC3:
     DEC A                                   ;$00CFEB |
     BPL +                                   ;$00CFEC |\
     LDY.b Powerup_19                        ;$00CFEE ||
-    LDA.w NumWalkingFrames,Y                ;$00CFF0 |/
+    LDA.w num_walking_frames_00DC78,Y       ;$00CFF0 |/
 +   XBA                                     ;$00CFF3 |
     TXA                                     ;$00CFF4 |
     LSR                                     ;$00CFF5 |
@@ -8677,7 +8659,7 @@ powerup_physics_00D062:                     ;        \
     ORA.w RidingYoshi_187A                  ;$00D087 ||
     BNE .return                             ;$00D08A |/
     BIT.b byetudlrPress_16                  ;$00D08C |\ and X or Y are tapped,
-    BVS .shoot_fireball                     ;$00D08E |/ shoot a fireball.
+    BVS .shoot_fireball_00FEA8              ;$00D08E |/ shoot a fireball.
     LDA.w SpinJumpFlag_140D                 ;$00D090 |\ If the player is spinjumping,
     BEQ .return                             ;$00D093 |/
     INC.w SpinjumpFireball_13E2             ;$00D095 | increment the spinjump fireball timer.
@@ -8691,15 +8673,15 @@ powerup_physics_00D062:                     ;        \
     INY                                     ;$00D0A7 ||
 .face_left                                  ;        ||
     STY.b PlayerDir_76                      ;$00D0A8 |/
-.shoot_fireball                             ;        |
-    JSR shoot_fireball                      ;$00D0AA | Shoot a fireball.
+.shoot_fireball_00FEA8                      ;        |
+    JSR shoot_fireball_00FEA8               ;$00D0AA | Shoot a fireball.
 .return                                     ;        |
     RTS                                     ;$00D0AD /
 
 DATA_00D0AE:
     db $7C,$00,$80,$00,$00,$06,$00,$01
 
-death_animation:
+death_animation_00D0B6:
     STZ.b Powerup_19                        ;$00D0B6 \ Clear the player's powerup.
     LDA.b #$3E                              ;$00D0B8 |\ Set the death pose.
     STA.w PlayerPose_13E0                   ;$00D0BA |/
@@ -8755,32 +8737,32 @@ death_animation:
 .return                                     ;        |
     RTS                                     ;$00D11C /
 
-growing_hurt_poses:
+growing_hurt_poses_00D11D:
     db $00,$3D,$00,$3D,$00,$3D,$46,$3D
     db $46,$3D,$46,$3D
 
-hurt_animation:
+hurt_animation_00D129:
     LDA.w PlayerAniTimer_1496               ;$00D129 \ If the animation timer has ended,
-    BEQ set_invincibility                   ;$00D12C | set temporary invincibility.
+    BEQ set_invincibility_00D140            ;$00D12C | set temporary invincibility.
     LSR                                     ;$00D12E |\
     LSR                                     ;$00D12F || Divide the timer by four,
-set_growing_poses:                          ;        ||
+set_growing_poses_00D130:                   ;        ||
     TAY                                     ;$00D130 ||
-    LDA.w growing_hurt_poses,Y              ;$00D131 || and set the player's pose based on the timer
+    LDA.w growing_hurt_poses_00D11D,Y       ;$00D131 || and set the player's pose based on the timer
     STA.w PlayerPose_13E0                   ;$00D134 |/ and the sequence of hurt poses.
-decrement_animation_timer:                  ;        |
+decrement_animation_timer_00D137:           ;        |
     LDA.w PlayerAniTimer_1496               ;$00D137 |\ If the animation timer is nonzero,
     BEQ .return                             ;$00D13A ||
     DEC.w PlayerAniTimer_1496               ;$00D13C |/ decrement it.
 .return                                     ;        |
     RTS                                     ;$00D13F /
 
-set_invincibility:
+set_invincibility_00D140:
     LDA.b #$7F                              ;$00D140 \ Set invincibility for $7F frames.
     STA.w FlashingTimer_1497                ;$00D142 |
-    BRA reset_animation                     ;$00D145 / Reset the animation.
+    BRA reset_animation_00D158              ;$00D145 / Reset the animation.
 
-mushroom_animation:
+mushroom_animation_00D147:
     LDA.w PlayerAniTimer_1496               ;$00D147 \ If the animation timer has ended,
     BEQ .set_powerup                        ;$00D14A | set the player's powerup.
     LSR                                     ;$00D14C |\
@@ -8789,28 +8771,28 @@ mushroom_animation:
     INC A                                   ;$00D150 ||
     CLC                                     ;$00D151 ||
     ADC.b #$0B                              ;$00D152 |/ and set the player's pose based on the timer
-    BRA set_growing_poses                   ;$00D154 / and the reversed sequence of hurt poses.
+    BRA set_growing_poses_00D130            ;$00D154 / and the reversed sequence of hurt poses.
 
 .set_powerup
     INC.b Powerup_19                        ;$00D156 \ Set the player as big.
-reset_animation:                            ;        |
+reset_animation_00D158:                     ;        |
     LDA.b #!AniDefault_00                   ;$00D158 |\ Reset the player animation,
     STA.b PlayerAnimation_71                ;$00D15A ||
     STZ.b SpriteLock_9D                     ;$00D15C |/ and clear the lock sprites flag.
 return_00D15E:                              ;        |
     RTS                                     ;$00D15E /
 
-cape_animation:
+cape_animation_00D15F:
     LDA.b #!Hide_All_7F                     ;$00D15F \ Hide all of the player.
     STA.b PlayerHiddenTiles_78              ;$00D161 |
     DEC.w PlayerAniTimer_1496               ;$00D163 |\ Decrement the animation timer.
     BNE return_00D15E                       ;$00D166 |/ If it's not zero, return.
     LDA.b Powerup_19                        ;$00D168 |\ If the player is small or big,
     LSR                                     ;$00D16A ||
-    BEQ set_invincibility                   ;$00D16B |/ set invincibility.
-    BNE reset_animation                     ;$00D16D / Reset the animation.
+    BEQ set_invincibility_00D140            ;$00D16B |/ set invincibility.
+    BNE reset_animation_00D158              ;$00D16D / Reset the animation.
 
-flower_animation:                           ;        \
+flower_animation_00D16F:                    ;        \
     LDA.w PlayerSlopePose_13ED              ;$00D16F |\ If the player is cape-sliding on the ground
     AND.b #$80                              ;$00D172 ||
     ORA.w FlightPhase_1407                  ;$00D174 |/ or flying in the air,
@@ -8821,13 +8803,13 @@ flower_animation:                           ;        \
     STA.w PlayerSlopePose_13ED              ;$00D181 || stop cape-sliding on the ground,
     STZ.w PlayerPose_13E0                   ;$00D184 |/ and reset the player's pose.
 +   DEC.w CyclePaletteTimer_149B            ;$00D187 |\ Decrease the palette cycle timer.
-    BEQ reset_animation                     ;$00D18A |/ If it's zero, reset the animation.
+    BEQ reset_animation_00D158              ;$00D18A |/ If it's zero, reset the animation.
     RTS                                     ;$00D18C /
 
-pipe_x_speeds:
+pipe_x_speeds_00D18D:
     db $F8,$08
 
-pipe_y_speeds:
+pipe_y_speeds_00D18F:
     db $00,$00,$F0
 
 DATA_00D192:
@@ -8836,7 +8818,7 @@ DATA_00D192:
 DATA_00D193:
     db $00,$63,$1C,$00
 
-horizontal_pipe_animation:
+horizontal_pipe_animation_00D197:
     JSR disable_controls_00F62D
     STZ.w PlayerOverworldPose_13DE          ;$00D19A |
     JSL set_player_pose_00CEB1              ;$00D19D |
@@ -8887,15 +8869,15 @@ CODE_00D1F4:
     BEQ CODE_00D1FC                         ;$00D1F7 |
     DEC.w CapeAniTimer_14A2                 ;$00D1F9 |
 CODE_00D1FC:
-    JMP decrement_animation_timer
+    JMP decrement_animation_timer_00D137
 
-PipeCntrBoundryX:
+pipe_cntr_boundry_x_00D1FF:
     db $0A,$06
 
-PipeCntringSpeed:
+pipe_cntring_speed_00D201:
     db $FF,$01
 
-vertical_pipe_animation:
+vertical_pipe_animation_00D203:
     JSR disable_controls_00F62D
     STZ.w PlayerCapePose_13DF               ;$00D206 |
     LDA.b #$0F                              ;$00D209 |
@@ -8905,14 +8887,14 @@ vertical_pipe_animation:
     LDY.b PlayerDir_76                      ;$00D212 |
     LDA.b PlayerXPos_94                     ;$00D214 |
     AND.b #$0F                              ;$00D216 |
-    CMP.w PipeCntrBoundryX,Y                ;$00D218 |
+    CMP.w pipe_cntr_boundry_x_00D1FF,Y      ;$00D218 |
     BEQ CODE_00D228                         ;$00D21B |
     BPL CODE_00D220                         ;$00D21D |
     INX                                     ;$00D21F |
 CODE_00D220:
     LDA.b PlayerXPos_94
     CLC                                     ;$00D222 |
-    ADC.w PipeCntringSpeed,X                ;$00D223 |
+    ADC.w pipe_cntring_speed_00D201,X       ;$00D223 |
     STA.b PlayerXPos_94                     ;$00D226 |
 CODE_00D228:
     LDA.b #$21
@@ -8942,21 +8924,21 @@ CODE_00D24E:
     LDA.b #!SFXPipeOrHurt_04                ;$00D254 |
     STA.w SPCIO0_1DF9                       ;$00D256 |
 CODE_00D259:
-    LDA.w pipe_x_speeds,Y
+    LDA.w pipe_x_speeds_00D18D,Y
     STA.b PlayerXSpeed_7B                   ;$00D25C |
-    LDA.w pipe_y_speeds,Y                   ;$00D25E |
+    LDA.w pipe_y_speeds_00D18F,Y            ;$00D25E |
     STA.b PlayerYSpeed_7D                   ;$00D261 |
     STZ.b PlayerInAir_72                    ;$00D263 |
     JMP calculate_player_positions_00DC2D   ;$00D265 |
 
 CODE_00D268:
-    BCC go_to_sublevel
+    BCC go_to_sublevel_00D273
 CODE_00D26A:
     STZ.w PlayerBehindNet_13F9
     STZ.w SpriteInPipeMode_1419             ;$00D26D |
-    JMP reset_animation                     ;$00D270 |
+    JMP reset_animation_00D158              ;$00D270 |
 
-go_to_sublevel:
+go_to_sublevel_00D273:
     INC.w SublevelCount_141A                ;$00D273 \ Increase the sub-level counter,
     LDA.b #!FadeToLevel_0F                  ;$00D276 |
     STA.w GameMode_0100                     ;$00D278 | and fade in to another level.
@@ -8970,7 +8952,7 @@ go_to_sublevel:
     STA.b CutsceneInputTimer_88             ;$00D284 |
     RTS                                     ;$00D286 |
 
-slanted_pipe_animation:
+slanted_pipe_animation_00D287:
     JSR disable_controls_00F62D
     LDA.b #$02                              ;$00D28A |
     STA.w PlayerBehindNet_13F9              ;$00D28C |
@@ -9024,10 +9006,10 @@ swim_x_speed_decel_00D309:
     dw $0080,$0200,$FF00,$0100
     dw $FF00,$0100
 
-MarioAccel:
+mario_accel_00D345:
     db $80
 
-MarioAccel2:
+mario_accel2_00D346:
     db $FE,$80,$FE,$80,$01,$80,$01,$80
     db $FE,$80,$FE,$80,$01,$80,$01,$80
     db $FE,$80,$FE,$80,$01,$80,$01,$80
@@ -9273,7 +9255,7 @@ land_physics_00D5F2:
     TAX                                     ;$00D6F3 |
     LDA.b PlayerXSpeed_7B                   ;$00D6F4 |
     BEQ ..process_slope_in_air_00D713       ;$00D6F6 |\ branch if player has no X speed
-    EOR.w MarioAccel2,X                     ;$00D6F8 || branch if X speed and slope acceleration
+    EOR.w mario_accel2_00D346,X             ;$00D6F8 || branch if X speed and slope acceleration
     BPL ..process_slope_in_air_00D713       ;$00D6FB || have the same sign
     LDA.w SkidTurnTimer_14A1                ;$00D6FD ||
     BNE ..process_slope_in_air_00D713       ;$00D700 |/ branch if skid-turn timer is active
@@ -9325,7 +9307,7 @@ apply_x_acceleration_00D742:
     EOR.w max_movement_x_speed_00D535,Y     ;$00D74A |
     BPL reduce_x_speed_00D76B               ;$00D74D |
     REP #$20                                ;$00D74F | A->16
-    LDA.w MarioAccel,X                      ;$00D751 |
+    LDA.w mario_accel_00D345,X              ;$00D751 |
     LDY.b LevelIsSlippery_86                ;$00D754 |
     BEQ +                                   ;$00D756 |\ skip if not slippery
     LDY.b PlayerInAir_72                    ;$00D758 ||
@@ -10081,7 +10063,7 @@ calculate_player_positions_00DC2D:          ;        \
     SEP #$20                                ;$00DC75 | A->8
     RTS                                     ;$00DC77 /
 
-NumWalkingFrames:
+num_walking_frames_00DC78:
     db $01,$02,$02,$02
 
 DATA_00DC7C:
@@ -10178,10 +10160,10 @@ DATA_00DE32:
     db $18,$00,$00,$00,$10,$00,$00,$00
     db $10,$00,$F8,$FF
 
-TilesetIndex:
+tileset_index_00DF16:
     db $00,$46,$83,$46
 
-TileExpansion:
+tile_expansion_00DF1A:
     db $00,$00,$00,$00,$00,$00,$00,$00
     db $00,$00,$00,$00,$00,$00,$00,$00
     db $00,$00,$00,$00,$00,$00,$00,$00
@@ -10206,7 +10188,7 @@ TileExpansion:
     db $00,$00,$00,$24,$00,$00,$00,$00
     db $00,$00,$00,$00,$00,$00,$00,$00
     db $00,$00,$00,$00,$00,$00,$00,$00
-Mario8x8Tiles:
+mario8x8_tiles_00DFDA:
     db $00,$02,$80,$80,$00,$02,$0C,$80
     db $00,$02,$1A,$1B,$00,$02,$0D,$80
     db $00,$02,$22,$23,$00,$02,$32,$33
@@ -10265,7 +10247,7 @@ DATA_00E0CC:
     db $10,$B7,$E4,$B5,$61,$0A,$55,$0D
     db $75,$77,$1E,$59,$59,$58,$02,$02
     db $6D,$6E,$6F,$F3,$68,$6F,$6F,$06
-mario_properties:
+mario_properties_00E18C:
     db $00,$40
 
 DATA_00E18E:
@@ -10469,9 +10451,9 @@ draw_mario_and_yoshi_00E2BD:
     LDA.w PlayerPose_13E0                   ;$00E3A6 |
     CMP.b #$3D                              ;$00E3A9 |
     BCS +                                   ;$00E3AB |
-    ADC.w TilesetIndex,Y                    ;$00E3AD |
+    ADC.w tileset_index_00DF16,Y            ;$00E3AD |
 +   TAY                                     ;$00E3B0 |
-    LDA.w TileExpansion,Y                   ;$00E3B1 |
+    LDA.w tile_expansion_00DF1A,Y           ;$00E3B1 |
     STA $06                                 ;$00E3B4 |
     LDA.w DATA_00E00C,Y                     ;$00E3B6 |
     STA $0A                                 ;$00E3B9 |
@@ -10483,7 +10465,7 @@ draw_mario_and_yoshi_00E2BD:
     LDA.w DATA_00E2B9,X                     ;$00E3C7 |
 +   LDY.w DATA_00E2B2,X                     ;$00E3CA |
     LDX.b PlayerDir_76                      ;$00E3CD |
-    ORA.w mario_properties,X                ;$00E3CF |
+    ORA.w mario_properties_00E18C,X         ;$00E3CF |
     STA.w $0303,Y                           ;$00E3D2 |
     STA.w $0307,Y                           ;$00E3D5 |
     STA.w $030F,Y                           ;$00E3D8 |
@@ -10553,7 +10535,7 @@ CODE_00E45D:
     LSR.b PlayerHiddenTiles_78
     BCS .CODE_00E49F                        ;$00E45F |
     LDX $06                                 ;$00E461 |
-    LDA.w Mario8x8Tiles,X                   ;$00E463 |
+    LDA.w mario8x8_tiles_00DFDA,X           ;$00E463 |
     BMI .CODE_00E49F                        ;$00E466 |
     STA.w $0302,Y                           ;$00E468 |
     LDX $05                                 ;$00E46B |
@@ -10731,7 +10713,7 @@ slope_ceiling_points_00E632:
     db $F0,$F2,$F4,$F6,$F8,$FA,$FC,$FE
     db $00,$02,$04,$06,$08,$0A,$0C,$0E
 
-collision_x_offsets:
+collision_x_offsets_00E832:
 ;     center,waist,should,head,foot,foot side
     dw $0008,$000E,$000E,$0008,$0005,$000B  ;        | Small, right side
     dw $0008,$0002,$0002,$0008,$000B,$0005  ;        | Small, left side
@@ -10745,7 +10727,7 @@ collision_x_offsets:
     dw $0010,$0020,$0007                    ;        | Wall-running, right wall
     dw $0000,$FFF0,$0008                    ;        | Wall-running, left wall
 
-collision_y_offsets:
+collision_y_offsets_00E89E:
 ;     center,waist,should,head,foot,foot side
     dw $0018,$001A,$0016,$0010,$0020,$0020  ;        | Small, right side
     dw $0018,$001A,$0016,$0010,$0020,$0020  ;        | Small, left side
@@ -11000,7 +10982,7 @@ walk_off_wall_x_speeds_00EABB:
 DATA_00EABD:
     dw $0008,$FFF8
 
-page_1_water_tiles:
+page_1_water_tiles_00EAC1:
     db $71,$72,$76,$77,$7B,$7C,$81,$86
     db $8A,$8B,$8F,$90,$94,$95,$99,$9A
     db $9E,$9F,$A3,$A4,$A8,$A9,$AD,$AE
@@ -11021,12 +11003,12 @@ player_layer_collision_00EADB:
     SEC                                     ;$00EAEE |
     SBC.w wall_run_min_x_speeds_00EAB9,Y    ;$00EAEF |
     EOR.w wall_run_min_x_speeds_00EAB9,Y    ;$00EAF2 | branch if:
-    BMI walk_off_wall                       ;$00EAF5 |\ - not moving fast enough
+    BMI walk_off_wall_00EB48                ;$00EAF5 |\ - not moving fast enough
     LDA.b PlayerInAir_72                    ;$00EAF7 || - in air
     ORA.w CarryingFlagMirror_148F           ;$00EAF9 || - carrying something
     ORA.b PlayerIsDucking_73                ;$00EAFC || - ducking
     ORA.w RidingYoshi_187A                  ;$00EAFE || - riding Yoshi
-    BNE walk_off_wall                       ;$00EB01 |/
+    BNE walk_off_wall_00EB48                ;$00EB01 |/
     LDA.w WallRunFlag_13E3                  ;$00EB03 |
     CMP.b #!WallRunLeft_06                  ;$00EB06 |
     BCS ..fully_on_wall                     ;$00EB08 | branch if fully on the wall
@@ -11034,7 +11016,7 @@ player_layer_collision_00EADB:
     CPX.b #$08                              ;$00EB0C |
     BCC return_00EB76                       ;$00EB0E | return if not "inside the" wall enough, without checking layer contact
     CMP.b #!WallRunTopLeft_04               ;$00EB10 |
-    BCS stop_wall_running                   ;$00EB12 |\ branch if on the top (45° angle)
+    BCS stop_wall_running_00EB73            ;$00EB12 |\ branch if on the top (45° angle)
     ORA.b #!WallRunTopLeft_04               ;$00EB14 || if on the bottom  (45° angle)
     STA.w WallRunFlag_13E3                  ;$00EB16 ||  change to fully running the wall vertically and do not check layer contact
 ..adjust_x_pos_00EB19                       ;        ||
@@ -11069,7 +11051,7 @@ fall_off_wall_00EB42:
     LDA.w WallRunFlag_13E3                  ;$00EB42 |
     AND.b #$01                              ;$00EB45 | 0: left wall, 1: right wall
     TAY                                     ;$00EB47 |
-walk_off_wall:                              ;        |
+walk_off_wall_00EB48:                       ;        |
     LDA.w walk_off_wall_x_speeds_00EABB,Y   ;$00EB48 | give (-+)32 X speed when leaving wall
     STA.b PlayerXSpeed_7B                   ;$00EB4B |
     TYA                                     ;$00EB4D |
@@ -11093,7 +11075,7 @@ walk_off_wall:                              ;        |
     STA.b PlayerInAir_72                    ;$00EB6D |
     LDA.b #$E0                              ;$00EB6F |
     STA.b PlayerYSpeed_7D                   ;$00EB71 |
-stop_wall_running:
+stop_wall_running_00EB73:
     STZ.w WallRunFlag_13E3                  ;$00EB73 |
 return_00EB76:
     RTS                                     ;$00EB76 |
@@ -11141,7 +11123,7 @@ normal_collision_00EB77:
     INC.b PlayerBlockXSide_93               ;$00EBA3 |/ Set the side of the block that the player is in.
 +   LDA.b PlayerYPosBlock_90                ;$00EBA5 | Get the player Y,
     CLC                                     ;$00EBA7 | 
-    ADC.w collision_y_offsets+6,X           ;$00EBA8 |  add the head offset,
+    ADC.w collision_y_offsets_00E89E+6,X    ;$00EBA8 |  add the head offset,
     AND.b #$0F                              ;$00EBAB |
     STA.b PlayerBlockMoveY_91               ;$00EBAD | and set the amount to move the player out of a block.
     JSR advance_and_lookup_map16_00F44D     ;$00EBAF | Process the center body collision point.
@@ -11192,7 +11174,7 @@ normal_collision_00EB77:
     LDA.b Powerup_19                        ;$00EBFD |\ If the player is big,
     BNE .goto_waist_00EC24                  ;$00EBFF |/ don't let him use the upper half of the door.
 ..lower_door                                ;        |
-    JSR can_use_door                        ;$00EC01 |\ If the player isn't positioned correctly,
+    JSR can_use_door_00F443                 ;$00EC01 |\ If the player isn't positioned correctly,
     BCS .goto_waist_00EC24                  ;$00EC04 ||
 ..castle_door_00EC06                        ;        ||
     LDA.b TempPlayerAir_8F                  ;$00EC06 || or if the player isn't on the ground,
@@ -11202,7 +11184,7 @@ normal_collision_00EB77:
     BEQ .goto_waist_00EC24                  ;$00EC0E |/ don't let him use the door.
     LDA.b #!SFXDoor_0F                      ;$00EC10 |\ Play the door sound,
     STA.w SPCIO3_1DFC                       ;$00EC12 ||
-    JSR go_to_sublevel                      ;$00EC15 || go to the sublevel,
+    JSR go_to_sublevel_00D273               ;$00EC15 || go to the sublevel,
     LDA.b #!AniDoor_0D                      ;$00EC18 ||
     STA.b PlayerAnimation_71                ;$00EC1A || set the door animation,
     JSR disable_controls_00F62D             ;$00EC1C |/ and disable controls.
@@ -11223,12 +11205,12 @@ normal_collision_00EB77:
 
 ..page0_waist_body_00EC35
     LDA.b #$10                              ;$00EC35 \ Load the climbing flag to set.
-    JSR process_page_0_tiles_no_swim        ;$00EC37 | Process side body page 0 tile collision without water.
+    JSR process_page_0_tiles_no_swim_00F2C9 ;$00EC37 | Process side body page 0 tile collision without water.
 ..skip_waist_body_00EC3A                    ;        |
     JSR advance_and_lookup_map16_00F44D     ;$00EC3A | Process the shoulder collision point.
     BNE ..page1_shoulder_00EC46             ;$00EC3D | If applicable, process page 1 tiles.
     LDA.b #$08                              ;$00EC3F | Load the climbing flag to set.
-    JSR process_page_0_tiles_no_swim        ;$00EC41 | Process side head page 0 tile collision without water.
+    JSR process_page_0_tiles_no_swim_00F2C9 ;$00EC41 | Process side head page 0 tile collision without water.
     BRA .skip_shoulder_00EC8A               ;$00EC44 /
 
 ..page1_shoulder_00EC46                     ;        \
@@ -11240,7 +11222,7 @@ normal_collision_00EB77:
     LDA.b PlayerDir_76                      ;$00EC4E |
     CMP.b PlayerBlockXSide_93               ;$00EC50 |
     BEQ +                                   ;$00EC52 |\
-    JSR process_horizontal_pipe             ;$00EC54 ||
+    JSR process_horizontal_pipe_00F3C4      ;$00EC54 ||
     PHX                                     ;$00EC57 ||
     JSR try_grab_throw_block_tile_00F267    ;$00EC58 ||
     LDY.w Map16_1693                        ;$00EC5B || Redundant: Y is overwritten at $00EC64 before being used
@@ -11584,7 +11566,7 @@ try_step_on_switch_palace_00EE85:
     STA.w SwitchPalaceColor_13D2            ;$00EEB7 ||
     PHY                                     ;$00EEBA ||
     STX.w BigSwitchPressTimer_191E          ;$00EEBB ||
-    JSR FlatPalaceSwitch                    ;$00EEBE ||
+    JSR flat_palace_switch_00FA45           ;$00EEBE ||
     PLY                                     ;$00EEC1 ||
     LDA.b #!MusicStageClear_0C              ;$00EEC2 ||
     STA.w SPCIO2_1DFB                       ;$00EEC4 ||
@@ -11813,7 +11795,7 @@ try_step_on_purple_triangle_00F005:
 is_page_1_water_00F04D:
     PHX                                     ;$00F04D \
     LDX.b #$19                              ;$00F04E | Initialize the loop counter
--   CMP.l page_1_water_tiles,X              ;$00F050 |\ If the tile is one of these water tiles,
+-   CMP.l page_1_water_tiles_00EAC1,X       ;$00F050 |\ If the tile is one of these water tiles,
     BEQ +                                   ;$00F054 || set carry to indicate "true" and return.
     DEX                                     ;$00F056 || Otherwise, continue checking.
     BPL -                                   ;$00F057 |/
@@ -11946,7 +11928,7 @@ interaction_side_mask_00F0EC:
     db $08,$01,$02,$04
 
 ; TODO
-bonus_room_data:
+bonus_room_data_00F0F0:
     db $ED,$F6,$00,$7D,$BE,$00,$6F,$B7
 
 bonus_room_block_pos_00F0F8:
@@ -12230,7 +12212,7 @@ process_page0_center_00F28C:
     BNE .return_00F2BF                      ;$00F2AE |\
     PHX                                     ;$00F2B0 ||
     JSL TriggerInivis1Up                    ;$00F2B1 || trigger an invisible 1up,
-    JSR get_level_bit_flag                  ;$00F2B5 ||
+    JSR get_level_bit_flag_00F3B2           ;$00F2B5 ||
     ORA.w Checkpoint1upCollected_1F3C,Y     ;$00F2B8 ||
     STA.w Checkpoint1upCollected_1F3C,Y     ;$00F2BB || and set the "triggered invisible 1up" flag.
     PLX                                     ;$00F2BE ||
@@ -12241,17 +12223,17 @@ process_page0_center_00F28C:
     LDA.b #!PointCenter_01                  ;$00F2C0 \
 process_page0_tiles_00F2C2:                 ;        |
     CPY.b #!Map16VineLow_06                 ;$00F2C2 | If it's tiles 000 - 005,
-    BCS process_page_0_tiles_no_swim        ;$00F2C4 |
+    BCS process_page_0_tiles_no_swim_00F2C9 ;$00F2C4 |
     TSB.b InteractionPtsInWater_8A          ;$00F2C6 | set the water flag corresponding to the interaction point.
     RTS                                     ;$00F2C8 /
 
-process_page_0_tiles_no_swim:
+process_page_0_tiles_no_swim_00F2C9:
     CPY.b #!Map16MidwayTapeLow_38           ;$00F2C9 \ If it's the midway point,
     BNE .not_midway_point                   ;$00F2CB |
     LDA.b #!GenEmpty_02                     ;$00F2CD |
     STA.b TileGenerate_9C                   ;$00F2CF |
     JSL generate_tile_00BEB0                ;$00F2D1 | remove the midway point,
-    JSR smoke_sparkle                       ;$00F2D5 | create the sparkle effect,
+    JSR smoke_sparkle_00FD5A                ;$00F2D5 | create the sparkle effect,
     LDA.w DisableMidway_13CD                ;$00F2D8 |
     BEQ .no_trigger                         ;$00F2DB |
     JSR trigger_midway_00CA2B               ;$00F2DD | trigger the midway point,
@@ -12295,7 +12277,7 @@ try_get_coin_or_moon_00F309:
     JSL CODE_00F38A                         ;$00F317 || give the player three lives,
     INC.w MoonCounter_13C5                  ;$00F31B || increase an unused 3up moon flag,
     PHX                                     ;$00F31E ||
-    JSR get_level_bit_flag                  ;$00F31F ||
+    JSR get_level_bit_flag_00F3B2           ;$00F31F ||
     ORA.w MoonCollected_1FEE,Y              ;$00F322 ||
     STA.w MoonCollected_1FEE,Y              ;$00F325 || set the "collected 3up moon" flag,
     PLX                                     ;$00F328 |/
@@ -12314,13 +12296,13 @@ try_get_coin_or_moon_00F309:
     SBC.b #$10                              ;$00F33B || Offset the tile Y position to erase the top half first.
     STA.b InteractionPtYPos_98              ;$00F33D |/
 ..is_upper_yoshi_coin                       ;        |
-    JSL give_yoshi_coin_points              ;$00F33F | Give yoshi coin points.
+    JSL give_yoshi_coin_points_00F377       ;$00F33F | Give yoshi coin points.
     INC.w DragonCoinsShown_1422             ;$00F343 |\ Increase the number of yoshi coins collected.
     LDA.w DragonCoinsShown_1422             ;$00F346 ||
     CMP.b #$05                              ;$00F349 ||
     BCC ..not_all_collected                 ;$00F34B || If five have been collected,
     PHX                                     ;$00F34D ||
-    JSR get_level_bit_flag                  ;$00F34E ||
+    JSR get_level_bit_flag_00F3B2           ;$00F34E ||
     ORA.w AllDragonCoinsCollected_1F2F,Y    ;$00F351 ||
     STA.w AllDragonCoinsCollected_1F2F,Y    ;$00F354 || set the "collected five yoshi coins" flag.
     PLX                                     ;$00F357 |/
@@ -12339,11 +12321,11 @@ try_get_coin_or_moon_00F309:
 .remove_yoshi_coin                          ;        |
     STY.b TileGenerate_9C                   ;$00F36D |
     JSL generate_tile_00BEB0                ;$00F36F | Remove the tile with item memory,
-    JSR smoke_sparkle                       ;$00F373 | and create the sparkle effect.
+    JSR smoke_sparkle_00FD5A                ;$00F373 | and create the sparkle effect.
 return_00F376:                              ;        |
     RTS                                     ;$00F376 /
 
-give_yoshi_coin_points:
+give_yoshi_coin_points_00F377:
     LDA.w DragonCoinsCollected_1420         ;$00F377 \
     INC.w DragonCoinsCollected_1420         ;$00F37A |
     CLC                                     ;$00F37D |
@@ -12375,7 +12357,7 @@ CODE_00F38A:
     STA.w ScoreSprLayer_1705,Y              ;$00F3AE |
     RTL                                     ;$00F3B1 |
 
-get_level_bit_flag:
+get_level_bit_flag_00F3B2:
     LDA.w Translevel_13BF                   ;$00F3B2 \ Load the current level,
     LSR                                     ;$00F3B5 |
     LSR                                     ;$00F3B6 |
@@ -12387,7 +12369,7 @@ get_level_bit_flag:
     LDA.l level_bit_masks,X                 ;$00F3BF | and get the bit mask for the level bit flag table.
     RTS                                     ;$00F3C3 /
 
-process_horizontal_pipe:
+process_horizontal_pipe_00F3C4:
     CPY.b #$3F                              ;$00F3C4 \
     BNE return_00F376                       ;$00F3C6 | If it's not a exit-enabled horizontal pipe, return.
     LDY $8F                                 ;$00F3C8 |
@@ -12470,7 +12452,7 @@ load_map16_return_00F43F:
 return_00F442:
     RTS
 
-can_use_door:
+can_use_door_00F443:
     LDA.b PlayerXPos_94                     ;$00F443 |
     CLC                                     ;$00F445 |
     ADC.b #$04                              ;$00F446 |
@@ -12490,11 +12472,11 @@ advance_and_lookup_map16_00F44D:
     REP #$20                                ;$00F44F | Enable 16 bit A.
     LDA.b PlayerXPos_94                     ;$00F451 |  Get the player's X position,
     CLC                                     ;$00F453 |
-    ADC.w collision_x_offsets-2,X           ;$00F454 |  add the collision X offset,
+    ADC.w collision_x_offsets_00E832-2,X    ;$00F454 |  add the collision X offset,
     STA.b InteractionPtXPos_9A              ;$00F457 | and set that as the collision X to process
     LDA.b PlayerYPos_96                     ;$00F459 | Get the player's Y position,
     CLC                                     ;$00F45B | 
-    ADC.w collision_y_offsets-2,X           ;$00F45C |  add the collision Y offset,
+    ADC.w collision_y_offsets_00E89E-2,X    ;$00F45C |  add the collision Y offset,
     STA.b InteractionPtYPos_98              ;$00F45F | and set that as the collision Y to process
 lookup_map16_at_coordinate_00F461:          ;        /
     JSR lookup_map16_at_position_00F465     ;$00F461 | Process collision.
@@ -12890,7 +12872,7 @@ update_screen_position_00F6DB:
     BCC +                                   ;$00F708 | if horizontal layer 1
     JMP .UpdateVerticalLevelScreen00F75C    ;$00F70A | if vertical layer 1
 +:  LDA.w #$00C0                            ;$00F70D |
-    JSR ProcessVerticalScroll00F7F4         ;$00F710 |
+    JSR process_vertical_scroll_00F7F4      ;$00F710 |
     LDY.w HorizLayer1Setting_1411           ;$00F713 |
     BEQ .CODE_00F75A                        ;$00F716 |
     LDY.b #$02                              ;$00F718 |
@@ -12933,7 +12915,7 @@ update_screen_position_00F6DB:
     DEC A                                   ;$00F75E |
     XBA                                     ;$00F75F |
     AND.w #$FF00                            ;$00F760 |
-    JSR ProcessVerticalScroll00F7F4         ;$00F763 |
+    JSR process_vertical_scroll_00F7F4      ;$00F763 |
     LDY.w HorizLayer1Setting_1411           ;$00F766 |
     BEQ .CODE_00F79D                        ;$00F769 |
     LDY.b #$00                              ;$00F76B |
@@ -13013,10 +12995,10 @@ update_screen_position_00F6DB:
     PLB                                     ;$00F7F2 |
     RTL                                     ;$00F7F3 |
 
-ProcessVerticalScroll00F7F4:
+process_vertical_scroll_00F7F4:
     LDX.w VertLayer1Setting_1412
-    BNE +                                   ;$00F7F7 | return if vertical scroll is not enabled
-    RTS                                     ;$00F7F9 |
+    BNE +                                   ;$00F7F7 |\ return if vertical scroll is not enabled
+    RTS                                     ;$00F7F9 |/
 +   STA $04                                 ;$00F7FA |
     LDY.b #$00                              ;$00F7FC |
     LDA.b PlayerYPos_96                     ;$00F7FE |
@@ -13024,48 +13006,48 @@ ProcessVerticalScroll00F7F4:
     SBC.b Layer1YPos_1C                     ;$00F801 |
     STA $00                                 ;$00F803 |
     CMP.w #$0070                            ;$00F805 |
-    BMI +                                   ;$00F808 |
-    LDY.b #!ScrollRightDown_02              ;$00F80A |
+    BMI +                                   ;$00F808 |\
+    LDY.b #!ScrollRightDown_02              ;$00F80A |/
 +   STY.b Layer1ScrollDir_55                ;$00F80C |
     STY.b Layer2ScrollDir_56                ;$00F80E |
     SEC                                     ;$00F810 |
     SBC.w DATA_00F69F,Y                     ;$00F811 |
     STA $02                                 ;$00F814 |
     EOR.w DATA_00F6A3,Y                     ;$00F816 |
-    BMI +                                   ;$00F819 |
-    LDY.b #$02                              ;$00F81B |
-    STZ $02                                 ;$00F81D |
+    BMI +                                   ;$00F819 |\
+    LDY.b #$02                              ;$00F81B ||
+    STZ $02                                 ;$00F81D |/
 +   LDA $02                                 ;$00F81F |
-    BMI .CODE_00F82A                        ;$00F821 |
-    LDX.b #$00                              ;$00F823 |
-    STX.w ScreenScrollAtWill_1404           ;$00F825 |
-    BRA .CODE_00F883                        ;$00F828 |
+    BMI .CODE_00F82A                        ;$00F821 |\
+    LDX.b #$00                              ;$00F823 ||
+    STX.w ScreenScrollAtWill_1404           ;$00F825 ||
+    BRA .CODE_00F883                        ;$00F828 |/
 .CODE_00F82A:
     SEP #$20                                ;$00F82A | A->8
     LDA.w WallRunFlag_13E3                  ;$00F82C |
     CMP.b #!WallRunLeft_06                  ;$00F82F |
-    BCS .CODE_00F845                        ;$00F831 |
-    LDA.w YoshiHasWingsGfx_1410             ;$00F833 |
-    LSR                                     ;$00F836 |
-    ORA.w TakeoffTimer_149F                 ;$00F837 |
-    ORA.b PlayerClimb_74                    ;$00F83A |
-    ORA.w PBalloonFlag_13F3                 ;$00F83C |
-    ORA.w PlayerInCloud_18C2                ;$00F83F |
-    ORA.w BouncingFlag_1406                 ;$00F842 |
+    BCS .CODE_00F845                        ;$00F831 |\
+    LDA.w YoshiHasWingsGfx_1410             ;$00F833 ||
+    LSR                                     ;$00F836 ||
+    ORA.w TakeoffTimer_149F                 ;$00F837 ||
+    ORA.b PlayerClimb_74                    ;$00F83A ||
+    ORA.w PBalloonFlag_13F3                 ;$00F83C ||
+    ORA.w PlayerInCloud_18C2                ;$00F83F ||
+    ORA.w BouncingFlag_1406                 ;$00F842 |/
 .CODE_00F845:
     TAX
     REP #$20                                ;$00F846 | A->16
     BNE .CODE_00F869                        ;$00F848 |
     LDX.w RidingYoshi_187A                  ;$00F84A |
-    BEQ .CODE_00F856                        ;$00F84D |
-    LDX.w YoshiHasWings_141E                ;$00F84F |
-    CPX.b #$02                              ;$00F852 |
-    BCS .CODE_00F869                        ;$00F854 |
+    BEQ .CODE_00F856                        ;$00F84D |\
+    LDX.w YoshiHasWings_141E                ;$00F84F ||
+    CPX.b #$02                              ;$00F852 ||
+    BCS .CODE_00F869                        ;$00F854 |/
 .CODE_00F856:
     LDX.b PlayerInWater_75
-    BEQ .CODE_00F85E                        ;$00F858 |
-    LDX.b PlayerInAir_72                    ;$00F85A |
-    BNE .CODE_00F869                        ;$00F85C |
+    BEQ .CODE_00F85E                        ;$00F858 |\
+    LDX.b PlayerInAir_72                    ;$00F85A ||
+    BNE .CODE_00F869                        ;$00F85C |/
 .CODE_00F85E:
     LDX.w VertLayer1Setting_1412
     DEX                                     ;$00F861 |
@@ -13080,10 +13062,10 @@ ProcessVerticalScroll00F7F4:
     BRA .CODE_00F881                        ;$00F873 |
 .CODE_00F875:
     LDX.w ScreenScrollAtWill_1404
-    BNE .CODE_00F881                        ;$00F878 |
-    LDX.b PlayerInAir_72                    ;$00F87A |
-    BNE .return_00F8AA                      ;$00F87C |
-    INC.w ScreenScrollAtWill_1404           ;$00F87E |
+    BNE .CODE_00F881                        ;$00F878 |\
+    LDX.b PlayerInAir_72                    ;$00F87A ||
+    BNE .return_00F8AA                      ;$00F87C ||
+    INC.w ScreenScrollAtWill_1404           ;$00F87E |/
 .CODE_00F881:
     LDA $02
 .CODE_00F883:
@@ -13102,9 +13084,9 @@ ProcessVerticalScroll00F7F4:
 +   STA.b Layer1YPos_1C                     ;$00F89D |
     LDA $04                                 ;$00F89F |
     CMP.b Layer1YPos_1C                     ;$00F8A1 |
-    BPL .return_00F8AA                      ;$00F8A3 |
-    STA.b Layer1YPos_1C                     ;$00F8A5 |
-    STZ.w VerticalScrollEnabled_13F1        ;$00F8A7 |
+    BPL .return_00F8AA                      ;$00F8A3 |\
+    STA.b Layer1YPos_1C                     ;$00F8A5 ||
+    STZ.w VerticalScrollEnabled_13F1        ;$00F8A7 |/
 .return_00F8AA:
     RTS
 
@@ -13139,11 +13121,11 @@ DATA_00F8DF:
     db $0C,$0C,$08,$00,$20,$04,$0A,$0D
     db $0D
 
-boss_ceiling_height:
+boss_ceiling_height_00F8E8:
     db $2A,$00,$2A,$00,$12,$00,$00,$00
     db $ED,$FF
 
-boss_room_collision:
+boss_room_collision_00F8F2:
     JSR reset_collision_flags_00EAA6        ;$00F8F2 |
     BIT.w IRQNMICommand_0D9B                ;$00F8F5 |
     BVC .CODE_00F94E                        ;$00F8F8 |
@@ -13156,9 +13138,9 @@ boss_room_collision:
     BPL .CODE_00F91E                        ;$00F905 |
     REP #$20                                ;$00F907 | A->16
     LDA.b PlayerYPos_96                     ;$00F909 |
-    CMP.w boss_ceiling_height,X             ;$00F90B |
+    CMP.w boss_ceiling_height_00F8E8,X      ;$00F90B |
     BPL .CODE_00F91E                        ;$00F90E |
-    LDA.w boss_ceiling_height,X             ;$00F910 |
+    LDA.w boss_ceiling_height_00F8E8,X      ;$00F910 |
     STA.b PlayerYPos_96                     ;$00F913 |
     SEP #$20                                ;$00F915 | A->8
     STZ.b PlayerYSpeed_7D                   ;$00F917 |
@@ -13167,7 +13149,7 @@ boss_room_collision:
 .CODE_00F91E:
     SEP #$20                                ;$00F91E | A->8
     PLX                                     ;$00F920 |
-    LDA.w boss_ceiling_height,X             ;$00F921 |
+    LDA.w boss_ceiling_height_00F8E8,X      ;$00F921 |
     CMP.b #$2A                              ;$00F924 |
     BNE .return_00F94D                      ;$00F926 |
     REP #$20                                ;$00F928 | A->16
@@ -13216,7 +13198,7 @@ boss_room_collision:
     AND.w #$00F0                            ;$00F977 ||
     STA.w IggyLarryPlatIntYPos_14B6         ;$00F97A ||
     STA.w KeyholeYPos_1438                  ;$00F97D ||
-    JSR boss_platform_collision             ;$00F980 |/
+    JSR boss_platform_collision_00F9C9      ;$00F980 |/
 +   LDA.b Mode7Angle_36                     ;$00F983 |
     CLC                                     ;$00F985 |
     ADC.b #$48                              ;$00F986 |
@@ -13259,7 +13241,7 @@ CODE_00F9BC:
     PLB                                     ;$00F9C7 |
     RTS                                     ;$00F9C8 |
 
-boss_platform_collision:
+boss_platform_collision_00F9C9:
     LDA.b Mode7Angle_36                     ;$00F9C9 |
     PHA                                     ;$00F9CB |
     EOR.w #$FFFF                            ;$00F9CC |
@@ -13324,7 +13306,7 @@ CODE_00FA19:
     TAY                                     ;$00FA43 |
     RTL                                     ;$00FA44 |
 
-FlatPalaceSwitch:
+flat_palace_switch_00FA45:
     LDA.b #$20
     STA.w ScreenShakeTimer_1887             ;$00FA47 |
     LDY.b #$02                              ;$00FA4A |
@@ -13353,55 +13335,54 @@ FlatPalaceSwitch:
     STA.w SpriteStun_1540,Y                 ;$00FA7C |
     RTS                                     ;$00FA7F |
 
-TriggerGoalTape:
+trigger_goal_tape_00FA80:
     STZ.w PBalloonFlag_13F3
     STZ.w PBalloonTimer_1891                ;$00FA83 |
     STZ.w SpriteRespawnTimer_18C0           ;$00FA86 |
     STZ.w CurrentGenerator_18B9             ;$00FA89 |
     STZ.w SilverCoinsCollected_18DD         ;$00FA8C |
     LDY.b #$0B                              ;$00FA8F |
-.LvlEndSprLoopStrt:
+.loop_00FA91
     LDA.w SpriteStatus_14C8,Y
     CMP.b #!StatusNormal_08                 ;$00FA94 |
-    BCC .LvlEndNextSprite                   ;$00FA96 |
+    BCC .next_sprite_00FAD1                 ;$00FA96 |
     CMP.b #!StatusCarried_0B                ;$00FA98 |
     BNE .CODE_00FAA3                        ;$00FA9A |
     PHX                                     ;$00FA9C |
-    JSR LvlEndPowerUp                       ;$00FA9D |
+    JSR level_end_powerup_00FB00            ;$00FA9D |
     PLX                                     ;$00FAA0 |
-    BRA .LvlEndNextSprite                   ;$00FAA1 |
+    BRA .next_sprite_00FAD1                 ;$00FAA1 |
 
 .CODE_00FAA3:
     LDA.w SpriteNumber_9E,Y
     CMP.b #!GoalTape_7B                     ;$00FAA6 |
-    BEQ .CODE_00FAB2                        ;$00FAA8 |
-    LDA.w SpriteOffscreenX_15A0,Y           ;$00FAAA |
-    ORA.w SpriteOffscreenVert_186C,Y        ;$00FAAD |
-    BNE .CODE_00FAC5                        ;$00FAB0 |
-.CODE_00FAB2:
-    LDA.w dnctswye_1686,Y
+    BEQ +                                   ;$00FAA8 |\
+    LDA.w SpriteOffscreenX_15A0,Y           ;$00FAAA ||
+    ORA.w SpriteOffscreenVert_186C,Y        ;$00FAAD ||
+    BNE .CODE_00FAC5                        ;$00FAB0 |/
++   LDA.w dnctswye_1686,Y                   ;$00FAB2 |
     AND.b #$20                              ;$00FAB5 |
     BNE .CODE_00FAC5                        ;$00FAB7 |
     LDA.b #$10                              ;$00FAB9 |
     STA.w SpriteStun_1540,Y                 ;$00FABB |
     LDA.b #!StatusCoin_06                   ;$00FABE |
     STA.w SpriteStatus_14C8,Y               ;$00FAC0 |
-    BRA .LvlEndNextSprite                   ;$00FAC3 |
+    BRA .next_sprite_00FAD1                 ;$00FAC3 |
 
 .CODE_00FAC5:
     LDA.w wcdj5sDp_190F,Y
     AND.b #$02                              ;$00FAC8 |
-    BNE .LvlEndNextSprite                   ;$00FACA |
-    LDA.b #!StatusEmpty_00                  ;$00FACC |
-    STA.w SpriteStatus_14C8,Y               ;$00FACE |
-.LvlEndNextSprite:
+    BNE .next_sprite_00FAD1                 ;$00FACA |\
+    LDA.b #!StatusEmpty_00                  ;$00FACC ||
+    STA.w SpriteStatus_14C8,Y               ;$00FACE |/
+.next_sprite_00FAD1
     DEY
-    BPL .LvlEndSprLoopStrt                  ;$00FAD2 |
-    LDY.b #$07                              ;$00FAD4 |
+    BPL .loop_00FA91                        ;$00FAD2 |
+    LDY.b #$07                              ;$00FAD4 | Y: extended sprite slot
     LDA.b #$00                              ;$00FAD6 |
--   STA.w ExtSprNumber_170B,Y               ;$00FAD8 |
-    DEY                                     ;$00FADB |
-    BPL -                                   ;$00FADC |
+-   STA.w ExtSprNumber_170B,Y               ;$00FAD8 |\ erase extended sprites
+    DEY                                     ;$00FADB ||
+    BPL -                                   ;$00FADC |/
     RTL                                     ;$00FADE |
 
 DATA_00FADF:
@@ -13413,27 +13394,27 @@ DATA_00FADF:
 DATA_00FAFB:
     db $FF,$74,$75,$76,$77
 
-LvlEndPowerUp:
+level_end_powerup_00FB00:
     LDX.b Powerup_19
     LDA.w StarTimer_1490                    ;$00FB02 |
-    BEQ +                                   ;$00FB05 |
-    LDX.b #$04                              ;$00FB07 |
+    BEQ +                                   ;$00FB05 |\
+    LDX.b #$04                              ;$00FB07 |/
 +   LDA.w RidingYoshi_187A                  ;$00FB09 |
-    BEQ +                                   ;$00FB0C |
-    LDX.b #$05                              ;$00FB0E |
+    BEQ +                                   ;$00FB0C |\
+    LDX.b #$05                              ;$00FB0E |/
 +   LDA.w SpriteNumber_9E,Y                 ;$00FB10 |
     CMP.b #!Springboard_2F                  ;$00FB13 |
     BEQ .CODE_00FB2D                        ;$00FB15 |
     CMP.b #!PSwitch_3E                      ;$00FB17 |
     BEQ .CODE_00FB2D                        ;$00FB19 |
     CMP.b #!Key_80                          ;$00FB1B |
-    BEQ .ADDR_00FB28                        ;$00FB1D |
-    CMP.b #!BabyYoshi_2D                    ;$00FB1F |
-    BNE .CODE_00FB32                        ;$00FB21 |
-    TXA                                     ;$00FB23 |
-    CLC                                     ;$00FB24 |
-    ADC.b #$07                              ;$00FB25 |
-    TAX                                     ;$00FB27 |
+    BEQ .ADDR_00FB28                        ;$00FB1D |\
+    CMP.b #!BabyYoshi_2D                    ;$00FB1F ||
+    BNE .CODE_00FB32                        ;$00FB21 ||
+    TXA                                     ;$00FB23 ||
+    CLC                                     ;$00FB24 ||
+    ADC.b #$07                              ;$00FB25 ||
+    TAX                                     ;$00FB27 |/
 .ADDR_00FB28:
     TXA
     CLC                                     ;$00FB29 |
@@ -13448,23 +13429,23 @@ LvlEndPowerUp:
     LDA.l DATA_00FADF,X
     LDX.w PlayerItembox_0DC2                ;$00FB36 |
     CMP.l DATA_00FAFB,X                     ;$00FB39 |
-    BNE +                                   ;$00FB3D |
-    LDA.b #!1Up_78                          ;$00FB3F |
+    BNE +                                   ;$00FB3D |\
+    LDA.b #!1Up_78                          ;$00FB3F |/
 +   STZ $0F                                 ;$00FB41 |
     CMP.b #$E0                              ;$00FB43 |
-    BCC +                                   ;$00FB45 |
-    PHA                                     ;$00FB47 |
-    AND.b #$0F                              ;$00FB48 |
-    STA $0F                                 ;$00FB4A |
-    PLA                                     ;$00FB4C |
-    CMP.b #$F0                              ;$00FB4D |
-    LDA.b #!1Up_78                          ;$00FB4F |
-    BCS +                                   ;$00FB51 |
-    LDA.b #!1Up_78                          ;$00FB53 |
+    BCC +                                   ;$00FB45 |\
+    PHA                                     ;$00FB47 ||
+    AND.b #$0F                              ;$00FB48 ||
+    STA $0F                                 ;$00FB4A ||
+    PLA                                     ;$00FB4C ||
+    CMP.b #$F0                              ;$00FB4D ||
+    LDA.b #!1Up_78                          ;$00FB4F ||
+    BCS +                                   ;$00FB51 ||
+    LDA.b #!1Up_78                          ;$00FB53 |/
 +   STA.w SpriteNumber_9E,Y                 ;$00FB55 |
     CMP.b #!Star_76                         ;$00FB58 |
-    BNE +                                   ;$00FB5A |
-    INC.w UnusedStarCounter_13CB            ;$00FB5C |
+    BNE +                                   ;$00FB5A |\
+    INC.w UnusedStarCounter_13CB            ;$00FB5C |/
 +   TYX                                     ;$00FB5F |
     JSL InitSpriteTables                    ;$00FB60 |
     LDA $0F                                 ;$00FB64 |
@@ -13479,11 +13460,11 @@ LvlEndPowerUp:
     STA.w SpritePlayerContact_154C,Y        ;$00FB7A |
     LDA.b #!SFXItemPastGoal_0C              ;$00FB7D |
     STA.w SPCIO0_1DF9                       ;$00FB7F |
-    LDX.b #$03                              ;$00FB82 |
--   LDA.w SmokeSprNumber_17C0,X             ;$00FB84 |
-    BEQ .create_smoke_puff_00FB8D           ;$00FB87 |
-    DEX                                     ;$00FB89 |
-    BPL -                                   ;$00FB8A |
+    LDX.b #$03                              ;$00FB82 | X: smoke sprite slot
+-   LDA.w SmokeSprNumber_17C0,X             ;$00FB84 |\
+    BEQ .create_smoke_puff_00FB8D           ;$00FB87 ||
+    DEX                                     ;$00FB89 ||
+    BPL -                                   ;$00FB8A |/
     RTS                                     ;$00FB8C |
 
 .create_smoke_puff_00FB8D:
@@ -13497,24 +13478,23 @@ LvlEndPowerUp:
     STA.w SmokeSprTimer_17CC,X              ;$00FBA0 |
     RTS                                     ;$00FBA3 |
 
-LvlEndSmokeTiles:
+lvl_end_smoke_tiles_00FBA4:
     db $66,$64,$62,$60,$E8,$EA,$EC,$EA
 
-LvlEndSprCoins:
+level_end_spr_coins_00FBAC:
     PHB
     PHK                                     ;$00FBAD |
     PLB                                     ;$00FBAE |
-    JSR LvlEndSprCoinsRt                    ;$00FBAF |
+    JSR .subroutine_00FBB3                  ;$00FBAF |
     PLB                                     ;$00FBB2 |
     RTL                                     ;$00FBB3 |
 
-LvlEndSprCoinsRt:
+.subroutine_00FBB3:
     LDY.b #$00
     LDA.w Layer1DXPos_17BD                  ;$00FBB6 |
-    BPL .CODE_00FBBC                        ;$00FBB9 |
-    DEY                                     ;$00FBBB |
-.CODE_00FBBC:
-    CLC
+    BPL +                                   ;$00FBB9 |\
+    DEY                                     ;$00FBBB |/
++   CLC                                     ;$00FBBX |
     ADC.b SpriteXPosLow_E4,X                ;$00FBBD |
     STA.b SpriteXPosLow_E4,X                ;$00FBBF |
     TYA                                     ;$00FBC1 |
@@ -13523,11 +13503,10 @@ LvlEndSprCoinsRt:
     LDA.w SpriteStun_1540,X                 ;$00FBC8 |
     BEQ .CODE_00FBF0                        ;$00FBCB |
     CMP.b #$01                              ;$00FBCD |
-    BNE .CODE_00FBD5                        ;$00FBCF |
-    LDA.b #$D0                              ;$00FBD1 |
-    STA.b SpriteYSpeed_AA,X                 ;$00FBD3 |
-.CODE_00FBD5:
-    PHX
+    BNE +                                   ;$00FBCF |\
+    LDA.b #$D0                              ;$00FBD1 ||
+    STA.b SpriteYSpeed_AA,X                 ;$00FBD3 |/
++   PHX                                     ;$00FBD5 |
     LDA.b #$04                              ;$00FBD6 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$00FBD8 |
     JSL GenericSprGfxRt2                    ;$00FBDB |
@@ -13536,7 +13515,7 @@ LvlEndSprCoinsRt:
     LSR                                     ;$00FBE3 |
     LDY.w SpriteOAMIndex_15EA,X             ;$00FBE4 |
     TAX                                     ;$00FBE7 |
-    LDA.w LvlEndSmokeTiles,X                ;$00FBE8 |
+    LDA.w lvl_end_smoke_tiles_00FBA4,X      ;$00FBE8 |
     STA.w $0302,Y                           ;$00FBEB |
     PLX                                     ;$00FBEE |
     RTS                                     ;$00FBEF |
@@ -13552,10 +13531,9 @@ LvlEndSprCoinsRt:
     JSL collect_1_coin_05B34A               ;$00FC01 |
     LDA.w SilverCoinsCollected_18DD         ;$00FC05 |
     CMP.b #$0D                              ;$00FC08 |
-    BCC .CODE_00FC0E                        ;$00FC0A |
-    LDA.b #$0D                              ;$00FC0C |
-.CODE_00FC0E:
-    JSL GivePoints
+    BCC +                                   ;$00FC0A |\
+    LDA.b #$0D                              ;$00FC0C ||
++   JSL GivePoints                          ;$00FC0E |/
     LDA.w SilverCoinsCollected_18DD         ;$00FC12 |
     CLC                                     ;$00FC15 |
     ADC.b #$02                              ;$00FC16 |
@@ -13729,7 +13707,7 @@ try_release_bubble_00FD08:
     STZ.w ExtSprTimer_176F,X                ;$00FD56 |
     RTS                                     ;$00FD59 |
 
-smoke_sparkle:
+smoke_sparkle_00FD5A:
     LDA.b PlayerXPosScrRel_7E+1             ;$00FD5A \ Don't draw the sparkle if the player is offscreen.
     ORA.b PlayerYPosScrRel_80+1             ;$00FD5C |
     BNE .return                             ;$00FD5E |
@@ -13907,19 +13885,19 @@ try_create_feet_smoke_00FE4A:
     STA.w SmokeSprTimer_17CC,Y              ;$00FE90 |
     RTS                                     ;$00FE93 |
 
-fireball_x_speeds:
+fireball_x_speeds_00FE94:
     db $FD,$03
 
-fireball_x_offsets:
+fireball_x_offsets_00FE96:
     db $00,$08,$F8,$10,$F8,$10
 
-fireball_x_high_offsets:
+fireball_x_high_offsets_00FE9C:
     db $00,$00,$FF,$00,$FF,$00
 
-fireball_y_offsets:
+fireball_y_offsets_00FEA2:
     db $08,$08,$0C,$0C,$14,$14
 
-shoot_fireball:
+shoot_fireball_00FEA8:
     LDX.b #$09                              ;$00FEA8 \ Initialize the loop counter.
 .loop                                       ;        |
     LDA.w ExtSprNumber_170B,X               ;$00FEAA |\ If the extended sprite slot is free,
@@ -13939,7 +13917,7 @@ shoot_fireball:
     LDA.b #$30                              ;$00FEC4 |\ Set the fireball's Y speed.
     STA.w ExtSprYSpeed_173D,X               ;$00FEC6 |/
     LDY.b PlayerDir_76                      ;$00FEC9 |\ Set the fireball's X speed
-    LDA.w fireball_x_speeds,Y               ;$00FECB || depending on the player's direction.
+    LDA.w fireball_x_speeds_00FE94,Y        ;$00FECB || depending on the player's direction.
     STA.w ExtSprXSpeed_1747,X               ;$00FECE |/
     LDA.w RidingYoshi_187A                  ;$00FED1 |\ If on Yoshi,
     BEQ .not_on_yoshi                       ;$00FED4 || use the next two position offsets.
@@ -13952,14 +13930,14 @@ shoot_fireball:
 .not_on_yoshi                               ;        |
     LDA.b PlayerXPos_94                     ;$00FEDF |\ Offset the fireball's X position
     CLC                                     ;$00FEE1 || based on the player's current X position,
-    ADC.w fireball_x_offsets,Y              ;$00FEE2 ||
+    ADC.w fireball_x_offsets_00FE96,Y       ;$00FEE2 ||
     STA.w ExtSprXPosLow_171F,X              ;$00FEE5 |/
     LDA.b PlayerXPos_94+1                   ;$00FEE8 |\ and offset the fireball's X position high byte.
-    ADC.w fireball_x_high_offsets,Y         ;$00FEEA ||
+    ADC.w fireball_x_high_offsets_00FE9C,Y  ;$00FEEA ||
     STA.w ExtSprXPosHigh_1733,X             ;$00FEED |/
     LDA.b PlayerYPos_96                     ;$00FEF0 |\ Offset the fireball's Y position
     CLC                                     ;$00FEF2 || based on the player's current Y position,
-    ADC.w fireball_y_offsets,Y              ;$00FEF3 ||
+    ADC.w fireball_y_offsets_00FEA2,Y       ;$00FEF3 ||
     STA.w ExtSprYPosLow_1715,X              ;$00FEF6 |/
     LDA.b PlayerYPos_96+1                   ;$00FEF9 |\ and offset the fireball's Y position high byte.
     ADC.b #$00                              ;$00FEFB ||

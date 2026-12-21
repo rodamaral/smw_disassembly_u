@@ -695,9 +695,9 @@ CODE_05863E:
     AND.w #$00FF                            ;$058655 |
     ASL                                     ;$058658 |
     TAX                                     ;$058659 |
-    LDA.l LoadBlkPtrs,X                     ;$05865A |
+    LDA.l load_blk_ptrs_00BEA8,X            ;$05865A |
     STA $03                                 ;$05865E |
-    LDA.l LoadBlkTable2,X                   ;$058660 |
+    LDA.l load_blk_table2_00BEAC,X          ;$058660 |
     STA $06                                 ;$058664 |
     LDA.w LevelModeSetting_1925             ;$058666 |
     AND.w #$001F                            ;$058669 |
@@ -1121,13 +1121,13 @@ horizontal_layer1_0589CE:
     ASL                                     ;$0589D7 |
     TAX                                     ;$0589D8 |
     SEP #$20                                ;$0589D9 | A->8
-    LDA.l Ptrs00BDA8,X                      ;$0589DB |
+    LDA.l ptrs_00BDA8,X                     ;$0589DB |
     STA $0A                                 ;$0589DF |
-    LDA.l Ptrs00BDA8+1,X                    ;$0589E1 |
+    LDA.l ptrs_00BDA8+1,X                   ;$0589E1 |
     STA $0B                                 ;$0589E5 |
-    LDA.l Ptrs00BE28,X                      ;$0589E7 |
+    LDA.l ptrs_00BE28,X                     ;$0589E7 |
     STA $0D                                 ;$0589EB |
-    LDA.l Ptrs00BE28+1,X                    ;$0589ED |
+    LDA.l ptrs_00BE28+1,X                   ;$0589ED |
     STA $0E                                 ;$0589F1 |
     LDA.b #$00                              ;$0589F3 |
     STA $0C                                 ;$0589F5 |
@@ -1230,13 +1230,13 @@ vertical_layer1_058A9B:
     ASL                                     ;$058AA4 |
     TAX                                     ;$058AA5 |
     SEP #$20                                ;$058AA6 | A->8
-    LDA.l Ptrs00BDA8,X                      ;$058AA8 |
+    LDA.l ptrs_00BDA8,X                     ;$058AA8 |
     STA $0A                                 ;$058AAC |
-    LDA.l Ptrs00BDA8+1,X                    ;$058AAE |
+    LDA.l ptrs_00BDA8+1,X                   ;$058AAE |
     STA $0B                                 ;$058AB2 |
-    LDA.l Ptrs00BE28,X                      ;$058AB4 |
+    LDA.l ptrs_00BE28,X                     ;$058AB4 |
     STA $0D                                 ;$058AB8 |
-    LDA.l Ptrs00BE28+1,X                    ;$058ABA |
+    LDA.l ptrs_00BE28+1,X                   ;$058ABA |
     STA $0E                                 ;$058ABE |
     LDA.b #$00                              ;$058AC0 |
     STA $0C                                 ;$058AC2 |
@@ -1369,13 +1369,13 @@ horizontal_layer2_058B8D: ; TODO name
     BNE +                                   ;$058BA2 |\
     LDY.w #$1000                            ;$058BA4 |/
 +   STY $03                                 ;$058BA7 |
-    LDA.l Ptrs00BDE8,X                      ;$058BA9 |
+    LDA.l ptrs_00BDE8,X                     ;$058BA9 |
     STA $0A                                 ;$058BAD |
-    LDA.l Ptrs00BDE8+1,X                    ;$058BAF |
+    LDA.l ptrs_00BDE8+1,X                   ;$058BAF |
     STA $0B                                 ;$058BB3 |
-    LDA.l Ptrs00BE68,X                      ;$058BB5 |
+    LDA.l ptrs_00BE68,X                     ;$058BB5 |
     STA $0D                                 ;$058BB9 |
-    LDA.l Ptrs00BE68+1,X                    ;$058BBB |
+    LDA.l ptrs_00BE68+1,X                   ;$058BBB |
     STA $0E                                 ;$058BBF |
     LDA.b #$00                              ;$058BC1 |
     STA $0C                                 ;$058BC3 |
@@ -1486,13 +1486,13 @@ vertical_layer2_058C71: ; TODO name
     BNE +                                   ;$058C86 |\
     LDY.w #$1000                            ;$058C88 |/
 +   STY $03                                 ;$058C8B |
-    LDA.l Ptrs00BDE8,X                      ;$058C8D |
+    LDA.l ptrs_00BDE8,X                     ;$058C8D |
     STA $0A                                 ;$058C91 |
-    LDA.l Ptrs00BDE8+1,X                    ;$058C93 |
+    LDA.l ptrs_00BDE8+1,X                   ;$058C93 |
     STA $0B                                 ;$058C97 |
-    LDA.l Ptrs00BE68,X                      ;$058C99 |
+    LDA.l ptrs_00BE68,X                     ;$058C99 |
     STA $0D                                 ;$058C9D |
-    LDA.l Ptrs00BE68+1,X                    ;$058C9F |
+    LDA.l ptrs_00BE68+1,X                   ;$058C9F |
     STA $0E                                 ;$058CA3 |
     LDA.b #$00                              ;$058CA5 |
     STA $0C                                 ;$058CA7 |
