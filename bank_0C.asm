@@ -719,7 +719,7 @@ CODE_0C93DD:
     SEP #$30                                ;$0C9438 | AXY->8
     STZ.b StaffRollCurLine_67               ;$0C943A |
     STZ.w LevelLoadObject_1928              ;$0C943C |
-    JSL DMA_credits_BG                      ;$0C943F |
+    JSL DMA_credits_bg_0C9567               ;$0C943F |
     JSR CODE_0CA051                         ;$0C9443 |
     LDA.b #!MusicSpecialWorld_09            ;$0C9446 |
     STA.w SPCIO2_1DFB                       ;$0C9448 |
@@ -869,13 +869,13 @@ load_ending_screen_0C94C0:
 
 +   RTS                                     ;$0C9558 |
 
-credits_BG_DMA_1:
+credits_bg_dma_1_0C9559:
     db $01,$18,$00,$40,$7F,$00,$04
 
-credits_BG_DMA_2:
+credits_bg_dma_2_0C9560:
     db $01,$18,$00,$44,$7F,$00,$04
 
-DMA_credits_BG:                             ;        \
+DMA_credits_bg_0C9567:                      ;        \
     SEP #$30                                ;$0C9569 | AXY->8
     PHB                                     ;$0C9569 | and switch the data bank to $0C
     PHK                                     ;$0C956A |
@@ -887,7 +887,7 @@ DMA_credits_BG:                             ;        \
     LDA.b #$30                              ;$0C9576 |
     STA.w $2117                             ;$0C9578 |
     LDY.b #$06                              ;$0C957B | Number of settings to copy
--   LDA.w credits_BG_DMA_1,Y                ;$0C957D |\ Copy DMA settings to channel 2
+-   LDA.w credits_bg_dma_1_0C9559,Y         ;$0C957D |\ Copy DMA settings to channel 2
     STA.w $4310,Y                           ;$0C9580 ||
     DEY                                     ;$0C9583 ||
     BPL -                                   ;$0C9584 |/
@@ -906,7 +906,7 @@ DMA_credits_BG:                             ;        \
     LDA.b #$34                              ;$0C95A1 |
     STA.w $2117                             ;$0C95A3 |
     LDY.b #$06                              ;$0C95A6 | Number of settings to copy
--   LDA.w credits_BG_DMA_2,Y                ;$0C95A8 |\ Copy DMA settings to channel 2
+-   LDA.w credits_bg_dma_2_0C9560,Y         ;$0C95A8 |\ Copy DMA settings to channel 2
     STA.w $4310,Y                           ;$0C95AB ||
     DEY                                     ;$0C95AE ||
     BPL -                                   ;$0C95AF |/

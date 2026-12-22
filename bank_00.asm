@@ -258,7 +258,7 @@ NMI_start_00816A:                           ;        \
     BNE +                                   ;$0081FC |\ branch if the current cutscene is not $08 (end credits)
     LDA.w CreditsUpdateBG_1FFE              ;$0081FE ||
     BEQ .draw_mario                         ;$008201 || branch if a new BG is not yet needed
-    JSL DMA_credits_BG                      ;$008203 || Update the Credits BG
+    JSL DMA_credits_bg_0C9567               ;$008203 || Update the Credits BG
     BRA .draw_mario                         ;$008207 |/ Continue with NMI by drawing mario
 
 +   JSL upload_map16_strip_VRAM_0087AD      ;$008209 | Primary level data DMA
