@@ -73,7 +73,7 @@ CODE_0480D0:
     BNE CODE_0480D0                         ;$0480DD |
     RTS                                     ;$0480DF |
 
-OW_Tile_Animation:
+ow_tile_animation_0480E0:
     LDA.b Frame_13
     AND.b #$07                              ;$0480E2 |
     BNE CODE_048101                         ;$0480E4 |
@@ -242,7 +242,7 @@ handle_overworld_048241:
     DEX                                     ;$048261 ||
     BPL .loop_048246                        ;$048262 |/
     JSR CODE_0485A7                         ;$048264 |
-    JSR OW_Tile_Animation                   ;$048267 |
+    JSR ow_tile_animation_0480E0            ;$048267 |
     LDA.w SwitchPalaceColor_13D2            ;$04826A |
     BEQ .CODE_048275                        ;$04826D |
     JSR CODE_04F290                         ;$04826F |
@@ -612,7 +612,7 @@ run_overworld_process_048576:
     dl OW_activate_star_warp_049E52         ;$04859E | 0B Activate star warp
     dl OW_player_intro_march_0498C6         ;$0485A1 | 0C Player intro march (entering overworld for the first time)
 
-DrawOWBoarder:
+draw_ow_boarder_0485A4:
     JSR CODE_04862E
 CODE_0485A7:
     REP #$20                                ;$0485A7 | A->16
@@ -1299,7 +1299,7 @@ CODE_048D91:
     LSR                                     ;$048E08 |
     LSR                                     ;$048E09 |
     TAX                                     ;$048E0A |
-    JSR OW_TilePos_Calc                     ;$048E0B |
+    JSR ow_tile_pos_calc_049885             ;$048E0B |
     REP #$10                                ;$048E0E | XY->16
     LDX $04                                 ;$048E10 |
     LDA.l OWLayer1Translevel_D000,X         ;$048E12 |
@@ -1354,14 +1354,14 @@ CODE_048E55:
     LSR                                     ;$048E70 |
     LSR                                     ;$048E71 |
     TAX                                     ;$048E72 |
-    JSR OW_TilePos_Calc                     ;$048E73 |
+    JSR ow_tile_pos_calc_049885             ;$048E73 |
     STZ $00                                 ;$048E76 |
     LDX $04                                 ;$048E78 |
     LDA.l OWLayer1Translevel_D000,X         ;$048E7A |
     AND.w #$00FF                            ;$048E7E |
     ASL                                     ;$048E81 |
     TAX                                     ;$048E82 |
-    LDA.w LevelNames,X                      ;$048E83 |
+    LDA.w level_names_04A0FC,X              ;$048E83 |
     STA $00                                 ;$048E86 |
     JSR CODE_049D07                         ;$048E88 |
     LDX $04                                 ;$048E8B |
@@ -1409,9 +1409,9 @@ CODE_048EE1:
     REP #$30                                ;$048EE1 | AXY->16
     JSR CODE_049831                         ;$048EE3 |
     SEP #$30                                ;$048EE6 | AXY->8
-    JSR DrawOWBoarder                       ;$048EE8 |
+    JSR draw_ow_boarder_0485A4              ;$048EE8 |
     JSR CODE_048086                         ;$048EEB |
-    JMP OW_Tile_Animation                   ;$048EEE |
+    JMP ow_tile_animation_0480E0            ;$048EEE |
 
 normal_OW_routine_048EF1:
     LDA.b #$08
@@ -1446,7 +1446,7 @@ normal_OW_routine_048EF1:
     LSR                                     ;$048F2B |
     LSR                                     ;$048F2C |
     TAX                                     ;$048F2D |
-    JSR OW_TilePos_Calc                     ;$048F2E |
+    JSR ow_tile_pos_calc_049885             ;$048F2E |
     REP #$10                                ;$048F31 | XY->16
     SEP #$20                                ;$048F33 | A->8
     LDA.w MidwayFlag_13CE                   ;$048F35 |
@@ -1569,7 +1569,7 @@ CODE_049003:
     LSR                                     ;$04901D |
     LSR                                     ;$04901E |
     TAX                                     ;$04901F |
-    JSR OW_TilePos_Calc                     ;$049020 |
+    JSR ow_tile_pos_calc_049885             ;$049020 |
     REP #$10                                ;$049023 | XY->16
     LDX $04                                 ;$049025 |
     LDA.l Map16TilesLow_C800,X              ;$049027 |
@@ -1612,7 +1612,7 @@ DATA_04906C:
     db $28,$00,$08,$00,$14,$00,$36,$00
     db $3F,$00,$45,$00
 
-HardCodedOWPaths:
+hard_coded_ow_paths_049078:
     db $09,$15,$23,$1B,$43,$44,$24,$FF
     db $30,$31
 
@@ -1652,7 +1652,7 @@ DATA_04910E:
 OW_stand_level_tile_049120:
     STZ.w PlayerSwitching_0DD8
     LDY.w EnterLevelAuto_0EF7               ;$049123 |
-    BMI OWPU_NotOnPipe                      ;$049126 |
+    BMI owpu_not_on_pipe_049199             ;$049126 |
     LDA.w LevelExitMode_0DD5                ;$049128 |
     BMI CODE_049132                         ;$04912B |
     BEQ CODE_049132                         ;$04912D |
@@ -1660,34 +1660,34 @@ OW_stand_level_tile_049120:
 CODE_049132:
     LDA.b byetudlrPress_16
     AND.b #!PressSelect_20                  ;$049134 |
-    BRA OW_Player_Update                    ;$049136 |
+    BRA ow_player_update_049141             ;$049136 |
 
     LDA.w OverworldLayer1Tile_13C1          ;$049138 |
     BEQ CODE_049165                         ;$04913B |
     CMP.b #$56                              ;$04913D |
     BEQ CODE_049165                         ;$04913F |
-OW_Player_Update:
+ow_player_update_049141:
     LDA.b axlr0000Hold_17
     AND.b #!HeldLR_30                       ;$049143 |
     CMP.b #!HeldLR_30                       ;$049145 |
-    BNE OWPU_NoLR                           ;$049147 |
+    BNE owpu_no_lr_049150                   ;$049147 |
     LDA.w OverworldLayer1Tile_13C1          ;$049149 |
     CMP.b #$81                              ;$04914C |
-    BEQ OWPU_EnterLevel                     ;$04914E |
-OWPU_NoLR:
+    BEQ owpu_enter_level_04919F             ;$04914E |
+owpu_no_lr_049150:
     LDA.b byetudlrPress_16
     ORA.b axlr0000Press_18                  ;$049152 |
     AND.b #!PressCombABXY_C0                ;$049154 |
-    BNE OWPU_ABXY                           ;$049156 |
+    BNE owpu_abxy_04915B                    ;$049156 |
     BRL CODE_0491E9                         ;$049158 |
-OWPU_ABXY:
+owpu_abxy_04915B:
     STZ.w SwapOverworldMusic_1B9E
     LDA.w OverworldLayer1Tile_13C1          ;$04915E |
     CMP.b #$5F                              ;$049161 |
-    BNE OWPU_NotOnStar                      ;$049163 |
+    BNE owpu_not_on_star_04917D             ;$049163 |
 CODE_049165:
     JSR CODE_048509
-    BNE OWPU_IsOnPipeRTS                    ;$049168 |
+    BNE owpu_is_on_pipe_rts_049198          ;$049168 |
     STZ.w StarWarpLaunchSpeed_1DF7          ;$04916A |
     STZ.w StarWarpLaunchTimer_1DF8          ;$04916D |
     LDA.b #!SFXGetCape_0D                   ;$049170 |
@@ -1696,28 +1696,28 @@ CODE_049165:
     STA.w OWProcess_13D9                    ;$049177 |
     JMP OW_activate_star_warp_049E52        ;$04917A |
 
-OWPU_NotOnStar:
+owpu_not_on_star_04917D:
     LDA.w OverworldLayer1Tile_13C1
     CMP.b #$82                              ;$049180 |
-    BEQ OWPU_IsOnPipe                       ;$049182 |
+    BEQ owpu_is_on_pipe_049188              ;$049182 |
     CMP.b #$5B                              ;$049184 |
-    BNE OWPU_NotOnPipe                      ;$049186 |
-OWPU_IsOnPipe:
+    BNE owpu_not_on_pipe_049199             ;$049186 |
+owpu_is_on_pipe_049188:
     JSR CODE_048509
-    BNE OWPU_IsOnPipeRTS                    ;$04918B |
+    BNE owpu_is_on_pipe_rts_049198          ;$04918B |
 CODE_04918D:
     INC.w EnteringStarWarp_1B9C
     STZ.w LevelExitMode_0DD5                ;$049190 |
     LDA.b #!FadeToOverworld_0B              ;$049193 |
     STA.w GameMode_0100                     ;$049195 |
-OWPU_IsOnPipeRTS:
+owpu_is_on_pipe_rts_049198:
     RTS
 
-OWPU_NotOnPipe:
+owpu_not_on_pipe_049199:
     CMP.b #$81
     BEQ CODE_0491E9                         ;$04919B |
     BCS CODE_0491E9                         ;$04919D |
-OWPU_EnterLevel:
+owpu_enter_level_04919F:
     LDA.w PlayerTurnOW_0DD6
     LSR                                     ;$0491A2 |
     AND.b #$02                              ;$0491A3 |
@@ -1771,10 +1771,10 @@ CODE_0491E9:
     LSR                                     ;$049207 |
     LSR                                     ;$049208 |
     TAX                                     ;$049209 |
-    JSR OW_TilePos_Calc                     ;$04920A |
+    JSR ow_tile_pos_calc_049885             ;$04920A |
     SEP #$20                                ;$04920D | A->8
     LDX.w LevelExitMode_0DD5                ;$04920F |
-    BEQ OWPU_NotAutoWalk                    ;$049212 |
+    BEQ owpu_not_auto_walk_04925A           ;$049212 |
     DEX                                     ;$049214 |
     LDA.w DATA_049060,X                     ;$049215 |
     STA $08                                 ;$049218 |
@@ -1811,7 +1811,7 @@ CODE_04924E:
     TAY                                     ;$049256 |
     JMP CODE_0492BC                         ;$049257 |
 
-OWPU_NotAutoWalk:
+owpu_not_auto_walk_04925A:
     SEP #$30                                ;$toWalk | AXY->8
     STZ.w LevelExitMode_0DD5                ;$04925C |
     LDA.b byetudlrPress_16                  ;$04925F |
@@ -1884,7 +1884,7 @@ CODE_0492CB:
     LSR                                     ;$0492DA |
     LSR                                     ;$0492DB |
     TAX                                     ;$0492DC |
-    JSR OW_TilePos_Calc                     ;$0492DD |
+    JSR ow_tile_pos_calc_049885             ;$0492DD |
     LDX $04                                 ;$0492E0 |
     BMI CODE_049301                         ;$0492E2 |
     CMP.w #$0800                            ;$0492E4 |
@@ -1909,7 +1909,7 @@ CODE_049301:
     STA $00                                 ;$049310 |
     LDX.w #$0009                            ;$049312 |
 CODE_049315:
-    LDA.w HardCodedOWPaths,X
+    LDA.w hard_coded_ow_paths_049078,X
     AND.w #$00FF                            ;$049318 |
     CMP.w #$00FF                            ;$04931B |
     BNE CODE_049349                         ;$04931E |
@@ -2193,14 +2193,14 @@ move_OW_certain_dir_04945D:
     LSR                                     ;$049538 |
     LSR                                     ;$049539 |
     TAX                                     ;$04953A |
-    JSR OW_TilePos_Calc                     ;$04953B |
+    JSR ow_tile_pos_calc_049885             ;$04953B |
     STZ $00                                 ;$04953E |
     LDX $04                                 ;$049540 |
     LDA.l OWLayer1Translevel_D000,X         ;$049542 |
     AND.w #$00FF                            ;$049546 |
     ASL                                     ;$049549 |
     TAX                                     ;$04954A |
-    LDA.w LevelNames,X                      ;$04954B |
+    LDA.w level_names_04A0FC,X              ;$04954B |
     STA $00                                 ;$04954E |
     JSR CODE_049D07                         ;$049550 |
     INC.w OWProcess_13D9                    ;$049553 |
@@ -2246,7 +2246,7 @@ move_OW_certain_dir_04945D:
     LSR                                     ;$0495A5 |
     LSR                                     ;$0495A6 |
     TAX                                     ;$0495A7 |
-    JSR OW_TilePos_Calc                     ;$0495A8 |
+    JSR ow_tile_pos_calc_049885             ;$0495A8 |
     LDA.w HardcodedPathIsUsed_1B78          ;$0495AB |
     BEQ .CODE_0495CE                        ;$0495AE |
     STY $06                                 ;$0495B0 |
@@ -2620,7 +2620,7 @@ return_049882:
     SEP #$30                                ;$049882 | AXY->8
     RTS                                     ;$049884 |
 
-OW_TilePos_Calc:
+ow_tile_pos_calc_049885:
     LDA $00
     AND.w #$000F                            ;$049887 |
     STA $04                                 ;$04988A |
@@ -2717,7 +2717,7 @@ CODE_049903:
     LSR                                     ;$049930 |
     LSR                                     ;$049931 |
     TAX                                     ;$049932 |
-    JSR OW_TilePos_Calc                     ;$049933 |
+    JSR ow_tile_pos_calc_049885             ;$049933 |
     REP #$10                                ;$049936 | XY->16
     LDX $04                                 ;$049938 |
     LDA.l OWLayer2Directions_D800,X         ;$04993A |
@@ -2874,7 +2874,7 @@ CODE_049A93:
     SEP #$30                                ;$049AC2 | AXY->8
     RTS                                     ;$049AC4 |
 
-LevelNameStrings:
+level_name_strings_049AC5:
     db $18,$0E,$12,$07,$08,$5D,$12,$9F
     db $12,$13,$00,$11,$9F,$5A,$64,$1F
     db $08,$06,$06,$18,$5D,$12,$9F,$5A
@@ -2976,7 +2976,7 @@ CODE_049D07:
     LDA.w DATA_049C91,Y                     ;$049D2F |
     TAY                                     ;$049D32 |
     SEP #$20                                ;$049D33 | A->8
-    LDA.w LevelNameStrings,Y                ;$049D35 |
+    LDA.w level_name_strings_049AC5,Y       ;$049D35 |
     BMI CODE_049D3D                         ;$049D38 |
     JSR CODE_049D7F                         ;$049D3A |
 CODE_049D3D:
@@ -2990,7 +2990,7 @@ CODE_049D3D:
     LDA.w DATA_049CCF,Y                     ;$049D48 |
     TAY                                     ;$049D4B |
     SEP #$20                                ;$049D4C | A->8
-    LDA.w LevelNameStrings,Y                ;$049D4E |
+    LDA.w level_name_strings_049AC5,Y       ;$049D4E |
     CMP.b #$9F                              ;$049D51 |
     BEQ CODE_049D58                         ;$049D53 |
     JSR CODE_049D7F                         ;$049D55 |
@@ -3018,7 +3018,7 @@ CODE_049D76:
     RTS                                     ;$049D7E |
 
 CODE_049D7F:
-    LDA.w LevelNameStrings,Y
+    LDA.w level_name_strings_049AC5,Y
     PHP                                     ;$049D82 |
     CPX $02                                 ;$049D83 |
     BCS CODE_049D95                         ;$049D85 |
@@ -3260,7 +3260,7 @@ DATA_04A0E4:
     db $02,$02,$02,$02,$02,$00,$02,$02
     db $02,$00,$02,$00,$02,$00,$02,$02
     db $00,$00,$00,$02,$02,$02,$02,$02
-LevelNames:
+level_names_04A0FC:
     db $00,$00,$72,$0D,$73,$0D,$00,$0C
     db $60,$0A,$53,$0A,$54,$0A,$40,$04
     db $30,$0B,$52,$0A,$71,$0A,$90,$0D
@@ -5323,7 +5323,7 @@ OW_switching_submaps_04DAEF:
     LDA.w OWSubmapSwapProcess_1DE8          ;$04DAF1 |
     JSL execute_pointer_0086DF              ;$04DAF4 |
 
-Ptrs04DAF8:
+ptrs_04DAF8:
     dw submap_swap_windowing_HDMA_04DB18    ;$04DAF8 | 0 
     dw submap_swap_layer1_update_04DCB6     ;$04DAFA | 1 
     dw submap_swap_layer1_update_04DCB6     ;$04DAFC | 2 
@@ -6061,7 +6061,7 @@ activate_OW_events_04E570:
     LDA.w OWEventProcess_1B86
     JSL execute_pointer_0086DF              ;$04E573 |
 
-Ptrs04E577:
+ptrs_04E577:
     dw CODE_04E5EE                          ;$04E577 | 0 Check if an event needs to run, and check if a "explosion" is needed
     dw CODE_04EBEB                          ;$04E579 | 1 Show the castle/P-switch "explosion"
     dw CODE_04E6D3                          ;$04E57B | 2 Set up the event index counters
