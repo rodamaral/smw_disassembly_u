@@ -4312,7 +4312,7 @@ RAM_color_pointers_00A47F:
     db $82,$06,$00,$05,$09,$00,$03,$07,$00
 
 upload_palette_CGRAM_00A488:
-    LDY.w $0680                             ;$00A488 \ Load the RAM palette pointer index
+    LDY.w PaletteIndexTable_0680            ;$00A488 \ Load the RAM palette pointer index
     LDX.w RAM_color_pointers_00A47F+2,Y     ;$00A48B | Load and store the pointers bank
     STX $02                                 ;$00A48E |
     STZ $01                                 ;$00A490 | Zero out the low and high byte of the pointer
@@ -4349,11 +4349,11 @@ upload_palette_CGRAM_00A488:
 .finished_upload:                           ;        |
     SEP #$10                                ;$00A4CF | XY->8
     JSR set_BG_color_00AE47                 ;$00A4D1 | Upload the BG color
-    LDA.w $0680                             ;$00A4D4 | if not special upload, don't clear the special
+    LDA.w PaletteIndexTable_0680            ;$00A4D4 | if not special upload, don't clear the special
     BNE +                                   ;$00A4D7 | upload index or number of bytes to transfer
-    STZ.w $0681                             ;$00A4D9 |\ Reset special palette index
-    STZ.w $0682                             ;$00A4DC || Clear number of bytes to transfer
-+   STZ.w $0680                             ;$00A4DF |/ Return to special upload mode
+    STZ.w DynPaletteIndex_0681              ;$00A4D9 |\ Reset special palette index
+    STZ.w DynPaletteTable_0682              ;$00A4DC || Clear number of bytes to transfer
++   STZ.w PaletteIndexTable_0680            ;$00A4DF |/ Return to special upload mode
 palette_upload_return_00A4E2:               ;        |
     RTS                                     ;$00A4E2 /
 
@@ -5589,7 +5589,7 @@ CODE_00AF35:
     SEP #$30                                ;$00AF98 | AXY->8
     STZ.w $0A05                             ;$00AF9A |
     LDA.b #$03                              ;$00AF9D |
-    STA.w $0680                             ;$00AF9F |
+    STA.w PaletteIndexTable_0680            ;$00AF9F |
 return_00AFA2:
     RTS
 
@@ -5689,7 +5689,7 @@ CODE_00B012:
 
 CODE_00B03E:
     JSR CODE_00AF35
-    LDA.w $0680                             ;$00B041 |
+    LDA.w PaletteIndexTable_0680            ;$00B041 |
     CMP.b #$03                              ;$00B044 |
     BNE return_00B090                       ;$00B046 |
     LDA.b #$00                              ;$00B048 |

@@ -8879,26 +8879,26 @@ CODE_01C028:
     ASL                                     ;$01C02F |
     TAX                                     ;$01C030 |
     STZ $00                                 ;$01C031 |
-    LDY.w $0681                             ;$01C033 |
+    LDY.w DynPaletteIndex_0681              ;$01C033 |
 CODE_01C036:
     LDA.l magi_koopa_pals_03B902,X
-    STA.w $0684,Y                           ;$01C03A |
+    STA.w DynPaletteTable_0682+2,Y          ;$01C03A | $0684,Y
     INY                                     ;$01C03D |
     INX                                     ;$01C03E |
     INC $00                                 ;$01C03F |
     LDA $00                                 ;$01C041 |
     CMP.b #$10                              ;$01C043 |
     BNE CODE_01C036                         ;$01C045 |
-    LDX.w $0681                             ;$01C047 |
+    LDX.w DynPaletteIndex_0681              ;$01C047 |
     LDA.b #$10                              ;$01C04A |
-    STA.w $0682,X                           ;$01C04C |
+    STA.w DynPaletteTable_0682,X            ;$01C04C |
     LDA.b #$F0                              ;$01C04F |
-    STA.w $0683,X                           ;$01C051 |
-    STZ.w $0694,X                           ;$01C054 |
+    STA.w DynPaletteTable_0682+1,X          ;$01C051 | $0683,X
+    STZ.w DynPaletteTable_0682+$12,X        ;$01C054 | $0694,X
     TXA                                     ;$01C057 |
     CLC                                     ;$01C058 |
     ADC.b #$12                              ;$01C059 |
-    STA.w $0681                             ;$01C05B |
+    STA.w DynPaletteIndex_0681              ;$01C05B |
 CODE_01C05E:
     LDX.w CurrentSprite_15E9
     RTS                                     ;$01C061 |

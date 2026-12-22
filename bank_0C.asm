@@ -2841,12 +2841,12 @@ DATA_0CABAB:
 CODE_0CABB2:
     SEP #$30                                ;$0CABB2 | AXY->8
     LDA.b #$0C                              ;$0CABB4 |
-    STA.w $0682                             ;$0CABB6 |
-    STA.w $0690                             ;$0CABB9 |
+    STA.w DynPaletteTable_0682              ;$0CABB6 |
+    STA.w DynPaletteTable_0682+$E           ;$0CABB9 | $0690
     LDA.b #$02                              ;$0CABBC |
-    STA.w $0683                             ;$0CABBE |
+    STA.w DynPaletteTable_0682+1            ;$0CABBE | $0683
     LDA.b #$12                              ;$0CABC1 |
-    STA.w $0691                             ;$0CABC3 |
+    STA.w DynPaletteTable_0682+$F           ;$0CABC3 | $0691
     REP #$30                                ;$0CABC6 | AXY->16
     LDA.w CreditsBgPointer_1928             ;$0CABC8 |
     AND.w #$00FF                            ;$0CABCB |
@@ -2877,7 +2877,7 @@ CODE_0CAC01:
     LDY.w #$0005                            ;$0CAC03 |
 CODE_0CAC06:
     LDA [$00]
-    STA.w $0684,X                           ;$0CAC08 |
+    STA.w DynPaletteTable_0682+2,X          ;$0CAC08 | $0684,X
     INC $00                                 ;$0CAC0B |
     INC $00                                 ;$0CAC0D |
     INX                                     ;$0CAC0F |
@@ -2891,7 +2891,7 @@ CODE_0CAC06:
     DEC $08                                 ;$0CAC1C |
     BPL CODE_0CAC01                         ;$0CAC1E |
     LDA.w #$0000                            ;$0CAC20 |
-    STA.w $0684,X                           ;$0CAC23 |
+    STA.w DynPaletteTable_0682+2,X          ;$0CAC23 | $0684,X
     SEP #$30                                ;$0CAC26 | AXY->8
     RTS                                     ;$0CAC28 |
 

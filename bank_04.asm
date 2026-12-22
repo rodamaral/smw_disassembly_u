@@ -5429,7 +5429,7 @@ submap_swap_palette_loading_04DB9D:
     STA.w $0704                             ;$04DBB9 |
     STZ.w $0803                             ;$04DBBC |
     LDA.b #$06                              ;$04DBBF |
-    STA.w $0680                             ;$04DBC1 |
+    STA.w PaletteIndexTable_0680            ;$04DBC1 |
     INC.w OWSubmapSwapProcess_1DE8          ;$04DBC4 |
     RTS                                     ;$04DBC7 |
 
@@ -6652,7 +6652,7 @@ CODE_04EA8B:
     SEP #$20                                ;$04EA99 | A->8
     STZ.w $09E9                             ;$04EA9B |
     LDA.b #$03                              ;$04EA9E |
-    STA.w $0680                             ;$04EAA0 |
+    STA.w PaletteIndexTable_0680            ;$04EAA0 |
     RTS                                     ;$04EAA3 |
 
 CODE_04EAA4:
@@ -7774,20 +7774,20 @@ CODE_04F748:
     TYA
     ASL                                     ;$04F749 |
     TAY                                     ;$04F74A |
-    LDX.w $0681                             ;$04F74B |
+    LDX.w DynPaletteIndex_0681              ;$04F74B |
     LDA.b #$02                              ;$04F74E |
-    STA.w $0682,X                           ;$04F750 |
+    STA.w DynPaletteTable_0682,X            ;$04F750 |
     LDA.b #$47                              ;$04F753 |
-    STA.w $0683,X                           ;$04F755 |
+    STA.w DynPaletteTable_0682+1,X          ;$04F755 | $0683,X
     LDA.w $0753,Y                           ;$04F758 |
-    STA.w $0684,X                           ;$04F75B |
-    LDA.w $0754,Y                           ;$04F75E |
-    STA.w $0685,X                           ;$04F761 |
-    STZ.w $0686,X                           ;$04F764 |
+    STA.w DynPaletteTable_0682+2,X          ;$04F75B | $0684,X
+    LDA.w $0754,Y                           ;$04F75E | $0754,Y
+    STA.w DynPaletteTable_0682+3,X          ;$04F761 | $0685,X
+    STZ.w DynPaletteTable_0682+4,X          ;$04F764 | $0686,X
     TXA                                     ;$04F767 |
     CLC                                     ;$04F768 |
     ADC.b #$04                              ;$04F769 |
-    STA.w $0681                             ;$04F76B |
+    STA.w DynPaletteIndex_0681              ;$04F76B |
 CODE_04F76E:
     LDX.b #$02
 CODE_04F770:

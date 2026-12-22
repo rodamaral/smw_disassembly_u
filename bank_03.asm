@@ -338,26 +338,26 @@ draw_boo_038239:
     ASL                                     ;$03824D |
     TAX                                     ;$03824E |
     STZ $00                                 ;$03824F |
-    LDY.w $0681                             ;$038251 |
+    LDY.w DynPaletteIndex_0681              ;$038251 |
 .CODE_038254:
     LDA.l boo_boss_pals_03B982,X
-    STA.w $0684,Y                           ;$038258 |
+    STA.w DynPaletteTable_0682+2,Y          ;$038258 | $0684,Y
     INY                                     ;$03825B |
     INX                                     ;$03825C |
     INC $00                                 ;$03825D |
     LDA $00                                 ;$03825F |
     CMP.b #$10                              ;$038261 |
     BNE .CODE_038254                        ;$038263 |
-    LDX.w $0681                             ;$038265 |
+    LDX.w DynPaletteIndex_0681              ;$038265 |
     LDA.b #$10                              ;$038268 |
-    STA.w $0682,X                           ;$03826A |
+    STA.w DynPaletteTable_0682,X            ;$03826A |
     LDA.b #$F0                              ;$03826D |
-    STA.w $0683,X                           ;$03826F |
-    STZ.w $0694,X                           ;$038272 |
+    STA.w DynPaletteTable_0682+1,X          ;$03826F | $0683,X
+    STZ.w DynPaletteTable_0682+$12,X        ;$038272 | $0694,X
     TXA                                     ;$038275 |
     CLC                                     ;$038276 |
     ADC.b #$12                              ;$038277 |
-    STA.w $0681                             ;$038279 |
+    STA.w DynPaletteIndex_0681              ;$038279 |
     LDX.w CurrentSprite_15E9                ;$03827C |
     RTL                                     ;$03827F |
 
@@ -6236,21 +6236,21 @@ CODE_03AEE8:
     SEP #$20                                ;$03AF08 | A->8
     PHX                                     ;$03AF0A |
     TAX                                     ;$03AF0B |
-    LDY.w $0681                             ;$03AF0C |
+    LDY.w DynPaletteIndex_0681              ;$03AF0C |
     LDA.b #$02                              ;$03AF0F |
-    STA.w $0682,Y                           ;$03AF11 |
+    STA.w DynPaletteTable_0682,Y            ;$03AF11 |
     LDA.b #$F1                              ;$03AF14 |
-    STA.w $0683,Y                           ;$03AF16 |
+    STA.w DynPaletteTable_0682+1,Y          ;$03AF16 | $0683,Y
     LDA $00                                 ;$03AF19 |
-    STA.w $0684,Y                           ;$03AF1B |
+    STA.w DynPaletteTable_0682+2,Y          ;$03AF1B | $0684,Y
     LDA $01                                 ;$03AF1E |
-    STA.w $0685,Y                           ;$03AF20 |
+    STA.w DynPaletteTable_0682+3,Y          ;$03AF20 | $0685,Y
     LDA.b #$00                              ;$03AF23 |
-    STA.w $0686,Y                           ;$03AF25 |
+    STA.w DynPaletteTable_0682+4,Y          ;$03AF25 | $0686,Y
     TYA                                     ;$03AF28 |
     CLC                                     ;$03AF29 |
     ADC.b #$04                              ;$03AF2A |
-    STA.w $0681                             ;$03AF2C |
+    STA.w DynPaletteIndex_0681              ;$03AF2C |
     PLX                                     ;$03AF2F |
     JSR CODE_03D674                         ;$03AF30 |
     RTS                                     ;$03AF33 |
@@ -10678,12 +10678,12 @@ DATA_03DFC4:
 
 CODE_03DFCC:
     PHX
-    LDX.w $0681                             ;$03DFCD |
+    LDX.w DynPaletteIndex_0681              ;$03DFCD |
     LDA.b #$10                              ;$03DFD0 |
-    STA.w $0682,X                           ;$03DFD2 |
-    STZ.w $0683,X                           ;$03DFD5 |
-    STZ.w $0684,X                           ;$03DFD8 |
-    STZ.w $0685,X                           ;$03DFDB |
+    STA.w DynPaletteTable_0682,X            ;$03DFD2 |
+    STZ.w DynPaletteTable_0682+1,X          ;$03DFD5 | $0683,X
+    STZ.w DynPaletteTable_0682+2,X          ;$03DFD8 | $0684,X
+    STZ.w DynPaletteTable_0682+3,X          ;$03DFDB | $0685,X
     TXY                                     ;$03DFDE |
     LDX.w LightningFlashIndex_1FFB          ;$03DFDF |
     BNE CODE_03E01B                         ;$03DFE2 |
@@ -10725,7 +10725,7 @@ CODE_03E028:
     REP #$20                                ;$03E02B | A->16
     LDA.l DATA_00B5DE,X                     ;$03E02D |
 CODE_03E031:
-    STA.w $0684,Y
+    STA.w DynPaletteTable_0682+2,Y          ;$03E031 | $0684,Y
     SEP #$20                                ;$03E034 | A->8
 CODE_03E036:
     LDX.w BowserPalette_1429
@@ -10735,18 +10735,18 @@ CODE_03E036:
     STA $00                                 ;$03E040 |
 CODE_03E042:
     LDA.l DATA_00B69E,X
-    STA.w $0686,Y                           ;$03E046 |
+    STA.w DynPaletteTable_0682+4,Y          ;$03E046 | $0686,Y
     INX                                     ;$03E049 |
     INY                                     ;$03E04A |
     DEC $00                                 ;$03E04B |
     BNE CODE_03E042                         ;$03E04D |
     TYX                                     ;$03E04F |
-    STZ.w $0686,X                           ;$03E050 |
+    STZ.w DynPaletteTable_0682+4,X          ;$03E050 | $0686,X
     INX                                     ;$03E053 |
     INX                                     ;$03E054 |
     INX                                     ;$03E055 |
     INX                                     ;$03E056 |
-    STX.w $0681                             ;$03E057 |
+    STX.w DynPaletteIndex_0681              ;$03E057 |
     PLX                                     ;$03E05A |
     RTL                                     ;$03E05B |
 
