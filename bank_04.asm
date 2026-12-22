@@ -6625,8 +6625,8 @@ CODE_04EA62:
     LDX.b #$6F                              ;$04EA68 |
 CODE_04EA6A:
     LDA.w MainPalette_0703,X
-    STA.w $0907,X                           ;$04EA6D |
-    STZ.w $0979,X                           ;$04EA70 |
+    STA.w CopyPalette_0905+2,X              ;$04EA6D | $0907,X
+    STZ.w CopyPalette_0905+$74,X            ;$04EA70 | $0979,X
     DEX                                     ;$04EA73 |
     BPL CODE_04EA6A                         ;$04EA74 |
     LDX.b #$6F                              ;$04EA76 |
@@ -6634,7 +6634,7 @@ CODE_04EA78:
     LDY.b #$10
 CODE_04EA7A:
     LDA.w MainPalette_0703+$80,X            ;$04EA7A | $0783,X
-    STA.w $0907,X                           ;$04EA7D |
+    STA.w CopyPalette_0905+2,X              ;$04EA7D | $0907,X
     DEX                                     ;$04EA80 |
     DEY                                     ;$04EA81 |
     BNE CODE_04EA7A                         ;$04EA82 |
@@ -6646,11 +6646,11 @@ CODE_04EA7A:
 CODE_04EA8B:
     REP #$20                                ;$04EA8B | A->16
     LDA.w #$0070                            ;$04EA8D |
-    STA.w $0905                             ;$04EA90 |
+    STA.w CopyPalette_0905                  ;$04EA90 |
     LDA.w #$C070                            ;$04EA93 |
-    STA.w $0977                             ;$04EA96 |
+    STA.w CopyPalette_0905+$72              ;$04EA96 | $0977
     SEP #$20                                ;$04EA99 | A->8
-    STZ.w $09E9                             ;$04EA9B |
+    STZ.w CopyPalette_0905+$E4              ;$04EA9B | $09E9
     LDA.b #$03                              ;$04EA9E |
     STA.w PaletteIndexTable_0680            ;$04EAA0 |
     RTS                                     ;$04EAA3 |

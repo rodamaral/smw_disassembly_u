@@ -5550,17 +5550,17 @@ CODE_00AF35:
     BCS return_00AFA2                       ;$00AF40 |
     JSR CODE_00AFA3                         ;$00AF42 |
     LDA.w #$01FE                            ;$00AF45 |
-    STA.w $0905                             ;$00AF48 |
+    STA.w CopyPalette_0905                  ;$00AF48 |
     LDX.w #$00EE                            ;$00AF4B |
 .loop_00AF4E:                               ;        |\
     LDA.w #$0007                            ;$00AF4E ||
     STA $00                                 ;$00AF51 ||
--   LDA.w $0905,X                           ;$00AF53 ||\
+-   LDA.w CopyPalette_0905,X                ;$00AF53 ||\
     STA $02                                 ;$00AF56 |||
     LDA.w MainPalette_0703,X                ;$00AF58 |||
     JSR CODE_00AFC0                         ;$00AF5B |||
     LDA $04                                 ;$00AF5E |||
-    STA.w $0905,X                           ;$00AF60 |||
+    STA.w CopyPalette_0905,X                ;$00AF60 |||
     DEX                                     ;$00AF63 |||
     DEX                                     ;$00AF64 |||
     DEC $00                                 ;$00AF65 |||
@@ -5571,23 +5571,23 @@ CODE_00AF35:
     TAX                                     ;$00AF6E ||
     BPL .loop_00AF4E                        ;$00AF6F |/
     LDX.w #$0004                            ;$00AF71 |
--   LDA.w $091F,X                           ;$00AF74 |
+-   LDA.w CopyPalette_0905+$1A,X            ;$00AF74 | $091F,X
     STA $02                                 ;$00AF77 |
     LDA.w MainPalette_0703+$1A,X            ;$00AF79 | $071D,X
     JSR CODE_00AFC0                         ;$00AF7C |
     LDA $04                                 ;$00AF7F |
-    STA.w $091F,X                           ;$00AF81 |
+    STA.w CopyPalette_0905+$1A,X            ;$00AF81 | $091F,X
     DEX                                     ;$00AF84 |
     DEX                                     ;$00AF85 |
     BPL -                                   ;$00AF86 |
     LDA.w BackgroundColor_0701              ;$00AF88 |
     STA $02                                 ;$00AF8B |
-    LDA.w $0903                             ;$00AF8D |
+    LDA.w CopyBGColor_0903                  ;$00AF8D |
     JSR CODE_00AFC0                         ;$00AF90 |
     LDA $04                                 ;$00AF93 |
     STA.w BackgroundColor_0701              ;$00AF95 |
     SEP #$30                                ;$00AF98 | AXY->8
-    STZ.w $0A05                             ;$00AF9A |
+    STZ.w CopyPalette_0905+$100             ;$00AF9A | $0A05
     LDA.b #$03                              ;$00AF9D |
     STA.w PaletteIndexTable_0680            ;$00AF9F |
 return_00AFA2:
@@ -5662,18 +5662,18 @@ CODE_00B006:
 CODE_00B00F:
     LDY.w #$0008
 CODE_00B012:
-    LDA.w $0907,X                           ;$00B012 | $0907,X
+    LDA.w CopyPalette_0905+2,X              ;$00B012 | $0907,X
     STA $02                                 ;$00B015 |
     LDA.w MainPalette_0703+$80,X            ;$00B017 | $0783,X
     PHY                                     ;$00B01A |
     JSR CODE_00AFC0                         ;$00B01B |
     PLY                                     ;$00B01E |
     LDA $04                                 ;$00B01F |
-    STA.w $0907,X                           ;$00B021 |
+    STA.w CopyPalette_0905+2,X              ;$00B021 | $0907,X
     LDA.w MainPalette_0703+$80,X            ;$00B024 | $0783,X
     SEC                                     ;$00B027 |
     SBC $04                                 ;$00B028 |
-    STA.w $0979,X                           ;$00B02A |
+    STA.w CopyPalette_0905+$74,X            ;$00B02A | $0979,X
     DEX                                     ;$00B02D |
     DEX                                     ;$00B02E |
     DEY                                     ;$00B02F |
@@ -5700,23 +5700,23 @@ CODE_00B03E:
     LDY.w #$0014                            ;$00B053 |
 CODE_00B056:
     LDA [$00],Y
-    STA.w $0A11,Y                           ;$00B058 |
+    STA.w CopyPalette_0905+$10C,Y           ;$00B058 | $0A11,Y
     DEY                                     ;$00B05B |
     DEY                                     ;$00B05C |
     BPL CODE_00B056                         ;$00B05D |
     LDA.w #$81EE                            ;$00B05F |
-    STA.w $0A05                             ;$00B062 |
+    STA.w CopyPalette_0905+$100             ;$00B062 | $0A05
     LDX.w #$00CE                            ;$00B065 |
 CODE_00B068:
     LDA.w #$0007
     STA $00                                 ;$00B06B |
 CODE_00B06D:
-    LDA.w $0A25,X
+    LDA.w CopyPalette_0905+$120,X           ;$00B06D | $0A25,X
     STA $02                                 ;$00B070 |
     LDA.w MainPalette_0703+$120,X           ;$00B072 | $0823,X
     JSR CODE_00AFC0                         ;$00B075 |
     LDA $04                                 ;$00B078 |
-    STA.w $0A25,X                           ;$00B07A |
+    STA.w CopyPalette_0905+$120,X           ;$00B07A | $0A25,X
     DEX                                     ;$00B07D |
     DEX                                     ;$00B07E |
     DEC $00                                 ;$00B07F |
@@ -5727,7 +5727,7 @@ CODE_00B06D:
     TAX                                     ;$00B088 |
     BPL CODE_00B068                         ;$00B089 |
     SEP #$30                                ;$00B08B | AXY->8
-    STZ.w $0AF5                             ;$00B08D |
+    STZ.w Empty_0AF5                        ;$00B08D |
 return_00B090:
     RTS
 
