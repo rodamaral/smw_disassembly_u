@@ -1069,7 +1069,7 @@ CODE_0DA106:                                ; extended object subroutine
     TAX                                     ; $0DA10A | goes into both A and X (the latter is used for some tables)
     JSL execute_pointer_long_0086FA         ; $0DA10B | call a 24-bit pointer (JSL $0086FA)
 
-PtrsLong0DA10F:                             ; pointers to extended objects
+ptrs_long_0DA10F:                           ; pointers to extended objects
     dl CODE_0DA512                          ; $0DA10F | 00 - screen exit
     dl CODE_0DA53D                          ; $0DA112 | 01 - screen jump
     dl $000000                              ; $0DA115 | 02 - unused
@@ -1337,7 +1337,7 @@ CODE_0DA415:
     LDA.w ObjectTileset_1931                ;$0DA417 |
     JSL execute_pointer_long_0086FA         ;$0DA41A |
 
-PtrsLong0DA41E:
+ptrs_long_0DA41E:
     dl CODE_0DA44B                          ;$0DA41E | 00 Normal 1
     dl CODE_0DC190                          ;$0DA421 | 01 Castle 1
     dl CODE_0DCD90                          ;$0DA424 | 02 Rope 1
@@ -1502,11 +1502,11 @@ return_0DA5B0:
 
 CODE_0DA5B1:
     LDY.b LevelLoadPos_57
-    JSR StzTo6ePointer0080E7                ;$0DA5B3 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DA5B3 |
     LDX $00                                 ;$0DA5B6 |
     CPX.b #$13                              ;$0DA5B8 |
     BMI CODE_0DA5BF                         ;$0DA5BA |
-    JSR Sta1To6ePointer                     ;$0DA5BC |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA5BC |
 CODE_0DA5BF:
     LDA.l DATA_0DA548,X
     STA $0C                                 ;$0DA5C3 |
@@ -1578,7 +1578,7 @@ CODE_0DA626:
     BEQ CODE_0DA648                         ;$0DA63B |
     CPX.b #$07                              ;$0DA63D |
     BEQ return_0DA64C                       ;$0DA63F |
-    JSR Sta1To6ePointer                     ;$0DA641 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA641 |
     LDA.b #$32                              ;$0DA644 |
     STA $0C                                 ;$0DA646 |
 CODE_0DA648:
@@ -1603,12 +1603,12 @@ ADDR_0DA656:
     SEC                                     ;$0DA659 |
     SBC.b #$42                              ;$0DA65A |
     TAX                                     ;$0DA65C |
-    JSR Sta1To6ePointer                     ;$0DA65D |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA65D |
     LDA.l DATA_0DA652,X                     ;$0DA660 |
     JSR CODE_0DA95B                         ;$0DA664 |
     LDA.l DATA_0DA654,X                     ;$0DA667 |
     STA.b [Map16LowPtr_6B],Y                ;$0DA66B |
-    JSR Sta1To6ePointer                     ;$0DA66D |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA66D |
     RTS                                     ;$0DA670 |
 
 DATA_0DA671:
@@ -1622,11 +1622,11 @@ CODE_0DA673:
     TAX                                     ;$0DA679 |
     LDA.l DATA_0DA671,X                     ;$0DA67A |
     STA.b [Map16LowPtr_6B],Y                ;$0DA67E |
-    JSR Sta1To6ePointer                     ;$0DA680 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA680 |
     JSR CODE_0DA97D                         ;$0DA683 |
     LDA.b #$EB                              ;$0DA686 |
     STA.b [Map16LowPtr_6B],Y                ;$0DA688 |
-    JSR Sta1To6ePointer                     ;$0DA68A |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA68A |
     RTS                                     ;$0DA68D |
 
 CODE_0DA68E:
@@ -1638,10 +1638,10 @@ CODE_0DA68E:
     BNE return_0DA6B0                       ;$0DA69C |
     LDY.b LevelLoadPos_57                   ;$0DA69E |
     DEY                                     ;$0DA6A0 |
-    JSR StzTo6ePointer0080E7                ;$0DA6A1 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DA6A1 |
     LDA.b #$35                              ;$0DA6A4 |
     JSR CODE_0DA95B                         ;$0DA6A6 |
-    JSR StzTo6ePointer0080E7                ;$0DA6A9 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DA6A9 |
     LDA.b #$38                              ;$0DA6AC |
     STA.b [Map16LowPtr_6B],Y                ;$0DA6AE |
 return_0DA6B0:
@@ -1677,11 +1677,11 @@ CODE_0DA6D1:
     SEC                                     ;$0DA6D4 |
     SBC.b #$47                              ;$0DA6D5 |
     TAX                                     ;$0DA6D7 |
-    JSR StzTo6ePointer0080E7                ;$0DA6D8 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DA6D8 |
     LDA.l DATA_0DA6CD,X                     ;$0DA6DB |
     STA.b [Map16LowPtr_6B],Y                ;$0DA6DF |
     JSR CODE_0DA97D                         ;$0DA6E1 |
-    JSR StzTo6ePointer0080E7                ;$0DA6E4 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DA6E4 |
     LDA.l DATA_0DA6CF,X                     ;$0DA6E7 |
     STA.b [Map16LowPtr_6B],Y                ;$0DA6EB |
     RTS                                     ;$0DA6ED |
@@ -1706,7 +1706,7 @@ CODE_0DA72A:
     LDA $00
     STA $02                                 ;$0DA72C |
 CODE_0DA72E:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DA6EE,X                     ;$0DA731 |
     JSR CODE_0DA78D                         ;$0DA735 |
     INX                                     ;$0DA738 |
@@ -1735,7 +1735,7 @@ CODE_0DA76F:
     LDA $00
     STA $02                                 ;$0DA771 |
 CODE_0DA773:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DA748,X                     ;$0DA776 |
     JSR CODE_0DA78D                         ;$0DA77A |
     INX                                     ;$0DA77D |
@@ -1801,7 +1801,7 @@ CODE_0DA7E7:
     LDX.b #$00                              ;$0DA7E9 |
     JSR CODE_0DA6B1                         ;$0DA7EB |
 CODE_0DA7EE:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DA7E3,X                     ;$0DA7F1 |
     JSR CODE_0DA95B                         ;$0DA7F5 |
     INX                                     ;$0DA7F8 |
@@ -1826,11 +1826,11 @@ CODE_0DA80D:
     SEC                                     ;$0DA810 |
     SBC.b #$91                              ;$0DA811 |
     TAX                                     ;$0DA813 |
-    JSR Sta1To6ePointer                     ;$0DA814 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA814 |
     LDA.l DATA_0DA809,X                     ;$0DA817 |
     STA.b [Map16LowPtr_6B],Y                ;$0DA81B |
     JSR CODE_0DA82A                         ;$0DA81D |
-    JSR Sta1To6ePointer                     ;$0DA820 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA820 |
     LDA.l DATA_0DA80B,X                     ;$0DA823 |
     STA.b [Map16LowPtr_6B],Y                ;$0DA827 |
     RTS                                     ;$0DA829 |
@@ -1868,17 +1868,17 @@ CODE_0DA846:
     SEC                                     ;$0DA849 |
     SBC.b #$93                              ;$0DA84A |
     TAX                                     ;$0DA84C |
-    JSR Sta1To6ePointer                     ;$0DA84D |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA84D |
     LDA.l DATA_0DA83E,X                     ;$0DA850 |
     JSR CODE_0DA95B                         ;$0DA854 |
-    JSR Sta1To6ePointer                     ;$0DA857 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA857 |
     LDA.l DATA_0DA840,X                     ;$0DA85A |
     STA.b [Map16LowPtr_6B],Y                ;$0DA85E |
     JSR CODE_0DA82A                         ;$0DA860 |
-    JSR Sta1To6ePointer                     ;$0DA863 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA863 |
     LDA.l DATA_0DA842,X                     ;$0DA866 |
     JSR CODE_0DA95B                         ;$0DA86A |
-    JSR Sta1To6ePointer                     ;$0DA86D |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA86D |
     LDA.l DATA_0DA844,X                     ;$0DA870 |
     STA.b [Map16LowPtr_6B],Y                ;$0DA874 |
     RTS                                     ;$0DA876 |
@@ -1898,15 +1898,15 @@ CODE_0DA87D:
     SEC                                     ;$0DA880 |
     SBC.b #$95                              ;$0DA881 |
     TAX                                     ;$0DA883 |
-    JSR Sta1To6ePointer                     ;$0DA884 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA884 |
     LDA.l DATA_0DA877,X                     ;$0DA887 |
     STA.b [Map16LowPtr_6B],Y                ;$0DA88B |
     JSR CODE_0DA82A                         ;$0DA88D |
-    JSR Sta1To6ePointer                     ;$0DA890 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA890 |
     LDA.l DATA_0DA879,X                     ;$0DA893 |
     STA.b [Map16LowPtr_6B],Y                ;$0DA897 |
     JSR CODE_0DA82A                         ;$0DA899 |
-    JSR Sta1To6ePointer                     ;$0DA89C |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA89C |
     LDA.l DATA_0DA87B,X                     ;$0DA89F |
     STA.b [Map16LowPtr_6B],Y                ;$0DA8A3 |
     RTS                                     ;$0DA8A5 |
@@ -1988,10 +1988,10 @@ CODE_0DA912:
 CODE_0DA92E:
     LDA.l DATA_0DA8B4,X
     STA $0C                                 ;$0DA932 |
-    JSR StzTo6ePointer0080E7                ;$0DA934 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DA934 |
     CPX.b #$07                              ;$0DA937 |
     BMI CODE_0DA93E                         ;$0DA939 |
-    JSR Sta1To6ePointer                     ;$0DA93B |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DA93B |
 CODE_0DA93E:
     LDA $0C
     JSR CODE_0DA95B                         ;$0DA940 |
@@ -2127,12 +2127,12 @@ CODE_0DA9EF:
     INC.w LevelLoadObjectTile_1BA1          ;$0DAA04 |
     RTS                                     ;$0DAA07 |
 
-Sta1To6ePointer:
+sta_1_to_6e_pointer_0DAA08:
     LDA.b #$01
     STA.b [Map16HighPtr_6E],Y               ;$0DAA0A |
     RTS                                     ;$0DAA0C |
 
-StzTo6ePointer0080E7:
+stz_to6e_pointer_0DAA0D:
     LDA.b #$00
     STA.b [Map16HighPtr_6E],Y               ;$0DAA0F |
     RTS                                     ;$0DAA11 |
@@ -2163,10 +2163,10 @@ CODE_0DAA26:
     JSR CODE_0DA6B1                         ;$0DAA35 |
     CPX.b #$03                              ;$0DAA38 |
     BPL CODE_0DAA52                         ;$0DAA3A |
-    JSR Sta1To6ePointer                     ;$0DAA3C |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAA3C |
     LDA.l DATA_0DAA12,X                     ;$0DAA3F |
     JSR CODE_0DA95B                         ;$0DAA43 |
-    JSR Sta1To6ePointer                     ;$0DAA46 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAA46 |
     LDA.l DATA_0DAA17,X                     ;$0DAA49 |
     STA.b [Map16LowPtr_6B],Y                ;$0DAA4D |
     JMP CODE_0DAA77                         ;$0DAA4F |
@@ -2174,19 +2174,19 @@ CODE_0DAA26:
 CODE_0DAA52:
     CPX.b #$05
     BNE CODE_0DAA68                         ;$0DAA54 |
-    JSR Sta1To6ePointer                     ;$0DAA56 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAA56 |
     LDA.b #$68                              ;$0DAA59 |
     JSR CODE_0DA95B                         ;$0DAA5B |
-    JSR Sta1To6ePointer                     ;$0DAA5E |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAA5E |
     LDA.b #$69                              ;$0DAA61 |
     STA.b [Map16LowPtr_6B],Y                ;$0DAA63 |
     JMP CODE_0DAA77                         ;$0DAA65 |
 
 CODE_0DAA68:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$35                              ;$0DAA6B |
     JSR CODE_0DA95B                         ;$0DAA6D |
-    JSR Sta1To6ePointer                     ;$0DAA70 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAA70 |
     LDA.b #$36                              ;$0DAA73 |
     STA.b [Map16LowPtr_6B],Y                ;$0DAA75 |
 CODE_0DAA77:
@@ -2204,10 +2204,10 @@ CODE_0DAA85:
 CODE_0DAA8C:
     DEC $00
     BNE CODE_0DAA68                         ;$0DAA8E |
-    JSR Sta1To6ePointer                     ;$0DAA90 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAA90 |
     LDA.l DATA_0DAA1C,X                     ;$0DAA93 |
     JSR CODE_0DA95B                         ;$0DAA97 |
-    JSR Sta1To6ePointer                     ;$0DAA9A |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAA9A |
     LDA.l DATA_0DAA21,X                     ;$0DAA9D |
     STA.b [Map16LowPtr_6B],Y                ;$0DAAA1 |
 return_0DAAA3:
@@ -2234,13 +2234,13 @@ CODE_0DAAB4:
 CODE_0DAAC9:
     CPX.b #$04
     BPL CODE_0DAADA                         ;$0DAACB |
-    JSR Sta1To6ePointer                     ;$0DAACD |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAACD |
     LDA.l DATA_0DAAA4,X                     ;$0DAAD0 |
     JSR CODE_0DA95B                         ;$0DAAD4 |
     JMP CODE_0DAAE4                         ;$0DAAD7 |
 
 CODE_0DAADA:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DAAAC,X                     ;$0DAADD |
     JSR CODE_0DA95B                         ;$0DAAE1 |
 CODE_0DAAE4:
@@ -2253,7 +2253,7 @@ CODE_0DAAE4:
 CODE_0DAAEF:
     DEC $01
     BNE CODE_0DAAC9                         ;$0DAAF1 |
-    JSR Sta1To6ePointer                     ;$0DAAF3 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAAF3 |
     LDA.l DATA_0DAAA4,X                     ;$0DAAF6 |
     STA.b [Map16LowPtr_6B],Y                ;$0DAAFA |
 CODE_0DAAFC:
@@ -2275,20 +2275,20 @@ CODE_0DAB0D:
     LSR                                     ;$0DAB13 |
     LSR                                     ;$0DAB14 |
     TAX                                     ;$0DAB15 |
-    JSR Sta1To6ePointer                     ;$0DAB16 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAB16 |
     LDA.b #$41                              ;$0DAB19 |
     STA.b [Map16LowPtr_6B],Y                ;$0DAB1B |
     JSR CODE_0DA97D                         ;$0DAB1D |
     DEX                                     ;$0DAB20 |
     BMI return_0DAB3D                       ;$0DAB21 |
-    JSR Sta1To6ePointer                     ;$0DAB23 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAB23 |
     LDA.b #$42                              ;$0DAB26 |
     STA.b [Map16LowPtr_6B],Y                ;$0DAB28 |
     JSR CODE_0DA97D                         ;$0DAB2A |
     DEX                                     ;$0DAB2D |
     BMI return_0DAB3D                       ;$0DAB2E |
 CODE_0DAB30:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$43                              ;$0DAB33 |
     STA.b [Map16LowPtr_6B],Y                ;$0DAB35 |
     JSR CODE_0DA97D                         ;$0DAB37 |
@@ -2336,27 +2336,27 @@ CODE_0DAB6E:
     INC $00                                 ;$0DAB81 |
 CODE_0DAB83:
     LDX $02
-    JSR Sta1To6ePointer                     ;$0DAB85 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAB85 |
     LDA.b #$96                              ;$0DAB88 |
     JSR CODE_0DABFD                         ;$0DAB8A |
-    JSR Sta1To6ePointer                     ;$0DAB8D |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAB8D |
     LDA.b #$9B                              ;$0DAB90 |
     JSR CODE_0DABFD                         ;$0DAB92 |
     DEX                                     ;$0DAB95 |
     DEX                                     ;$0DAB96 |
     BMI CODE_0DABB8                         ;$0DAB97 |
 CODE_0DAB99:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$DE                              ;$0DAB9C |
     JSR CODE_0DA95B                         ;$0DAB9E |
-    JSR Sta1To6ePointer                     ;$0DABA1 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DABA1 |
     LDA.b #$E6                              ;$0DABA4 |
     JSR CODE_0DA95B                         ;$0DABA6 |
     DEX                                     ;$0DABA9 |
     JMP CODE_0DABB5                         ;$0DABAA |
 
 CODE_0DABAD:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DABB0 |
     JSR CODE_0DA95B                         ;$0DABB2 |
 CODE_0DABB5:
@@ -2449,19 +2449,19 @@ CODE_0DAC21:
     JSR CODE_0DA6B1                         ;$0DAC31 |
 CODE_0DAC34:
     LDX $02
-    JSR Sta1To6ePointer                     ;$0DAC36 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAC36 |
     LDA.b #$AA                              ;$0DAC39 |
     JSR CODE_0DABFD                         ;$0DAC3B |
 CODE_0DAC3E:
     DEX
     BMI CODE_0DAC57                         ;$0DAC3F |
-    JSR Sta1To6ePointer                     ;$0DAC41 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAC41 |
     LDA.b #$E2                              ;$0DAC44 |
     JSR CODE_0DA95B                         ;$0DAC46 |
     JMP CODE_0DAC54                         ;$0DAC49 |
 
 CODE_0DAC4C:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DAC4F |
     JSR CODE_0DA95B                         ;$0DAC51 |
 CODE_0DAC54:
@@ -2522,16 +2522,16 @@ CODE_0DAC92:
     INC $00                                 ;$0DACA5 |
 CODE_0DACA7:
     LDX $02
-    JSR Sta1To6ePointer                     ;$0DACA9 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DACA9 |
     LDA.b #$6E                              ;$0DACAC |
     JSR CODE_0DABFD                         ;$0DACAE |
-    JSR Sta1To6ePointer                     ;$0DACB1 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DACB1 |
     LDA.b #$73                              ;$0DACB4 |
     JSR CODE_0DABFD                         ;$0DACB6 |
-    JSR Sta1To6ePointer                     ;$0DACB9 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DACB9 |
     LDA.b #$78                              ;$0DACBC |
     JSR CODE_0DABFD                         ;$0DACBE |
-    JSR Sta1To6ePointer                     ;$0DACC1 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DACC1 |
     LDA.b #$7D                              ;$0DACC4 |
     JSR CODE_0DABFD                         ;$0DACC6 |
     DEX                                     ;$0DACC9 |
@@ -2540,16 +2540,16 @@ CODE_0DACA7:
     DEX                                     ;$0DACCC |
     BMI CODE_0DAD00                         ;$0DACCD |
 CODE_0DACCF:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$D8                              ;$0DACD2 |
     JSR CODE_0DA95B                         ;$0DACD4 |
-    JSR Sta1To6ePointer                     ;$0DACD7 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DACD7 |
     LDA.b #$DA                              ;$0DACDA |
     JSR CODE_0DA95B                         ;$0DACDC |
-    JSR Sta1To6ePointer                     ;$0DACDF |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DACDF |
     LDA.b #$E6                              ;$0DACE2 |
     JSR CODE_0DA95B                         ;$0DACE4 |
-    JSR Sta1To6ePointer                     ;$0DACE7 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DACE7 |
     LDA.b #$E6                              ;$0DACEA |
     JSR CODE_0DA95B                         ;$0DACEC |
     DEX                                     ;$0DACEF |
@@ -2558,7 +2558,7 @@ CODE_0DACCF:
     JMP CODE_0DACFD                         ;$0DACF2 |
 
 CODE_0DACF5:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DACF8 |
     JSR CODE_0DA95B                         ;$0DACFA |
 CODE_0DACFD:
@@ -2627,17 +2627,17 @@ CODE_0DAD44:
     JMP CODE_0DAD7F                         ;$0DAD59 |
 
 CODE_0DAD5C:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DAD5F |
     JSR CODE_0DA95B                         ;$0DAD61 |
     DEX                                     ;$0DAD64 |
 CODE_0DAD65:
     CPX.b #$03
     BNE CODE_0DAD5C                         ;$0DAD67 |
-    JSR Sta1To6ePointer                     ;$0DAD69 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAD69 |
     LDA.b #$E6                              ;$0DAD6C |
     JSR CODE_0DA95B                         ;$0DAD6E |
-    JSR Sta1To6ePointer                     ;$0DAD71 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAD71 |
     LDA.b #$E0                              ;$0DAD74 |
     JSR CODE_0DA95B                         ;$0DAD76 |
     DEX                                     ;$0DAD79 |
@@ -2645,10 +2645,10 @@ CODE_0DAD65:
     LDA $00                                 ;$0DAD7B |
     BEQ return_0DAD9F                       ;$0DAD7D |
 CODE_0DAD7F:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$A0                              ;$0DAD82 |
     JSR CODE_0DABFD                         ;$0DAD84 |
-    JSR Sta1To6ePointer                     ;$0DAD87 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAD87 |
     LDA.b #$A5                              ;$0DAD8A |
     JSR CODE_0DABFD                         ;$0DAD8C |
     JSR CODE_0DA6BA                         ;$0DAD8F |
@@ -2680,20 +2680,20 @@ CODE_0DADA3:
     JMP CODE_0DADD0                         ;$0DADB8 |
 
 CODE_0DADBB:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DADBE |
     JSR CODE_0DA95B                         ;$0DADC0 |
     DEX                                     ;$0DADC3 |
 CODE_0DADC4:
     CPX.b #$01
     BNE CODE_0DADBB                         ;$0DADC6 |
-    JSR Sta1To6ePointer                     ;$0DADC8 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DADC8 |
     LDA.b #$E4                              ;$0DADCB |
     JSR CODE_0DA95B                         ;$0DADCD |
 CODE_0DADD0:
     LDA $00
     BEQ return_0DADEA                       ;$0DADD2 |
-    JSR Sta1To6ePointer                     ;$0DADD4 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DADD4 |
     LDA.b #$AF                              ;$0DADD7 |
     JSR CODE_0DABFD                         ;$0DADD9 |
     JSR CODE_0DA6BA                         ;$0DADDC |
@@ -2726,16 +2726,16 @@ DATA_0DAE01:
 CODE_0DAE0A:
     CPX.b #$07
     BNE DATA_0DAE01                         ;$0DAE0C |
-    JSR Sta1To6ePointer                     ;$0DAE0E |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAE0E |
     LDA.b #$E6                              ;$0DAE11 |
     JSR CODE_0DA95B                         ;$0DAE13 |
-    JSR Sta1To6ePointer                     ;$0DAE16 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAE16 |
     LDA.b #$E6                              ;$0DAE19 |
     JSR CODE_0DA95B                         ;$0DAE1B |
-    JSR Sta1To6ePointer                     ;$0DAE1E |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAE1E |
     LDA.b #$DB                              ;$0DAE21 |
     JSR CODE_0DA95B                         ;$0DAE23 |
-    JSR Sta1To6ePointer                     ;$0DAE26 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAE26 |
     LDA.b #$DC                              ;$0DAE29 |
     JSR CODE_0DA95B                         ;$0DAE2B |
     DEX                                     ;$0DAE2E |
@@ -2745,16 +2745,16 @@ CODE_0DAE0A:
     LDA $00                                 ;$0DAE32 |
     BEQ return_0DAE69                       ;$0DAE34 |
 CODE_0DAE36:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$82                              ;$0DAE39 |
     JSR CODE_0DABFD                         ;$0DAE3B |
-    JSR Sta1To6ePointer                     ;$0DAE3E |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAE3E |
     LDA.b #$87                              ;$0DAE41 |
     JSR CODE_0DABFD                         ;$0DAE43 |
-    JSR Sta1To6ePointer                     ;$0DAE46 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAE46 |
     LDA.b #$8C                              ;$0DAE49 |
     JSR CODE_0DABFD                         ;$0DAE4B |
-    JSR Sta1To6ePointer                     ;$0DAE4E |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAE4E |
     LDA.b #$91                              ;$0DAE51 |
     JSR CODE_0DABFD                         ;$0DAE53 |
     JSR CODE_0DA6BA                         ;$0DAE56 |
@@ -2791,27 +2791,27 @@ CODE_0DAE6D:
 
 CODE_0DAE88:
     LDX $02
-    JSR Sta1To6ePointer                     ;$0DAE8A |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAE8A |
     LDA.b #$C6                              ;$0DAE8D |
     JSR CODE_0DA95B                         ;$0DAE8F |
-    JSR Sta1To6ePointer                     ;$0DAE92 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAE92 |
     LDA.b #$C7                              ;$0DAE95 |
     JSR CODE_0DA95B                         ;$0DAE97 |
     DEX                                     ;$0DAE9A |
     DEX                                     ;$0DAE9B |
     BMI CODE_0DAEBD                         ;$0DAE9C |
 CODE_0DAE9E:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$EE                              ;$0DAEA1 |
     JSR CODE_0DA95B                         ;$0DAEA3 |
-    JSR Sta1To6ePointer                     ;$0DAEA6 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAEA6 |
     LDA.b #$F0                              ;$0DAEA9 |
     JSR CODE_0DA95B                         ;$0DAEAB |
     DEX                                     ;$0DAEAE |
     JMP CODE_0DAEBA                         ;$0DAEAF |
 
 CODE_0DAEB2:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$65                              ;$0DAEB5 |
     JSR CODE_0DA95B                         ;$0DAEB7 |
 CODE_0DAEBA:
@@ -2876,7 +2876,7 @@ CODE_0DAEFC:
     JMP CODE_0DAF20                         ;$0DAF14 |
 
 CODE_0DAF17:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$65                              ;$0DAF1A |
     JSR CODE_0DA95B                         ;$0DAF1C |
     DEX                                     ;$0DAF1F |
@@ -2885,19 +2885,19 @@ CODE_0DAF20:
     BPL CODE_0DAF17                         ;$0DAF22 |
     CPX.b #$02                              ;$0DAF24 |
     BMI CODE_0DAF3C                         ;$0DAF26 |
-    JSR Sta1To6ePointer                     ;$0DAF28 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAF28 |
     LDA.b #$F0                              ;$0DAF2B |
     JSR CODE_0DA95B                         ;$0DAF2D |
-    JSR Sta1To6ePointer                     ;$0DAF30 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAF30 |
     LDA.b #$EF                              ;$0DAF33 |
     JSR CODE_0DA95B                         ;$0DAF35 |
     LDA $01                                 ;$0DAF38 |
     BEQ CODE_0DAF4C                         ;$0DAF3A |
 CODE_0DAF3C:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$C8                              ;$0DAF3F |
     JSR CODE_0DA95B                         ;$0DAF41 |
-    JSR Sta1To6ePointer                     ;$0DAF44 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAF44 |
     LDA.b #$C9                              ;$0DAF47 |
     JSR CODE_0DA95B                         ;$0DAF49 |
 CODE_0DAF4C:
@@ -2931,19 +2931,19 @@ CODE_0DAF61:
 
 CODE_0DAF7B:
     LDX $02
-    JSR Sta1To6ePointer                     ;$0DAF7D |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DAF7D |
     LDA.b #$C4                              ;$0DAF80 |
     JSR CODE_0DA95B                         ;$0DAF82 |
     DEX                                     ;$0DAF85 |
     BMI CODE_0DAF9E                         ;$0DAF86 |
 CODE_0DAF88:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$EC                              ;$0DAF8B |
     JSR CODE_0DA95B                         ;$0DAF8D |
     JMP CODE_0DAF9B                         ;$0DAF90 |
 
 CODE_0DAF93:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$65                              ;$0DAF96 |
     JSR CODE_0DA95B                         ;$0DAF98 |
 CODE_0DAF9B:
@@ -3015,7 +3015,7 @@ CODE_0DAFEA:
     JMP CODE_0DB00B                         ;$0DAFFF |
 
 CODE_0DB002:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$65                              ;$0DB005 |
     JSR CODE_0DA95B                         ;$0DB007 |
     DEX                                     ;$0DB00A |
@@ -3024,13 +3024,13 @@ CODE_0DB00B:
     BPL CODE_0DB002                         ;$0DB00D |
     CPX.b #$01                              ;$0DB00F |
     BMI CODE_0DB01F                         ;$0DB011 |
-    JSR Sta1To6ePointer                     ;$0DB013 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB013 |
     LDA.b #$ED                              ;$0DB016 |
     JSR CODE_0DA95B                         ;$0DB018 |
     LDA $01                                 ;$0DB01B |
     BEQ CODE_0DB027                         ;$0DB01D |
 CODE_0DB01F:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$C5                              ;$0DB022 |
     JSR CODE_0DA95B                         ;$0DB024 |
 CODE_0DB027:
@@ -3071,10 +3071,10 @@ CODE_0DB075:
     LDA.b LvlLoadObjSize_59                 ;$0DB07F |
     AND.b #$0F                              ;$0DB081 |
     TAX                                     ;$0DB083 |
-    JSR StzTo6ePointer0080E7                ;$0DB084 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB084 |
     CPX.b #$03                              ;$0DB087 |
     BMI CODE_0DB08E                         ;$0DB089 |
-    JSR Sta1To6ePointer                     ;$0DB08B |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB08B |
 CODE_0DB08E:
     LDA.l DATA_0DB039,X
     JSR CODE_0DB114                         ;$0DB092 |
@@ -3082,7 +3082,7 @@ CODE_0DB08E:
     JSR CODE_0DA97D                         ;$0DB097 |
     DEC $00                                 ;$0DB09A |
     BMI CODE_0DB0E2                         ;$0DB09C |
-    JSR StzTo6ePointer0080E7                ;$0DB09E |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB09E |
     CPX.b #$09                              ;$0DB0A1 |
     BPL CODE_0DB0AD                         ;$0DB0A3 |
     CPX.b #$07                              ;$0DB0A5 |
@@ -3090,7 +3090,7 @@ CODE_0DB08E:
     CPX.b #$03                              ;$0DB0A9 |
     BMI CODE_0DB0B0                         ;$0DB0AB |
 CODE_0DB0AD:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
 CODE_0DB0B0:
     LDA.l DATA_0DB048,X
     JSR CODE_0DB198                         ;$0DB0B4 |
@@ -3099,7 +3099,7 @@ CODE_0DB0B0:
     DEC $00                                 ;$0DB0BC |
     BMI CODE_0DB0E2                         ;$0DB0BE |
 CODE_0DB0C0:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     CPX.b #$09                              ;$0DB0C3 |
     BPL CODE_0DB0CF                         ;$0DB0C5 |
     CPX.b #$07                              ;$0DB0C7 |
@@ -3107,7 +3107,7 @@ CODE_0DB0C0:
     CPX.b #$03                              ;$0DB0CB |
     BMI CODE_0DB0D2                         ;$0DB0CD |
 CODE_0DB0CF:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
 CODE_0DB0D2:
     LDA.l DATA_0DB057,X
     JSR CODE_0DB198                         ;$0DB0D6 |
@@ -3118,7 +3118,7 @@ CODE_0DB0D2:
 CODE_0DB0E2:
     CPX.b #$0B
     BMI return_0DB0EF                       ;$0DB0E4 |
-    JSR Sta1To6ePointer                     ;$0DB0E6 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB0E6 |
     LDA.l DATA_0DB066,X                     ;$0DB0E9 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB0ED |
 return_0DB0EF:
@@ -3171,7 +3171,7 @@ CODE_0DB14D:
     JMP CODE_0DB159                         ;$0DB14F |
 
 CODE_0DB152:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DB102,X                     ;$0DB155 |
 CODE_0DB159:
     LDX $0B
@@ -3213,7 +3213,7 @@ CODE_0DB1B0:
     JMP CODE_0DB1C5                         ;$0DB1BB |
 
 CODE_0DB1BE:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DB17A,X                     ;$0DB1C1 |
 CODE_0DB1C5:
     LDX $0B
@@ -3243,7 +3243,7 @@ CODE_0DB1E3:
     JSR CODE_0DA6B1
     LDY.b LevelLoadPos_57                   ;$0DB1E6 |
 CODE_0DB1E8:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$00                              ;$0DB1EB |
     JSR CODE_0DA95B                         ;$0DB1ED |
     DEX                                     ;$0DB1F0 |
@@ -3252,7 +3252,7 @@ CODE_0DB1E8:
     JMP CODE_0DB205                         ;$0DB1F5 |
 
 CODE_0DB1F8:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DB1FB |
     JSR CODE_0DA95B                         ;$0DB1FD |
     DEX                                     ;$0DB200 |
@@ -3306,7 +3306,7 @@ CODE_0DB23B:
     LDA.l DATA_0DB21B,X                     ;$0DB245 |
     STA $03                                 ;$0DB249 |
 CODE_0DB24B:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA $03                                 ;$0DB24E |
     STA.b [Map16LowPtr_6B],Y                ;$0DB250 |
     TYA                                     ;$0DB252 |
@@ -3329,7 +3329,7 @@ CODE_0DB265:
     LDA.l DATA_0DB21E,X                     ;$0DB26F |
     STA $03                                 ;$0DB273 |
 CODE_0DB275:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA $03                                 ;$0DB278 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB27A |
     TYA                                     ;$0DB27C |
@@ -3352,7 +3352,7 @@ CODE_0DB28F:
     LDA.l DATA_0DB221,X                     ;$0DB299 |
     STA $03                                 ;$0DB29D |
 CODE_0DB29F:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA $03                                 ;$0DB2A2 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB2A4 |
     JSR CODE_0DA6BA                         ;$0DB2A6 |
@@ -3425,11 +3425,11 @@ CODE_0DB314:
     AND.l DATA_0DA8A6,X                     ;$0DB31C |
     BNE return_0DB335                       ;$0DB320 |
     LDY.b LevelLoadPos_57                   ;$0DB322 |
-    JSR StzTo6ePointer0080E7                ;$0DB324 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB324 |
     LDA.b #$2D                              ;$0DB327 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB329 |
     JSR CODE_0DA97D                         ;$0DB32B |
-    JSR StzTo6ePointer0080E7                ;$0DB32E |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB32E |
     LDA.b #$2E                              ;$0DB331 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB333 |
 return_0DB335:
@@ -3490,7 +3490,7 @@ ADDR_0DB380:
     TAX                                     ;$0DB38F |
     PLA                                     ;$0DB390 |
     TAY                                     ;$0DB391 |
-    JSR StzTo6ePointer0080E7                ;$0DB392 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB392 |
     LDA.b #$2C                              ;$0DB395 |
     STA $0C                                 ;$0DB397 |
     LDA $0F                                 ;$0DB399 |
@@ -3529,7 +3529,7 @@ CODE_0DB3BD:
     LSR                                     ;$0DB3CA |
     TAX                                     ;$0DB3CB |
 CODE_0DB3CC:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DB3BB,X                     ;$0DB3CF |
     JSR CODE_0DA95B                         ;$0DB3D3 |
     DEC $00                                 ;$0DB3D6 |
@@ -3560,7 +3560,7 @@ CODE_0DB3E3:
     TAX                                     ;$0DB3F9 |
     JSR CODE_0DA6B1                         ;$0DB3FA |
 CODE_0DB3FD:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DB3DB,X                     ;$0DB400 |
     JSR CODE_0DA95B                         ;$0DB404 |
     DEC $02                                 ;$0DB407 |
@@ -3568,7 +3568,7 @@ CODE_0DB3FD:
     JMP CODE_0DB41C                         ;$0DB40B |
 
 CODE_0DB40E:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DB3DF,X                     ;$0DB411 |
     JSR CODE_0DA95B                         ;$0DB415 |
     DEC $02                                 ;$0DB418 |
@@ -3594,10 +3594,10 @@ CODE_0DB42D:
     JSR CODE_0DA6B1                         ;$0DB437 |
     LDX.b #$00                              ;$0DB43A |
 CODE_0DB43C:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     CPX.b #$00                              ;$0DB43F |
     BEQ CODE_0DB446                         ;$0DB441 |
-    JSR Sta1To6ePointer                     ;$0DB443 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB443 |
 CODE_0DB446:
     LDA.l DATA_0DB42B,X
     JSR CODE_0DA95B                         ;$0DB44A |
@@ -3628,7 +3628,7 @@ CODE_0DB461:
     LDA $00                                 ;$0DB475 |
     BEQ CODE_0DB490                         ;$0DB477 |
 CODE_0DB479:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$0B                              ;$0DB47C |
     JSR CODE_0DA95B                         ;$0DB47E |
     DEX                                     ;$0DB481 |
@@ -3639,7 +3639,7 @@ CODE_0DB479:
     DEC $00                                 ;$0DB48C |
     BNE CODE_0DB479                         ;$0DB48E |
 CODE_0DB490:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$0E                              ;$0DB493 |
     JSR CODE_0DA95B                         ;$0DB495 |
     DEX                                     ;$0DB498 |
@@ -3665,7 +3665,7 @@ CODE_0DB49E:
     JMP CODE_0DB4C0                         ;$0DB4B4 |
 
 CODE_0DB4B7:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DB49C,X                     ;$0DB4BA |
     STA.b [Map16LowPtr_6B],Y                ;$0DB4BE |
 CODE_0DB4C0:
@@ -3702,7 +3702,7 @@ CODE_0DB4E8:
 CODE_0DB4F0:
     STA $0C
 CODE_0DB4F2:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA $0C                                 ;$0DB4F5 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB4F7 |
     RTS                                     ;$0DB4F9 |
@@ -3728,7 +3728,7 @@ CODE_0DB50D:
 CODE_0DB515:
     STA $0C
 CODE_0DB517:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA $0C                                 ;$0DB51A |
     STA.b [Map16LowPtr_6B],Y                ;$0DB51C |
     RTS                                     ;$0DB51E |
@@ -3742,19 +3742,19 @@ CODE_0DB51F:
     LSR                                     ;$0DB527 |
     LSR                                     ;$0DB528 |
     TAX                                     ;$0DB529 |
-    JSR Sta1To6ePointer                     ;$0DB52A |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB52A |
     LDA.b #$53                              ;$0DB52D |
     JMP CODE_0DB537                         ;$0DB52F |
 
 CODE_0DB532:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$54                              ;$0DB535 |
 CODE_0DB537:
     STA.b [Map16LowPtr_6B],Y
     JSR CODE_0DA97D                         ;$0DB539 |
     DEX                                     ;$0DB53C |
     BNE CODE_0DB532                         ;$0DB53D |
-    JSR Sta1To6ePointer                     ;$0DB53F |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB53F |
     LDA.b #$55                              ;$0DB542 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB544 |
     RTS                                     ;$0DB546 |
@@ -3764,18 +3764,18 @@ CODE_0DB547:
     LDA.b LvlLoadObjSize_59                 ;$0DB549 |
     AND.b #$0F                              ;$0DB54B |
     TAX                                     ;$0DB54D |
-    JSR Sta1To6ePointer                     ;$0DB54E |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB54E |
     LDA.b #$56                              ;$0DB551 |
     JMP CODE_0DB55B                         ;$0DB553 |
 
 CODE_0DB556:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$57                              ;$0DB559 |
 CODE_0DB55B:
     JSR CODE_0DA95B
     DEX                                     ;$0DB55E |
     BNE CODE_0DB556                         ;$0DB55F |
-    JSR Sta1To6ePointer                     ;$0DB561 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB561 |
     LDA.b #$58                              ;$0DB564 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB566 |
     RTS                                     ;$0DB568 |
@@ -3789,7 +3789,7 @@ ADDR_0DB571:
     SEC                                     ;$0DB575 |
     SBC.b #$68                              ;$0DB576 |
     TAX                                     ;$0DB578 |
-    JSR StzTo6ePointer0080E7                ;$0DB579 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB579 |
     LDA.l DATA_0DB569,X                     ;$0DB57C |
     STA.b [Map16LowPtr_6B],Y                ;$0DB580 |
     RTS                                     ;$0DB582 |
@@ -3810,13 +3810,13 @@ CODE_0DB58D:
     LDY.b LevelLoadPos_57
     LDA.w SwitchBlockFlags_1F27,X           ;$0DB58F |
     BNE CODE_0DB59E                         ;$0DB592 |
-    JSR StzTo6ePointer0080E7                ;$0DB594 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB594 |
     LDA.l DATA_0DB589,X                     ;$0DB597 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB59B |
     RTS                                     ;$0DB59D |
 
 CODE_0DB59E:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DB587,X                     ;$0DB5A1 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB5A5 |
     RTS                                     ;$0DB5A7 |
@@ -3841,18 +3841,18 @@ CODE_0DB5B7:
     LSR                                     ;$0DB5C3 |
     LSR                                     ;$0DB5C4 |
     TAX                                     ;$0DB5C5 |
-    JSR StzTo6ePointer0080E7                ;$0DB5C6 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB5C6 |
     LDA.l DATA_0DB5A8,X                     ;$0DB5C9 |
     JMP CODE_0DB5D7                         ;$0DB5CD |
 
 CODE_0DB5D0:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DB5AD,X                     ;$0DB5D3 |
 CODE_0DB5D7:
     JSR CODE_0DA95B
     DEC $00                                 ;$0DB5DA |
     BNE CODE_0DB5D0                         ;$0DB5DC |
-    JSR StzTo6ePointer0080E7                ;$0DB5DE |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB5DE |
     LDA.l DATA_0DB5B2,X                     ;$0DB5E1 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB5E5 |
     RTS                                     ;$0DB5E7 |
@@ -3883,7 +3883,7 @@ CODE_0DB604:
     LDA.b #$02                              ;$0DB619 |
     STA $01                                 ;$0DB61B |
 CODE_0DB61D:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DB5E8,X                     ;$0DB620 |
     JSR CODE_0DA95B                         ;$0DB624 |
     INX                                     ;$0DB627 |
@@ -3892,13 +3892,13 @@ CODE_0DB61D:
     DEC $02                                 ;$0DB62C |
     BEQ CODE_0DB652                         ;$0DB62E |
 CODE_0DB630:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DB5E8,X                     ;$0DB633 |
     JSR CODE_0DA95B                         ;$0DB637 |
-    JSR Sta1To6ePointer                     ;$0DB63A |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB63A |
     LDA.l DATA_0DB5E9,X                     ;$0DB63D |
     JSR CODE_0DA95B                         ;$0DB641 |
-    JSR Sta1To6ePointer                     ;$0DB644 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB644 |
     LDA.l DATA_0DB5EA,X                     ;$0DB647 |
     JSR CODE_0DA95B                         ;$0DB64B |
     DEC $02                                 ;$0DB64E |
@@ -3908,7 +3908,7 @@ CODE_0DB652:
     CLC                                     ;$0DB653 |
     ADC.b #$03                              ;$0DB654 |
     TAX                                     ;$0DB656 |
-    JSR Sta1To6ePointer                     ;$0DB657 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB657 |
     LDA.l DATA_0DB5E8,X                     ;$0DB65A |
     JSR CODE_0DA95B                         ;$0DB65E |
     JMP CODE_0DB6B2                         ;$0DB661 |
@@ -3920,7 +3920,7 @@ CODE_0DB664:
     LDA.b #$02                              ;$0DB66A |
     STA $01                                 ;$0DB66C |
 CODE_0DB66E:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DB5E8,X                     ;$0DB671 |
     JSR CODE_0DA95B                         ;$0DB675 |
     INX                                     ;$0DB678 |
@@ -3929,13 +3929,13 @@ CODE_0DB66E:
     DEC $02                                 ;$0DB67D |
     BEQ CODE_0DB6A3                         ;$0DB67F |
 CODE_0DB681:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DB5E8,X                     ;$0DB684 |
     JSR CODE_0DA95B                         ;$0DB688 |
-    JSR StzTo6ePointer0080E7                ;$0DB68B |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB68B |
     LDA.l DATA_0DB5E9,X                     ;$0DB68E |
     JSR CODE_0DA95B                         ;$0DB692 |
-    JSR StzTo6ePointer0080E7                ;$0DB695 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB695 |
     LDA.l DATA_0DB5EA,X                     ;$0DB698 |
     JSR CODE_0DA95B                         ;$0DB69C |
     DEC $02                                 ;$0DB69F |
@@ -3945,7 +3945,7 @@ CODE_0DB6A3:
     CLC                                     ;$0DB6A4 |
     ADC.b #$03                              ;$0DB6A5 |
     TAX                                     ;$0DB6A7 |
-    JSR StzTo6ePointer0080E7                ;$0DB6A8 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB6A8 |
     LDA.l DATA_0DB5E8,X                     ;$0DB6AB |
     JSR CODE_0DA95B                         ;$0DB6AF |
 CODE_0DB6B2:
@@ -3974,7 +3974,7 @@ CODE_0DB6C3:
     LSR                                     ;$0DB6D0 |
     TAX                                     ;$0DB6D1 |
 CODE_0DB6D2:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DB6C1,X                     ;$0DB6D5 |
     JSR CODE_0DA95B                         ;$0DB6D9 |
     DEC $00                                 ;$0DB6DC |
@@ -3990,7 +3990,7 @@ CODE_0DB6E3:
     SEC                                     ;$0DB6E7 |
     SBC.b #$88                              ;$0DB6E8 |
     TAX                                     ;$0DB6EA |
-    JSR StzTo6ePointer0080E7                ;$0DB6EB |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB6EB |
     LDA.l DATA_0DB6E1,X                     ;$0DB6EE |
     STA.b [Map16LowPtr_6B],Y                ;$0DB6F2 |
     RTS                                     ;$0DB6F4 |
@@ -4011,12 +4011,12 @@ ADDR_0DB705:
     LDA.b LvlLoadObjSize_59                 ;$0DB70F |
     AND.b #$0F                              ;$0DB711 |
     TAX                                     ;$0DB713 |
-    JSR StzTo6ePointer0080E7                ;$0DB714 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB714 |
     LDA.l DATA_0DB6F5,X                     ;$0DB717 |
     JMP ADDR_0DB725                         ;$0DB71B |
 
 ADDR_0DB71E:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DB6FD,X                     ;$0DB721 |
 ADDR_0DB725:
     STA.b [Map16LowPtr_6B],Y
@@ -4045,7 +4045,7 @@ CODE_0DB752:
     LDA $01
     STA $02                                 ;$0DB754 |
 CODE_0DB756:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DB72F,X                     ;$0DB759 |
     JSR CODE_0DA95B                         ;$0DB75D |
     INX                                     ;$0DB760 |
@@ -4064,7 +4064,7 @@ CODE_0DB779:
     LDA $01
     STA $02                                 ;$0DB77B |
 CODE_0DB77D:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DB72F,X                     ;$0DB780 |
     JSR CODE_0DA95B                         ;$0DB784 |
     INX                                     ;$0DB787 |
@@ -4083,7 +4083,7 @@ CODE_0DB79B:
     BPL CODE_0DB779                         ;$0DB79D |
 CODE_0DB79F:
     JSR CODE_0DA95D
-    JSR Sta1To6ePointer                     ;$0DB7A2 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB7A2 |
     LDA.b #$EB                              ;$0DB7A5 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB7A7 |
     RTS                                     ;$0DB7A9 |
@@ -4103,32 +4103,32 @@ CODE_0DB7AA:
     LDX.b #$01                              ;$0DB7BC |
     STX $01                                 ;$0DB7BE |
     JSR CODE_0DA6B1                         ;$0DB7C0 |
-    JSR Sta1To6ePointer                     ;$0DB7C3 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB7C3 |
     LDA.b #$AA                              ;$0DB7C6 |
     JSR CODE_0DABFD                         ;$0DB7C8 |
-    LDA.w StzTo6ePointer0080E7              ;$0DB7CB |
+    LDA.w stz_to6e_pointer_0DAA0D           ;$0DB7CB |
     LDA.b #$A1                              ;$0DB7CE |
     JSR CODE_0DB84E                         ;$0DB7D0 |
     JMP CODE_0DB7FD                         ;$0DB7D3 |
 
 CODE_0DB7D6:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$AA                              ;$0DB7D9 |
     JSR CODE_0DABFD                         ;$0DB7DB |
     DEX                                     ;$0DB7DE |
-    JSR Sta1To6ePointer                     ;$0DB7DF |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB7DF |
     LDA.b #$E2                              ;$0DB7E2 |
     JSR CODE_0DA95B                         ;$0DB7E4 |
     JMP CODE_0DB7F2                         ;$0DB7E7 |
 
 CODE_0DB7EA:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DB7ED |
     JSR CODE_0DA95B                         ;$0DB7EF |
 CODE_0DB7F2:
     DEX
     BNE CODE_0DB7EA                         ;$0DB7F3 |
-    JSR StzTo6ePointer0080E7                ;$0DB7F5 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB7F5 |
     LDA.b #$A6                              ;$0DB7F8 |
     JSR CODE_0DB84E                         ;$0DB7FA |
 CODE_0DB7FD:
@@ -4144,25 +4144,25 @@ CODE_0DB7FD:
     JSR CODE_0DA6B1                         ;$0DB812 |
     DEX                                     ;$0DB815 |
     STX $01                                 ;$0DB816 |
-    JSR Sta1To6ePointer                     ;$0DB818 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB818 |
     LDA.b #$F7                              ;$0DB81B |
     JSR CODE_0DABFD                         ;$0DB81D |
     JMP CODE_0DB836                         ;$0DB820 |
 
 CODE_0DB823:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$A3                              ;$0DB826 |
     JSR CODE_0DB84E                         ;$0DB828 |
     JMP CODE_0DB836                         ;$0DB82B |
 
 CODE_0DB82E:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DB831 |
     JSR CODE_0DA95B                         ;$0DB833 |
 CODE_0DB836:
     DEX
     BNE CODE_0DB82E                         ;$0DB837 |
-    JSR StzTo6ePointer0080E7                ;$0DB839 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB839 |
     LDA.b #$A6                              ;$0DB83C |
     JSR CODE_0DB84E                         ;$0DB83E |
     JSR CODE_0DA6BA                         ;$0DB841 |
@@ -4201,32 +4201,32 @@ CODE_0DB863:
     LDX.b #$01                              ;$0DB875 |
     STX $01                                 ;$0DB877 |
     JSR CODE_0DA6B1                         ;$0DB879 |
-    LDA.w StzTo6ePointer0080E7              ;$0DB87C |
+    LDA.w stz_to6e_pointer_0DAA0D           ;$0DB87C |
     LDA.b #$AF                              ;$0DB87F |
     JSR CODE_0DB84E                         ;$0DB881 |
-    JSR Sta1To6ePointer                     ;$0DB884 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB884 |
     LDA.b #$AF                              ;$0DB887 |
     JSR CODE_0DABFD                         ;$0DB889 |
     JMP CODE_0DB8B7                         ;$0DB88C |
 
 CODE_0DB88F:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$A9                              ;$0DB892 |
     JSR CODE_0DB84E                         ;$0DB894 |
     JMP CODE_0DB8A2                         ;$0DB897 |
 
 CODE_0DB89A:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DB89D |
     JSR CODE_0DA95B                         ;$0DB89F |
 CODE_0DB8A2:
     DEX
     CPX.b #$01                              ;$0DB8A3 |
     BNE CODE_0DB89A                         ;$0DB8A5 |
-    JSR Sta1To6ePointer                     ;$0DB8A7 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB8A7 |
     LDA.b #$E4                              ;$0DB8AA |
     JSR CODE_0DA95B                         ;$0DB8AC |
-    JSR Sta1To6ePointer                     ;$0DB8AF |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB8AF |
     LDA.b #$AF                              ;$0DB8B2 |
     JSR CODE_0DABFD                         ;$0DB8B4 |
 CODE_0DB8B7:
@@ -4239,37 +4239,37 @@ CODE_0DB8B7:
     BPL CODE_0DB88F                         ;$0DB8C5 |
     DEX                                     ;$0DB8C7 |
     STX $01                                 ;$0DB8C8 |
-    JSR StzTo6ePointer0080E7                ;$0DB8CA |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB8CA |
     LDA.b #$A9                              ;$0DB8CD |
     JSR CODE_0DB84E                         ;$0DB8CF |
     JMP CODE_0DB8DD                         ;$0DB8D2 |
 
 CODE_0DB8D5:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DB8D8 |
     JSR CODE_0DA95B                         ;$0DB8DA |
 CODE_0DB8DD:
     DEX
     BNE CODE_0DB8D5                         ;$0DB8DE |
-    JSR Sta1To6ePointer                     ;$0DB8E0 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB8E0 |
     LDA.b #$F9                              ;$0DB8E3 |
     JSR CODE_0DB84E                         ;$0DB8E5 |
     JMP CODE_0DB909                         ;$0DB8E8 |
 
 CODE_0DB8EB:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$A9                              ;$0DB8EE |
     JSR CODE_0DB84E                         ;$0DB8F0 |
     JMP CODE_0DB8FE                         ;$0DB8F3 |
 
 CODE_0DB8F6:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DB8F9 |
     JSR CODE_0DA95B                         ;$0DB8FB |
 CODE_0DB8FE:
     DEX
     BNE CODE_0DB8F6                         ;$0DB8FF |
-    JSR StzTo6ePointer0080E7                ;$0DB901 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB901 |
     LDA.b #$AC                              ;$0DB904 |
     JSR CODE_0DB84E                         ;$0DB906 |
 CODE_0DB909:
@@ -4308,12 +4308,12 @@ CODE_0DB930:
     STA $02                                 ;$0DB932 |
     JSR CODE_0DA6B1                         ;$0DB934 |
 CODE_0DB937:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DB91A,X                     ;$0DB93A |
     STA $0F                                 ;$0DB93E |
     LDA.w SwitchBlockFlags_1F27+2,X         ;$0DB940 |
     BEQ CODE_0DB94E                         ;$0DB943 |
-    JSR Sta1To6ePointer                     ;$0DB945 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB945 |
     LDA.l DATA_0DB91C,X                     ;$0DB948 |
     STA $0F                                 ;$0DB94C |
 CODE_0DB94E:
@@ -4345,13 +4345,13 @@ CODE_0DB966:
     LSR                                     ;$0DB972 |
     STA $00                                 ;$0DB973 |
 CODE_0DB975:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DB962,X                     ;$0DB978 |
     JSR CODE_0DB997                         ;$0DB97C |
     JSR CODE_0DA97D                         ;$0DB97F |
     DEC $00                                 ;$0DB982 |
     BMI return_0DB996                       ;$0DB984 |
-    JSR StzTo6ePointer0080E7                ;$0DB986 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB986 |
     LDA.l DATA_0DB964,X                     ;$0DB989 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB98D |
     JSR CODE_0DA97D                         ;$0DB98F |
@@ -4378,7 +4378,7 @@ CODE_0DB9AE:
     LDA.b [Map16LowPtr_6B],Y
     CMP.b #$0E                              ;$0DB9B0 |
     BNE CODE_0DB9BB                         ;$0DB9B2 |
-    JSR Sta1To6ePointer                     ;$0DB9B4 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB9B4 |
     LDA.b #$0D                              ;$0DB9B7 |
     STA $0F                                 ;$0DB9B9 |
 CODE_0DB9BB:
@@ -4402,10 +4402,10 @@ CODE_0DB9CA:
     JSR CODE_0DA97D                         ;$0DB9D5 |
     DEC $00                                 ;$0DB9D8 |
     BMI return_0DB9F5                       ;$0DB9DA |
-    JSR StzTo6ePointer0080E7                ;$0DB9DC |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB9DC |
     LDA.b #$BB                              ;$0DB9DF |
     JSR CODE_0DA95B                         ;$0DB9E1 |
-    JSR StzTo6ePointer0080E7                ;$0DB9E4 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DB9E4 |
     LDA.b #$BC                              ;$0DB9E7 |
     STA.b [Map16LowPtr_6B],Y                ;$0DB9E9 |
     JSR CODE_0DA6BA                         ;$0DB9EB |
@@ -4419,7 +4419,7 @@ CODE_0DB9F6:
     LDA.b [Map16LowPtr_6B],Y
     CMP.b #$0E                              ;$0DB9F8 |
     BNE CODE_0DBA01                         ;$0DB9FA |
-    JSR Sta1To6ePointer                     ;$0DB9FC |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DB9FC |
     LDX.b #$0B                              ;$0DB9FF |
 CODE_0DBA01:
     TXA
@@ -4443,7 +4443,7 @@ CODE_0DBA0A:
     STA $01                                 ;$0DBA19 |
     JSR CODE_0DA6B1                         ;$0DBA1B |
 CODE_0DBA1E:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$0E                              ;$0DBA21 |
     JSR CODE_0DA95B                         ;$0DBA23 |
     DEX                                     ;$0DBA26 |
@@ -4451,7 +4451,7 @@ CODE_0DBA1E:
     JMP CODE_0DBA37                         ;$0DBA29 |
 
 CODE_0DBA2C:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$B8                              ;$0DBA2F |
     JSR CODE_0DA95B                         ;$0DBA31 |
     DEX                                     ;$0DBA34 |
@@ -4481,7 +4481,7 @@ CODE_0DBA4C:
     LSR                                     ;$0DBA57 |
     LSR                                     ;$0DBA58 |
     STA $00                                 ;$0DBA59 |
-    JSR Sta1To6ePointer                     ;$0DBA5B |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DBA5B |
     LDA.l DATA_0DBA44,X                     ;$0DBA5E |
     STA.b [Map16LowPtr_6B],Y                ;$0DBA62 |
     JMP CODE_0DBA74                         ;$0DBA64 |
@@ -4489,7 +4489,7 @@ CODE_0DBA4C:
 CODE_0DBA67:
     CPX.b #$02
     BPL CODE_0DBA6E                         ;$0DBA69 |
-    JSR Sta1To6ePointer                     ;$0DBA6B |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DBA6B |
 CODE_0DBA6E:
     LDA.l DATA_0DBA48,X
     STA.b [Map16LowPtr_6B],Y                ;$0DBA72 |
@@ -4568,19 +4568,19 @@ CODE_0DBB2C:
     LSR                                     ;$0DBB33 |
     TAX                                     ;$0DBB34 |
     JSR CODE_0DA6B1                         ;$0DBB35 |
-    JSR Sta1To6ePointer                     ;$0DBB38 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DBB38 |
     LDA.b #$61                              ;$0DBB3B |
     JSR CODE_0DA95B                         ;$0DBB3D |
-    JSR Sta1To6ePointer                     ;$0DBB40 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DBB40 |
     LDA.b #$62                              ;$0DBB43 |
     STA.b [Map16LowPtr_6B],Y                ;$0DBB45 |
     JMP CODE_0DBB59                         ;$0DBB47 |
 
 CODE_0DBB4A:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$63                              ;$0DBB4D |
     JSR CODE_0DA95B                         ;$0DBB4F |
-    JSR Sta1To6ePointer                     ;$0DBB52 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DBB52 |
     LDA.b #$64                              ;$0DBB55 |
     STA.b [Map16LowPtr_6B],Y                ;$0DBB57 |
 CODE_0DBB59:
@@ -4874,7 +4874,7 @@ CODE_0DC259:
     SEC                                     ;$0DC25D |
     SBC.b #$4B                              ;$0DC25E |
     TAX                                     ;$0DC260 |
-    JSR Sta1To6ePointer                     ;$0DC261 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC261 |
     LDA.l DATA_0DC257,X                     ;$0DC264 |
     STA.b [Map16LowPtr_6B],Y                ;$0DC268 |
     RTS                                     ;$0DC26A |
@@ -4904,7 +4904,7 @@ CODE_0DC2ED:
     LDA.b #$08
     STA $00                                 ;$0DC2EF |
 CODE_0DC2F1:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DC26B,X                     ;$0DC2F4 |
     CMP.b #$25                              ;$0DC2F8 |
     BEQ CODE_0DC2FE                         ;$0DC2FA |
@@ -4914,7 +4914,7 @@ CODE_0DC2FE:
     INX                                     ;$0DC301 |
     DEC $00                                 ;$0DC302 |
     BNE CODE_0DC2F1                         ;$0DC304 |
-    JSR StzTo6ePointer0080E7                ;$0DC306 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DC306 |
     LDA.l DATA_0DC26B,X                     ;$0DC309 |
     STA.b [Map16LowPtr_6B],Y                ;$0DC30D |
     INX                                     ;$0DC30F |
@@ -4935,7 +4935,7 @@ CODE_0DC326:
     LDA $00
     STA $01                                 ;$0DC328 |
 CODE_0DC32A:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DC318,X                     ;$0DC32D |
     JSR CODE_0DA95B                         ;$0DC331 |
     INX                                     ;$0DC334 |
@@ -4952,7 +4952,7 @@ CODE_0DC341:
     LSR                                     ;$0DC345 |
     JSL execute_pointer_long_0086FA         ;$0DC346 |
 
-PtrsLong0DC34A:
+ptrs_long_0DC34A:
     dl CODE_0DC358                          ;$0DC34A | 0
     dl CODE_0DC3D8                          ;$0DC34D | 1
 
@@ -4980,19 +4980,19 @@ CODE_0DC358:
 CODE_0DC370:
     LDA $02
     STA $03                                 ;$0DC372 |
-    JSR Sta1To6ePointer                     ;$0DC374 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC374 |
     LDA.l DATA_0DC350,X                     ;$0DC377 |
     JSR CODE_0DA95B                         ;$0DC37B |
 CODE_0DC37E:
     DEC $03
     BMI CODE_0DC39B                         ;$0DC380 |
-    JSR Sta1To6ePointer                     ;$0DC382 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC382 |
     LDA.l DATA_0DC354,X                     ;$0DC385 |
     JSR CODE_0DA95B                         ;$0DC389 |
     JMP CODE_0DC397                         ;$0DC38C |
 
 CODE_0DC38F:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DC392 |
     JSR CODE_0DA95B                         ;$0DC394 |
 CODE_0DC397:
@@ -5057,7 +5057,7 @@ CODE_0DC3D8:
     JMP CODE_0DC40D                         ;$0DC3F0 |
 
 CODE_0DC3F3:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DC3F6 |
     JSR CODE_0DA95B                         ;$0DC3F8 |
     DEC $03                                 ;$0DC3FB |
@@ -5065,13 +5065,13 @@ CODE_0DC3FD:
     LDA $03
     CMP.b #$01                              ;$0DC3FF |
     BNE CODE_0DC3F3                         ;$0DC401 |
-    JSR Sta1To6ePointer                     ;$0DC403 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC403 |
     LDA.l DATA_0DC354,X                     ;$0DC406 |
     JSR CODE_0DA95B                         ;$0DC40A |
 CODE_0DC40D:
     LDA $00
     BEQ return_0DC42B                       ;$0DC40F |
-    JSR Sta1To6ePointer                     ;$0DC411 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC411 |
     LDA.l DATA_0DC350,X                     ;$0DC414 |
     JSR CODE_0DA95B                         ;$0DC418 |
     JSR CODE_0DA6BA                         ;$0DC41B |
@@ -5099,7 +5099,7 @@ CODE_0DC42E:
     LSR                                     ;$0DC43B |
     TAX                                     ;$0DC43C |
 CODE_0DC43D:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DC42C,X                     ;$0DC440 |
     JSR CODE_0DA95B                         ;$0DC444 |
     DEC $00                                 ;$0DC447 |
@@ -5121,7 +5121,7 @@ CODE_0DC44F:
     AND.b #$0F                              ;$0DC45B |
     TAX                                     ;$0DC45D |
 CODE_0DC45E:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DC44C,X                     ;$0DC461 |
     STA.b [Map16LowPtr_6B],Y                ;$0DC465 |
     JSR CODE_0DA97D                         ;$0DC467 |
@@ -5154,19 +5154,19 @@ CODE_0DC478:
 CODE_0DC48D:
     LDA $00
     STA $02                                 ;$0DC48F |
-    JSR Sta1To6ePointer                     ;$0DC491 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC491 |
     LDA.l DATA_0DC46F,X                     ;$0DC494 |
     JSR CODE_0DA95B                         ;$0DC498 |
     JMP CODE_0DC4A8                         ;$0DC49B |
 
 CODE_0DC49E:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DC472,X                     ;$0DC4A1 |
     JSR CODE_0DA95B                         ;$0DC4A5 |
 CODE_0DC4A8:
     DEC $02
     BNE CODE_0DC49E                         ;$0DC4AA |
-    JSR Sta1To6ePointer                     ;$0DC4AC |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC4AC |
     LDA.l DATA_0DC475,X                     ;$0DC4AF |
     STA.b [Map16LowPtr_6B],Y                ;$0DC4B3 |
     JSR CODE_0DA6BA                         ;$0DC4B5 |
@@ -5189,7 +5189,7 @@ CODE_0DC4C9:
     STA $00                                 ;$0DC4CF |
     LDX $00                                 ;$0DC4D1 |
 CODE_0DC4D3:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$09                              ;$0DC4D6 |
     JSR CODE_0DA95B                         ;$0DC4D8 |
     DEX                                     ;$0DC4DB |
@@ -5197,7 +5197,7 @@ CODE_0DC4D3:
     JSR CODE_0DA97D                         ;$0DC4DE |
     LDX $00                                 ;$0DC4E1 |
 CODE_0DC4E3:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$86                              ;$0DC4E6 |
     JSR CODE_0DA95B                         ;$0DC4E8 |
     DEX                                     ;$0DC4EB |
@@ -5219,41 +5219,41 @@ CODE_0DC4EF:
     CPX.b #$00                              ;$0DC501 |
     BEQ CODE_0DC51E                         ;$0DC503 |
     JSR CODE_0DA95D                         ;$0DC505 |
-    JSR StzTo6ePointer0080E7                ;$0DC508 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DC508 |
     LDA.b #$87                              ;$0DC50B |
     JSR CODE_0DA95B                         ;$0DC50D |
-    JSR StzTo6ePointer0080E7                ;$0DC510 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DC510 |
     LDA.b #$88                              ;$0DC513 |
     JSR CODE_0DA95B                         ;$0DC515 |
     JSR CODE_0DA6BA                         ;$0DC518 |
     JSR CODE_0DA97D                         ;$0DC51B |
 CODE_0DC51E:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$89                              ;$0DC521 |
     JSR CODE_0DA95B                         ;$0DC523 |
-    JSR Sta1To6ePointer                     ;$0DC526 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC526 |
     LDA.b #$66                              ;$0DC529 |
     JSR CODE_0DA95B                         ;$0DC52B |
-    JSR Sta1To6ePointer                     ;$0DC52E |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC52E |
     LDA.b #$67                              ;$0DC531 |
     JSR CODE_0DA95B                         ;$0DC533 |
-    JSR StzTo6ePointer0080E7                ;$0DC536 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DC536 |
     LDA.b #$8A                              ;$0DC539 |
     JSR CODE_0DA95B                         ;$0DC53B |
     JSR CODE_0DA6BA                         ;$0DC53E |
     JSR CODE_0DA97D                         ;$0DC541 |
     DEC $00                                 ;$0DC544 |
     BMI CODE_0DC572                         ;$0DC546 |
-    JSR StzTo6ePointer0080E7                ;$0DC548 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DC548 |
     LDA.b #$8B                              ;$0DC54B |
     JSR CODE_0DA95B                         ;$0DC54D |
-    JSR Sta1To6ePointer                     ;$0DC550 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC550 |
     LDA.b #$68                              ;$0DC553 |
     JSR CODE_0DA95B                         ;$0DC555 |
-    JSR Sta1To6ePointer                     ;$0DC558 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC558 |
     LDA.b #$69                              ;$0DC55B |
     JSR CODE_0DA95B                         ;$0DC55D |
-    JSR StzTo6ePointer0080E7                ;$0DC560 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DC560 |
     LDA.b #$8C                              ;$0DC563 |
     JSR CODE_0DA95B                         ;$0DC565 |
     JSR CODE_0DA6BA                         ;$0DC568 |
@@ -5264,10 +5264,10 @@ CODE_0DC572:
     CPX.b #$00
     BNE return_0DC589                       ;$0DC574 |
     JSR CODE_0DA95D                         ;$0DC576 |
-    JSR StzTo6ePointer0080E7                ;$0DC579 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DC579 |
     LDA.b #$8D                              ;$0DC57C |
     JSR CODE_0DA95B                         ;$0DC57E |
-    JSR StzTo6ePointer0080E7                ;$0DC581 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DC581 |
     LDA.b #$8E                              ;$0DC584 |
     JSR CODE_0DA95B                         ;$0DC586 |
 return_0DC589:
@@ -5288,10 +5288,10 @@ CODE_0DC58A:
 CODE_0DC59D:
     LDX $00
 CODE_0DC59F:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$94                              ;$0DC5A2 |
     JSR CODE_0DA95B                         ;$0DC5A4 |
-    JSR StzTo6ePointer0080E7                ;$0DC5A7 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DC5A7 |
     LDA.b #$95                              ;$0DC5AA |
     JSR CODE_0DA95B                         ;$0DC5AC |
     DEX                                     ;$0DC5AF |
@@ -5300,10 +5300,10 @@ CODE_0DC59F:
     JSR CODE_0DA97D                         ;$0DC5B5 |
     LDX $00                                 ;$0DC5B8 |
 CODE_0DC5BA:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$96                              ;$0DC5BD |
     JSR CODE_0DA95B                         ;$0DC5BF |
-    JSR StzTo6ePointer0080E7                ;$0DC5C2 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DC5C2 |
     LDA.b #$97                              ;$0DC5C5 |
     JSR CODE_0DA95B                         ;$0DC5C7 |
     DEX                                     ;$0DC5CA |
@@ -5323,19 +5323,19 @@ CODE_0DC5D8:
     LSR                                     ;$0DC5DF |
     STA $00                                 ;$0DC5E0 |
     JSR CODE_0DA6B1                         ;$0DC5E2 |
-    JSR Sta1To6ePointer                     ;$0DC5E5 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC5E5 |
     LDA.b #$33                              ;$0DC5E8 |
     JSR CODE_0DA95B                         ;$0DC5EA |
-    JSR Sta1To6ePointer                     ;$0DC5ED |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC5ED |
     LDA.b #$34                              ;$0DC5F0 |
     STA.b [Map16LowPtr_6B],Y                ;$0DC5F2 |
     JMP CODE_0DC606                         ;$0DC5F4 |
 
 CODE_0DC5F7:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$9D                              ;$0DC5FA |
     JSR CODE_0DA95B                         ;$0DC5FC |
-    JSR StzTo6ePointer0080E7                ;$0DC5FF |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DC5FF |
     LDA.b #$9E                              ;$0DC602 |
     STA.b [Map16LowPtr_6B],Y                ;$0DC604 |
 CODE_0DC606:
@@ -5343,10 +5343,10 @@ CODE_0DC606:
     JSR CODE_0DA97D                         ;$0DC609 |
     DEC $00                                 ;$0DC60C |
     BNE CODE_0DC5F7                         ;$0DC60E |
-    JSR Sta1To6ePointer                     ;$0DC610 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC610 |
     LDA.b #$33                              ;$0DC613 |
     JSR CODE_0DA95B                         ;$0DC615 |
-    JSR Sta1To6ePointer                     ;$0DC618 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DC618 |
     LDA.b #$34                              ;$0DC61B |
     STA.b [Map16LowPtr_6B],Y                ;$0DC61D |
     RTS                                     ;$0DC61F |
@@ -5677,7 +5677,7 @@ CODE_0DCE67:
     TAX                                     ;$0DCE70 |
     JSR CODE_0DA6B1                         ;$0DCE71 |
 CODE_0DCE74:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DCE57,X                     ;$0DCE77 |
     JSR CODE_0DA95B                         ;$0DCE7B |
     INX                                     ;$0DCE7E |
@@ -5700,7 +5700,7 @@ CODE_0DCE94:
     SEC                                     ;$0DCE98 |
     SBC.b #$51                              ;$0DCE99 |
     TAX                                     ;$0DCE9B |
-    JSR StzTo6ePointer0080E7                ;$0DCE9C |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DCE9C |
     LDA.l DATA_0DCE90,X                     ;$0DCE9F |
     STA.b [Map16LowPtr_6B],Y                ;$0DCEA3 |
     RTS                                     ;$0DCEA5 |
@@ -5711,10 +5711,10 @@ ADDR_0DCEA6:
     SEC                                     ;$0DCEAA |
     SBC.b #$51                              ;$0DCEAB |
     TAX                                     ;$0DCEAD |
-    JSR StzTo6ePointer0080E7                ;$0DCEAE |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DCEAE |
     LDA.b #$84                              ;$0DCEB1 |
     JSR CODE_0DA95B                         ;$0DCEB3 |
-    JSR StzTo6ePointer0080E7                ;$0DCEB6 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DCEB6 |
     LDA.b #$85                              ;$0DCEB9 |
     STA.b [Map16LowPtr_6B],Y                ;$0DCEBB |
     RTS                                     ;$0DCEBD |
@@ -5727,7 +5727,7 @@ CODE_0DCEC0:
     LDA.b LvlLoadObjSize_59                 ;$0DCEC2 |
     LDX.b #$00                              ;$0DCEC4 |
 CODE_0DCEC6:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DCEBE,X                     ;$0DCEC9 |
     STA.b [Map16LowPtr_6B],Y                ;$0DCECD |
     JSR CODE_0DA97D                         ;$0DCECF |
@@ -5744,7 +5744,7 @@ CODE_0DCEDA:
     LDA.b LvlLoadObjSize_59                 ;$0DCEDC |
     LDX.b #$00                              ;$0DCEDE |
 CODE_0DCEE0:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DCED8,X                     ;$0DCEE3 |
     JSR CODE_0DA95B                         ;$0DCEE7 |
     INX                                     ;$0DCEEA |
@@ -5767,7 +5767,7 @@ ADDR_0DCEF2:
     LSR                                     ;$0DCEFF |
     TAX                                     ;$0DCF00 |
 ADDR_0DCF01:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DCEF0,X                     ;$0DCF04 |
     JSR CODE_0DA95B                         ;$0DCF08 |
     DEC $00                                 ;$0DCF0B |
@@ -5789,7 +5789,7 @@ CODE_0DCF12:
     LSR                                     ;$0DCF1F |
     TAX                                     ;$0DCF20 |
 CODE_0DCF21:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DCF10,X                     ;$0DCF24 |
     JSR CODE_0DA95B                         ;$0DCF28 |
     DEC $00                                 ;$0DCF2B |
@@ -5811,7 +5811,7 @@ CODE_0DCF33:
     LSR                                     ;$0DCF3F |
     STA $00                                 ;$0DCF40 |
 CODE_0DCF42:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DCF30,X                     ;$0DCF45 |
     STA.b [Map16LowPtr_6B],Y                ;$0DCF49 |
     JSR CODE_0DA97D                         ;$0DCF4B |
@@ -5843,10 +5843,10 @@ CODE_0DCF6E:
     TAX                                     ;$0DCF76 |
     JSR CODE_0DA6B1                         ;$0DCF77 |
 CODE_0DCF7A:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$8C                              ;$0DCF7D |
     JSR CODE_0DA95B                         ;$0DCF7F |
-    JSR StzTo6ePointer0080E7                ;$0DCF82 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DCF82 |
     LDA.b #$8D                              ;$0DCF85 |
     STA.b [Map16LowPtr_6B],Y                ;$0DCF87 |
     JSR CODE_0DA6BA                         ;$0DCF89 |
@@ -5890,7 +5890,7 @@ CODE_0DCFB9:
     LSR                                     ;$0DCFC2 |
     TAX                                     ;$0DCFC3 |
 CODE_0DCFC4:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA $00                                 ;$0DCFC7 |
     STA.b [Map16LowPtr_6B],Y                ;$0DCFC9 |
     LDA.b LevelLoadPos_57                   ;$0DCFCB |
@@ -5928,10 +5928,10 @@ ADDR_0DCFF0:
     TAX                                     ;$0DCFF8 |
     JSR CODE_0DA6B1                         ;$0DCFF9 |
 ADDR_0DCFFC:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$8E                              ;$0DCFFF |
     JSR CODE_0DA95B                         ;$0DD001 |
-    JSR StzTo6ePointer0080E7                ;$0DD004 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DD004 |
     LDA.b #$8F                              ;$0DD007 |
     STA.b [Map16LowPtr_6B],Y                ;$0DD009 |
     JSR CODE_0DA6BA                         ;$0DD00B |
@@ -5976,7 +5976,7 @@ CODE_0DD03C:
     LSR                                     ;$0DD045 |
     TAX                                     ;$0DD046 |
 CODE_0DD047:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA $00                                 ;$0DD04A |
     STA.b [Map16LowPtr_6B],Y                ;$0DD04C |
     LDA.b LevelLoadPos_57                   ;$0DD04E |
@@ -6021,7 +6021,7 @@ ADDR_0DD080:
     AND.b #$0F                              ;$0DD084 |
     TAX                                     ;$0DD086 |
 ADDR_0DD087:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$88                              ;$0DD08A |
     STA.b [Map16LowPtr_6B],Y                ;$0DD08C |
     TYA                                     ;$0DD08E |
@@ -6031,7 +6031,7 @@ ADDR_0DD087:
     BCC ADDR_0DD098                         ;$0DD093 |
     JSR CODE_0DA987                         ;$0DD095 |
 ADDR_0DD098:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$8A                              ;$0DD09B |
     STA.b [Map16LowPtr_6B],Y                ;$0DD09D |
     TYA                                     ;$0DD09F |
@@ -6065,7 +6065,7 @@ ADDR_0DD0C3:
     AND.b #$0F                              ;$0DD0C7 |
     TAX                                     ;$0DD0C9 |
 ADDR_0DD0CA:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$89                              ;$0DD0CD |
     STA.b [Map16LowPtr_6B],Y                ;$0DD0CF |
     TYA                                     ;$0DD0D1 |
@@ -6075,7 +6075,7 @@ ADDR_0DD0CA:
     BCC ADDR_0DD0DB                         ;$0DD0D6 |
     JSR CODE_0DA987                         ;$0DD0D8 |
 ADDR_0DD0DB:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$8B                              ;$0DD0DE |
     STA.b [Map16LowPtr_6B],Y                ;$0DD0E0 |
     TYA                                     ;$0DD0E2 |
@@ -6107,7 +6107,7 @@ CODE_0DD103:
     LDA.b LvlLoadObjSize_59                 ;$0DD105 |
     AND.b #$0F                              ;$0DD107 |
     STA $00                                 ;$0DD109 |
-    JSR Sta1To6ePointer                     ;$0DD10B |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DD10B |
     LDX.b #$07                              ;$0DD10E |
     LDA.b [Map16LowPtr_6B],Y                ;$0DD110 |
     CMP.b #$73                              ;$0DD112 |
@@ -6121,13 +6121,13 @@ CODE_0DD11C:
     JMP CODE_0DD12B                         ;$0DD120 |
 
 CODE_0DD123:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$08                              ;$0DD126 |
     JSR CODE_0DA95B                         ;$0DD128 |
 CODE_0DD12B:
     DEC $00
     BNE CODE_0DD123                         ;$0DD12D |
-    JSR Sta1To6ePointer                     ;$0DD12F |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DD12F |
     LDX.b #$09                              ;$0DD132 |
     LDA.b [Map16LowPtr_6B],Y                ;$0DD134 |
     CMP.b #$73                              ;$0DD136 |
@@ -6154,18 +6154,18 @@ CODE_0DD145:
     JSR CODE_0DA6B1                         ;$0DD155 |
 CODE_0DD158:
     LDX $00
-    JSR StzTo6ePointer0080E7                ;$0DD15A |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DD15A |
     LDA.b #$73                              ;$0DD15D |
     JMP CODE_0DD167                         ;$0DD15F |
 
 CODE_0DD162:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$74                              ;$0DD165 |
 CODE_0DD167:
     JSR CODE_0DA95B
     DEX                                     ;$0DD16A |
     BNE CODE_0DD162                         ;$0DD16B |
-    JSR StzTo6ePointer0080E7                ;$0DD16D |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DD16D |
     LDA.b #$75                              ;$0DD170 |
     JSR CODE_0DA95B                         ;$0DD172 |
     JSR CODE_0DA6BA                         ;$0DD175 |
@@ -6180,18 +6180,18 @@ ADDR_0DD182:
     LDA.b LvlLoadObjSize_59                 ;$0DD184 |
     AND.b #$0F                              ;$0DD186 |
     TAX                                     ;$0DD188 |
-    JSR Sta1To6ePointer                     ;$0DD189 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DD189 |
     LDA.b #$59                              ;$0DD18C |
     JMP ADDR_0DD196                         ;$0DD18E |
 
 ADDR_0DD191:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$5A                              ;$0DD194 |
 ADDR_0DD196:
     JSR CODE_0DA95B
     DEX                                     ;$0DD199 |
     BNE ADDR_0DD191                         ;$0DD19A |
-    JSR Sta1To6ePointer                     ;$0DD19C |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DD19C |
     LDA.b #$5B                              ;$0DD19F |
     JSR CODE_0DA95B                         ;$0DD1A1 |
     RTS                                     ;$0DD1A4 |
@@ -6204,19 +6204,19 @@ ADDR_0DD1A5:
     LSR                                     ;$0DD1AB |
     LSR                                     ;$0DD1AC |
     TAX                                     ;$0DD1AD |
-    JSR Sta1To6ePointer                     ;$0DD1AE |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DD1AE |
     LDA.b #$5C                              ;$0DD1B1 |
     JMP ADDR_0DD1BB                         ;$0DD1B3 |
 
 ADDR_0DD1B6:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$5D                              ;$0DD1B9 |
 ADDR_0DD1BB:
     STA.b [Map16LowPtr_6B],Y
     JSR CODE_0DA97D                         ;$0DD1BD |
     DEX                                     ;$0DD1C0 |
     BNE ADDR_0DD1B6                         ;$0DD1C1 |
-    JSR Sta1To6ePointer                     ;$0DD1C3 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DD1C3 |
     LDA.b #$5E                              ;$0DD1C6 |
     STA.b [Map16LowPtr_6B],Y                ;$0DD1C8 |
     RTS                                     ;$0DD1CA |
@@ -6242,10 +6242,10 @@ CODE_0DD1D9:
     LSR                                     ;$0DD1E5 |
     STA $00                                 ;$0DD1E6 |
     JSR CODE_0DA6B1                         ;$0DD1E8 |
-    JSR StzTo6ePointer0080E7                ;$0DD1EB |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DD1EB |
     LDA.l DATA_0DD1CB,X                     ;$0DD1EE |
     JSR CODE_0DA95B                         ;$0DD1F2 |
-    JSR StzTo6ePointer0080E7                ;$0DD1F5 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DD1F5 |
     LDA.l DATA_0DD1CF,X                     ;$0DD1F8 |
     STA.b [Map16LowPtr_6B],Y                ;$0DD1FC |
     DEC $00                                 ;$0DD1FE |
@@ -6255,10 +6255,10 @@ CODE_0DD1D9:
 CODE_0DD205:
     JSR CODE_0DA6BA
     JSR CODE_0DA97D                         ;$0DD208 |
-    JSR Sta1To6ePointer                     ;$0DD20B |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DD20B |
     LDA.b #$5F                              ;$0DD20E |
     JSR CODE_0DA95B                         ;$0DD210 |
-    JSR Sta1To6ePointer                     ;$0DD213 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DD213 |
     LDA.b #$60                              ;$0DD216 |
     STA.b [Map16LowPtr_6B],Y                ;$0DD218 |
     DEC $00                                 ;$0DD21A |
@@ -6267,11 +6267,11 @@ CODE_0DD205:
     JSR CODE_0DA97D                         ;$0DD221 |
     LDX.b #$00                              ;$0DD224 |
 CODE_0DD226:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DD1D3,X                     ;$0DD229 |
     JSR CODE_0DA95B                         ;$0DD22D |
     INX                                     ;$0DD230 |
-    JSR Sta1To6ePointer                     ;$0DD231 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DD231 |
     LDA.l DATA_0DD1D3,X                     ;$0DD234 |
     STA.b [Map16LowPtr_6B],Y                ;$0DD238 |
     INX                                     ;$0DD23A |
@@ -6298,10 +6298,10 @@ CODE_0DD24E:
     JSR CODE_0DA6B1                         ;$0DD258 |
     LDX.b #$00                              ;$0DD25B |
 CODE_0DD25D:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     CPX.b #$00                              ;$0DD260 |
     BEQ CODE_0DD267                         ;$0DD262 |
-    JSR Sta1To6ePointer                     ;$0DD264 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DD264 |
 CODE_0DD267:
     LDA.l DATA_0DD24C,X
     JSR CODE_0DA95B                         ;$0DD26B |
@@ -6618,7 +6618,7 @@ CODE_0DD990:
 
 CODE_0DDA57:
     LDY.b LevelLoadPos_57
-    JSR Sta1To6ePointer                     ;$0DDA59 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDA59 |
     LDA.b #$FE                              ;$0DDA5C |
     STA.b [Map16LowPtr_6B],Y                ;$0DDA5E |
     RTS                                     ;$0DDA60 |
@@ -6632,7 +6632,7 @@ CODE_0DDA68:
     SEC                                     ;$0DDA6C |
     SBC.b #$75                              ;$0DDA6D |
     TAX                                     ;$0DDA6F |
-    JSR StzTo6ePointer0080E7                ;$0DDA70 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DDA70 |
     LDA.l DATA_0DDA61,X                     ;$0DDA73 |
     STA.b [Map16LowPtr_6B],Y                ;$0DDA77 |
     RTS                                     ;$0DDA79 |
@@ -6649,11 +6649,11 @@ CODE_0DDA80:
     SEC                                     ;$0DDA84 |
     SBC.b #$7C                              ;$0DDA85 |
     TAX                                     ;$0DDA87 |
-    JSR StzTo6ePointer0080E7                ;$0DDA88 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DDA88 |
     LDA.l DATA_0DDA7A,X                     ;$0DDA8B |
     STA.b [Map16LowPtr_6B],Y                ;$0DDA8F |
     JSR CODE_0DA97D                         ;$0DDA91 |
-    JSR StzTo6ePointer0080E7                ;$0DDA94 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DDA94 |
     LDA.l DATA_0DDA7D,X                     ;$0DDA97 |
     STA.b [Map16LowPtr_6B],Y                ;$0DDA9B |
     RTS                                     ;$0DDA9D |
@@ -6666,7 +6666,7 @@ CODE_0DDAA2:
     LDX.b #$00                              ;$0DDAA4 |
     JSR CODE_0DA6B1                         ;$0DDAA6 |
 CODE_0DDAA9:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DDA9E,X                     ;$0DDAAC |
     JSR CODE_0DA95B                         ;$0DDAB0 |
     INX                                     ;$0DDAB3 |
@@ -6696,12 +6696,12 @@ CODE_0DDAC8:
     LSR                                     ;$0DDAD3 |
     LSR                                     ;$0DDAD4 |
     STA $00                                 ;$0DDAD5 |
-    JSR Sta1To6ePointer                     ;$0DDAD7 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDAD7 |
     LDA.l DATA_0DDAC4,X                     ;$0DDADA |
     JMP CODE_0DDAE8                         ;$0DDADE |
 
 CODE_0DDAE1:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DDAC6,X                     ;$0DDAE4 |
 CODE_0DDAE8:
     STA.b [Map16LowPtr_6B],Y
@@ -6736,27 +6736,27 @@ CODE_0DDB06:
     INC $00                                 ;$0DDB19 |
 CODE_0DDB1B:
     LDX $02
-    JSR Sta1To6ePointer                     ;$0DDB1D |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDB1D |
     LDA.b #$D2                              ;$0DDB20 |
     JSR CODE_0DA95B                         ;$0DDB22 |
-    JSR Sta1To6ePointer                     ;$0DDB25 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDB25 |
     LDA.b #$D3                              ;$0DDB28 |
     JSR CODE_0DA95B                         ;$0DDB2A |
     DEX                                     ;$0DDB2D |
     DEX                                     ;$0DDB2E |
     BMI CODE_0DDB50                         ;$0DDB2F |
 CODE_0DDB31:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$FB                              ;$0DDB34 |
     JSR CODE_0DA95B                         ;$0DDB36 |
-    JSR Sta1To6ePointer                     ;$0DDB39 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDB39 |
     LDA.b #$FF                              ;$0DDB3C |
     JSR CODE_0DA95B                         ;$0DDB3E |
     DEX                                     ;$0DDB41 |
     JMP CODE_0DDB4D                         ;$0DDB42 |
 
 CODE_0DDB45:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$FF                              ;$0DDB48 |
     JSR CODE_0DA95B                         ;$0DDB4A |
 CODE_0DDB4D:
@@ -6820,19 +6820,19 @@ CODE_0DDB8F:
     INC $00                                 ;$0DDBA2 |
 CODE_0DDBA4:
     LDX $02
-    JSR Sta1To6ePointer                     ;$0DDBA6 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDBA6 |
     LDA.b #$D6                              ;$0DDBA9 |
     JSR CODE_0DA95B                         ;$0DDBAB |
 CODE_0DDBAE:
     DEX
     BMI CODE_0DDBC7                         ;$0DDBAF |
-    JSR Sta1To6ePointer                     ;$0DDBB1 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDBB1 |
     LDA.b #$FD                              ;$0DDBB4 |
     JSR CODE_0DA95B                         ;$0DDBB6 |
     JMP CODE_0DDBC4                         ;$0DDBB9 |
 
 CODE_0DDBBC:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$FF                              ;$0DDBBF |
     JSR CODE_0DA95B                         ;$0DDBC1 |
 CODE_0DDBC4:
@@ -6894,17 +6894,17 @@ ADDR_0DDC02:
     JMP ADDR_0DDC3D                         ;$0DDC17 |
 
 ADDR_0DDC1A:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$FF                              ;$0DDC1D |
     JSR CODE_0DA95B                         ;$0DDC1F |
     DEX                                     ;$0DDC22 |
 ADDR_0DDC23:
     CPX.b #$03
     BNE ADDR_0DDC1A                         ;$0DDC25 |
-    JSR Sta1To6ePointer                     ;$0DDC27 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDC27 |
     LDA.b #$FF                              ;$0DDC2A |
     JSR CODE_0DA95B                         ;$0DDC2C |
-    JSR Sta1To6ePointer                     ;$0DDC2F |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDC2F |
     LDA.b #$FC                              ;$0DDC32 |
     JSR CODE_0DA95B                         ;$0DDC34 |
     DEX                                     ;$0DDC37 |
@@ -6912,10 +6912,10 @@ ADDR_0DDC23:
     LDA $00                                 ;$0DDC39 |
     BEQ return_0DDC5D                       ;$0DDC3B |
 ADDR_0DDC3D:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$D4                              ;$0DDC40 |
     JSR CODE_0DA95B                         ;$0DDC42 |
-    JSR Sta1To6ePointer                     ;$0DDC45 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDC45 |
     LDA.b #$D5                              ;$0DDC48 |
     JSR CODE_0DA95B                         ;$0DDC4A |
     JSR CODE_0DA6BA                         ;$0DDC4D |
@@ -6947,20 +6947,20 @@ CODE_0DDC61:
     JMP CODE_0DDC8E                         ;$0DDC76 |
 
 CODE_0DDC79:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$FF                              ;$0DDC7C |
     JSR CODE_0DA95B                         ;$0DDC7E |
     DEX                                     ;$0DDC81 |
 CODE_0DDC82:
     CPX.b #$01
     BNE CODE_0DDC79                         ;$0DDC84 |
-    JSR Sta1To6ePointer                     ;$0DDC86 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDC86 |
     LDA.b #$FE                              ;$0DDC89 |
     JSR CODE_0DA95B                         ;$0DDC8B |
 CODE_0DDC8E:
     LDA $00
     BEQ return_0DDCA8                       ;$0DDC90 |
-    JSR Sta1To6ePointer                     ;$0DDC92 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDC92 |
     LDA.b #$D7                              ;$0DDC95 |
     JSR CODE_0DA95B                         ;$0DDC97 |
     JSR CODE_0DA6BA                         ;$0DDC9A |
@@ -6990,7 +6990,7 @@ CODE_0DDCA9:
     SBC.b #$39                              ;$0DDCC0 |
     BNE CODE_0DDCD2                         ;$0DDCC2 |
 CODE_0DDCC4:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$59                              ;$0DDCC7 |
     JSR CODE_0DA95B                         ;$0DDCC9 |
     DEX                                     ;$0DDCCC |
@@ -6998,7 +6998,7 @@ CODE_0DDCC4:
     JMP CODE_0DDCDD                         ;$0DDCCF |
 
 CODE_0DDCD2:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$FF                              ;$0DDCD5 |
     JSR CODE_0DA95B                         ;$0DDCD7 |
     DEX                                     ;$0DDCDA |
@@ -7028,7 +7028,7 @@ CODE_0DDCEA:
 CODE_0DDD01:
     LDX $01
 CODE_0DDD03:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$65                              ;$0DDD06 |
     JSR CODE_0DA95B                         ;$0DDD08 |
     DEX                                     ;$0DDD0B |
@@ -7040,7 +7040,7 @@ CODE_0DDD03:
 CODE_0DDD18:
     LDX $01
 CODE_0DDD1A:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$4E                              ;$0DDD1D |
     JSR CODE_0DA95B                         ;$0DDD1F |
     DEX                                     ;$0DDD22 |
@@ -7067,14 +7067,14 @@ CODE_0DDD2E:
     LDA $00                                 ;$0DDD3D |
     BEQ CODE_0DDD51                         ;$0DDD3F |
 CODE_0DDD41:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DDD26,X                     ;$0DDD44 |
     STA.b [Map16LowPtr_6B],Y                ;$0DDD48 |
     JSR CODE_0DA97D                         ;$0DDD4A |
     DEC $00                                 ;$0DDD4D |
     BNE CODE_0DDD41                         ;$0DDD4F |
 CODE_0DDD51:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DDD2A,X                     ;$0DDD54 |
     JSR CODE_0DA95B                         ;$0DDD58 |
     RTS                                     ;$0DDD5B |
@@ -7094,7 +7094,7 @@ CODE_0DDD5C:
 CODE_0DDD6F:
     LDX $01
 CODE_0DDD71:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$65                              ;$0DDD74 |
     JSR CODE_0DA95B                         ;$0DDD76 |
     DEX                                     ;$0DDD79 |
@@ -7130,7 +7130,7 @@ CODE_0DDD99:
 CODE_0DDDA7:
     JSR CODE_0DA6B1
     LDX $01                                 ;$0DDDAA |
-    JSR Sta1To6ePointer                     ;$0DDDAC |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDDAC |
     LDA.b #$CA                              ;$0DDDAF |
     STA.b [Map16LowPtr_6B],Y                ;$0DDDB1 |
     TYA                                     ;$0DDDB3 |
@@ -7143,7 +7143,7 @@ CODE_0DDDA7:
     STA.b Map16LowPtr_6B+1                  ;$0DDDBE |
     STA.b Map16HighPtr_6E+1                 ;$0DDDC0 |
 CODE_0DDDC2:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$CB                              ;$0DDDC5 |
     STA.b [Map16LowPtr_6B],Y                ;$0DDDC7 |
     TYA                                     ;$0DDDC9 |
@@ -7156,7 +7156,7 @@ CODE_0DDDC2:
     STA.b Map16LowPtr_6B+1                  ;$0DDDD4 |
     STA.b Map16HighPtr_6E+1                 ;$0DDDD6 |
 CODE_0DDDD8:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$F1                              ;$0DDDDB |
     STA.b [Map16LowPtr_6B],Y                ;$0DDDDD |
     TYA                                     ;$0DDDDF |
@@ -7174,7 +7174,7 @@ CODE_0DDDEE:
     JMP CODE_0DDE09                         ;$0DDDF0 |
 
 CODE_0DDDF3:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DDDF6 |
     STA.b [Map16LowPtr_6B],Y                ;$0DDDF8 |
     TYA                                     ;$0DDDFA |
@@ -7232,7 +7232,7 @@ CODE_0DDE3C:
 CODE_0DDE4A:
     JSR CODE_0DA6B1
     LDX $01                                 ;$0DDE4D |
-    JSR Sta1To6ePointer                     ;$0DDE4F |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DDE4F |
     LDA.b #$CC                              ;$0DDE52 |
     STA.b [Map16LowPtr_6B],Y                ;$0DDE54 |
     TYA                                     ;$0DDE56 |
@@ -7245,7 +7245,7 @@ CODE_0DDE4A:
     STA.b Map16LowPtr_6B+1                  ;$0DDE61 |
     STA.b Map16HighPtr_6E+1                 ;$0DDE63 |
 CODE_0DDE65:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$CD                              ;$0DDE68 |
     STA.b [Map16LowPtr_6B],Y                ;$0DDE6A |
     TYA                                     ;$0DDE6C |
@@ -7258,7 +7258,7 @@ CODE_0DDE65:
     STA.b Map16LowPtr_6B+1                  ;$0DDE77 |
     STA.b Map16HighPtr_6E+1                 ;$0DDE79 |
 CODE_0DDE7B:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$F2                              ;$0DDE7E |
     STA.b [Map16LowPtr_6B],Y                ;$0DDE80 |
     TYA                                     ;$0DDE82 |
@@ -7276,7 +7276,7 @@ CODE_0DDE91:
     JMP CODE_0DDEAC                         ;$0DDE93 |
 
 CODE_0DDE96:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$3F                              ;$0DDE99 |
     STA.b [Map16LowPtr_6B],Y                ;$0DDE9B |
     TYA                                     ;$0DDE9D |
@@ -7360,7 +7360,7 @@ CODE_0DDF3A:
 .CODE_0DDF4F:
     LDX $00
 .CODE_0DDF51:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$61                              ;$0DDF54 |
     JSR CODE_0DA95B                         ;$0DDF56 |
     DEX                                     ;$0DDF59 |
@@ -7399,7 +7399,7 @@ CODE_0DDF3A:
     STA $02                                 ;$0DDF99 |
     LDX.b #$00                              ;$0DDF9B |
 .CODE_0DDF9D:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DDEDC,X                     ;$0DDFA0 |
     JSR CODE_0DA95B                         ;$0DDFA4 |
     INX                                     ;$0DDFA7 |
@@ -7408,13 +7408,13 @@ CODE_0DDF3A:
     JSR CODE_0DA6BA                         ;$0DDFAC |
     JSR CODE_0DA97D                         ;$0DDFAF |
 .CODE_0DDFB2:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DDEDC,X                     ;$0DDFB5 |
     JSR CODE_0DA95B                         ;$0DDFB9 |
-    JSR StzTo6ePointer0080E7                ;$0DDFBC |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DDFBC |
     LDA.l DATA_0DDEDD,X                     ;$0DDFBF |
     JSR CODE_0DA95B                         ;$0DDFC3 |
-    JSR StzTo6ePointer0080E7                ;$0DDFC6 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DDFC6 |
     LDA.l DATA_0DDEDE,X                     ;$0DDFC9 |
     STA.b [Map16LowPtr_6B],Y                ;$0DDFCD |
     JSR CODE_0DA97D                         ;$0DDFCF |
@@ -7426,7 +7426,7 @@ CODE_0DDF3A:
     LDA.b #$03                              ;$0DDFD9 |
     STA $02                                 ;$0DDFDB |
 .CODE_0DDFDD:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DDEDC,X                     ;$0DDFE0 |
     JSR CODE_0DA95B                         ;$0DDFE4 |
     INX                                     ;$0DDFE7 |
@@ -7437,7 +7437,7 @@ CODE_0DDF3A:
     STA $02                                 ;$0DDFF1 |
     JSR CODE_0DA97D                         ;$0DDFF3 |
 .CODE_0DDFF6:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DDEDC,X                     ;$0DDFF9 |
     JSR CODE_0DA95B                         ;$0DDFFD |
     INX                                     ;$0DE000 |
@@ -7520,7 +7520,7 @@ CODE_0DE0AE:
     LDA.b #$03                              ;$0DE0C2 |
     STA $02                                 ;$0DE0C4 |
 CODE_0DE0C6:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DE05E,X                     ;$0DE0C9 |
     JSR CODE_0DA95B                         ;$0DE0CD |
     INX                                     ;$0DE0D0 |
@@ -7532,7 +7532,7 @@ CODE_0DE0DB:
     LDA.b #$02
     STA $02                                 ;$0DE0DD |
 CODE_0DE0DF:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DE05E,X                     ;$0DE0E2 |
     JSR CODE_0DA95B                         ;$0DE0E6 |
     INX                                     ;$0DE0E9 |
@@ -7545,13 +7545,13 @@ CODE_0DE0DF:
     LDA.b #$02                              ;$0DE0F8 |
     STA $02                                 ;$0DE0FA |
 CODE_0DE0FC:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DE05E,X                     ;$0DE0FF |
     JSR CODE_0DA95B                         ;$0DE103 |
     INX                                     ;$0DE106 |
     DEC $02                                 ;$0DE107 |
     BPL CODE_0DE0FC                         ;$0DE109 |
-    JSR Sta1To6ePointer                     ;$0DE10B |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DE10B |
     LDA.b #$5F                              ;$0DE10E |
     STA.b [Map16LowPtr_6B],Y                ;$0DE110 |
     JSR CODE_0DA6BA                         ;$0DE112 |
@@ -7559,7 +7559,7 @@ CODE_0DE0FC:
     STA $02                                 ;$0DE117 |
     JSR CODE_0DA97D                         ;$0DE119 |
 CODE_0DE11C:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DE05E,X                     ;$0DE11F |
     JSR CODE_0DA95B                         ;$0DE123 |
     INX                                     ;$0DE126 |
@@ -7592,19 +7592,19 @@ CODE_0DE135:
 CODE_0DE14A:
     LDA $00
     STA $02                                 ;$0DE14C |
-    JSR Sta1To6ePointer                     ;$0DE14E |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DE14E |
     LDA.l DATA_0DE12C,X                     ;$0DE151 |
     JSR CODE_0DA95B                         ;$0DE155 |
     JMP CODE_0DE165                         ;$0DE158 |
 
 CODE_0DE15B:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DE12F,X                     ;$0DE15E |
     JSR CODE_0DA95B                         ;$0DE162 |
 CODE_0DE165:
     DEC $02
     BNE CODE_0DE15B                         ;$0DE167 |
-    JSR Sta1To6ePointer                     ;$0DE169 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DE169 |
     LDA.l DATA_0DE132,X                     ;$0DE16C |
     STA.b [Map16LowPtr_6B],Y                ;$0DE170 |
     JSR CODE_0DA6BA                         ;$0DE172 |
@@ -7929,7 +7929,7 @@ CODE_0DE95F:
     SEC                                     ;$0DE963 |
     SBC.b #$57                              ;$0DE964 |
     TAX                                     ;$0DE966 |
-    JSR StzTo6ePointer0080E7                ;$0DE967 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DE967 |
     LDA.l DATA_0DE957,X                     ;$0DE96A |
     STA.b [Map16LowPtr_6B],Y                ;$0DE96E |
     RTS                                     ;$0DE970 |
@@ -7939,7 +7939,7 @@ ADDR_0DE971:
     STA $00                                 ;$0DE973 |
     LDY.b #$00                              ;$0DE975 |
 ADDR_0DE977:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$77                              ;$0DE97A |
     STA.b [Map16LowPtr_6B],Y                ;$0DE97C |
     INY                                     ;$0DE97E |
@@ -7976,7 +7976,7 @@ CODE_0DE9AA:
     STA $01                                 ;$0DE9BE |
     JSR CODE_0DA6B1                         ;$0DE9C0 |
 CODE_0DE9C3:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DE98F,X                     ;$0DE9C6 |
     JSR CODE_0DA95B                         ;$0DE9CA |
     INX                                     ;$0DE9CD |
@@ -8008,7 +8008,7 @@ CODE_0DE9F5:
     STA $01                                 ;$0DE9FB |
     JSR CODE_0DA6B1                         ;$0DE9FD |
 CODE_0DEA00:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DE9E1,X                     ;$0DEA03 |
     JSR CODE_0DA95B                         ;$0DEA07 |
     INX                                     ;$0DEA0A |
@@ -8043,7 +8043,7 @@ ADDR_0DEA3E:
     STA $01                                 ;$0DEA4E |
     JSR CODE_0DA6B1                         ;$0DEA50 |
 ADDR_0DEA53:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DEA1E,X                     ;$0DEA56 |
     JSR CODE_0DA95B                         ;$0DEA5A |
     INX                                     ;$0DEA5D |
@@ -8076,7 +8076,7 @@ CODE_0DEAC3:
     LDA.b #$05
     STA $00                                 ;$0DEAC5 |
 CODE_0DEAC7:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DEA71,X                     ;$0DEACA |
     JSR CODE_0DA95B                         ;$0DEACE |
     INX                                     ;$0DEAD1 |
@@ -8114,13 +8114,13 @@ CODE_0DEB6E:
     LDA.b #$09
     STA $00                                 ;$0DEB70 |
 CODE_0DEB72:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DEADE,X                     ;$0DEB75 |
     JSR CODE_0DA95B                         ;$0DEB79 |
     INX                                     ;$0DEB7C |
     DEC $00                                 ;$0DEB7D |
     BNE CODE_0DEB72                         ;$0DEB7F |
-    JSR StzTo6ePointer0080E7                ;$0DEB81 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DEB81 |
     LDA.l DATA_0DEADE,X                     ;$0DEB84 |
     STA.b [Map16LowPtr_6B],Y                ;$0DEB88 |
     INX                                     ;$0DEB8A |
@@ -8158,13 +8158,13 @@ CODE_0DEC37:
     LDA.b #$0F
     STA $00                                 ;$0DEC39 |
 CODE_0DEC3B:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DEB93,X                     ;$0DEC3E |
     JSR CODE_0DA95B                         ;$0DEC42 |
     INX                                     ;$0DEC45 |
     DEC $00                                 ;$0DEC46 |
     BNE CODE_0DEC3B                         ;$0DEC48 |
-    JSR StzTo6ePointer0080E7                ;$0DEC4A |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DEC4A |
     LDA.l DATA_0DEB93,X                     ;$0DEC4D |
     STA.b [Map16LowPtr_6B],Y                ;$0DEC51 |
     INX                                     ;$0DEC53 |
@@ -8175,7 +8175,7 @@ CODE_0DEC3B:
 
 CODE_0DEC5C:
     LDY.b LevelLoadPos_57
-    JSR Sta1To6ePointer                     ;$0DEC5E |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DEC5E |
     LDA.b #$10                              ;$0DEC61 |
     STA.b [Map16LowPtr_6B],Y                ;$0DEC63 |
     RTS                                     ;$0DEC65 |
@@ -8186,7 +8186,7 @@ ADDR_0DEC68:
     LDY.b LevelLoadPos_57
     LDX.b #$00                              ;$0DEC6A |
 ADDR_0DEC6C:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l ADDR_0DEC66,X                     ;$0DEC6F |
     STA.b [Map16LowPtr_6B],Y                ;$0DEC73 |
     JSR CODE_0DA97D                         ;$0DEC75 |
@@ -8218,7 +8218,7 @@ CODE_0DECA6:
     LDA $00
     STA $02                                 ;$0DECA8 |
 CODE_0DECAA:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DEC7E,X                     ;$0DECAD |
     JSR CODE_0DA95B                         ;$0DECB1 |
     INX                                     ;$0DECB4 |
@@ -8256,10 +8256,10 @@ CODE_0DECCE:
     STA $01                                 ;$0DECDE |
     JSR CODE_0DA6B1                         ;$0DECE0 |
 CODE_0DECE3:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     CPX.b #$01                              ;$0DECE6 |
     BNE CODE_0DECED                         ;$0DECE8 |
-    JSR Sta1To6ePointer                     ;$0DECEA |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DECEA |
 CODE_0DECED:
     LDA.l DATA_0DECC6,X
     JSR CODE_0DA95B                         ;$0DECF1 |
@@ -8294,18 +8294,18 @@ CODE_0DED12:
     LSR                                     ;$0DED1E |
     LSR                                     ;$0DED1F |
     TAX                                     ;$0DED20 |
-    JSR StzTo6ePointer0080E7                ;$0DED21 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DED21 |
     LDA.l DATA_0DED09,X                     ;$0DED24 |
     JMP CODE_0DED32                         ;$0DED28 |
 
 CODE_0DED2B:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DED0C,X                     ;$0DED2E |
 CODE_0DED32:
     JSR CODE_0DA95B
     DEC $00                                 ;$0DED35 |
     BNE CODE_0DED2B                         ;$0DED37 |
-    JSR StzTo6ePointer0080E7                ;$0DED39 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DED39 |
     LDA.l DATA_0DED0F,X                     ;$0DED3C |
     STA.b [Map16LowPtr_6B],Y                ;$0DED40 |
     RTS                                     ;$0DED42 |
@@ -8316,18 +8316,18 @@ CODE_0DED43:
     AND.b #$0F                              ;$0DED47 |
     TAX                                     ;$0DED49 |
 CODE_0DED4A:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$0A                              ;$0DED4D |
     JMP CODE_0DED57                         ;$0DED4F |
 
 CODE_0DED52:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$0B                              ;$0DED55 |
 CODE_0DED57:
     JSR CODE_0DA95B
     DEX                                     ;$0DED5A |
     BNE CODE_0DED52                         ;$0DED5B |
-    JSR Sta1To6ePointer                     ;$0DED5D |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DED5D |
     LDA.b #$0C                              ;$0DED60 |
     STA.b [Map16LowPtr_6B],Y                ;$0DED62 |
     RTS                                     ;$0DED64 |
@@ -8349,12 +8349,12 @@ CODE_0DED6B:
     LDA.b LvlLoadObjSize_59                 ;$0DED75 |
     AND.b #$0F                              ;$0DED77 |
     TAX                                     ;$0DED79 |
-    JSR StzTo6ePointer0080E7                ;$0DED7A |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DED7A |
     LDA.l DATA_0DED65,X                     ;$0DED7D |
     JMP CODE_0DED8B                         ;$0DED81 |
 
 CODE_0DED84:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DED68,X                     ;$0DED87 |
 CODE_0DED8B:
     STA.b [Map16LowPtr_6B],Y
@@ -8378,7 +8378,7 @@ CODE_0DED99:
     LSR                                     ;$0DEDA5 |
     STA $00                                 ;$0DEDA6 |
 CODE_0DEDA8:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DED95,X                     ;$0DEDAB |
     STA.b [Map16LowPtr_6B],Y                ;$0DEDAF |
     JSR CODE_0DA97D                         ;$0DEDB1 |
@@ -8391,18 +8391,18 @@ CODE_0DEDB9:
     LDA.b LvlLoadObjSize_59                 ;$0DEDBB |
     AND.b #$0F                              ;$0DEDBD |
     TAX                                     ;$0DEDBF |
-    JSR Sta1To6ePointer                     ;$0DEDC0 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DEDC0 |
     LDA.b #$07                              ;$0DEDC3 |
     JMP CODE_0DEDCD                         ;$0DEDC5 |
 
 CODE_0DEDC8:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$08                              ;$0DEDCB |
 CODE_0DEDCD:
     JSR CODE_0DA95B
     DEX                                     ;$0DEDD0 |
     BNE CODE_0DEDC8                         ;$0DEDD1 |
-    JSR Sta1To6ePointer                     ;$0DEDD3 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DEDD3 |
     LDA.b #$09                              ;$0DEDD6 |
     STA.b [Map16LowPtr_6B],Y                ;$0DEDD8 |
     RTS                                     ;$0DEDDA |
@@ -8423,7 +8423,7 @@ CODE_0DEDDB:
     LDA $01                                 ;$0DEDF0 |
     BEQ CODE_0DEE0B                         ;$0DEDF2 |
 CODE_0DEDF4:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$53                              ;$0DEDF7 |
     JSR CODE_0DA95B                         ;$0DEDF9 |
     DEX                                     ;$0DEDFC |
@@ -8434,7 +8434,7 @@ CODE_0DEDF4:
     DEC $01                                 ;$0DEE07 |
     BNE CODE_0DEDF4                         ;$0DEE09 |
 CODE_0DEE0B:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$54                              ;$0DEE0E |
     JSR CODE_0DA95B                         ;$0DEE10 |
     DEX                                     ;$0DEE13 |
@@ -8455,7 +8455,7 @@ CODE_0DEE17:
     JSR CODE_0DA6B1                         ;$0DEE27 |
     LDX $00                                 ;$0DEE2A |
 CODE_0DEE2C:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$5D                              ;$0DEE2F |
     JSR CODE_0DA95B                         ;$0DEE31 |
     DEX                                     ;$0DEE34 |
@@ -8463,7 +8463,7 @@ CODE_0DEE2C:
     JMP CODE_0DEE45                         ;$0DEE37 |
 
 CODE_0DEE3A:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$53                              ;$0DEE3D |
     JSR CODE_0DA95B                         ;$0DEE3F |
     DEX                                     ;$0DEE42 |
@@ -8492,13 +8492,13 @@ CODE_0DEE65:
     LDX $00
     BEQ CODE_0DEE74                         ;$0DEE67 |
 CODE_0DEE69:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$53                              ;$0DEE6C |
     JSR CODE_0DA95B                         ;$0DEE6E |
     DEX                                     ;$0DEE71 |
     BNE CODE_0DEE69                         ;$0DEE72 |
 CODE_0DEE74:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$55                              ;$0DEE77 |
     JSR CODE_0DA95B                         ;$0DEE79 |
     JSR CODE_0DA6BA                         ;$0DEE7C |
@@ -8521,13 +8521,13 @@ CODE_0DEE89:
     STA $01                                 ;$0DEE97 |
     JSR CODE_0DA6B1                         ;$0DEE99 |
 CODE_0DEE9C:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$5C                              ;$0DEE9F |
     JSR CODE_0DA95B                         ;$0DEEA1 |
     LDX $00                                 ;$0DEEA4 |
     BEQ CODE_0DEEB3                         ;$0DEEA6 |
 CODE_0DEEA8:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$53                              ;$0DEEAB |
     JSR CODE_0DA95B                         ;$0DEEAD |
     DEX                                     ;$0DEEB0 |
@@ -8580,12 +8580,12 @@ CODE_0DEEF1:
 CODE_0DEEFD:
     JSR CODE_0DA6BA
     LDX $01                                 ;$0DEF00 |
-    JSR StzTo6ePointer0080E7                ;$0DEF02 |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DEF02 |
     LDA.b #$78                              ;$0DEF05 |
     JMP CODE_0DEF0F                         ;$0DEF07 |
 
 CODE_0DEF0A:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$79                              ;$0DEF0D |
 CODE_0DEF0F:
     STA.b [Map16LowPtr_6B],Y
@@ -8629,18 +8629,18 @@ CODE_0DEF45:
     LDA.b LvlLoadObjSize_59                 ;$0DEF47 |
     AND.b #$0F                              ;$0DEF49 |
     TAX                                     ;$0DEF4B |
-    JSR StzTo6ePointer0080E7                ;$0DEF4C |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DEF4C |
     LDA.b #$A0                              ;$0DEF4F |
     JMP CODE_0DEF59                         ;$0DEF51 |
 
 CODE_0DEF54:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$A1                              ;$0DEF57 |
 CODE_0DEF59:
     JSR CODE_0DA95B
     DEX                                     ;$0DEF5C |
     BNE CODE_0DEF54                         ;$0DEF5D |
-    JSR StzTo6ePointer0080E7                ;$0DEF5F |
+    JSR stz_to6e_pointer_0DAA0D             ;$0DEF5F |
     LDA.b #$A2                              ;$0DEF62 |
     STA.b [Map16LowPtr_6B],Y                ;$0DEF64 |
     RTS                                     ;$0DEF66 |
@@ -8659,7 +8659,7 @@ CODE_0DEF67:
     LDX $00                                 ;$0DEF77 |
     JSR CODE_0DA6B1                         ;$0DEF79 |
 CODE_0DEF7C:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$0E                              ;$0DEF7F |
     JSR CODE_0DA95B                         ;$0DEF81 |
     DEX                                     ;$0DEF84 |
@@ -8671,7 +8671,7 @@ CODE_0DEF87:
     JSR CODE_0DA97D                         ;$0DEF8E |
     LDX $00                                 ;$0DEF91 |
 CODE_0DEF93:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$A3                              ;$0DEF96 |
     JSR CODE_0DA95B                         ;$0DEF98 |
     DEX                                     ;$0DEF9B |
@@ -8704,34 +8704,34 @@ CODE_0DEFA8:
     JSR CODE_0DA6B1                         ;$0DEFB8 |
     LDA $00                                 ;$0DEFBB |
     STA $02                                 ;$0DEFBD |
-    JSR Sta1To6ePointer                     ;$0DEFBF |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DEFBF |
     LDA.b #$61                              ;$0DEFC2 |
     BNE CODE_0DEFCB                         ;$0DEFC4 |
 CODE_0DEFC6:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$0D                              ;$0DEFC9 |
 CODE_0DEFCB:
     JSR CODE_0DA95B
     DEC $02                                 ;$0DEFCE |
     BNE CODE_0DEFC6                         ;$0DEFD0 |
-    JSR Sta1To6ePointer                     ;$0DEFD2 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DEFD2 |
     LDA.b #$62                              ;$0DEFD5 |
     STA.b [Map16LowPtr_6B],Y                ;$0DEFD7 |
     LDX.b #$01                              ;$0DEFD9 |
     JMP CODE_0DEFFE                         ;$0DEFDB |
 
 CODE_0DEFDE:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DEFA2,X                     ;$0DEFE1 |
     BNE CODE_0DEFEE                         ;$0DEFE5 |
 CODE_0DEFE7:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.l DATA_0DEFA4,X                     ;$0DEFEA |
 CODE_0DEFEE:
     JSR CODE_0DA95B
     DEC $02                                 ;$0DEFF1 |
     BNE CODE_0DEFE7                         ;$0DEFF3 |
-    JSR Sta1To6ePointer                     ;$0DEFF5 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DEFF5 |
     LDA.l DATA_0DEFA6,X                     ;$0DEFF8 |
     STA.b [Map16LowPtr_6B],Y                ;$0DEFFC |
 CODE_0DEFFE:
@@ -8744,17 +8744,17 @@ CODE_0DEFFE:
     JSR CODE_0DA97D                         ;$0DF009 |
     DEC $01                                 ;$0DF00C |
     BNE CODE_0DEFDE                         ;$0DF00E |
-    JSR Sta1To6ePointer                     ;$0DF010 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DF010 |
     LDA.b #$6B                              ;$0DF013 |
     BNE CODE_0DF01C                         ;$0DF015 |
 CODE_0DF017:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$6C                              ;$0DF01A |
 CODE_0DF01C:
     JSR CODE_0DA95B
     DEC $00                                 ;$0DF01F |
     BNE CODE_0DF017                         ;$0DF021 |
-    JSR Sta1To6ePointer                     ;$0DF023 |
+    JSR sta_1_to_6e_pointer_0DAA08          ;$0DF023 |
     LDA.b #$6D                              ;$0DF026 |
     STA.b [Map16LowPtr_6B],Y                ;$0DF028 |
     RTS                                     ;$0DF02A |
@@ -8773,7 +8773,7 @@ CODE_0DF02B:
     JSR CODE_0DA6B1                         ;$0DF03B |
     LDX $00                                 ;$0DF03E |
 CODE_0DF040:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.b #$0F                              ;$0DF043 |
     JSR CODE_0DA95B                         ;$0DF045 |
     DEX                                     ;$0DF048 |
@@ -8783,7 +8783,7 @@ CODE_0DF040:
 CODE_0DF04E:
     LDX $00
 CODE_0DF050:
-    JSR StzTo6ePointer0080E7
+    JSR stz_to6e_pointer_0DAA0D
     LDA.b #$EA                              ;$0DF053 |
     JSR CODE_0DA95B                         ;$0DF055 |
     DEX                                     ;$0DF058 |
@@ -8814,7 +8814,7 @@ CODE_0DF06C:
     LSR                                     ;$0DF079 |
     TAX                                     ;$0DF07A |
 CODE_0DF07B:
-    JSR Sta1To6ePointer
+    JSR sta_1_to_6e_pointer_0DAA08
     LDA.l DATA_0DF06B,X                     ;$0DF07E |
     JSR CODE_0DA95B                         ;$0DF082 |
     DEC $00                                 ;$0DF085 |
