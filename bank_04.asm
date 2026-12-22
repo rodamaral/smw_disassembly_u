@@ -783,14 +783,14 @@ CODE_0486C5:
     LDX.w #$0000                            ;$0486D9 |
     JSR CODE_04894F                         ;$0486DC |
     SEP #$30                                ;$0486DF | AXY->8
-    STZ.w $0447                             ;$0486E1 |
-    STZ.w $0448                             ;$0486E4 |
-    STZ.w $0449                             ;$0486E7 |
-    STZ.w $044A                             ;$0486EA |
-    STZ.w $044B                             ;$0486ED |
-    STZ.w $044C                             ;$0486F0 |
-    STZ.w $044D                             ;$0486F3 |
-    STZ.w $044E                             ;$0486F6 |
+    STZ.w OAMTileSize_0420+$27              ;$0486E1 | $0447
+    STZ.w OAMTileSize_0420+$28              ;$0486E4 | $0448
+    STZ.w OAMTileSize_0420+$29              ;$0486E7 | $0449
+    STZ.w OAMTileSize_0420+$2A              ;$0486EA | $044A
+    STZ.w OAMTileSize_0420+$2B              ;$0486ED | $044B
+    STZ.w OAMTileSize_0420+$2C              ;$0486F0 | $044C
+    STZ.w OAMTileSize_0420+$2D              ;$0486F3 | $044D
+    STZ.w OAMTileSize_0420+$2E              ;$0486F6 | $044E
     LDA.b #$03                              ;$0486F9 |
     STA.b OWTileCount_8C                    ;$0486FB |
     LDA.w OWPlayerSubmap_1F11               ;$0486FD |
@@ -847,14 +847,14 @@ CODE_048739:
     LDX.w #$0020                            ;$048766 |
     JSR CODE_04894F                         ;$048769 |
     SEP #$30                                ;$04876C | AXY->8
-    STZ.w $044F                             ;$04876E |
-    STZ.w $0450                             ;$048771 |
-    STZ.w $0451                             ;$048774 |
-    STZ.w $0452                             ;$048777 |
-    STZ.w $0453                             ;$04877A |
-    STZ.w $0454                             ;$04877D |
-    STZ.w $0455                             ;$048780 |
-    STZ.w $0456                             ;$048783 |
+    STZ.w OAMTileSize_0420+$2F              ;$04876E | $044F
+    STZ.w OAMTileSize_0420+$30              ;$048771 | $0450
+    STZ.w OAMTileSize_0420+$31              ;$048774 | $0451
+    STZ.w OAMTileSize_0420+$32              ;$048777 | $0452
+    STZ.w OAMTileSize_0420+$33              ;$04877A | $0453
+    STZ.w OAMTileSize_0420+$34              ;$04877D | $0454
+    STZ.w OAMTileSize_0420+$35              ;$048780 | $0455
+    STZ.w OAMTileSize_0420+$36              ;$048783 | $0456
 CODE_048786:
     SEP #$30                                ;$048786 | AXY->8
     RTS                                     ;$048788 |
@@ -5396,8 +5396,8 @@ CODE_04DB7A:
     BCC CODE_04DB81                         ;$04DB7C |
     LDA.w #$00FF                            ;$04DB7E |
 CODE_04DB81:
-    STA.w $04EE,Y
-    STA.w $0598,X                           ;$04DB84 |
+    STA.w WindowTable_04A0+$4E,Y            ;$04DB81 | $04EE,Y
+    STA.w WindowTable_04A0+$F8,X            ;$04DB84 | $0598,X
     INX                                     ;$04DB87 |
     INX                                     ;$04DB88 |
     DEY                                     ;$04DB89 |
@@ -6722,7 +6722,7 @@ CODE_04EAA4:
     BNE .outer_loop_04EAE7                  ;$04EB2C |/
     SEP #$10                                ;$04EB2E | XY->8
     LDX.b #$23                              ;$04EB30 | X: loop counter
--   STZ.w $0474,X                           ;$04EB32 |\
+-   STZ.w OAMTileSize_0420+$54,X            ;$04EB32 |\ $0474,X
     DEX                                     ;$04EB35 ||
     BPL -                                   ;$04EB36 |/
     LDY.b #$08                              ;$04EB38 |
@@ -6834,10 +6834,10 @@ CODE_04EC34:
     INX                                     ;$04EC55 |
     DEC $03                                 ;$04EC56 |
     BPL CODE_04EC34                         ;$04EC58 |
-    STZ.w $0440                             ;$04EC5A |
-    STZ.w $0441                             ;$04EC5D |
-    STZ.w $0442                             ;$04EC60 |
-    STZ.w $0443                             ;$04EC63 |
+    STZ.w OAMTileSize_0420+$20              ;$04EC5A | $0440
+    STZ.w OAMTileSize_0420+$21              ;$04EC5D | $0441
+    STZ.w OAMTileSize_0420+$22              ;$04EC60 | $0442
+    STZ.w OAMTileSize_0420+$23              ;$04EC63 | $0443
     RTS                                     ;$04EC66 |
 
 CODE_04EC67:
@@ -7338,7 +7338,7 @@ CODE_04F33A:
     LSR                                     ;$04F371 |
     TAY                                     ;$04F372 |
     LDA.b #$02                              ;$04F373 |
-    STA.w $0470,Y                           ;$04F375 |
+    STA.w OAMTileSize_0420+$50,Y            ;$04F375 | $0470,Y
 CODE_04F378:
     LDA $0F
     CLC                                     ;$04F37A |
@@ -7477,8 +7477,8 @@ CODE_04F415:
     REP #$10                                ;$04F457 | XY->16
     LDX.w #$016E                            ;$04F459 |
     LDA.b #$FF                              ;$04F45C |
--   STA.w $04F0,X                           ;$04F45E |\
-    STZ.w $04F1,X                           ;$04F461 ||
+-   STA.w WindowTable_04A0+$50,X            ;$04F45E |\ $04F0,X
+    STZ.w WindowTable_04A0+$51,X            ;$04F461 || $04F1,X
     DEX                                     ;$04F464 ||
     DEX                                     ;$04F465 ||
     BPL -                                   ;$04F466 |/
@@ -7494,8 +7494,8 @@ CODE_04F415:
     SBC.w MessageBoxTimer_1B89              ;$04F478 |
     REP #$20                                ;$04F47B | A->16
     LDY.b #$48                              ;$04F47D |
--   STA.w $0548,Y                           ;$04F47F |\
-    STA.w $0590,X                           ;$04F482 ||
+-   STA.w WindowTable_04A0+$A8,Y            ;$04F47F |\ $0548,Y
+    STA.w WindowTable_04A0+$F0,X            ;$04F482 || $0590,X
     DEY                                     ;$04F485 ||
     DEY                                     ;$04F486 ||
     DEX                                     ;$04F487 ||
@@ -7593,8 +7593,8 @@ CODE_04F513:
     STA.w $02A2                             ;$04F583 |
     SEP #$20                                ;$04F586 | A->8
     LDA.b #$02                              ;$04F588 |
-    STA.w $0447                             ;$04F58A |
-    STA.w $0448                             ;$04F58D |
+    STA.w OAMTileSize_0420+$27              ;$04F58A | $0447
+    STA.w OAMTileSize_0420+$28              ;$04F58D | $0448
     JSL CODE_05DBF2                         ;$04F590 |
     LDY.b #$50                              ;$04F594 |
     TYA                                     ;$04F596 |
@@ -8301,7 +8301,7 @@ CODE_04FB0A:
     ROL                                     ;$04FB2A |
     ASL                                     ;$04FB2B |
     AND.b #$03                              ;$04FB2C |
-    STA.w $0430,Y                           ;$04FB2E |
+    STA.w OAMTileSize_0420+$10,Y            ;$04FB2E | $0430,Y
     PLY                                     ;$04FB31 |
     DEY                                     ;$04FB32 |
     DEY                                     ;$04FB33 |

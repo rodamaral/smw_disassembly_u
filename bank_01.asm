@@ -2081,7 +2081,7 @@ goomba_wing_gfx_rt_018DE9:
     LSR                                     ;$018E34 |
     TAY                                     ;$018E35 |
     LDA.w goomba_wing_tile_size_018DE5,X    ;$018E36 |
-    STA.w $0460,Y                           ;$018E39 |
+    STA.w OAMTileSize_0420+$40,Y            ;$018E39 | $0460,Y
     PLY                                     ;$018E3C |
     LDX $03                                 ;$018E3D |
     LDA $04                                 ;$018E3F |
@@ -3393,8 +3393,8 @@ CODE_01980F:
     LSR                                     ;$01989C |
     TAY                                     ;$01989D |
     LDA.b #$00                              ;$01989E |
-    STA.w $0460,Y                           ;$0198A0 |
-    STA.w $0461,Y                           ;$0198A3 |
+    STA.w OAMTileSize_0420+$40,Y            ;$0198A0 | $0460,Y
+    STA.w OAMTileSize_0420+$41,Y            ;$0198A3 | $0461,Y
 return_0198A6:
     RTS
 
@@ -3997,8 +3997,8 @@ CODE_019DA9:
     TAY                                     ;$019DC9 |
     LDA.b #$02                              ;$019DCA |
     ORA.w SpriteOffscreenX_15A0,X           ;$019DCC |
-    STA.w $0460,Y                           ;$019DCF |
-    STA.w $0461,Y                           ;$019DD2 |
+    STA.w OAMTileSize_0420+$40,Y            ;$019DCF | $0460,Y
+    STA.w OAMTileSize_0420+$41,Y            ;$019DD2 | $0461,Y
     JSR draw_tiles_if_onscreen_01A3DF       ;$019DD5 |
     RTS                                     ;$019DD8 |
 
@@ -4102,7 +4102,7 @@ CODE_019E37:
     LSR                                     ;$019E8B ||
     TAY                                     ;$019E8C ||
     LDA.w koopa_wing_tile_size_019E24,X     ;$019E8D ||
-    STA.w $0460,Y                           ;$019E90 |/
+    STA.w OAMTileSize_0420+$40,Y            ;$019E90 |/ $0460,Y
 +   PLX                                     ;$019E93 |
 .return_019E94
     RTS
@@ -4207,7 +4207,7 @@ CODE_019F0F:
     TAY                                     ;$019F4E |
     LDA.b #$02                              ;$019F4F |
     ORA.w SpriteOffscreenX_15A0,X           ;$019F51 |
-    STA.w $0460,Y                           ;$019F54 |
+    STA.w OAMTileSize_0420+$40,Y            ;$019F54 | $0460,Y
     JSR draw_tiles_if_onscreen_01A3DF       ;$019F57 |
     RTS                                     ;$019F5A |
 
@@ -4857,7 +4857,7 @@ draw_tiles_if_onscreen_01A3DF:
     BCC +                                   ;$01A3E6 |\
     PHA                                     ;$01A3E8 ||
     LDA.b #$01                              ;$01A3E9 ||
-    STA.w $0460,Y                           ;$01A3EB ||
+    STA.w OAMTileSize_0420+$40,Y            ;$01A3EB || $0460,Y
     TYA                                     ;$01A3EE ||
     ASL                                     ;$01A3EF ||
     ASL                                     ;$01A3F0 ||
@@ -4868,7 +4868,7 @@ draw_tiles_if_onscreen_01A3DF:
 +   LSR                                     ;$01A3F8 |
     BCC +                                   ;$01A3F9 |\
     LDA.b #$01                              ;$01A3FB ||
-    STA.w $0461,Y                           ;$01A3FD ||
+    STA.w OAMTileSize_0420+$41,Y            ;$01A3FD || $0461,Y
     TYA                                     ;$01A400 ||
     ASL                                     ;$01A401 ||
     ASL                                     ;$01A402 ||
@@ -7720,13 +7720,13 @@ finish_OAM_write_01B7BB:
     TAX                                     ;$01B7E1 |
     LDA $0B                                 ;$01B7E2 |
     BPL .CODE_01B7F0                        ;$01B7E4 |
-    LDA.w $0460,X                           ;$01B7E6 |
+    LDA.w OAMTileSize_0420+$40,X            ;$01B7E6 | $0460,X
     AND.b #$02                              ;$01B7E9 |
-    STA.w $0460,X                           ;$01B7EB |
+    STA.w OAMTileSize_0420+$40,X            ;$01B7EB | $0460,X
     BRA .CODE_01B7F3                        ;$01B7EE |
 
 .CODE_01B7F0:
-    STA.w $0460,X
+    STA.w OAMTileSize_0420+$40,X            ;$01B7F0 | $0460,X
 .CODE_01B7F3:
     LDX.b #$00
     LDA.w $0300,Y                           ;$01B7F5 |
@@ -7746,9 +7746,9 @@ finish_OAM_write_01B7BB:
     LSR                                     ;$01B80E ||
     LSR                                     ;$01B80F ||
     TAX                                     ;$01B810 ||
-    LDA.w $0460,X                           ;$01B811 ||
+    LDA.w OAMTileSize_0420+$40,X            ;$01B811 || $0460,X
     ORA.b #$01                              ;$01B814 ||
-    STA.w $0460,X                           ;$01B816 |/
+    STA.w OAMTileSize_0420+$40,X            ;$01B816 |/ $0460,X
 +   LDX.b #$00                              ;$01B819 |
     LDA.w $0301,Y                           ;$01B81B |
     SEC                                     ;$01B81E |
@@ -8302,14 +8302,14 @@ CODE_01BBE8:
     CMP.b #$02                              ;$01BC02 |
     BNE CODE_01BC11                         ;$01BC04 |
     LDA.b #$03                              ;$01BC06 |
-    STA.w $0463,Y                           ;$01BC08 |
-    STA.w $0464,Y                           ;$01BC0B |
-    STA.w $0465,Y                           ;$01BC0E |
+    STA.w OAMTileSize_0420+$43,Y            ;$01BC08 | $0463,Y
+    STA.w OAMTileSize_0420+$44,Y            ;$01BC0B | $0464,Y
+    STA.w OAMTileSize_0420+$45,Y            ;$01BC0E | $0465,Y
 CODE_01BC11:
     LDA.b #$03
-    STA.w $0466,Y                           ;$01BC13 |
-    STA.w $0467,Y                           ;$01BC16 |
-    STA.w $0468,Y                           ;$01BC19 |
+    STA.w OAMTileSize_0420+$46,Y            ;$01BC13 | $0466,Y
+    STA.w OAMTileSize_0420+$47,Y            ;$01BC16 | $0467,Y
+    STA.w OAMTileSize_0420+$48,Y            ;$01BC19 | $0468,Y
 return_01BC1C:
     RTS
 
@@ -8706,7 +8706,7 @@ CODE_01BE82:                                ;        ||
     TAY                                     ;$01BF0C |
     LDA.b #$00                              ;$01BF0D |
     ORA.w SpriteOffscreenX_15A0,X           ;$01BF0F |
-    STA.w $0462,Y                           ;$01BF12 |
+    STA.w OAMTileSize_0420+$42,Y            ;$01BF12 | $0462,Y
 .return_01BF15:
     RTS
 
@@ -10102,7 +10102,7 @@ main_brown_chained_plat_01C773:
     LSR                                     ;$01C936 ||
     TAX                                     ;$01C937 ||
     LDA.b #$02                              ;$01C938 ||
-    STA.w $0460,X                           ;$01C93A ||
+    STA.w OAMTileSize_0420+$40,X            ;$01C93A || $0460,X
     LDX.b #$00                              ;$01C93D ||
     LDA.w $0300,Y                           ;$01C93F ||
     SEC                                     ;$01C942 ||
@@ -10122,7 +10122,7 @@ main_brown_chained_plat_01C773:
     LSR                                     ;$01C959 |||
     TAX                                     ;$01C95A |||
     LDA.b #$03                              ;$01C95B |||
-    STA.w $0460,X                           ;$01C95D ||/
+    STA.w OAMTileSize_0420+$40,X            ;$01C95D ||/ $0460,X
 +   LDX.b #$00                              ;$01C960 ||
     LDA.w $0301,Y                           ;$01C962 ||
     SEC                                     ;$01C965 ||
@@ -13157,12 +13157,12 @@ CODE_01DF6C:
     LSR                                     ;$01DFAB |
     TAY                                     ;$01DFAC |
     LDA.b #$00                              ;$01DFAD |
-    STA.w $0460,Y                           ;$01DFAF |
-    STA.w $0461,Y                           ;$01DFB2 |
-    STA.w $0462,Y                           ;$01DFB5 |
-    STA.w $0463,Y                           ;$01DFB8 |
+    STA.w OAMTileSize_0420+$40,Y            ;$01DFAF | $0460,Y
+    STA.w OAMTileSize_0420+$41,Y            ;$01DFB2 | $0461,Y
+    STA.w OAMTileSize_0420+$42,Y            ;$01DFB5 | $0462,Y
+    STA.w OAMTileSize_0420+$43,Y            ;$01DFB8 | $0463,Y
     LDA.b #$02                              ;$01DFBB |
-    STA.w $0464,Y                           ;$01DFBD |
+    STA.w OAMTileSize_0420+$44,Y            ;$01DFBD | $0464,Y
     RTS                                     ;$01DFC0 |
 
 DATA_01DFC1:
@@ -14181,8 +14181,8 @@ CODE_01E73A:
     LSR                                     ;$01E750 |
     TAY                                     ;$01E751 |
     LDA.b #$00                              ;$01E752 |
-    STA.w $0460,Y                           ;$01E754 |
-    STA.w $0461,Y                           ;$01E757 |
+    STA.w OAMTileSize_0420+$40,Y            ;$01E754 | $0460,Y
+    STA.w OAMTileSize_0420+$41,Y            ;$01E757 | $0461,Y
 return_01E75A:
     RTS
 
@@ -14451,7 +14451,7 @@ main_lakitu_cloud_01E7A4:
     LDA.b #$39                              ;$01E97A |
     STA.w $020B                             ;$01E97C |
     LDA.b #$00                              ;$01E97F |
-    STA.w $0422                             ;$01E981 |
+    STA.w OAMTileSize_0420+2                ;$01E981 | $0422
 return_01E984:
     RTS
 
@@ -15386,7 +15386,7 @@ process_yoshi_head_01EF18:
     ORA.b #$01                              ;$01F096 |
     STA.w $0303                             ;$01F098 |
     LDA.b #$00                              ;$01F09B |
-    STA.w $0460                             ;$01F09D |
+    STA.w OAMTileSize_0420+$40              ;$01F09D | $0460
 .return_01F0A0:
     RTS
 
@@ -17314,7 +17314,7 @@ CODE_01FF2D:
     LSR                                     ;$01FF39 |
     TAY                                     ;$01FF3A |
     LDA.w DATA_01FEB6,X                     ;$01FF3B |
-    STA.w $0460,Y                           ;$01FF3E |
+    STA.w OAMTileSize_0420+$40,Y            ;$01FF3E | $0460,Y
     PLY                                     ;$01FF41 |
     INY                                     ;$01FF42 |
     INY                                     ;$01FF43 |
@@ -17364,7 +17364,7 @@ CODE_01FF5B:
     LSR                                     ;$01FF8F |
     TAY                                     ;$01FF90 |
     LDA.b #$02                              ;$01FF91 |
-    STA.w $0460,Y                           ;$01FF93 |
+    STA.w OAMTileSize_0420+$40,Y            ;$01FF93 | $0460,Y
     PLX                                     ;$01FF96 |
     RTS                                     ;$01FF97 |
 

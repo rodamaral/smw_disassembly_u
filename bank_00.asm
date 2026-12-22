@@ -567,41 +567,40 @@ DMA_spr_tiles_to_OAM_008449:                ;        \
     STA.w $2102                             ;$008471 |
     RTS                                     ;$008474 /
 
-DATA_008475:
+OAM_extra_bits_table_008475:
     db $00,$00,$08,$00,$10,$00,$18,$00
     db $20,$00,$28,$00,$30,$00,$38,$00
     db $40,$00,$48,$00,$50,$00,$58,$00
     db $60,$00,$68,$00,$70,$00,$78
 
 consolidate_OAM_008494:
-    LDY.b #$1E
-CODE_008496:
-    LDX.w DATA_008475,Y
-    LDA.w $0423,X                           ;$008499 |
-    ASL                                     ;$00849C |
-    ASL                                     ;$00849D |
-    ORA.w $0422,X                           ;$00849E |
-    ASL                                     ;$0084A1 |
-    ASL                                     ;$0084A2 |
-    ORA.w $0421,X                           ;$0084A3 |
-    ASL                                     ;$0084A6 |
-    ASL                                     ;$0084A7 |
-    ORA.w OAMTileSize_0420,X                ;$0084A8 |
-    STA.w OAMTileBitSize_0400,Y             ;$0084AB |
-    LDA.w $0427,X                           ;$0084AE |
-    ASL                                     ;$0084B1 |
-    ASL                                     ;$0084B2 |
-    ORA.w $0426,X                           ;$0084B3 |
-    ASL                                     ;$0084B6 |
-    ASL                                     ;$0084B7 |
-    ORA.w $0425,X                           ;$0084B8 |
-    ASL                                     ;$0084BB |
-    ASL                                     ;$0084BC |
-    ORA.w $0424,X                           ;$0084BD |
-    STA.w $0401,Y                           ;$0084C0 |
-    DEY                                     ;$0084C3 |
-    DEY                                     ;$0084C4 |
-    BPL CODE_008496                         ;$0084C5 |
+    LDY.b #$1E                              ;$008494 | Y: loop counter
+-   LDX.w OAM_extra_bits_table_008475,Y     ;$008496 |\
+    LDA.w OAMTileSize_0420+3,X              ;$008499 || $0423,X
+    ASL                                     ;$00849C ||
+    ASL                                     ;$00849D ||
+    ORA.w OAMTileSize_0420+2,X              ;$00849E || $0422,X
+    ASL                                     ;$0084A1 ||
+    ASL                                     ;$0084A2 ||
+    ORA.w OAMTileSize_0420+1,X              ;$0084A3 || $0421,X
+    ASL                                     ;$0084A6 ||
+    ASL                                     ;$0084A7 ||
+    ORA.w OAMTileSize_0420,X                ;$0084A8 ||
+    STA.w OAMTileBitSize_0400,Y             ;$0084AB ||
+    LDA.w OAMTileSize_0420+7,X              ;$0084AE || $0427,X
+    ASL                                     ;$0084B1 ||
+    ASL                                     ;$0084B2 ||
+    ORA.w OAMTileSize_0420+6,X              ;$0084B3 || $0426,X
+    ASL                                     ;$0084B6 ||
+    ASL                                     ;$0084B7 ||
+    ORA.w OAMTileSize_0420+5,X              ;$0084B8 || $0425,X
+    ASL                                     ;$0084BB ||
+    ASL                                     ;$0084BC ||
+    ORA.w OAMTileSize_0420+4,X              ;$0084BD || $0424,X
+    STA.w OAMTileBitSize_0400+1,Y           ;$0084C0 || $0401,Y
+    DEY                                     ;$0084C3 ||
+    DEY                                     ;$0084C4 ||
+    BPL -                                   ;$0084C5 |/
     RTS                                     ;$0084C7 |
 
 load_stripe_image_0084C8:                   ;        \
@@ -2008,8 +2007,8 @@ draw_one_title_letter_0091E9:               ;        |
     TAY                                     ;$00920A |
     LDA $01                                 ;$00920B | Set size
     AND.b #$01                              ;$00920D |
-    STA.w $0462,Y                           ;$00920F |
-    STA.w $0463,Y                           ;$009212 |
+    STA.w OAMTileSize_0420+$42,Y            ;$00920F | 0462,Y
+    STA.w OAMTileSize_0420+$43,Y            ;$009212 | 0463,Y
     PLY                                     ;$009215 |
     LDA.w DATA_0090D1,X                     ;$009216 |
     BMI +                                   ;$009219 |\
@@ -2052,8 +2051,8 @@ clear_window_HDMA_009263:                   ;        |
     REP #$10                                ;$009263 | XY->16
     LDX.w #$01BE                            ;$009265 |\
     LDA.b #$FF                              ;$009268 || Initialize the HDMA table to FF00
--   STA.w $04A0,X                           ;$00926A ||
-    STZ.w $04A1,X                           ;$00926D ||
+-   STA.w WindowTable_04A0,X                ;$00926A ||
+    STZ.w WindowTable_04A0+1,X              ;$00926D ||
     DEX                                     ;$009270 ||
     DEX                                     ;$009271 ||
     BPL -                                   ;$009272 |/
@@ -2079,9 +2078,9 @@ setup_window_HDMA_009283:
     REP #$10                                ;$00928C || XY->16
     LDX.w #$01BE                            ;$00928E || X: loop counter
 set_HDMA_table_009291:                      ;        ||\
-    STZ.w $04A0,X                           ;$009291 |||
+    STZ.w WindowTable_04A0,X                ;$009291 |||
     LDA.b #$FF                              ;$009294 |||
-    STA.w $04A1,X                           ;$009296 |||
+    STA.w WindowTable_04A0+1,X              ;$009296 |||
     INX                                     ;$009299 |||
     INX                                     ;$00929A |||
     CPX.w #$01C0                            ;$00929B |||
@@ -2100,12 +2099,12 @@ CODE_0092A8:
 
 CODE_0092B2:
     LDA.b #$58
-    STA.w $04A0                             ;$0092B4 |
-    STA.w $04AA                             ;$0092B7 |
-    STA.w $04B4                             ;$0092BA |
-    STZ.w $04A9                             ;$0092BD |
-    STZ.w $04B3                             ;$0092C0 |
-    STZ.w $04BD                             ;$0092C3 |
+    STA.w CreditsL1HDMATable_04A0           ;$0092B4 |
+    STA.w CreditsL2HDMATable_04AA           ;$0092B7 |
+    STA.w CreditsL3HDMATable_04B4           ;$0092BA |
+    STZ.w CreditsL1HDMATable_04A0+9         ;$0092BD | $04A9
+    STZ.w CreditsL2HDMATable_04AA+9         ;$0092C0 | $04B3
+    STZ.w CreditsL3HDMATable_04B4+9         ;$0092C3 | $04BD
     LDX.b #$04                              ;$0092C6 |
 CODE_0092C8:
     LDA.w DATA_009313,X
@@ -2128,10 +2127,10 @@ CODE_0092ED:
     LDX.w #$0014                            ;$0092F2 |
 CODE_0092F5:
     LDA.w Layer1XPos_1A,Y
-    STA.w $04A1,X                           ;$0092F8 |
-    STA.w $04A4,X                           ;$0092FB |
+    STA.w WindowTable_04A0+1,X              ;$0092F8 |
+    STA.w WindowTable_04A0+4,X              ;$0092FB |
     LDA.w NextLayer1XPos_1462,Y             ;$0092FE |
-    STA.w $04A7,X                           ;$009301 |
+    STA.w WindowTable_04A0+7,X              ;$009301 |
     TXA                                     ;$009304 |
     SEC                                     ;$009305 |
     SBC.w #$000A                            ;$009306 |
@@ -3851,19 +3850,19 @@ DATA_00A079:
 GM0C_overworld_load_00A087:
     JSR turn_off_IO_00937D
     LDA.w EnteringStarWarp_1B9C             ;$00A08A |
-    BEQ +                                   ;$00A08D |
-    JSL star_warp_to_submap_04853B          ;$00A08F |
+    BEQ +                                   ;$00A08D |\
+    JSL star_warp_to_submap_04853B          ;$00A08F |/
 +   JSR clear_level_WRAM_00A1A6             ;$00A093 |
     LDA.w OverworldOverride_0109            ;$00A096 |
-    BEQ .not_intro_level_00A0B0             ;$00A099 |
-    LDA.b #$B0                              ;$00A09B | Entering Intro Level:
-    STA.w SwitchPalaceTimer_1DF5            ;$00A09D |
-    STZ.w OWPlayerSubmap_1F11               ;$00A0A0 |
-    LDA.b #$F0                              ;$00A0A3 |
-    STA.w MosaicSize_0DB0                   ;$00A0A5 |
-    LDA.b #!FadeLevelBlack_10               ;$00A0A8 |
-    STA.w GameMode_0100                     ;$00A0AA |
-    JMP enable_NMI_auto_joypad_0093F7       ;$00A0AD |
+    BEQ .not_intro_level_00A0B0             ;$00A099 |\
+    LDA.b #$B0                              ;$00A09B || Entering Intro Level:
+    STA.w SwitchPalaceTimer_1DF5            ;$00A09D || set intro message timer
+    STZ.w OWPlayerSubmap_1F11               ;$00A0A0 || move Mario (not Luigi) to Main Map
+    LDA.b #$F0                              ;$00A0A3 ||
+    STA.w MosaicSize_0DB0                   ;$00A0A5 ||
+    LDA.b #!FadeLevelBlack_10               ;$00A0A8 ||
+    STA.w GameMode_0100                     ;$00A0AA ||
+    JMP enable_NMI_auto_joypad_0093F7       ;$00A0AD |/
 
 .not_intro_level_00A0B0:
     JSR clear_out_layer3_0085FA
@@ -3890,14 +3889,14 @@ GM0C_overworld_load_00A087:
     LDA.b #$30                              ;$00A0EA |
     LDX.b #$15                              ;$00A0EC |
     LDY.w ShowContinueEnd_13C9              ;$00A0EE |
-    BEQ .CODE_00A11B                        ;$00A0F1 |\
+    BEQ .skip_show_continue_00A11B          ;$00A0F1 |\
     JSR copy_from_save_buffer_00A195        ;$00A0F3 ||
     LDA.w ExitsCompleted_1F2E               ;$00A0F6 ||
-    BNE .show_continue_menu_00A101          ;$00A0F9 ||
+    BNE .show_continue_menu_00A101          ;$00A0F9 || branch if some exit has been completed
     JSR fade_to_title_screen_009C89         ;$00A0FB ||
     JMP increment_game_mode_0093F4          ;$00A0FE |/
 
-.show_continue_menu_00A101:
+.show_continue_menu_00A101
     JSL decompress_OW_layer2_04DAAD
     REP #$20                                ;$00A105 | A->16
     LDA.w #$318C                            ;$00A107 |
@@ -3909,7 +3908,7 @@ GM0C_overworld_load_00A087:
     STA.b ColorAddition_44                  ;$00A115 |
     LDA.b #$B3                              ;$00A117 |
     LDX.b #$17                              ;$00A119 |
-.CODE_00A11B:
+.skip_show_continue_00A11B
     LDY.b #$02
     JSR update_screen_settings_0093FD       ;$00A11D |
     STX.w $212E                             ;$00A120 |
@@ -3950,8 +3949,8 @@ GM0C_overworld_load_00A087:
     REP #$10                                ;$00A17E | XY->16
     LDX.w #$01BE                            ;$00A180 |
     LDA.b #$FF                              ;$00A183 |
--   STZ.w $04A0,X                           ;$00A185 |\
-    STA.w $04A1,X                           ;$00A188 ||
+-   STZ.w WindowTable_04A0,X                ;$00A185 |\
+    STA.w WindowTable_04A0+1,X              ;$00A188 ||
     DEX                                     ;$00A18B ||
     DEX                                     ;$00A18C ||
     BPL -                                   ;$00A18D |/
@@ -7938,13 +7937,13 @@ CODE_00CA96:
     CMP.w SpotlightSize_1433                ;$00CA98 |
     BCC CODE_00CABD                         ;$00CA9B |
     LDA.b #$FF                              ;$00CA9D |
-    STA.w $04A0,X                           ;$00CA9F |
-    STZ.w $04A1,X                           ;$00CAA2 |
+    STA.w WindowTable_04A0,X                ;$00CA9F |
+    STZ.w WindowTable_04A0+1,X              ;$00CAA2 |
     CPY.w #$01C0                            ;$00CAA5 |
     BCS CODE_00CAB1                         ;$00CAA8 |
-    STA.w $04A0,Y                           ;$00CAAA |
+    STA.w WindowTable_04A0,Y                ;$00CAAA |
     INC A                                   ;$00CAAD |
-    STA.w $04A1,Y                           ;$00CAAE |
+    STA.w WindowTable_04A0+1,Y              ;$00CAAE |
 CODE_00CAB1:
     INX
     INX                                     ;$00CAB2 |
@@ -7962,20 +7961,20 @@ CODE_00CABD:
     BCC CODE_00CAC7                         ;$00CAC3 |
     LDA.b #$FF                              ;$00CAC5 |
 CODE_00CAC7:
-    STA.w $04A1,X
+    STA.w WindowTable_04A0+1,X
     LDA $00                                 ;$00CACA |
     SEC                                     ;$00CACC |
     SBC $02                                 ;$00CACD |
     BCS CODE_00CAD3                         ;$00CACF |
     LDA.b #$00                              ;$00CAD1 |
 CODE_00CAD3:
-    STA.w $04A0,X
+    STA.w WindowTable_04A0,X
     CPY.w #$01E0                            ;$00CAD6 |
     BCS CODE_00CAFE                         ;$00CAD9 |
     LDA $07                                 ;$00CADB |
     BNE CODE_00CAE7                         ;$00CADD |
     LDA.b #$00                              ;$00CADF |
-    STA.w $04A1,Y                           ;$00CAE1 |
+    STA.w WindowTable_04A0+1,Y              ;$00CAE1 |
     DEC A                                   ;$00CAE4 |
     BRA CODE_00CAFB                         ;$00CAE5 |
 
@@ -7985,14 +7984,14 @@ CODE_00CAE7:
     BCC CODE_00CAEF                         ;$00CAEB |
     LDA.b #$FF                              ;$00CAED |
 CODE_00CAEF:
-    STA.w $04A1,Y
+    STA.w WindowTable_04A0+1,Y
     LDA $00                                 ;$00CAF2 |
     SEC                                     ;$00CAF4 |
     SBC $03                                 ;$00CAF5 |
     BCS CODE_00CAFB                         ;$00CAF7 |
     LDA.b #$00                              ;$00CAF9 |
 CODE_00CAFB:
-    STA.w $04A0,Y
+    STA.w WindowTable_04A0,Y
 CODE_00CAFE:
     INX
     INX                                     ;$00CAFF |
@@ -10576,7 +10575,7 @@ CODE_00E45D:
     PLP                                     ;$00E4A7 |
     ROL                                     ;$00E4A8 |
     AND.b #$03                              ;$00E4A9 |
-    STA.w $0460,X                           ;$00E4AB |
+    STA.w OAMTileSize_0420+$40,X            ;$00E4AB | $0460,X
     INY                                     ;$00E4AE |
     INY                                     ;$00E4AF |
     INY                                     ;$00E4B0 |

@@ -1490,7 +1490,7 @@ CODE_0CA0F1:
     LSR                                     ;$0CA10E |
     TAX                                     ;$0CA10F |
     LDA.b #$02                              ;$0CA110 |
-    STA.w $0460,X                           ;$0CA112 |
+    STA.w OAMTileSize_0420+$40,X            ;$0CA112 | $0460,X
     PLX                                     ;$0CA115 |
     INX                                     ;$0CA116 |
     INX                                     ;$0CA117 |
@@ -1567,7 +1567,7 @@ CODE_0CA183:
     LSR                                     ;$0CA19F |
     TAX                                     ;$0CA1A0 |
     LDA.b #$02                              ;$0CA1A1 |
-    STA.w $0460,X                           ;$0CA1A3 |
+    STA.w OAMTileSize_0420+$40,X            ;$0CA1A3 | $0460,X
     PLX                                     ;$0CA1A6 |
     INX                                     ;$0CA1A7 |
     INX                                     ;$0CA1A8 |
@@ -2446,7 +2446,7 @@ CODE_0CA855:
     TAX                                     ;$0CA882 |
     SEP #$20                                ;$0CA883 | A->8
     LDA.b #$02                              ;$0CA885 |
-    STA.w $0421,X                           ;$0CA887 |
+    STA.w OAMTileSize_0420+1,X              ;$0CA887 | $0421,X
     LDA $0A                                 ;$0CA88A |
     STA.w OAMTileSize_0420,X                ;$0CA88C |
     PLX                                     ;$0CA88F |
@@ -2629,7 +2629,7 @@ CODE_0CA9AA:
 CODE_0CA9F6:
     TYA
     STA.w OAMTileSize_0420,X                ;$0CA9F7 |
-    STA.w $0421,X                           ;$0CA9FA |
+    STA.w OAMTileSize_0420+1,X              ;$0CA9FA | $0421,X
     PLX                                     ;$0CA9FD |
     PLY                                     ;$0CA9FE |
     TXA                                     ;$0CA9FF |
@@ -2682,7 +2682,7 @@ CODE_0CAA15:
     TAX                                     ;$0CAA49 |
     LDA.b #$02                              ;$0CAA4A |
     STA.w OAMTileSize_0420,X                ;$0CAA4C |
-    STA.w $0421,X                           ;$0CAA4F |
+    STA.w OAMTileSize_0420+1,X              ;$0CAA4F | $0421,X
     RTS                                     ;$0CAA52 |
 
 DATA_0CAA53:
@@ -2813,8 +2813,8 @@ CODE_0CAB74:
     BCC CODE_0CAB7C                         ;$0CAB77 |
     LDA.w #$FF00                            ;$0CAB79 |
 CODE_0CAB7C:
-    STA.w $04A0,X
-    STA.w $057E,Y                           ;$0CAB7F |
+    STA.w WindowTable_04A0,X
+    STA.w WindowTable_04A0+$DE,Y            ;$0CAB7F | $057E,Y
     INX                                     ;$0CAB82 |
     INX                                     ;$0CAB83 |
     DEY                                     ;$0CAB84 |
@@ -3038,15 +3038,15 @@ CODE_0CAE48:
     PLX
     PLY                                     ;$0CAE49 |
     LDA.w DATA_0CADB5,Y                     ;$0CAE4A |
-    STA.w $04A3                             ;$0CAE4D |
-    STA.w $04AD                             ;$0CAE50 |
-    STA.w $04B7                             ;$0CAE53 |
+    STA.w CreditsL1HDMATable_04A0+3         ;$0CAE4D | $04A3
+    STA.w CreditsL2HDMATable_04AA+3         ;$0CAE50 | $04AD
+    STA.w CreditsL3HDMATable_04B4+3         ;$0CAE53 | $04B7
     LDA.b #$88                              ;$0CAE56 |
     SEC                                     ;$0CAE58 |
     SBC.w DATA_0CADB5,Y                     ;$0CAE59 |
-    STA.w $04A6                             ;$0CAE5C |
-    STA.w $04B0                             ;$0CAE5F |
-    STA.w $04BA                             ;$0CAE62 |
+    STA.w CreditsL1HDMATable_04A0+6         ;$0CAE5C | $04A6
+    STA.w CreditsL2HDMATable_04AA+6         ;$0CAE5F | $04B0
+    STA.w CreditsL3HDMATable_04B4+6         ;$0CAE62 | $04BA
     REP #$20                                ;$0CAE65 | A->16
     LDA.w DATA_0CADC2,X                     ;$0CAE67 |
     STA.b Layer2YPos_20                     ;$0CAE6A |
@@ -4396,7 +4396,7 @@ CODE_0CCA97:
     LSR                                     ;$0CCABD |
     LSR                                     ;$0CCABE |
     LSR                                     ;$0CCABF |
-    STA.w $0498,X                           ;$0CCAC0 |
+    STA.w OAMTileSize_0420+$78,X            ;$0CCAC0 | $0498,X
     PLX                                     ;$0CCAC3 |
     INX                                     ;$0CCAC4 |
     INX                                     ;$0CCAC5 |
@@ -4448,7 +4448,7 @@ CODE_0CCAFD:
     LSR                                     ;$0CCB14 |
     TAX                                     ;$0CCB15 |
     LDA.b #$02                              ;$0CCB16 |
-    STA.w $0480,X                           ;$0CCB18 |
+    STA.w OAMTileSize_0420+$60,X            ;$0CCB18 | $0480,X
     RTS                                     ;$0CCB1B |
 
 CODE_0CCB1C:
@@ -4528,7 +4528,7 @@ CODE_0CCB92:
     LSR                                     ;$0CCBAD |
     TAX                                     ;$0CCBAE |
     LDA.b #$02                              ;$0CCBAF |
-    STA.w $0480,X                           ;$0CCBB1 |
+    STA.w OAMTileSize_0420+$60,X            ;$0CCBB1 | $0480,X
     PLX                                     ;$0CCBB4 |
 CODE_0CCBB5:
     LDA $00
@@ -4568,7 +4568,7 @@ CODE_0CCBE9:
     LSR                                     ;$0CCBF3 |
     LSR                                     ;$0CCBF4 |
     TAX                                     ;$0CCBF5 |
-    STZ.w $0480,X                           ;$0CCBF6 |
+    STZ.w OAMTileSize_0420+$60,X            ;$0CCBF6 | $0480,X
 return_0CCBF9:
     RTS
 
@@ -4597,7 +4597,7 @@ CODE_0CCC08:
     LSR                                     ;$0CCC20 |
     TAX                                     ;$0CCC21 |
     LDA.b #$02                              ;$0CCC22 |
-    STA.w $0480,X                           ;$0CCC24 |
+    STA.w OAMTileSize_0420+$60,X            ;$0CCC24 | $0480,X
     PLX                                     ;$0CCC27 |
     INY                                     ;$0CCC28 |
     LDA $00                                 ;$0CCC29 |
@@ -4713,7 +4713,7 @@ CODE_0CCCE9:
     LSR                                     ;$0CCCFA |
     TAX                                     ;$0CCCFB |
     LDA.b #$02                              ;$0CCCFC |
-    STA.w $0421,X                           ;$0CCCFE |
+    STA.w OAMTileSize_0420+1,X              ;$0CCCFE | $0421,X
     PLX                                     ;$0CCD01 |
 CODE_0CCD02:
     INC $08
@@ -4924,7 +4924,7 @@ CODE_0CCE71:
     LSR                                     ;$0CCE8A |
     TAX                                     ;$0CCE8B |
     LDA.b #$02                              ;$0CCE8C |
-    STA.w $0421,X                           ;$0CCE8E |
+    STA.w OAMTileSize_0420+1,X              ;$0CCE8E | $0421,X
     PLX                                     ;$0CCE91 |
     LDA $00                                 ;$0CCE92 |
     CLC                                     ;$0CCE94 |
@@ -5976,7 +5976,7 @@ CODE_0CD6B4:
     LSR                                     ;$0CD6BC |
     TAY                                     ;$0CD6BD |
     LDA.b #$02                              ;$0CD6BE |
-    STA.w $045F,Y                           ;$0CD6C0 |
+    STA.w OAMTileSize_0420+$3F,Y            ;$0CD6C0 | $045F,Y
 return_0CD6C3:
     RTS
 
@@ -6011,7 +6011,7 @@ CODE_0CD6EC:
     LDY.b #$04                              ;$0CD6F2 |
     LDA.b #$02                              ;$0CD6F4 |
 CODE_0CD6F6:
-    STA.w $0470,Y
+    STA.w OAMTileSize_0420+$50,Y            ;$0CD6F6 | $0470,Y
     DEY                                     ;$0CD6F9 |
     BPL CODE_0CD6F6                         ;$0CD6FA |
     LDA.w Layer1ScrollXSpeed_1446           ;$0CD6FC |
@@ -6216,14 +6216,14 @@ CODE_0CD84F:
     TAY                                     ;$0CD854 |
     LDA.w DATA_0CD7F3,Y                     ;$0CD855 |
 CODE_0CD858:
-    STA.w $0381
+    STA.w OAMMirror_0200+$181               ;$0CD858 | $0381
     LDA.w Layer2ScrollYSpeed_144C           ;$0CD85B |
-    STA.w $0380                             ;$0CD85E |
-    STZ.w $0382                             ;$0CD861 |
+    STA.w OAMMirror_0200+$180               ;$0CD85E | $0380
+    STZ.w OAMMirror_0200+$182               ;$0CD861 | $0382
     LDA.b #$21                              ;$0CD864 |
-    STA.w $0383                             ;$0CD866 |
+    STA.w OAMMirror_0200+$183               ;$0CD866 | $0383
     LDA.b #$02                              ;$0CD869 |
-    STA.w $0480                             ;$0CD86B |
+    STA.w OAMTileSize_0420+$60              ;$0CD86B | $0480
     RTS                                     ;$0CD86E |
 
 .DATA_0CD86F:

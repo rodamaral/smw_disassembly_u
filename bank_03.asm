@@ -864,7 +864,7 @@ CODE_0386BB:
     LSR                                     ;$0386E3 |
     TAY                                     ;$0386E4 |
     LDA.w forest_plat_tile_size_03869E,X    ;$0386E5 |
-    STA.w $0460,Y                           ;$0386E8 |
+    STA.w OAMTileSize_0420+$40,Y            ;$0386E8 | $0460,Y
     PLY                                     ;$0386EB |
     INY                                     ;$0386EC |
     INY                                     ;$0386ED |
@@ -1539,7 +1539,7 @@ CODE_038B84:
     LSR                                     ;$038B8E |
     TAY                                     ;$038B8F |
     LDA.w bwsr_statue_tile_size_038B34,X    ;$038B90 |
-    STA.w $0460,Y                           ;$038B93 |
+    STA.w OAMTileSize_0420+$40,Y            ;$038B93 | $0460,Y
     PLY                                     ;$038B96 |
     INY                                     ;$038B97 |
     INY                                     ;$038B98 |
@@ -1884,7 +1884,7 @@ CODE_038E49:
     LSR                                     ;$038E57 |
     TAY                                     ;$038E58 |
     LDA.w timed_plat_tile_size_038E0B,X     ;$038E59 |
-    STA.w $0460,Y                           ;$038E5C |
+    STA.w OAMTileSize_0420+$40,Y            ;$038E5C | $0460,Y
     PLY                                     ;$038E5F |
     INY                                     ;$038E60 |
     INY                                     ;$038E61 |
@@ -3019,7 +3019,7 @@ rex_face_left_0396AF:
     BCS rex8x_8_tile_0396E1                 ;$0396DD |
     LDA.b #$02                              ;$0396DF |
 rex8x_8_tile_0396E1:
-    STA.w $0460,X
+    STA.w OAMTileSize_0420+$40,X            ;$0396E1 | $0460,X
     PLX                                     ;$0396E4 |
     INY                                     ;$0396E5 |
     INY                                     ;$0396E6 |
@@ -5645,8 +5645,8 @@ CODE_03AA6E:
     STA.w $02A3                             ;$03AAB8 |
     STA.w $02A7                             ;$03AABB |
     LDA.b #$02                              ;$03AABE |
-    STA.w $0448                             ;$03AAC0 |
-    STA.w $0449                             ;$03AAC3 |
+    STA.w OAMTileSize_0420+$28              ;$03AAC0 | $0448
+    STA.w OAMTileSize_0420+$29              ;$03AAC3 | $0449
 CODE_03AAC6:
     LDY.b #$70
 CODE_03AAC8:
@@ -5687,7 +5687,7 @@ CODE_03AAFC:
     LSR                                     ;$03AB03 |
     TAY                                     ;$03AB04 |
     LDA.b #$02                              ;$03AB05 |
-    STA.w $0460,Y                           ;$03AB07 |
+    STA.w OAMTileSize_0420+$40,Y            ;$03AB07 | $0460,Y
     PLY                                     ;$03AB0A |
     INY                                     ;$03AB0B |
     INY                                     ;$03AB0C |
@@ -5986,7 +5986,7 @@ CODE_03AD0C:
     LSR                                     ;$03AD11 |
     TAY                                     ;$03AD12 |
     LDA.b #$02                              ;$03AD13 |
-    STA.w $0460,Y                           ;$03AD15 |
+    STA.w OAMTileSize_0420+$40,Y            ;$03AD15 | $0460,Y
 CODE_03AD18:
     STZ.b SpriteXSpeed_B6,X
     STZ.b PlayerXSpeed_7B                   ;$03AD1A |
@@ -6357,7 +6357,7 @@ CODE_03AFE6:
     LSR                                     ;$03B000 |
     LSR                                     ;$03B001 |
     TAY                                     ;$03B002 |
-    LDA.w $0460,Y                           ;$03B003 |
+    LDA.w OAMTileSize_0420+$40,Y            ;$03B003 | $0460,Y
     STA.w OAMTileSize_0420,Y                ;$03B006 |
     PLY                                     ;$03B009 |
     INY                                     ;$03B00A |
@@ -6662,7 +6662,7 @@ CODE_03B22C:
     LSR                                     ;$03B24F |
     TAY                                     ;$03B250 |
     LDA.w bowser_ball_tile_size_03B205,X    ;$03B251 |
-    STA.w $0460,Y                           ;$03B254 |
+    STA.w OAMTileSize_0420+$40,Y            ;$03B254 | $0460,Y
     PLY                                     ;$03B257 |
     INY                                     ;$03B258 |
     INY                                     ;$03B259 |
@@ -6830,7 +6830,7 @@ CODE_03B39F:
     LSR                                     ;$03B3A3 |
     TAY                                     ;$03B3A4 |
     LDA.w mechakoopa_tile_size_03B34F,X     ;$03B3A5 |
-    STA.w $0460,Y                           ;$03B3A8 |
+    STA.w OAMTileSize_0420+$40,Y            ;$03B3A8 | $0460,Y
     PLY                                     ;$03B3AB |
     PLA                                     ;$03B3AC |
     PHA                                     ;$03B3AD |
@@ -7005,7 +7005,7 @@ CODE_03B4BF:
     LSR                                     ;$03B4E3 |
     TAY                                     ;$03B4E4 |
     LDA.b #$02                              ;$03B4E5 |
-    STA.w $0460,Y                           ;$03B4E7 |
+    STA.w OAMTileSize_0420+$40,Y            ;$03B4E7 | $0460,Y
     PLY                                     ;$03B4EA |
     INY                                     ;$03B4EB |
     INY                                     ;$03B4EC |
@@ -7077,7 +7077,7 @@ CODE_03B54E:
     LSR                                     ;$03B55B |
     TAY                                     ;$03B55C |
     LDA.b #$02                              ;$03B55D |
-    STA.w $0460,Y                           ;$03B55F |
+    STA.w OAMTileSize_0420+$40,Y            ;$03B55F | $0460,Y
     PLY                                     ;$03B562 |
     INY                                     ;$03B563 |
     INY                                     ;$03B564 |
@@ -7904,7 +7904,7 @@ CODE_03C0D3:
     LSR                                     ;$03C102 |
     TAX                                     ;$03C103 |
     LDA.b #$02                              ;$03C104 |
-    STA.w $0460,X                           ;$03C106 |
+    STA.w OAMTileSize_0420+$40,X            ;$03C106 | $0460,X
     PLX                                     ;$03C109 |
     INY                                     ;$03C10A |
     INY                                     ;$03C10B |
@@ -8418,7 +8418,7 @@ CODE_03C4C1:
     LSR                                     ;$03C4CF |
     TAY                                     ;$03C4D0 |
     LDA.b #$02                              ;$03C4D1 |
-    STA.w $0460,Y                           ;$03C4D3 |
+    STA.w OAMTileSize_0420+$40,Y            ;$03C4D3 | $0460,Y
     PLX                                     ;$03C4D6 |
     RTS                                     ;$03C4D7 |
 
@@ -8572,16 +8572,16 @@ CODE_03C603:
     BNE CODE_03C60F                         ;$03C605 |
 CODE_03C607:
     LDA.b #$01
-    STA.w $04A0,X                           ;$03C609 |
+    STA.w WindowTable_04A0,X                ;$03C609 |
     DEC A                                   ;$03C60C |
     BRA CODE_03C618                         ;$03C60D |
 
 CODE_03C60F:
     LDA.w LightWinOpenCalc_147A
-    STA.w $04A0,X                           ;$03C612 |
+    STA.w WindowTable_04A0,X                ;$03C612 |
     LDA.w LightWinCloseCalc_147C            ;$03C615 |
 CODE_03C618:
-    STA.w $04A1,X
+    STA.w WindowTable_04A0+1,X
     INX                                     ;$03C61B |
     INX                                     ;$03C61C |
     CPX.w #$01C0                            ;$03C61D |
@@ -8944,7 +8944,7 @@ CODE_03C96D:
     LSR                                     ;$03C9B1 |
     TAY                                     ;$03C9B2 |
     LDA.b #$00                              ;$03C9B3 |
-    STA.w $0460,Y                           ;$03C9B5 |
+    STA.w OAMTileSize_0420+$40,Y            ;$03C9B5 | $0460,Y
 return_03C9B8:
     RTS
 
@@ -9220,7 +9220,7 @@ CODE_03CB8C:
     LSR                                     ;$03CB97 |
     TAY                                     ;$03CB98 |
     LDA.b #$00                              ;$03CB99 |
-    STA.w $0460,Y                           ;$03CB9B |
+    STA.w OAMTileSize_0420+$40,Y            ;$03CB9B | $0460,Y
     PLY                                     ;$03CB9E |
     INY                                     ;$03CB9F |
     INY                                     ;$03CBA0 |
@@ -9856,7 +9856,7 @@ CODE_03D4A3:
     LSR                                     ;$03D4CC |
     TAY                                     ;$03D4CD |
     LDA.w DATA_03D342,X                     ;$03D4CE |
-    STA.w $0460,Y                           ;$03D4D1 |
+    STA.w OAMTileSize_0420+$40,Y            ;$03D4D1 | $0460,Y
     PLY                                     ;$03D4D4 |
     INY                                     ;$03D4D5 |
     INY                                     ;$03D4D6 |
@@ -9900,7 +9900,7 @@ CODE_03D4E8:
     LSR                                     ;$03D511 |
     TAY                                     ;$03D512 |
     LDA.w DATA_03D3CC,X                     ;$03D513 |
-    STA.w $0460,Y                           ;$03D516 |
+    STA.w OAMTileSize_0420+$40,Y            ;$03D516 | $0460,Y
     PLY                                     ;$03D519 |
     INY                                     ;$03D51A |
     INY                                     ;$03D51B |
