@@ -6253,7 +6253,7 @@ tilesets_05D760:
     db !TilesetCastle1_01
 
 castle_layer1_pointers_05D766:
-    dl LevelData078000
+    dl level_data_078000
     dl DATA_07801E
     dl DATA_07804E
     dl DATA_07809F
@@ -6924,7 +6924,7 @@ layer1_data_pointers_05E000:
     dl DATA_0789CC
     dl DATA_06EE36
     dl DATA_0786E3
-    dl LevelData078100
+    dl level_data_078100
     dl DATA_068000
     dl DATA_06E20A
     dl DATA_06D9D9
@@ -7164,7 +7164,7 @@ layer1_data_pointers_05E000:
     dl DATA_06AE7D
     dl DATA_06A461
     dl DATA_068000
-    dl LevelDataSpr07A600
+    dl level_data_spr_07A600
     dl DATA_07ABF9
     dl DATA_079B58
     dl DATA_079DE2

@@ -2345,7 +2345,7 @@ CODE_0CA778:
     STA.b SpriteNumber_9E                   ;$0CA77F | NOTE: hardcoded slot 0
     LDA.w SpriteAnimation_1602              ;$0CA781 | NOTE: hardcoded slot 0
     PHA                                     ;$0CA784 |
-    JSL InitSpriteTables                    ;$0CA785 |
+    JSL init_sprite_tables_07F7D2           ;$0CA785 |
     PLA                                     ;$0CA789 |
     STA.w SpriteAnimation_1602              ;$0CA78A |
     LDA.b #$02                              ;$0CA78D |

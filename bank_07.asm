@@ -1,6 +1,6 @@
 ORG $078000
 
-LevelData078000:
+level_data_078000:
     db $C0,$6F,$49,$04,$05,$6C,$31,$03
     db $6E,$34,$02,$70,$30,$01,$14,$00
     db $82,$79,$20,$1F,$0B,$06,$80,$FF
@@ -51,12 +51,12 @@ DATA_0780C3:
     db $A0,$43,$2F,$20,$46,$2F,$20,$49
     db $1F,$FF
 
-Empty0780ED:
+empty_0780ED:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF
 
-LevelData078100:
+level_data_078100:
     db $CE,$60,$98,$A4,$13,$24,$23,$C4
     db $12,$63,$8C,$00,$60,$F2,$60,$D3
     db $01,$00,$02,$3F,$00,$05,$3E,$61
@@ -1176,7 +1176,7 @@ DATA_07A134:
     db $60,$6E,$B0,$E0,$63,$B0,$60,$6A
     db $B0,$6C,$6F,$E1,$FF
 
-Empty07A179:
+empty_07A179:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -1323,7 +1323,7 @@ Empty07A179:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF
 
-LevelDataSpr07A600:
+level_data_spr_07A600:
     db $45,$E0,$31,$CB,$01,$6B,$C0,$2A
     db $77,$C0,$38,$77,$C9,$38,$6B,$CB
     db $22,$6B,$CE,$23,$15,$0D,$47,$0F
@@ -2308,7 +2308,7 @@ DATA_07BF65:
     db $5D,$91,$58,$10,$1F,$16,$04,$86
     db $FF
 
-Empty07C226:
+empty_07C226:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -2338,7 +2338,7 @@ Empty07C226:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF
 
-LevelDataSpr07C300:
+level_data_spr_07C300:
     db $03,$00,$80,$F4,$51,$60,$5E,$41
     db $A3,$08,$41,$54,$08,$FF,$00,$51
     db $71,$8F,$51,$B1,$8F,$61,$72,$8F
@@ -3916,7 +3916,7 @@ DATA_07E759:
 DATA_07E76D:
     db $00,$FF
 
-Empty07E76F:
+empty_07E76F:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -4364,7 +4364,7 @@ CODE_07F252:
     JSL give_points_02ACE5                  ;$07F267 |/
 +   RTL                                     ;$07F26B |
 
-Sprite1656Vals:
+sprite_1656_vals_07F26C:
     db $70,$70,$70,$70,$10,$10,$10,$10
     db $10,$10,$10,$10,$10,$10,$00,$10
     db $10,$10,$14,$00,$00,$00,$00,$10
@@ -4392,7 +4392,7 @@ Sprite1656Vals:
     db $00,$00,$00,$00,$00,$00,$FF,$00
     db $00
 
-Sprite1662Vals:
+sprite_1662_vals_07F335:
     db $00,$00,$00,$00,$40,$40,$40,$40
     db $40,$40,$40,$40,$40,$00,$0A,$00
     db $00,$00,$08,$00,$00,$00,$00,$80
@@ -4420,7 +4420,7 @@ Sprite1662Vals:
     db $32,$31,$00,$00,$33,$07,$FF,$00
     db $0C
 
-Sprite166EVals:
+sprite_166e_vals_07F3FE:
     db $0A,$08,$06,$04,$0A,$08,$06,$04
     db $0A,$0A,$08,$08,$04,$17,$32,$04
     db $04,$1D,$3D,$09,$09,$45,$45,$85
@@ -4448,7 +4448,7 @@ Sprite166EVals:
     db $F5,$F5,$CB,$CD,$F3,$3F,$FF,$20
     db $38
 
-Sprite167AVals:
+sprite_167a_vals_07F4C7:
     db $00,$00,$00,$00,$00,$00,$00,$00
     db $00,$00,$00,$00,$00,$18,$02,$18
     db $00,$00,$81,$00,$01,$99,$99,$00
@@ -4476,7 +4476,7 @@ Sprite167AVals:
     db $A2,$A2,$01,$01,$A2,$A3,$FF,$82
     db $A2
 
-Sprite1686Vals:
+sprite_1686_vals_07F590:
     db $00,$00,$00,$00,$02,$02,$02,$02
     db $42,$52,$52,$52,$52,$00,$09,$00
     db $40,$00,$01,$00,$00,$10,$10,$90
@@ -4504,7 +4504,7 @@ Sprite1686Vals:
     db $99,$99,$10,$90,$A9,$B9,$FF,$39
     db $19
 
-Sprite190FVals:
+sprite_190f_vals_07F659:
     db $00,$00,$00,$00,$A0,$A0,$A0,$A0
     db $B0,$B0,$B0,$B0,$A0,$80,$44,$80
     db $80,$80,$20,$00,$00,$00,$00,$00
@@ -4532,7 +4532,7 @@ Sprite190FVals:
     db $47,$45,$00,$00,$41,$41,$FF,$40
     db $40
 
-ZeroSpriteTables:
+zero_sprite_tables_07F722:
     STZ.w SpriteInLiquid_164A,X
     STZ.w SpriteBehindScene_1632,X          ;$07F725 |
     STZ.b SpritePhase_C2,X                  ;$07F728 |
@@ -4571,35 +4571,35 @@ ZeroSpriteTables:
     STA.w SpriteOffscreenX_15A0,X           ;$07F787 |
     RTL                                     ;$07F78A |
 
-LoadSpriteTables:
+load_sprite_tables_07F78B:
     PHY
     PHX                                     ;$07F78C |
     LDA.b SpriteNumber_9E,X                 ;$07F78D |
     TAX                                     ;$07F78F |
-    LDA.l Sprite166EVals,X                  ;$07F790 |
+    LDA.l sprite_166e_vals_07F3FE,X         ;$07F790 |
     AND.b #$0F                              ;$07F794 |
     PLX                                     ;$07F796 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$07F797 |
-    JSL LoadTweakerBytes                    ;$07F79A |
+    JSL load_tweaker_bytes_07F7A0           ;$07F79A |
     PLY                                     ;$07F79E |
     RTL                                     ;$07F79F |
 
-LoadTweakerBytes:
+load_tweaker_bytes_07F7A0:
     PHY
     PHX                                     ;$07F7A1 |
     TXY                                     ;$07F7A2 |
     LDX.b SpriteNumber_9E,Y                 ;$07F7A3 |
-    LDA.l Sprite1656Vals,X                  ;$07F7A5 |
+    LDA.l sprite_1656_vals_07F26C,X         ;$07F7A5 |
     STA.w sSjJcccc_1656,Y                   ;$07F7A9 |
-    LDA.l Sprite1662Vals,X                  ;$07F7AC |
+    LDA.l sprite_1662_vals_07F335,X         ;$07F7AC |
     STA.w dscccccc_1662,Y                   ;$07F7B0 |
-    LDA.l Sprite166EVals,X                  ;$07F7B3 |
+    LDA.l sprite_166e_vals_07F3FE,X         ;$07F7B3 |
     STA.w lwcfpppg_166E,Y                   ;$07F7B7 |
-    LDA.l Sprite167AVals,X                  ;$07F7BA |
+    LDA.l sprite_167a_vals_07F4C7,X         ;$07F7BA |
     STA.w dpmksPiS_167A,Y                   ;$07F7BE |
-    LDA.l Sprite1686Vals,X                  ;$07F7C1 |
+    LDA.l sprite_1686_vals_07F590,X         ;$07F7C1 |
     STA.w dnctswye_1686,Y                   ;$07F7C5 |
-    LDA.l Sprite190FVals,X                  ;$07F7C8 |
+    LDA.l sprite_190f_vals_07F659,X         ;$07F7C8 |
     STA.w wcdj5sDp_190F,Y                   ;$07F7CC |
     PLX                                     ;$07F7CF |
     PLY                                     ;$07F7D0 |
@@ -4607,9 +4607,9 @@ LoadTweakerBytes:
 
 ; GLITCH: the following sprite tables are not reset upon initialization:
 ; Sprite_1510, SpriteTurnTimer_15AC, SpriteSlope_15B8, SpriteOffscreenVert_186C
-InitSpriteTables:
-    JSL ZeroSpriteTables
-    JSL LoadSpriteTables                    ;$07F7D6 |
+init_sprite_tables_07F7D2:
+    JSL zero_sprite_tables_07F722
+    JSL load_sprite_tables_07F78B           ;$07F7D6 |
     RTL                                     ;$07F7DA |
 
 circle_coordinates_07F7DB:
@@ -4808,7 +4808,7 @@ create_4_spinjump_stars_07FC3B:
     STA.w ExtSprTimer_176F,Y                ;$07FC8C |
     RTL                                     ;$07FC8F |
 
-Empty07FC90:
+empty_07FC90:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF

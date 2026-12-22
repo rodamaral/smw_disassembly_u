@@ -725,7 +725,7 @@ init_lakitu_01846B:
     STA.w SpriteYPosHigh_14D4,Y             ;$0184C1 ||
     PHX                                     ;$0184C4 ||
     TYX                                     ;$0184C5 ||
-    JSL InitSpriteTables                    ;$0184C6 ||
+    JSL init_sprite_tables_07F7D2           ;$0184C6 ||
     PLX                                     ;$0184CA ||
     STZ.w LakituCloudTimer_18E0             ;$0184CB |/
 init_monty_mole_0184CE:
@@ -1816,7 +1816,7 @@ main_spiny_egg_018C18:
     BEQ +                                   ;$018C2E |
     LDA.b #$13                              ;$018C30 |
     STA.b SpriteNumber_9E,X                 ;$018C32 |
-    JSL InitSpriteTables                    ;$018C34 |
+    JSL init_sprite_tables_07F7D2           ;$018C34 |
     JSR face_mario_01857C                   ;$018C38 |
     JSR CODE_0197D5                         ;$018C3B |
 +   JSR flip_if_touching_obj_019089         ;$018C3E |
@@ -3123,7 +3123,7 @@ CODE_019624:
     LDY.w Sprite_1594,X                     ;$01966D | get the ID of the Koopa that hopped into the sprite
     LDA.w SpriteOnTongue_15D0,Y             ;$019670 | check whether the Koopa is being licked by Yoshi
     BNE .unstun_sprite_01969C               ;$019673 | if being licked by Yoshi, branch
-    JSL LoadSpriteTables                    ;$019675 | otherwise, normalize the sprite (convert to Status 08)
+    JSL load_sprite_tables_07F78B           ;$019675 | otherwise, normalize the sprite (convert to Status 08)
     JSR face_mario_01857C                   ;$019679 |
     ASL.w SpriteYXPPCCCT_15F6,X             ;$01967C |
     LSR.w SpriteYXPPCCCT_15F6,X             ;$01967F | clear bit 0
@@ -3190,7 +3190,7 @@ CODE_019624:
     LDA.w sprite_koopas_spawn_01961C,X      ;$0196EF |
     STA.w SpriteNumber_9E,Y                 ;$0196F2 |
     TYX                                     ;$0196F5 |
-    JSL InitSpriteTables                    ;$0196F6 |
+    JSL init_sprite_tables_07F7D2           ;$0196F6 |
     LDX.w CurrentSprite_15E9                ;$0196FA |
     LDA.b SpriteXPosLow_E4,X                ;$0196FD |
     STA.w SpriteXPosLow_E4,Y                ;$0196FF |
@@ -3264,7 +3264,7 @@ CODE_019624:
     STA.w SpriteYPosHigh_14D4,Y             ;$019793 |
     PHX                                     ;$019796 |
     TYX                                     ;$019797 |
-    JSL InitSpriteTables                    ;$019798 |
+    JSL init_sprite_tables_07F7D2           ;$019798 |
     PLX                                     ;$01979C |
     LDA.b #$D0                              ;$01979D |
     STA.w SpriteYSpeed_AA,Y                 ;$01979F |
@@ -4708,7 +4708,7 @@ transform_into_yoshi_01A2B5:
     STA.w SpriteYPosHigh_14D4,X             ;$01A2D5 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01A2D8 |
     PHA                                     ;$01A2DB |
-    JSL InitSpriteTables                    ;$01A2DC |
+    JSL init_sprite_tables_07F7D2           ;$01A2DC |
     PLA                                     ;$01A2E0 |
     AND.b #$FE                              ;$01A2E1 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$01A2E3 |
@@ -5662,7 +5662,7 @@ normal_jump_on_sprite_01A947:
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01A99D |
     AND.b #$0E                              ;$01A9A0 |
     STA $0F                                 ;$01A9A2 |
-    JSL LoadSpriteTables                    ;$01A9A4 |
+    JSL load_sprite_tables_07F78B           ;$01A9A4 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01A9A8 |
     AND.b #$F1                              ;$01A9AB |
     ORA $0F                                 ;$01A9AD |
@@ -8375,7 +8375,7 @@ main_magikoopas_magic_01BC38:
 +   STY.b SpriteNumber_9E,X                 ;$01BC90 ||
     LDA.b #!StatusNormal_08                 ;$01BC92 ||
     STA.w SpriteStatus_14C8,X               ;$01BC94 ||
-    JSL InitSpriteTables                    ;$01BC97 ||
+    JSL init_sprite_tables_07F7D2           ;$01BC97 ||
     LDA.b InteractionPtXPos_9A+1            ;$01BC9B ||
     STA.w SpriteXPosHigh_14E0,X             ;$01BC9D ||
     LDA.b InteractionPtXPos_9A              ;$01BCA0 ||
@@ -8743,7 +8743,7 @@ CODE_01BF28:
     ADC.b #$00                              ;$01BF4D |
     STA.w SpriteYPosHigh_14D4,Y             ;$01BF4F |
     TYX                                     ;$01BF52 |
-    JSL InitSpriteTables                    ;$01BF53 |
+    JSL init_sprite_tables_07F7D2           ;$01BF53 |
     LDA.b #$20                              ;$01BF57 |
     JSR CODE_01BF6A                         ;$01BF59 |
     LDX.w CurrentSprite_15E9                ;$01BF5C |
@@ -9287,11 +9287,11 @@ CODE_01C324:
     TAY                                     ;$01C32F |
     LDA.w changing_item_sprite_01C313,Y     ;$01C330 |
     STA.b SpriteNumber_9E,X                 ;$01C333 |
-    JSL LoadSpriteTables                    ;$01C335 |
+    JSL load_sprite_tables_07F78B           ;$01C335 |
     JSR main_powerup_01C353                 ;$01C339 |
     LDA.b #!ChangingItem_81                 ;$01C33C |
     STA.b SpriteNumber_9E,X                 ;$01C33E |
-    JSL LoadSpriteTables                    ;$01C340 |
+    JSL load_sprite_tables_07F78B           ;$01C340 |
     RTS                                     ;$01C344 |
 
 eaten_berry_gfx_prop_01C345:
@@ -11135,7 +11135,7 @@ CODE_01D069:
     PLX                                     ;$01D0A1 |
     PHX                                     ;$01D0A2 |
     TYX                                     ;$01D0A3 |
-    JSL InitSpriteTables                    ;$01D0A4 |
+    JSL init_sprite_tables_07F7D2           ;$01D0A4 |
     PLX                                     ;$01D0A8 |
     PHX                                     ;$01D0A9 |
     LDA.w SpriteDir_157C,X                  ;$01D0AA |
@@ -11910,7 +11910,7 @@ CODE_01D671:
     TAY                                     ;$01D676 |
     LDA.w DATA_01D5AE,Y                     ;$01D677 |
     STA.b SpriteNumber_9E,X                 ;$01D67A |
-    JSL LoadSpriteTables                    ;$01D67C |
+    JSL load_sprite_tables_07F78B           ;$01D67C |
     RTS                                     ;$01D680 |
 
 CODE_01D681:
@@ -12915,7 +12915,7 @@ init_bonus_game_01DDAC:
     BCS +                                   ;$01DDD3 ||\
     INC A                                   ;$01DDD5 ||/
 +   STA.w SpriteYPosHigh_14D4,X             ;$01DDD6 ||
-    JSL InitSpriteTables                    ;$01DDD9 ||
+    JSL init_sprite_tables_07F7D2           ;$01DDD9 ||
     LDA.w bonus_sprite_dir_01DDA2,X         ;$01DDDD ||
     STA.w SpriteDir_157C,X                  ;$01DDE0 ||
     TXA                                     ;$01DDE3 ||
@@ -14567,7 +14567,7 @@ CODE_01EA21:
     STA.w SpriteYPosHigh_14D4,Y             ;$01EA4D |
     PHX                                     ;$01EA50 |
     TYX                                     ;$01EA51 |
-    JSL InitSpriteTables                    ;$01EA52 |
+    JSL init_sprite_tables_07F7D2           ;$01EA52 |
     LDA.b #$D8                              ;$01EA56 |
     STA.b SpriteYSpeed_AA,X                 ;$01EA58 |
     JSR get_player_spr_relative_x_01AD30    ;$01EA5A |
@@ -14904,7 +14904,7 @@ main_yoshi_01EBCA:
     STA.w SpriteYPosHigh_14D4,Y             ;$01ECC0 |
     PHX                                     ;$01ECC3 |
     TYX                                     ;$01ECC4 |
-    JSL InitSpriteTables                    ;$01ECC5 |
+    JSL init_sprite_tables_07F7D2           ;$01ECC5 |
     LDY $0F                                 ;$01ECC9 |
     LDA.w .egg_X_speeds_01EC5B,Y            ;$01ECCB |
     STA.b SpriteXSpeed_B6,X                 ;$01ECCE |
@@ -15684,7 +15684,7 @@ spit_sprite_01F2DF:
     STA.w SpriteNumber_9E,Y                 ;$01F2F4 ||
     PHX                                     ;$01F2F7 ||
     TYX                                     ;$01F2F8 ||
-    JSL LoadSpriteTables                    ;$01F2F9 ||
+    JSL load_sprite_tables_07F78B           ;$01F2F9 ||
     PLX                                     ;$01F2FD ||
 +   RTS                                     ;$01F2FE |/
 
@@ -16092,7 +16092,7 @@ process_tongue_01F4B2:
     STA.w SpriteYPosHigh_14D4,Y             ;$01F5E2 |||
     PHX                                     ;$01F5E5 |||
     TYX                                     ;$01F5E6 |||
-    JSL InitSpriteTables                    ;$01F5E7 |||
+    JSL init_sprite_tables_07F7D2           ;$01F5E7 |||
     LDX.w PokeySlot_185E                    ;$01F5EB |||
     LDA.b SpritePhase_C2,X                  ;$01F5EE |||
     AND $0D                                 ;$01F5F0 |||
@@ -16416,7 +16416,7 @@ egg_to_sprite_01F83D:
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01F84F ||
     AND.b #$0E                              ;$01F852 ||
     PHA                                     ;$01F854 ||
-    JSL InitSpriteTables                    ;$01F855 ||
+    JSL init_sprite_tables_07F7D2           ;$01F855 ||
     PLA                                     ;$01F859 ||
     STA $00                                 ;$01F85A ||
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01F85C ||
@@ -16426,11 +16426,11 @@ egg_to_sprite_01F83D:
     RTS                                     ;$01F866 |/
 
 .non_yoshi_sprites_01F867:
-    JSL InitSpriteTables
+    JSL init_sprite_tables_07F7D2
     RTS                                     ;$01F86B |
 
 .egg_to_yoshi_01F86C:
-    JSL InitSpriteTables
+    JSL init_sprite_tables_07F7D2
     JMP transform_into_yoshi_01A2B5         ;$01F870 |
 
 DATA_01F873:
@@ -16825,7 +16825,7 @@ platform_koopa_kids_01FAF5:
 +   RTS                                     ;$01FB35 |/
 
 .not_dying_01FB36:
-    JSL LoadTweakerBytes
+    JSL load_tweaker_bytes_07F7A0
     LDA.b SpriteLock_9D                     ;$01FB3A |
     BEQ .CODE_01FB41                        ;$01FB3C |
     JMP .CODE_01FC08                        ;$01FB3E |
@@ -17179,7 +17179,7 @@ generate_ball_01FDB2:
     STA.w SpriteNumber_9E,Y                 ;$01FDBE |
     PHX                                     ;$01FDC1 |
     TYX                                     ;$01FDC2 |
-    JSL InitSpriteTables                    ;$01FDC3 |
+    JSL init_sprite_tables_07F7D2           ;$01FDC3 |
     PLX                                     ;$01FDC7 |
     PHX                                     ;$01FDC8 |
     LDA.w SpriteDir_157C,X                  ;$01FDC9 |

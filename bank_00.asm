@@ -13329,7 +13329,7 @@ flat_palace_switch_00FA45:
     STA.w SpriteYPosHigh_14D4,Y             ;$00FA70 |
     PHX                                     ;$00FA73 |
     TYX                                     ;$00FA74 |
-    JSL InitSpriteTables                    ;$00FA75 |
+    JSL init_sprite_tables_07F7D2           ;$00FA75 |
     PLX                                     ;$00FA79 |
     LDA.b #$5F                              ;$00FA7A |
     STA.w SpriteStun_1540,Y                 ;$00FA7C |
@@ -13447,7 +13447,7 @@ level_end_powerup_00FB00:
     BNE +                                   ;$00FB5A |\
     INC.w UnusedStarCounter_13CB            ;$00FB5C |/
 +   TYX                                     ;$00FB5F |
-    JSL InitSpriteTables                    ;$00FB60 |
+    JSL init_sprite_tables_07F7D2           ;$00FB60 |
     LDA $0F                                 ;$00FB64 |
     STA.w Sprite_1594,Y                     ;$00FB66 |
     LDA.b #!StatusPowerup_0C                ;$00FB69 |
@@ -13617,7 +13617,7 @@ spawn_mounted_yoshi_00FC7A:
     SBC.b #$00                              ;$00FCB5 |
     STA.b PlayerYPos_96+1                   ;$00FCB7 |
     STA.w SpriteYPosHigh_14D4,X             ;$00FCB9 |
-    JSL InitSpriteTables                    ;$00FCBC |
+    JSL init_sprite_tables_07F7D2           ;$00FCBC |
     LDA.b #$04                              ;$00FCC0 |
     STA.w SpriteDisableTimer_1FE2,X         ;$00FCC2 |
     LDA.w YoshiColor_13C7                   ;$00FCC5 |

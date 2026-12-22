@@ -38,7 +38,7 @@ release_itembox_028008:
     CLC                                     ;$028048 |
     ADC.b #!SuperKoopaGRound_73             ;$028049 |
     STA.b SpriteNumber_9E,X                 ;$02804B |
-    JSL InitSpriteTables                    ;$02804D |
+    JSL init_sprite_tables_07F7D2           ;$02804D |
     LDA.b #$78                              ;$028051 |
     CLC                                     ;$028053 |
     ADC.b Layer1XPos_1A                     ;$028054 |
@@ -768,7 +768,7 @@ spawn_throw_block_if_free_02862F:
     STA.w SpriteXPosHigh_14E0,X             ;$02864A |/
     LDA.b #!Throwblock_53                   ;$02864D |\ Set the sprite to be a throw block.
     STA.b SpriteNumber_9E,X                 ;$02864F |/
-    JSL InitSpriteTables                    ;$028651 | Initialize the sprite tables.
+    JSL init_sprite_tables_07F7D2           ;$028651 | Initialize the sprite tables.
     LDA.b #$FF                              ;$028655 |\ Set the throw block's disappearance timer.
     STA.w SpriteStun_1540,X                 ;$028657 |/
     LDA.b #$08                              ;$02865A |\ Set the time to show the player picking something up.
@@ -1202,7 +1202,7 @@ create_sprite_from_block_0288DC:
     BCC +                                   ;$028949 ||   Hit a ? block with a vine inside
     INY                                     ;$02894B |/
 +   STY.w SPCIO3_1DFC                       ;$02894C |
-    JSL InitSpriteTables                    ;$02894F |
+    JSL init_sprite_tables_07F7D2           ;$02894F |
     INC.w SpriteOffscreenX_15A0,X           ;$028953 |
     LDA.b SpriteNumber_9E,X                 ;$028956 |
     CMP.b #!DirCoins_45                     ;$028958 |
@@ -1257,7 +1257,7 @@ create_sprite_from_block_0288DC:
     LDA.w key_wings_balloon_spr_0288D6,Y    ;$0289BA ||
     STA.b SpriteNumber_9E,X                 ;$0289BD ||
     PHA                                     ;$0289BF ||
-    JSL InitSpriteTables                    ;$0289C0 ||
+    JSL init_sprite_tables_07F7D2           ;$0289C0 ||
     PLA                                     ;$0289C4 ||
     CMP.b #!PBalloon_7D                     ;$0289C5 ||
     BNE .not_pballoon_0289CD                ;$0289C7 ||\
@@ -1479,7 +1479,7 @@ minor_sprites_and_loading_028AB1:
     STA.b SpriteYPosLow_D8,X                ;$028B59 ||
     LDA.w SpriteRespawnYPos_18C3+1          ;$028B5B ||
     STA.w SpriteYPosHigh_14D4,X             ;$028B5E ||
-    JSL InitSpriteTables                    ;$028B61 |/
+    JSL init_sprite_tables_07F7D2           ;$028B61 |/
 +   PLB                                     ;$028B65 ||
     RTL                                     ;$028B66 |
 
@@ -2720,7 +2720,7 @@ quakefy_sprite_029404:
     LDA.l sprite_to_spawn_01A7C9,X          ;$029497 ||
     PLX                                     ;$02949B ||
     STA.b SpriteNumber_9E,X                 ;$02949C ||
-    JSL LoadSpriteTables                    ;$02949E |/
+    JSL load_sprite_tables_07F78B           ;$02949E |/
 .CODE_0294A2:
     LDA.b #$C0
     LDY $0E                                 ;$0294A4 |
@@ -4439,7 +4439,7 @@ process_fireball_02A0AC:
     STA.b SpriteNumber_9E,X                 ;$02A12B |
     LDA.b #!StatusNormal_08                 ;$02A12D |
     STA.w SpriteStatus_14C8,X               ;$02A12F |
-    JSL InitSpriteTables                    ;$02A132 |
+    JSL init_sprite_tables_07F7D2           ;$02A132 |
     LDA.b #$D0                              ;$02A136 |
     STA.b SpriteYSpeed_AA,X                 ;$02A138 |
     JSR get_player_spr_relative_x_02848D    ;$02A13A |
@@ -5571,7 +5571,7 @@ CODE_02A8DF:
     PHX                                     ;$02A9A3 |
     LDA.b SpriteNumber_9E,X                 ;$02A9A4 |
     TAX                                     ;$02A9A6 |
-    LDA.l Sprite190FVals,X                  ;$02A9A7 |
+    LDA.l sprite_190f_vals_07F659,X         ;$02A9A7 |
     PLX                                     ;$02A9AB |
     AND.b #$40                              ;$02A9AC |
     BNE .dont_turn_into_coin_02A9C9         ;$02A9AE |\ branch if Don't turn into a coin with silver POW
@@ -5579,7 +5579,7 @@ CODE_02A8DF:
     STA.b SpriteNumber_9E,X                 ;$02A9B2 ||
     LDA.b #!StatusNormal_08                 ;$02A9B4 ||
     STA.w SpriteStatus_14C8,X               ;$02A9B6 ||
-    JSL InitSpriteTables                    ;$02A9B9 ||
+    JSL init_sprite_tables_07F7D2           ;$02A9B9 ||
     LDA.w SpriteYXPPCCCT_15F6,X             ;$02A9BD ||
     AND.b #$F1                              ;$02A9C0 ||
     ORA.b #$02                              ;$02A9C2 ||
@@ -5587,7 +5587,7 @@ CODE_02A8DF:
     BRA .init_silver_coin_02A9CD            ;$02A9C7 |/
 
 .dont_turn_into_coin_02A9C9:
-    JSL InitSpriteTables
+    JSL init_sprite_tables_07F7D2
 .init_silver_coin_02A9CD:
     LDA.b #$01
     STA.w SpriteOffscreenX_15A0,X           ;$02A9CF |
@@ -5922,7 +5922,7 @@ carry_sprite_and_erase_data_02ABF2:
     LDA.w SpriteYXPPCCCT_15F6,X             ;$02AC3A ||
     PHA                                     ;$02AC3D ||
     LDX.b #$00                              ;$02AC3E ||
-    JSL InitSpriteTables                    ;$02AC40 || init sprite slot 0
+    JSL init_sprite_tables_07F7D2           ;$02AC40 || init sprite slot 0
     PLA                                     ;$02AC44 ||
     STA.w SpriteYXPPCCCT_15F6               ;$02AC45 |/ NOTE: hardcoded slot 0
 .no_carried_02AC48:
@@ -6330,7 +6330,7 @@ CODE_02AF45:
     STA.w SpriteStatus_14C8,X               ;$02AF4E |
     LDA.b #!RotatingGrayPlat_A3             ;$02AF51 |
     STA.b SpriteNumber_9E,X                 ;$02AF53 |
-    JSL InitSpriteTables                    ;$02AF55 |
+    JSL init_sprite_tables_07F7D2           ;$02AF55 |
     LDA $00                                 ;$02AF59 |
     STA.b SpriteXPosLow_E4,X                ;$02AF5B |
     LDA $01                                 ;$02AF5D |
@@ -6388,7 +6388,7 @@ CODE_02AFAF:
     STA.w SpriteStatus_14C8,X               ;$02AFB8 |
     LDA.b #!EerieWave_39                    ;$02AFBB |
     STA.b SpriteNumber_9E,X                 ;$02AFBD |
-    JSL InitSpriteTables                    ;$02AFBF |
+    JSL init_sprite_tables_07F7D2           ;$02AFBF |
     LDY $04                                 ;$02AFC3 |
     LDA $00                                 ;$02AFC5 |
     CLC                                     ;$02AFC7 |
@@ -6468,7 +6468,7 @@ generate_fire_02B036:
     STA.w SpriteStatus_14C8,X               ;$02B04A |
     LDA.b #!StatueFireball_B3               ;$02B04D |
     STA.b SpriteNumber_9E,X                 ;$02B04F |
-    JSL InitSpriteTables                    ;$02B051 |
+    JSL init_sprite_tables_07F7D2           ;$02B051 |
     JSL get_RNG_01ACF7                      ;$02B055 |
     AND.b #$7F                              ;$02B059 |
     ADC.b #$20                              ;$02B05B |
@@ -6502,7 +6502,7 @@ generate_bullet_02B07C:
     STA.w SpriteStatus_14C8,X               ;$02B090 |
     LDA.b #!BulletBill_1C                   ;$02B093 |
     STA.b SpriteNumber_9E,X                 ;$02B095 |
-    JSL InitSpriteTables                    ;$02B097 |
+    JSL init_sprite_tables_07F7D2           ;$02B097 |
     JSL get_RNG_01ACF7                      ;$02B09B |
     PHA                                     ;$02B09F |
     AND.b #$7F                              ;$02B0A0 |
@@ -6578,7 +6578,7 @@ CODE_02B115:
     LDA.b #!StatusNormal_08                 ;$02B120 |
     STA.w SpriteStatus_14C8,Y               ;$02B122 |
     TYX                                     ;$02B125 |
-    JSL InitSpriteTables                    ;$02B126 |
+    JSL init_sprite_tables_07F7D2           ;$02B126 |
     LDX $0D                                 ;$02B12A |
     LDA.w DATA_02B0FA,X                     ;$02B12C |
     CLC                                     ;$02B12F |
@@ -6616,7 +6616,7 @@ generate_fish_02B15B:
     STA.w SpriteStatus_14C8,X               ;$02B16A |
     LDA.b #!FishFlying_17                   ;$02B16D |
     STA.b SpriteNumber_9E,X                 ;$02B16F |
-    JSL InitSpriteTables                    ;$02B171 |
+    JSL init_sprite_tables_07F7D2           ;$02B171 |
     LDA.b Layer1YPos_1C                     ;$02B175 |
     CLC                                     ;$02B177 |
     ADC.b #$C0                              ;$02B178 |
@@ -6673,7 +6673,7 @@ gen_super_koopa_02B1BC:
     STA.w SpriteStatus_14C8,X               ;$02B1CB |
     LDA.b #!SuperKoopaRed_71                ;$02B1CE |
     STA.b SpriteNumber_9E,X                 ;$02B1D0 |
-    JSL InitSpriteTables                    ;$02B1D2 |
+    JSL init_sprite_tables_07F7D2           ;$02B1D2 |
     JSL get_RNG_01ACF7                      ;$02B1D6 |
     PHA                                     ;$02B1DA |
     AND.b #$3F                              ;$02B1DB |
@@ -6711,7 +6711,7 @@ generate_bubble_02B207:
     STA.w SpriteStatus_14C8,X               ;$02B216 |
     LDA.b #!Bubble_9D                       ;$02B219 |
     STA.b SpriteNumber_9E,X                 ;$02B21B |
-    JSL InitSpriteTables                    ;$02B21D |
+    JSL init_sprite_tables_07F7D2           ;$02B21D |
     JSL get_RNG_01ACF7                      ;$02B221 |
     PHA                                     ;$02B225 |
     AND.b #$3F                              ;$02B226 |
@@ -6780,7 +6780,7 @@ CODE_02B288:
     STA.w SpriteStatus_14C8,X               ;$02B28A |
     LDA.b #!DolphinLong_41                  ;$02B28D |
     STA.b SpriteNumber_9E,X                 ;$02B28F |
-    JSL InitSpriteTables                    ;$02B291 |
+    JSL init_sprite_tables_07F7D2           ;$02B291 |
     JSL get_RNG_01ACF7                      ;$02B295 |
     AND.b #$7F                              ;$02B299 |
     ADC.b #$40                              ;$02B29B |
@@ -6828,7 +6828,7 @@ generate_eerie_02B2D6:
     STA.w SpriteStatus_14C8,X               ;$02B2E5 |
     LDA.b #!EerieStraight_38                ;$02B2E8 |
     STA.b SpriteNumber_9E,X                 ;$02B2EA |
-    JSL InitSpriteTables                    ;$02B2EC |
+    JSL init_sprite_tables_07F7D2           ;$02B2EC |
     JSL get_RNG_01ACF7                      ;$02B2F0 |
     AND.b #$7F                              ;$02B2F4 |
     ADC.b #$40                              ;$02B2F6 |
@@ -6881,7 +6881,7 @@ gen_para_enemy_02B329:
     INY                                     ;$02B347 |
 +   LDA.w sprite_ids_02B31F-2,Y             ;$02B348 |
     STA.b SpriteNumber_9E,X                 ;$02B34B |
-    JSL InitSpriteTables                    ;$02B34D |
+    JSL init_sprite_tables_07F7D2           ;$02B34D |
     LDA.b Layer1YPos_1C                     ;$02B351 |
     SEC                                     ;$02B353 |
     SBC.b #$20                              ;$02B354 |
@@ -6985,7 +6985,7 @@ launch_torpedo_02B3B6:
     STA.w SpriteYPosHigh_14D4,Y             ;$02B40A |
     PHX                                     ;$02B40D |
     TYX                                     ;$02B40E |
-    JSL InitSpriteTables                    ;$02B40F |
+    JSL init_sprite_tables_07F7D2           ;$02B40F |
     JSR get_player_spr_relative_x_02848D    ;$02B413 |
     TYA                                     ;$02B416 |
     STA.w SpriteDir_157C,X                  ;$02B417 |
@@ -7080,7 +7080,7 @@ shoot_bullet_02B466:
     STA.w SpriteYPosHigh_14D4,Y             ;$02B4D0 |
     PHX                                     ;$02B4D3 |
     TYX                                     ;$02B4D4 |
-    JSL InitSpriteTables                    ;$02B4D5 |
+    JSL init_sprite_tables_07F7D2           ;$02B4D5 |
     PLX                                     ;$02B4D9 |
     JSR show_shooter_smoke_02B4DE           ;$02B4DA |
 return_02B4DD:
@@ -7583,7 +7583,7 @@ CODE_02B82E:
     STA.w SpriteXPosHigh_14E0,Y             ;$02B846 |
     PHX                                     ;$02B849 |
     TYX                                     ;$02B84A |
-    JSL InitSpriteTables                    ;$02B84B |
+    JSL init_sprite_tables_07F7D2           ;$02B84B |
     LDX.w SpriteInterIndex_1695             ;$02B84F |
     LDA.b SpriteYPosLow_D8,X                ;$02B852 |
     STA.w SpriteYPosLow_D8,Y                ;$02B854 |
@@ -7814,7 +7814,7 @@ sprite_into_coin_02B9D9:
     STA.w SpriteStatus_14C8,Y               ;$02B9E0 |
     PHX                                     ;$02B9E3 |
     TYX                                     ;$02B9E4 |
-    JSL InitSpriteTables                    ;$02B9E5 |
+    JSL init_sprite_tables_07F7D2           ;$02B9E5 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$02B9E9 |
     AND.b #$F1                              ;$02B9EC |
     ORA.b #$02                              ;$02B9EE |
@@ -7947,7 +7947,7 @@ try_lick_berry_02B9FA:
     STA.b InteractionPtYPos_98+1            ;$02BAE4 |
     PHX                                     ;$02BAE6 |
     TYX                                     ;$02BAE7 |
-    JSL InitSpriteTables                    ;$02BAE8 |
+    JSL init_sprite_tables_07F7D2           ;$02BAE8 |
     INC.w Sprite_160E,X                     ;$02BAEC |
     LDA.w dscccccc_1662,X                   ;$02BAEF |
     AND.b #$F0                              ;$02BAF2 |
@@ -8892,7 +8892,7 @@ CODE_02C19A:
     STA $01                                 ;$02C1B6 |
     PHX                                     ;$02C1B8 |
     TYX                                     ;$02C1B9 |
-    JSL InitSpriteTables                    ;$02C1BA |
+    JSL init_sprite_tables_07F7D2           ;$02C1BA |
     LDX $02                                 ;$02C1BE |
     LDA $00                                 ;$02C1C0 |
     CLC                                     ;$02C1C2 |
@@ -9469,7 +9469,7 @@ preparing_split_02C582:
     STA.w SpriteYPosHigh_14D4,Y             ;$02C5DF ||
     PHX                                     ;$02C5E2 ||
     TYX                                     ;$02C5E3 ||
-    JSL InitSpriteTables                    ;$02C5E4 ||
+    JSL init_sprite_tables_07F7D2           ;$02C5E4 ||
     LDX.w ChuckSplitFlag_185E               ;$02C5E8 ||
     LDA.w DATA_02C57E,X                     ;$02C5EB ||
     STA.b SpriteXSpeed_B6,Y                 ;$02C5EE ||
@@ -12100,7 +12100,7 @@ CODE_02D978:
     LDA.w bubble_sprites_02D9A1,Y           ;$02D97A |
     STA.b SpriteNumber_9E,X                 ;$02D97D |
     PHA                                     ;$02D97F |
-    JSL InitSpriteTables                    ;$02D980 |
+    JSL init_sprite_tables_07F7D2           ;$02D980 |
     PLY                                     ;$02D984 |
     LDA.b #$20                              ;$02D985 |
     CPY.b #!Mushroom_74                     ;$02D987 |
@@ -12694,7 +12694,7 @@ gen_sumo_lightning_02DD8F:
     STA.w SpriteYPosHigh_14D4,Y             ;$02DDB6 |
     PHX                                     ;$02DDB9 |
     TYX                                     ;$02DDBA |
-    JSL InitSpriteTables                    ;$02DDBB |
+    JSL init_sprite_tables_07F7D2           ;$02DDBB |
     LDA.b #$10                              ;$02DDBF |
     STA.w SpriteDisableTimer_1FE2,X         ;$02DDC1 |
     PLX                                     ;$02DDC4 |
@@ -13084,7 +13084,7 @@ jumping_piranha_main_02E0C5:
     RTL                                     ;$02E0CC |
 
 CODE_02E0CD:
-    JSL LoadSpriteTables
+    JSL load_sprite_tables_07F78B
     LDA.b SpriteYXPPCCCT_64                 ;$02E0D1 |
     PHA                                     ;$02E0D3 |
     LDA.b #!Priority1_10                    ;$02E0D4 |
@@ -13562,7 +13562,7 @@ return_02E462:
 CODE_02E463:
     LDA.b SpritePhase_C2,X
     STA.b SpriteNumber_9E,X                 ;$02E465 |
-    JSL InitSpriteTables                    ;$02E467 |
+    JSL init_sprite_tables_07F7D2           ;$02E467 |
     LDA.b #$D0                              ;$02E46B |
     STA.b SpriteYSpeed_AA,X                 ;$02E46D |
     JSR CODE_02D4FA                         ;$02E46F |
@@ -14503,7 +14503,7 @@ CODE_02EAF2:
     LDA.w SpriteYPosHigh_14D4,X             ;$02EB12 |
     STA.w SpriteYPosHigh_14D4,Y             ;$02EB15 |
     TYX                                     ;$02EB18 |
-    JSL InitSpriteTables                    ;$02EB19 |
+    JSL init_sprite_tables_07F7D2           ;$02EB19 |
     LDA.b #$30                              ;$02EB1D |
     STA.w SpritePlayerContact_154C,X        ;$02EB1F |
     LDA.b #$D0                              ;$02EB22 |
@@ -14826,7 +14826,7 @@ CODE_02ED93:
     STA.w SpriteXPosHigh_14E0,Y             ;$02EDC1 |
     PHX                                     ;$02EDC4 |
     TYX                                     ;$02EDC5 |
-    JSL InitSpriteTables                    ;$02EDC6 |
+    JSL init_sprite_tables_07F7D2           ;$02EDC6 |
     PLX                                     ;$02EDCA |
 CODE_02EDCB:
     DEC $00
@@ -15087,7 +15087,7 @@ ADDR_02EF7B:
     STA.w SpriteYPosHigh_14D4,Y             ;$02EF98 |
     PHX                                     ;$02EF9B |
     TYX                                     ;$02EF9C |
-    JSL InitSpriteTables                    ;$02EF9D |
+    JSL init_sprite_tables_07F7D2           ;$02EF9D |
     LDA.b #$E0                              ;$02EFA1 |
     STA.b SpriteYSpeed_AA,X                 ;$02EFA3 |
     INC.w SpriteDir_157C,X                  ;$02EFA5 |
@@ -15919,7 +15919,7 @@ CODE_02F553:
     STA.w SpriteStatus_14C8,Y               ;$02F55A |
     PHX                                     ;$02F55D |
     TYX                                     ;$02F55E |
-    JSL InitSpriteTables                    ;$02F55F |
+    JSL init_sprite_tables_07F7D2           ;$02F55F |
     LDA.b #$BB                              ;$02F563 |
     STA.b SpriteXPosLow_E4,X                ;$02F565 |
     LDA.b #$00                              ;$02F567 |

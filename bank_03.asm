@@ -231,7 +231,7 @@ CODE_03818B:
     INC.b SpritePhase_C2,X                  ;$038190 |
     LDA.b #$08                              ;$038192 |
     STA.w SpriteStun_1540,X                 ;$038194 |
-    JSL LoadSpriteTables                    ;$038197 |
+    JSL load_sprite_tables_07F78B           ;$038197 |
     INC.w Sprite_1534,X                     ;$03819B |
     LDA.w Sprite_1534,X                     ;$03819E |
     CMP.b #$03                              ;$0381A1 |
@@ -1239,7 +1239,7 @@ CODE_038964:
     PHA                                     ;$038975 |
     LDA.b #!BlueKoopa_02                    ;$038976 |
     STA.b SpriteNumber_9E,X                 ;$038978 |
-    JSL InitSpriteTables                    ;$03897A |
+    JSL init_sprite_tables_07F7D2           ;$03897A |
     PLA                                     ;$03897E |
     STA.w SpriteDir_157C,X                  ;$03897F |
     SEC                                     ;$038982 |
@@ -1460,7 +1460,7 @@ CODE_038ACB:
     ADC.w bwser_fire_disp_x_hi_038AC9,X     ;$038B02 |
     STA.w SpriteXPosHigh_14E0,Y             ;$038B05 |
     TYX                                     ;$038B08 |
-    JSL InitSpriteTables                    ;$038B09 |
+    JSL init_sprite_tables_07F7D2           ;$038B09 |
     PLX                                     ;$038B0D |
     LDA.b SpriteYPosLow_D8,X                ;$038B0E |
     SEC                                     ;$038B10 |
@@ -3598,7 +3598,7 @@ kill_reznor_039ABB:
     STA.w SpriteYPosHigh_14D4,Y             ;$039AE9 |
     PHX                                     ;$039AEC |
     TYX                                     ;$039AED |
-    JSL InitSpriteTables                    ;$039AEE |
+    JSL init_sprite_tables_07F7D2           ;$039AEE |
     LDA.b #$C0                              ;$039AF2 |
     STA.b SpriteYSpeed_AA,X                 ;$039AF4 |
     PLX                                     ;$039AF6 |
@@ -4424,7 +4424,7 @@ CODE_03A0C3:
     RTS                                     ;$03A0F0 |
 
 CODE_03A0F1:
-    JSL InitSpriteTables
+    JSL init_sprite_tables_07F7D2
     STZ.w SpriteOffscreenX_15A0,X           ;$03A0F5 |
     LDA.b #$80                              ;$03A0F8 |
     STA.b SpriteYPosLow_D8,X                ;$03A0FA |
@@ -5143,7 +5143,7 @@ CODE_03A61D:
     STA.w SpriteYPosHigh_14D4+8             ;$03A641 | NOTE: hardcoded slot 8
     PHX                                     ;$03A644 |
     LDX.b #$08                              ;$03A645 |
-    JSL InitSpriteTables                    ;$03A647 | init slot 8
+    JSL init_sprite_tables_07F7D2           ;$03A647 | init slot 8
     PLX                                     ;$03A64B |
     RTS                                     ;$03A64C |
 
@@ -5405,7 +5405,7 @@ CODE_03A7F6:
     STA.w SpriteYPosHigh_14D4,Y             ;$03A81C |
     PHX                                     ;$03A81F |
     TYX                                     ;$03A820 |
-    JSL InitSpriteTables                    ;$03A821 |
+    JSL init_sprite_tables_07F7D2           ;$03A821 |
     INC.b SpritePhase_C2,X                  ;$03A825 |
     ASL.w dnctswye_1686,X                   ;$03A827 |
     LSR.w dnctswye_1686,X                   ;$03A82A |
@@ -5542,7 +5542,7 @@ CODE_03A8E3:
     STA.w SpriteYPosHigh_14D4,Y             ;$03A90F |
     PHX                                     ;$03A912 |
     TYX                                     ;$03A913 |
-    JSL InitSpriteTables                    ;$03A914 |
+    JSL init_sprite_tables_07F7D2           ;$03A914 |
     LDA.b #$C0                              ;$03A918 |
     STA.b SpriteYSpeed_AA,X                 ;$03A91A |
     STZ.w SpriteDir_157C,X                  ;$03A91C |
@@ -5908,7 +5908,7 @@ CODE_03AC63:
     STA.w SpriteYPosHigh_14D4+8             ;$03AC87 | NOTE: hardcoded slot 8
     PHX                                     ;$03AC8A |
     LDX.b #$08                              ;$03AC8B |
-    JSL InitSpriteTables                    ;$03AC8D | init slot 8
+    JSL init_sprite_tables_07F7D2           ;$03AC8D | init slot 8
     PLX                                     ;$03AC91 |
     RTS                                     ;$03AC92 |
 
@@ -6417,7 +6417,7 @@ CODE_03B02B:
     ADC.w DATA_03B015,X                     ;$03B05C |
     STA.w SpriteXPosHigh_14E0,Y             ;$03B05F |
     TYX                                     ;$03B062 |
-    JSL InitSpriteTables                    ;$03B063 |
+    JSL init_sprite_tables_07F7D2           ;$03B063 |
     LDY $02                                 ;$03B067 |
     LDA.w DATA_03B017,Y                     ;$03B069 |
     STA.b SpriteXSpeed_B6,X                 ;$03B06C |
@@ -7837,7 +7837,7 @@ ADDR_03C05C:
     STA.w SpriteYPosHigh_14D4,X             ;$03C07C |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$03C07F |
     PHA                                     ;$03C082 |
-    JSL InitSpriteTables                    ;$03C083 |
+    JSL init_sprite_tables_07F7D2           ;$03C083 |
     PLA                                     ;$03C087 |
     AND.b #$FE                              ;$03C088 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$03C08A |
@@ -8160,7 +8160,7 @@ generate_1_up_03C2E6:
     STA.b SpriteYPosLow_D8,X                ;$03C2FA |
     LDA.b PlayerYPos_96+1                   ;$03C2FC |
     STA.w SpriteYPosHigh_14D4,X             ;$03C2FE |
-    JSL InitSpriteTables                    ;$03C301 |
+    JSL init_sprite_tables_07F7D2           ;$03C301 |
     LDA.b #$10                              ;$03C305 |
     STA.w SpritePlayerContact_154C,X        ;$03C307 |
     JSR popup_mushroom_03C334               ;$03C30A |
@@ -8173,7 +8173,7 @@ invis_mushroom_03C30F:
     BCC return_03C347                       ;$03C316 |
     LDA.b #!Mushroom_74                     ;$03C318 |
     STA.b SpriteNumber_9E,X                 ;$03C31A |
-    JSL InitSpriteTables                    ;$03C31C |
+    JSL init_sprite_tables_07F7D2           ;$03C31C |
     LDA.b #$20                              ;$03C320 |
     STA.w SpritePlayerContact_154C,X        ;$03C322 |
     LDA.b SpriteYPosLow_D8,X                ;$03C325 |
@@ -8725,7 +8725,7 @@ CODE_03C7D0:
     STA.w SpriteYPosHigh_14D4,Y             ;$03C7EB |
     PHX                                     ;$03C7EE |
     TYX                                     ;$03C7EF |
-    JSL InitSpriteTables                    ;$03C7F0 |
+    JSL init_sprite_tables_07F7D2           ;$03C7F0 |
     PLX                                     ;$03C7F4 |
     PHX                                     ;$03C7F5 |
     LDA.w Sprite_1534,X                     ;$03C7F6 |
@@ -9251,7 +9251,7 @@ CODE_03CBB3:
     STA.w SpriteNumber_9E,Y                 ;$03CBBB |
     PHX                                     ;$03CBBE |
     TYX                                     ;$03CBBF |
-    JSL InitSpriteTables                    ;$03CBC0 |
+    JSL init_sprite_tables_07F7D2           ;$03CBC0 |
     PLX                                     ;$03CBC4 |
     LDA.b #!StatusNormal_08                 ;$03CBC5 |
     STA.w SpriteStatus_14C8,Y               ;$03CBC7 |
@@ -9390,7 +9390,7 @@ CODE_03CCE8:
     STA.w SpriteNumber_9E,Y                 ;$03CCEF |
     PHX                                     ;$03CCF2 |
     TYX                                     ;$03CCF3 |
-    JSL InitSpriteTables                    ;$03CCF4 |
+    JSL init_sprite_tables_07F7D2           ;$03CCF4 |
     PLX                                     ;$03CCF8 |
     LDA.w DATA_03CCE0,Y                     ;$03CCF9 |
     STA.w SpriteAnimationTimer_1570,Y       ;$03CCFC |
