@@ -3448,7 +3448,7 @@ animated_tile_data_05B999:
     dw $9500,$9500,$9500,$9500
     dw $9D00,$9F00,$A100,$A300
     
-mode_7_lava_tile_pointers_05BA39:
+mode_7_lava_tile_ptrs_05BA39:
     dw $8E80,$9080,$9280,$9480
     dw $7D00,$7F00,$8100,$8300
     dw $8300,$8100,$7F00,$7D00 

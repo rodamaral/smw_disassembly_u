@@ -2828,7 +2828,7 @@ DMA_mode_7_animations_0098A9:               ;        \
     STA.w $4320                             ;$0098C0 |
     LDA.w #$7800                            ;$0098C3 | Set VRAM destination address $7800
     STA.w $2116                             ;$0098C6 |
-    LDA.l mode_7_lava_tile_pointers_05BA39,X ;$0098C9 | Load the lava animation pointer and
+    LDA.l mode_7_lava_tile_ptrs_05BA39,X    ;$0098C9 | Load the lava animation pointer and
     STA.w $4322                             ;$0098CD | Store it to the DMA source
     LDY.b #$7E                              ;$0098D0 | Set the DMA source bank to $7E
     STY.w $4324                             ;$0098D2 |
