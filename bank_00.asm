@@ -2828,7 +2828,7 @@ DMA_mode_7_animations_0098A9:               ;        \
     STA.w $4320                             ;$0098C0 |
     LDA.w #$7800                            ;$0098C3 | Set VRAM destination address $7800
     STA.w $2116                             ;$0098C6 |
-    LDA.l mode_7_lava_tile_pointers,X       ;$0098C9 | Load the lava animation pointer and 
+    LDA.l mode_7_lava_tile_pointers_05BA39,X ;$0098C9 | Load the lava animation pointer and
     STA.w $4322                             ;$0098CD | Store it to the DMA source
     LDY.b #$7E                              ;$0098D0 | Set the DMA source bank to $7E
     STY.w $4324                             ;$0098D2 |
@@ -3808,11 +3808,11 @@ load_layer3_009FB8:
     CLC                                     ;$00A02B ||
     ADC $01                                 ;$00A02C ||
     TAX                                     ;$00A02E ||
-    LDA.l Layer3Ptr,X                       ;$00A02F ||
+    LDA.l layer3_ptr_059000,X               ;$00A02F ||
     STA $00                                 ;$00A033 ||
-    LDA.l Layer3Ptr+1,X                     ;$00A035 ||
+    LDA.l layer3_ptr_059000+1,X             ;$00A035 ||
     STA $01                                 ;$00A039 ||
-    LDA.l Layer3Ptr+2,X                     ;$00A03B ||
+    LDA.l layer3_ptr_059000+2,X             ;$00A03B ||
     STA $02                                 ;$00A03F ||
     JSR DMA_stripe_image_00871E             ;$00A041 ||
 +   RTS                                     ;$00A041 |/
@@ -10821,7 +10821,7 @@ no_layer_collision_00E98C:                  ;        |
     CMP.w #$00FA                            ;$00E995 || and the player is touching the side of the screen,
     SEP #$20                                ;$00E998 || A->8
     BCC set_edge_blocked_side_00E9FB        ;$00E99A ||
-    JSL side_exit_level                     ;$00E99C |/ exit the level
+    JSL side_exit_level_05B160              ;$00E99C |/ exit the level
     RTS                                     ;$00E9A0 /
 
 .no_side_exits
@@ -12366,7 +12366,7 @@ get_level_bit_flag_00F3B2:
     LDA.w Translevel_13BF                   ;$00F3B9 | Load the current level,
     AND.b #$07                              ;$00F3BC |
     TAX                                     ;$00F3BE |
-    LDA.l level_bit_masks,X                 ;$00F3BF | and get the bit mask for the level bit flag table.
+    LDA.l level_bit_masks_05B35B,X          ;$00F3BF | and get the bit mask for the level bit flag table.
     RTS                                     ;$00F3C3 /
 
 process_horizontal_pipe_00F3C4:

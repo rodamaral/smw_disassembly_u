@@ -1,6 +1,6 @@
 ORG $058000
 
-TilesetMAP16Loc:
+tileset_map16_loc_058000:
     db $70,$8B,$00,$BC,$00,$C8,$00,$D4
     db $00,$E3,$00,$E3,$00,$C8,$70,$8B
     db $00,$C8,$00,$D4,$00,$D4,$00,$D4
@@ -98,7 +98,7 @@ load_level_layers_05809E:
     TAY                                     ;$0580E2 ||
     LDA.w #$0007                            ;$0580E3 ||
     STA $00                                 ;$0580E6 ||
-    LDA.l map16_app_table,X                 ;$0580E8 ||
+    LDA.l map16_app_table_058776,X          ;$0580E8 ||
 -   STA.w Map16Pointers_0FBE,Y              ;$0580EC ||\
     INY                                     ;$0580EF |||
     INY                                     ;$0580F0 |||
@@ -237,7 +237,7 @@ CODE_0581FB:
     REP #$20                                ;$058214 | A->16
     LDA.w #$E55E                            ;$058216 |
     STA.b SlopesPtr_82                      ;$058219 |
-    LDA.l TilesetMAP16Loc,X                 ;$05821B |
+    LDA.l tileset_map16_loc_058000,X        ;$05821B |
     STA $00                                 ;$05821F |
     LDA.w #$8000                            ;$058221 |
     STA $02                                 ;$058224 |
@@ -412,7 +412,7 @@ load_level_0583AC:
     LDA.b [Layer1DataPtr_65],Y              ;$0583C9 |
     CMP.b #$FF                              ;$0583CB |
     BEQ +                                   ;$0583CD |\
-    JSR LoadLevelData                       ;$0583CF |/
+    JSR load_level_data_0585FF              ;$0583CF |/
 +   SEP #$30                                ;$0583D2 | AXY->8
     LDA.w LevelModeSetting_1925             ;$0583D4 |
     BEQ .done_058412                        ;$0583D7 |
@@ -449,40 +449,40 @@ load_level_0583AC:
     PLP                                     ;$058415 |
     RTS                                     ;$058416 |
 
-VerticalTable:
+vertical_table_058417:
     db $00,$00,$80,$01,$81,$02,$82,$03
     db $83,$00,$01,$00,$00,$01,$00,$00
     db $00,$00,$00,$00,$00,$00,$00,$00
     db $00,$00,$00,$00,$00,$00,$00,$80
-LevMainScrnTbl:
+lev_main_scrn_tbl_058437:
     db $15,$15,$17,$15,$15,$15,$17,$15
     db $17,$15,$15,$15,$15,$15,$04,$04
     db $15,$17,$15,$15,$15,$15,$15,$15
     db $15,$15,$15,$15,$15,$15,$01,$02
-LevSubScrnTbl:
+lev_sub_scrn_tbl_058457:
     db $02,$02,$00,$02,$02,$02,$00,$02
     db $00,$00,$02,$00,$02,$02,$13,$13
     db $00,$00,$02,$02,$02,$02,$02,$02
     db $02,$02,$02,$02,$02,$02,$16,$15
-LevCGADSUBtable:
+lev_cgadsu_btable_058477:
     db $24,$24,$24,$24,$24,$24,$20,$24
     db $24,$20,$24,$20,$70,$70,$24,$24
     db $20,$FF,$24,$24,$24,$24,$24,$24
     db $24,$24,$24,$24,$24,$24,$21,$22
-SpecialLevTable:
+special_lev_table_058497:
     db $00,$00,$00,$00,$00,$00,$00,$00
     db $00,$C0,$00,$80,$00,$00,$00,$00
     db $C1,$00,$00,$00,$00,$00,$00,$00
     db $00,$00,$00,$00,$00,$00,$00,$00
-LevXYPPCCCTtbl:
+lev_xyppccc_ttbl_0584B7:
     db $20,$20,$20,$30,$30,$30,$30,$30
     db $30,$30,$30,$30,$30,$30,$20,$20
     db $30,$30,$30,$30,$30,$30,$30,$30
     db $30,$30,$30,$30,$30,$30,$30,$30
-TimerTable:
+timer_table_0584D7:
     db $00,$02,$03,$04
 
-LevelMusicTable:
+level_music_table_0584DB:
     db $02,$06,$01,$08,$07,$03,$05,$12
 
 CODE_0584E3:
@@ -504,17 +504,17 @@ CODE_0584E3:
     AND.b #$1F                              ;$0584F9 |
     STA.w LevelModeSetting_1925             ;$0584FB |
     TAX                                     ;$0584FE |
-    LDA.l LevXYPPCCCTtbl,X                  ;$0584FF |
+    LDA.l lev_xyppccc_ttbl_0584B7,X         ;$0584FF |
     STA.b SpriteYXPPCCCT_64                 ;$058503 |
-    LDA.l LevMainScrnTbl,X                  ;$058505 |
+    LDA.l lev_main_scrn_tbl_058437,X        ;$058505 |
     STA.w ThroughMain_0D9D                  ;$058509 |
-    LDA.l LevSubScrnTbl,X                   ;$05850C |
+    LDA.l lev_sub_scrn_tbl_058457,X         ;$05850C |
     STA.w ThroughSub_0D9E                   ;$058510 |
-    LDA.l LevCGADSUBtable,X                 ;$058513 |
+    LDA.l lev_cgadsu_btable_058477,X        ;$058513 |
     STA.b ColorSettings_40                  ;$058517 |
-    LDA.l SpecialLevTable,X                 ;$058519 |
+    LDA.l special_lev_table_058497,X        ;$058519 |
     STA.w IRQNMICommand_0D9B                ;$05851D |
-    LDA.l VerticalTable,X                   ;$058520 |
+    LDA.l vertical_table_058417,X           ;$058520 |
     STA.b ScreenMode_5B                     ;$058524 |
     LSR                                     ;$058526 |
     LDA.b LevelScreens_5D                   ;$058527 |
@@ -544,7 +544,7 @@ CODE_0584E3:
     LSR                                     ;$05854D |
     AND.b #$07                              ;$05854E |
     TAX                                     ;$058550 |
-    LDA.l LevelMusicTable,X                 ;$058551 |
+    LDA.l level_music_table_0584DB,X        ;$058551 |
     LDX.w MusicBackup_0DDA                  ;$058555 |
     BPL +                                   ;$058558 |\
     ORA.b #$80                              ;$05855A |/
@@ -572,7 +572,7 @@ CODE_0584E3:
     TAX                                     ;$05857D |
     LDA.w SublevelCount_141A                ;$05857E |
     BNE +                                   ;$058581 |\
-    LDA.l TimerTable,X                      ;$058583 ||
+    LDA.l timer_table_0584D7,X              ;$058583 ||
     STA.w InGameTimerHundreds_0F31          ;$058587 ||
     STZ.w InGameTimerTens_0F32              ;$05858A ||
     STZ.w InGameTimerOnes_0F33              ;$05858D |/
@@ -640,7 +640,7 @@ CODE_0585E2:
 return_0585FE:
     RTS
 
-LoadLevelData:
+load_level_data_0585FF:
     SEP #$30                                ;$elData | AXY->8
     LDY.b #$00                              ;$058601 |
     LDA.b [Layer1DataPtr_65],Y              ;$058603 |
@@ -745,35 +745,35 @@ CODE_05863E:
     STA.b Map16HighPtr_6E+2                 ;$0586B9 |
     LDA $0A                                 ;$0586BB |
     AND.b #$10                              ;$0586BD |
-    BEQ LoadNoHiCoord                       ;$0586BF |
+    BEQ load_no_hi_coord_0586C5             ;$0586BF |
     INC.b Map16LowPtr_6B+1                  ;$0586C1 |
     INC.b Map16HighPtr_6E+1                 ;$0586C3 |
-LoadNoHiCoord:
+load_no_hi_coord_0586C5:
     LDA.b LvlLoadObjNo_5A
-    BNE LevLoadJsrNrm                       ;$0586C7 |
-    JSR LevLoadExtObj                       ;$0586C9 |
-    JMP LevLoadContinue                     ;$0586CC |
+    BNE lev_load_jsr_nrm_0586CF             ;$0586C7 |
+    JSR lev_load_ext_obj_0586E3             ;$0586C9 |
+    JMP lev_load_continue_0586D2            ;$0586CC |
 
-LevLoadJsrNrm:
-    JSR LevLoadNrmObj
-LevLoadContinue:
+lev_load_jsr_nrm_0586CF:
+    JSR lev_load_nrm_obj_0586EA
+lev_load_continue_0586D2:
     SEP #$20                                ;$ntinue | A->8
     REP #$10                                ;$0586D4 | XY->16
     LDY.w #$0000                            ;$0586D6 |
     LDA.b [Layer1DataPtr_65],Y              ;$0586D9 |
     CMP.b #$FF                              ;$0586DB |
-    BEQ LevelDataEnd                        ;$0586DD |
-    JMP LoadLevelData                       ;$0586DF |
+    BEQ level_data_end_0586E2               ;$0586DD |
+    JMP load_level_data_0585FF              ;$0586DF |
 
-LevelDataEnd:
+level_data_end_0586E2:
     RTS
 
-LevLoadExtObj:
+lev_load_ext_obj_0586E3:
     SEP #$30                                ;$ExtObj | AXY->8
     JSL CODE_0DA100                         ;$0586E5 |
     RTS                                     ;$0586E9 |
 
-LevLoadNrmObj:
+lev_load_nrm_obj_0586EA:
     SEP #$30                                ;$NrmObj | AXY->8
     JSL CODE_0DA40F                         ;$0586EC |
     RTS                                     ;$0586F0 |
@@ -850,7 +850,7 @@ process_level_mode_setting_0586F1:
     PLP
     RTL                                     ;$058775 |
 
-map16_app_table:
+map16_app_table_058776:
     db $B0,$8A,$E0,$84,$F0,$8A,$30,$8B
 
 set_map16_for_VRAM_upload_05877E:
@@ -888,7 +888,7 @@ set_map16_for_VRAM_upload_05877E:
     TAY                                     ;$0587B1 |
     LDA.w #$0007                            ;$0587B2 |
     STA $00                                 ;$0587B5 |
-    LDA.l map16_app_table,X                 ;$0587B7 |
+    LDA.l map16_app_table_058776,X          ;$0587B7 |
 -   STA.w Map16Pointers_0FBE,Y              ;$0587BB |
     INY                                     ;$0587BE |
     INY                                     ;$0587BF |
@@ -1075,7 +1075,7 @@ load_level_layer2_058955:
     LDA.w LevelModeSetting_1925             ;$058957 |
     JSL execute_pointer_long_0086FA         ;$05895A |
 
-PtrsLong05895E:
+ptrs_long_05895E:
     dl horizontal_without_layer2_058D7A     ;$05895E | 00
     dl horizontal_layer2_058B8D             ;$058961 | 01
     dl horizontal_layer2_058B8D             ;$058964 | 02
@@ -1757,7 +1757,7 @@ DATA_058E19:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF
 
-Layer3Ptr:
+layer3_ptr_059000:
     dl DATA_059549
     dl DATA_059549
     dl DATA_059087
@@ -2931,7 +2931,7 @@ mario_to_yoshi_island_05B15A:
     PLB
     LDA.b #$8E                              ;$05B15B |
     STA.w OWPlayerYPos_1F19                 ;$05B15D |
-side_exit_level:
+side_exit_level_05B160:
     STZ.w OverworldOverride_0109            ;$05B160 |
     LDA.b #!ExitNothing_00                  ;$05B163 |
 exit_level_05B165:
@@ -3181,7 +3181,7 @@ collect_1_coin_05B34A:
 return_05B35A:
     RTL
 
-level_bit_masks:
+level_bit_masks_05B35B:
     db $80,$40,$20,$10,$08,$04,$02,$01
 
     TYA                                     ;$05B363 |
@@ -3194,7 +3194,7 @@ level_bit_masks:
     TAX                                     ;$05B36B |
     LDA.w OWEventsActivated_1F02,X          ;$05B36C |
     PLX                                     ;$05B36F |
-    AND.l level_bit_masks,X                 ;$05B370 |
+    AND.l level_bit_masks_05B35B,X          ;$05B370 |
     RTL                                     ;$05B374 |
 
 DATA_05B375:
@@ -3312,7 +3312,7 @@ DATA_05B375:
     db $FC,$28,$46,$38,$47,$38,$AE,$39
     db $AF,$39,$C5
 
-B5L3TMAP1:
+b5_layer3_tilemap_1_05B6F8:
     db $39,$C6,$39,$BF,$39,$FF
 
 DATA_05B6FE:
@@ -3448,7 +3448,7 @@ animated_tile_data_05B999:
     dw $9500,$9500,$9500,$9500
     dw $9D00,$9F00,$A100,$A300
     
-mode_7_lava_tile_pointers:
+mode_7_lava_tile_pointers_05BA39:
     dw $8E80,$9080,$9280,$9480
     dw $7D00,$7F00,$8100,$8300
     dw $8300,$8100,$7F00,$7D00 
