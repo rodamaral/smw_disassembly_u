@@ -314,7 +314,7 @@ CODE_0381F5:
     PHA                                     ;$038229 |
     PLB                                     ;$03822A |
     LDA.b #$FF                              ;$03822B |
-    JSL ShatterBlock                        ;$03822D |
+    JSL shatter_block_028663                ;$03822D |
     PLB                                     ;$038231 |
     PLX                                     ;$038232 |
     LDA.b #!SFXEnemyHurt_28                 ;$038233 |
@@ -1437,7 +1437,7 @@ CODE_038ACB:
     ADC.b Frame_13                          ;$038ACE |
     AND.b #$7F                              ;$038AD0 |
     BNE return_038B24                       ;$038AD2 |
-    JSL FindFreeSprSlot                     ;$038AD4 |
+    JSL find_free_spr_slot_02A9E4           ;$038AD4 |
     BMI return_038B24                       ;$038AD8 |
     LDA.b #!SFXFireSpit_17                  ;$038ADA |
     STA.w SPCIO3_1DFC                       ;$038ADC |
@@ -2911,7 +2911,7 @@ rex_star_kill_0395F2:
     LDA.b #$08                              ;$03960D |
     STA.w StarKillCounter_18D2              ;$03960F |
 ADDR_039612:
-    JSL GivePoints
+    JSL give_points_02ACE5
     LDY.w StarKillCounter_18D2              ;$039616 |
     CPY.b #$08                              ;$039619 |
     BCS return_039623                       ;$03961B |
@@ -2945,7 +2945,7 @@ CODE_03963F:
     BCC CODE_039646                         ;$039642 |
     LDA.b #$08                              ;$039644 |
 CODE_039646:
-    JSL GivePoints
+    JSL give_points_02ACE5
     PLY                                     ;$03964A |
     RTS                                     ;$03964B |
 
@@ -3582,7 +3582,7 @@ kill_reznor_039ABB:
     STA.w SPCIO0_1DF9                       ;$039ABD |
     STZ.w SpriteLava_1558,X                 ;$039AC0 |
     INC.w Sprite_151C,X                     ;$039AC3 |
-    JSL FindFreeSprSlot                     ;$039AC6 |
+    JSL find_free_spr_slot_02A9E4           ;$039AC6 |
     BMI return_039AF7                       ;$039ACA |
     LDA.b #!StatusFall_02                   ;$039ACC |
     STA.w SpriteStatus_14C8,Y               ;$039ACE |
@@ -7858,7 +7858,7 @@ CODE_03C09B:
 CODE_03C0A7:
     JSL collect_1_coin_05B34A
     LDA.b #$01                              ;$03C0AB |
-    JSL GivePoints                          ;$03C0AD |
+    JSL give_points_02ACE5                  ;$03C0AD |
     RTS                                     ;$03C0B1 |
 
 DATA_03C0B2:
@@ -9245,7 +9245,7 @@ chuck_spr_gen_speed_lo_03CBB1:
     db $18,$E8
 
 CODE_03CBB3:
-    JSL FindFreeSprSlot
+    JSL find_free_spr_slot_02A9E4
     BMI return_03CC08                       ;$03CBB7 |
     LDA.b #!Football_1B                     ;$03CBB9 |
     STA.w SpriteNumber_9E,Y                 ;$03CBBB |
@@ -9577,7 +9577,7 @@ CODE_03CEA7:
     BMI CODE_03CEED                         ;$03CEB1 |
     JSL display_contact_gfx_01AB99          ;$03CEB3 |
     LDA.b #$02                              ;$03CEB7 |
-    JSL GivePoints                          ;$03CEB9 |
+    JSL give_points_02ACE5                  ;$03CEB9 |
     JSL boost_mario_speed_01AA33            ;$03CEBD |
     LDA.b #!SFXSpinJumpSpiky_02             ;$03CEC1 |
     STA.w SPCIO0_1DF9                       ;$03CEC3 |

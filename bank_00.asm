@@ -11668,7 +11668,7 @@ foot_on_solid_tile_or_sprite_00EEE1:
     BEQ +                                   ;$00EF85 ||
     LDA.w YoshiCanStomp_18E7                ;$00EF87 ||
     BEQ +                                   ;$00EF8A ||
-    JSL YoshiStompRoutine                   ;$00EF8C ||
+    JSL yoshi_stomp_routine_0286BF          ;$00EF8C ||
     LDA.b #!SFXYoshiStompsEnemy_25          ;$00EF90 ||
     STA.w SPCIO3_1DFC                       ;$00EF92 |/
 +   STZ.w SpriteStompCounter_1697           ;$00EF95 |
@@ -13533,7 +13533,7 @@ level_end_spr_coins_00FBAC:
     CMP.b #$0D                              ;$00FC08 |
     BCC +                                   ;$00FC0A |\
     LDA.b #$0D                              ;$00FC0C ||
-+   JSL GivePoints                          ;$00FC0E |/
++   JSL give_points_02ACE5                  ;$00FC0E |/
     LDA.w SilverCoinsCollected_18DD         ;$00FC12 |
     CLC                                     ;$00FC15 |
     ADC.b #$02                              ;$00FC16 |
@@ -13596,7 +13596,7 @@ spawn_mounted_yoshi_00FC7A:
     LDA.w SpriteMemorySetting_1692          ;$00FC88 ||
     CMP.b #$0A                              ;$00FC8B ||
     BEQ +                                   ;$00FC8D || skip if 
-    JSL FindFreeSprSlot                     ;$00FC8F ||
+    JSL find_free_spr_slot_02A9E4           ;$00FC8F ||
     TYX                                     ;$00FC93 ||
     BPL +                                   ;$00FC94 ||
     LDX.b #$03                              ;$00FC96 |/ fallback to slot 3 is all are taken

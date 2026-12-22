@@ -708,7 +708,7 @@ init_lakitu_01846B:
     STA.w SpriteRespawnYPos_18C3            ;$018492 |
     LDA.w SpriteYPosHigh_14D4,X             ;$018495 |
     STA.w SpriteRespawnYPos_18C3+1          ;$018498 |
-    JSL FindFreeSprSlot                     ;$01849B |
+    JSL find_free_spr_slot_02A9E4           ;$01849B |
     BMI init_monty_mole_0184CE              ;$01849F |\ Find an empty slot for Lakitu's cloud
     STY.w LakituCloudSlot_18E1              ;$0184A1 || If there isn't one, let the Lakitu spawn anyway
     LDA.b #!LakituCloud_87                  ;$0184A4 ||
@@ -1131,19 +1131,19 @@ bank3_spr_handler_01878E:
     RTS                                     ;$018792 |
 
 main_banzai_ball_gray_plat_018793:
-    JSL BanzaiPRotating
+    JSL banzai_p_rotating_02D617
     RTS                                     ;$018797 |
 
 main_bubble_with_sprite_018798:
-    JSL BubbleSpriteMain
+    JSL bubble_sprite_main_02D8AD
     RTS                                     ;$01879C |
 
 main_hammer_brother_01879D:
-    JSL HammerBrotherMain
+    JSL hammer_brother_main_02DA52
     RTS                                     ;$0187A1 |
 
 main_flying_hammer_plat_0187A2:
-    JSL FlyingPlatformMain
+    JSL flying_platform_main_02DB4C
     RTS                                     ;$0187A6 |
 
 init_hammer_brother_0187A7:
@@ -1151,119 +1151,119 @@ init_hammer_brother_0187A7:
     RTS                                     ;$0187AB |
 
 main_volcano_lotus_0187AC:
-    JSL VolcanoLotusMain
+    JSL volcano_lotus_main_02DF8B
     RTS                                     ;$0187B0 |
 
 main_sumo_brother_0187B1:
-    JSL SumoBrotherMain
+    JSL sumo_brother_main_02DCAF
     RTS                                     ;$0187B5 |
 
 main_sumo_lightning_0187B6:
-    JSL SumosLightningMain
+    JSL sumos_lightning_main_02DEA8
     RTS                                     ;$0187BA |
 
 main_jumping_piranha_0187BA:
-    JSL JumpingPiranhaMain
+    JSL jumping_piranha_main_02E0C5
     RTS                                     ;$0187BF |
 
 main_gas_bubble_0187C0:
-    JSL GasBubbleMain
+    JSL gas_bubble_main_02E303
     RTS                                     ;$0187C4 |
 
 .unused_0187C5:
-    JSL SumoBrotherMain
+    JSL sumo_brother_main_02DCAF
     RTS                                     ;$0187C9 |
 
 main_directional_coins_0187CA:
-    JSL DirectionCoinsMain
+    JSL direction_coins_main_02E215
     RTS                                     ;$0187CE |
 
 main_exploding_block_0187CF:
-    JSL ExplodingBlkMain
+    JSL exploding_blk_main_02E417
     RTS                                     ;$0187D3 |
 
 main_scale_platforms_0187D4:
-    JSL ScalePlatformMain
+    JSL scale_platform_main_02E495
     RTS                                     ;$0187D8 |
 
 init_floating_skull_0187D9:
-    JSL FloatingSkullInit
+    JSL floating_skull_init_02ED82
     RTS                                     ;$0187DD |
 
 main_floating_skulls_0187DE:
-    JSL FloatingSkullMain
+    JSL floating_skull_main_02EDD0
     RTS                                     ;$0187E2 |
 
 main_ghost_house_exit_0187E3:
-    JSL GhostExitMain
+    JSL ghost_exit_main_02F594
     RTS                                     ;$0187E7 |
 
 main_invisible_warp_hole_0187E8:
-    JSL WarpBlocksMain
+    JSL warp_blocks_main_02EAD2
     RTS                                     ;$0187EC |
 
 main_pokey_0187ED:
-    JSL PokeyMain
+    JSL pokey_main_02B636
     RTS                                     ;$0187F1 |
 
 main_red_super_koopa_0187F2:
-    JSL SuperKoopaMain
+    JSL super_koopa_main_02EB27
     RTS                                     ;$0187F6 |
 
 main_yellow_super_koopa_0187F7:
-    JSL SuperKoopaMain
+    JSL super_koopa_main_02EB27
     RTS                                     ;$0187FB |
 
 main_feather_super_koopa_0187FC:
-    JSL SuperKoopaMain
+    JSL super_koopa_main_02EB27
     RTS                                     ;$018800 |
 
 main_pipe_lakitu_018801:
-    JSL PipeLakituMain
+    JSL pipe_lakitu_main_02E935
     RTS                                     ;$018805 |
 
 main_diggin_chuck_018806:
-    JSL ChucksMain
+    JSL chucks_main_02C1F5
     RTS                                     ;$01880A |
 
 main_swim_jump_fish_01880B:
-    JSL SwimJumpFishMain
+    JSL swim_jump_fish_main_02E71F
     RTS                                     ;$01880F |
 
 main_diggin_chucks_rock_018810:
-    JSL ChucksRockMain
+    JSL chucks_rock_main_02E7B5
     RTS                                     ;$018814 |
 
 main_growing_pipe_018815:
-    JSL GrowingPipeMain
+    JSL growing_pipe_main_02E82D
     RTS                                     ;$018819 |
 
 main_yoshi_house_birds_01881A:
-    JSL BirdsMain
+    JSL birds_main_02F30F
     RTS                                     ;$01881E |
 
 main_yoshi_house_smoke_01881F:
-    JSL SmokeMain
+    JSL smoke_main_02F42C
     RTS                                     ;$018823 |
 
 main_side_exit_018824:
-    JSL SideExitMain
+    JSL side_exit_main_02F4CD
     RTS                                     ;$018828 |
 
 init_wiggler_018829:
-    JSL WigglerInit
+    JSL wiggler_init_02EFF2
     RTS                                     ;$01882D |
 
 main_wiggler_01882E:
-    JSL WigglerMain
+    JSL wiggler_main_02F029
     RTS                                     ;$018832 |
 
 main_coin_cloud_018833:
-    JSL CoinCloudMain
+    JSL coin_cloud_main_02EEA9
     RTS                                     ;$018837 |
 
 main_torpedo_ted_018838:
-    JSL TorpedoTedMain
+    JSL torpedo_ted_main_02B882
     RTS                                     ;$01883C |
 
 main_layer3_smash_01883D:
@@ -1271,7 +1271,7 @@ main_layer3_smash_01883D:
     LDA.b #$02                              ;$01883E |
     PHA                                     ;$018840 |
     PLB                                     ;$018841 |
-    JSL Layer3SmashMain                     ;$018842 |
+    JSL layer3_smash_main_02D3EA            ;$018842 |
     PLB                                     ;$018846 |
     RTS                                     ;$018847 |
 
@@ -1280,7 +1280,7 @@ main_wall_springboard_018848:
     LDA.b #$02                              ;$018849 |
     PHA                                     ;$01884B |
     PLB                                     ;$01884C |
-    JSL PeaBouncerMain                      ;$01884D |
+    JSL pea_bouncer_main_02CDCB             ;$01884D |
     PLB                                     ;$018851 |
     RTS                                     ;$018852 |
 
@@ -1289,7 +1289,7 @@ main_rip_van_fish_018853:
     LDA.b #$02                              ;$018854 |
     PHA                                     ;$018856 |
     PLB                                     ;$018857 |
-    JSL RipVanFishMain                      ;$018858 |
+    JSL rip_van_fish_main_02BFCD            ;$018858 |
     PLB                                     ;$01885C |
     RTS                                     ;$01885D |
 
@@ -1298,7 +1298,7 @@ main_wall_followers_01885E:
     LDA.b #$02                              ;$01885F |
     PHA                                     ;$018861 |
     PLB                                     ;$018862 |
-    JSL WallFollowersMain                   ;$018863 |
+    JSL wall_followers_main_02BCDB          ;$018863 |
     PLB                                     ;$018867 |
     RTS                                     ;$018868 |
 
@@ -1306,7 +1306,7 @@ return_018869:
     RTS
 
 main_chucks_01886A:
-    JSL ChucksMain
+    JSL chucks_main_02C1F5
     RTS                                     ;$01886E |
 
 init_winged_cage_01886F:
@@ -1323,7 +1323,7 @@ main_winged_cage_01887A:
     LDA.b #$02                              ;$01887B |
     PHA                                     ;$01887D |
     PLB                                     ;$01887E |
-    JSL WingedCageMain                      ;$01887F |
+    JSL winged_cage_main_02CBFE             ;$01887F |
     PLB                                     ;$018883 |
     RTS                                     ;$018884 |
 
@@ -1332,7 +1332,7 @@ main_dolphins_018885:
     LDA.b #$02                              ;$018886 |
     PHA                                     ;$018888 |
     PLB                                     ;$018889 |
-    JSL DolphinMain                         ;$01888A |
+    JSL dolphin_main_02BB94                 ;$01888A |
     PLB                                     ;$01888E |
     RTS                                     ;$01888F |
 
@@ -1341,7 +1341,7 @@ init_moving_ledge_018890:
     RTS                                     ;$018892 |
 
 main_moving_ledge_018893:
-    JSL MovingLedgeMain
+    JSL moving_ledge_main_02E5B4
     RTS                                     ;$018897 |
 
 jump_over_shells_018898:
@@ -3181,7 +3181,7 @@ CODE_019624:
 +   RTS                                     ;$0196E0 |
 
 .spawn_new_sprite_if_free_0196E1:
-    JSL FindFreeSprSlot
+    JSL find_free_spr_slot_02A9E4
     BMI .return_0196CA                      ;$0196E5 |
     LDA.b #!StatusNormal_08                 ;$0196E7 |
     STA.w SpriteStatus_14C8,Y               ;$0196E9 |
@@ -3589,7 +3589,7 @@ CODE_0199E1:
     PHA                                     ;$0199FB |
     PLB                                     ;$0199FC |
     TYA                                     ;$0199FD |
-    JSL ShatterBlock                        ;$0199FE |
+    JSL shatter_block_028663                ;$0199FE |
     PLB                                     ;$019A02 |
 +   RTS                                     ;$019A03 |
 
@@ -4728,7 +4728,7 @@ CODE_01A2F4:
 
 +   JSL collect_1_coin_05B34A               ;$01A300 |
     LDA.b #$01                              ;$01A304 |
-    JSL GivePoints                          ;$01A306 |
+    JSL give_points_02ACE5                  ;$01A306 |
 CODE_01A30A:
     LDA.w Sprite_163E,X
     LSR                                     ;$01A30D |
@@ -5225,7 +5225,7 @@ CODE_01A65F:
     LDA.b #$08                              ;$01A664 |
 CODE_01A666:
     PLX
-    JSL GivePoints                          ;$01A667 |
+    JSL give_points_02ACE5                  ;$01A667 |
     LDA.b #!StatusFall_02                   ;$01A66B |
     STA.w SpriteStatus_14C8,X               ;$01A66D |
     JSL try_create_contact_smoke_01AB72     ;$01A670 |
@@ -5273,7 +5273,7 @@ sprite_vs_carried_01A685:
 .CODE_01A6BB:
     JSL kick_sfx_smoke_effect_01AB6F
     LDA.b #$04                              ;$01A6BF |
-    JSL GivePoints                          ;$01A6C1 |
+    JSL give_points_02ACE5                  ;$01A6C1 |
     LDA.b SpriteXSpeed_B6,X                 ;$01A6C5 |
     ASL                                     ;$01A6C7 |
     LDA.b #$10                              ;$01A6C8 |
@@ -5495,7 +5495,7 @@ starman_or_slide_death_01A847:
     BCC +                                   ;$01A853 |\ skip if kill counter < 8
     LDA.b #$08                              ;$01A855 || otherwise, set it as 8
     STA.w StarKillCounter_18D2              ;$01A857 |/
-+   JSL GivePoints                          ;$01A85A |
++   JSL give_points_02ACE5                  ;$01A85A |
     LDY.w StarKillCounter_18D2              ;$01A85E |
     CPY.b #$08                              ;$01A861 |
     BCS +                                   ;$01A863 |\ skip if kill counter is 8
@@ -5907,7 +5907,7 @@ CODE_01AB5D:
     BCC CODE_01AB64                         ;$01AB60 |
     LDA.b #$08                              ;$01AB62 |
 CODE_01AB64:
-    JSL GivePoints
+    JSL give_points_02ACE5
     PLY                                     ;$01AB68 |
     RTS                                     ;$01AB69 |
 
@@ -6757,7 +6757,7 @@ kick_kill_sprite_01B12A:
     STA.w SpriteStatus_14C8,X               ;$01B142 |
     STY.b PlayerDir_76                      ;$01B145 |
     LDA.b #$01                              ;$01B147 |
-    JSL GivePoints                          ;$01B149 |
+    JSL give_points_02ACE5                  ;$01B149 |
     RTS                                     ;$01B14D |
 
 try_create_sparkle_01B14E:
@@ -9202,7 +9202,7 @@ main_balloon_key_fly_spr_01C1F2:
     LDA.b #$05                              ;$01C298 ||
     JSL ADDR_05B329                         ;$01C29A ||
     LDA.b #$03                              ;$01C29E ||
-    JSL GivePoints                          ;$01C2A0 ||
+    JSL give_points_02ACE5                  ;$01C2A0 ||
     BRA .erase_flying_sprite_01C30F         ;$01C2A4 |/
 
 .CODE_01C2A6:
@@ -9527,7 +9527,7 @@ try_give_powerup_or_coin_01C4BF:
     CMP.b #$0A                              ;$01C4E6 |
     BCC +                                   ;$01C4E8 |
     LDA.b #$0A                              ;$01C4EA |
-+   JSL GivePoints                          ;$01C4EC |
++   JSL give_points_02ACE5                  ;$01C4EC |
 create_glitter_if_free_01C4F0:
     LDY.b #$03                              ;$01C4F0 |
 -   LDA.w SmokeSprNumber_17C0,Y             ;$01C4F2 |\
@@ -9595,7 +9595,7 @@ powerup_sfx_and_points_01C56F:
     LDA.b #$04
     LDY.w Sprite_1534,X                     ;$01C571 |
     BNE +                                   ;$01C574 |\ skip if Mushroom dropped from the item box
-    JSL GivePoints                          ;$01C576 |/
+    JSL give_points_02ACE5                  ;$01C576 |/
 +   LDA.b #!SFXGetPowerup_0A                ;$01C57A |
     STA.w SPCIO0_1DF9                       ;$01C57C |
     RTS                                     ;$01C57F |
@@ -9620,7 +9620,7 @@ give_mario_cape_01C598:
     LDA.b #!SFXGetCape_0D                   ;$01C59C |
     STA.w SPCIO0_1DF9                       ;$01C59E |
     LDA.b #$04                              ;$01C5A1 |
-    JSL GivePoints                          ;$01C5A3 |
+    JSL give_points_02ACE5                  ;$01C5A3 |
     JSL create_feather_smoke_01C5AE         ;$01C5A7 |
     INC.b SpriteLock_9D                     ;$01C5AB |
     RTS                                     ;$01C5AD |
@@ -9671,7 +9671,7 @@ give_mario_1_up_01C5FE:
     LDA.b #$08
     CLC                                     ;$01C600 |
     ADC.w Sprite_1594,X                     ;$01C601 |
-    JSL GivePoints                          ;$01C604 |
+    JSL give_points_02ACE5                  ;$01C604 |
     RTS                                     ;$01C608 |
 
 power_up_tiles_01C609:
@@ -14547,7 +14547,7 @@ CODE_01EA19:
     RTL                                     ;$01EA20 |
 
 CODE_01EA21:
-    JSL FindFreeSprSlot
+    JSL find_free_spr_slot_02A9E4
     BMI return_01EA6F                       ;$01EA25 |
     LDA.b #!StatusNormal_08                 ;$01EA27 |
     STA.w SpriteStatus_14C8,Y               ;$01EA29 |
@@ -14872,7 +14872,7 @@ main_yoshi_01EBCA:
     STY.b SpriteLock_9D                     ;$01EC7E |
     CMP.b #$02                              ;$01EC80 |
     BNE +                                   ;$01EC82 |
-    JSL FindFreeSprSlot                     ;$01EC84 |
+    JSL find_free_spr_slot_02A9E4           ;$01EC84 |
     BPL .lay_yoshi_egg_01EC8B               ;$01EC88 |
 +   RTS                                     ;$01EC8A |
 
@@ -14978,7 +14978,7 @@ main_yoshi_01EBCA:
     STA.w SPCIO1_1DFA                       ;$01ED5C |||
     LDA.b #!SFXMountYoshi_1F                ;$01ED5F |||
     STA.w SPCIO3_1DFC                       ;$01ED61 |||
-    JSL DisabledAddSmokeRt                  ;$01ED64 |||
+    JSL disabled_add_smoke_rt_028BB0        ;$01ED64 |||
     LDA.b #$20                              ;$01ED68 |||
     STA.w Sprite_163E,X                     ;$01ED6A |||
     INC.w SpriteStompCounter_1697           ;$01ED6D |/
@@ -16074,9 +16074,9 @@ process_tongue_01F4B2:
     ADC.b #$00                              ;$01F5B8 ||
     PHX                                     ;$01F5BA ||
     TYX                                     ;$01F5BB ||
-    JSL RemovePokeySegment                  ;$01F5BC ||
+    JSL remove_pokey_segment_02B81C         ;$01F5BC ||
     PLX                                     ;$01F5C0 ||
-    JSL FindFreeSprSlot                     ;$01F5C1 ||
+    JSL find_free_spr_slot_02A9E4           ;$01F5C1 ||
     BMI .return_01F609                      ;$01F5C5 ||\
     LDA.b #!StatusNormal_08                 ;$01F5C7 |||
     STA.w SpriteStatus_14C8,Y               ;$01F5C9 |||

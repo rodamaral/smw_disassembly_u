@@ -4361,7 +4361,7 @@ CODE_07F252:
     CMP.b #$50                              ;$07F261 |
     BNE +                                   ;$07F263 |\ skip if not the last data value
     LDA.b #$0A                              ;$07F265 ||
-    JSL GivePoints                          ;$07F267 |/
+    JSL give_points_02ACE5                  ;$07F267 |/
 +   RTL                                     ;$07F26B |
 
 Sprite1656Vals:
