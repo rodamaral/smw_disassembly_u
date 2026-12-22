@@ -180,11 +180,11 @@ upload_music_bank_2_008148:
     BRA start_SPC_upload_00811D             ;$008157 /
 
 upload_music_bank_3_008159:
-    LDA.b #music_bank_3                     ;$008159 \ Set up pointer at $00 to the SPC data ($03E400)
+    LDA.b #music_bank_3_03E400              ;$008159 \ Set up pointer at $00 to the SPC data ($03E400)
     STA.w $0000                             ;$00815B |
-    LDA.b #music_bank_3>>8                  ;$00815E |
+    LDA.b #music_bank_3_03E400>>8           ;$00815E |
     STA.w $0001                             ;$008160 | Credits music
-    LDA.b #music_bank_3>>16                 ;$008163 |
+    LDA.b #music_bank_3_03E400>>16          ;$008163 |
     STA.w $0002                             ;$008165 |
     BRA start_SPC_upload_00811D             ;$008168 /
 
@@ -12211,7 +12211,7 @@ process_page0_center_00F28C:
     CMP.b #$04                              ;$00F2AC | If four points have been reached,
     BNE .return_00F2BF                      ;$00F2AE |\
     PHX                                     ;$00F2B0 ||
-    JSL TriggerInivis1Up                    ;$00F2B1 || trigger an invisible 1up,
+    JSL trigger_inivis_1_up_03C2D9          ;$00F2B1 || trigger an invisible 1up,
     JSR get_level_bit_flag_00F3B2           ;$00F2B5 ||
     ORA.w Checkpoint1upCollected_1F3C,Y     ;$00F2B8 ||
     STA.w Checkpoint1upCollected_1F3C,Y     ;$00F2BB || and set the "triggered invisible 1up" flag.

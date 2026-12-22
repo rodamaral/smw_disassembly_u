@@ -1101,7 +1101,7 @@ call_sprite_main_0185C3:
     dw bank3_spr_handler_01878E             ;$01875C | C8 Light switch for dark room
 
 main_invis_block_and_dinos_01875E:
-    JSL InvisBlkPDinosMain
+    JSL invis_blk_p_dinos_main_039C34
     RTS                                     ;$018762 |
 
 main_goal_sphere_018763:
@@ -1123,11 +1123,11 @@ main_goal_sphere_018763:
 +   RTS                                     ;$018788 |/
 
 init_reznor_018789:
-    JSL ReznorInit
+    JSL reznor_init_039872
     RTS                                     ;$01878D |
 
 bank3_spr_handler_01878E:
-    JSL Bnk3CallSprMain
+    JSL bnk_3_call_spr_main_03A118
     RTS                                     ;$018792 |
 
 main_banzai_ball_gray_plat_018793:
@@ -8881,7 +8881,7 @@ CODE_01C028:
     STZ $00                                 ;$01C031 |
     LDY.w $0681                             ;$01C033 |
 CODE_01C036:
-    LDA.l MagiKoopaPals,X
+    LDA.l magi_koopa_pals_03B902,X
     STA.w $0684,Y                           ;$01C03A |
     INY                                     ;$01C03D |
     INX                                     ;$01C03E |
@@ -16850,7 +16850,7 @@ platform_koopa_kids_01FAF5:
     STA.w SPCIO3_1DFC                       ;$01FB62 |
     LDA.b #$50                              ;$01FB65 |
     STA.w Sprite_163E,X                     ;$01FB67 |
-    JSL KillMostSprites                     ;$01FB6A |
+    JSL kill_most_sprites_03A6C8            ;$01FB6A |
 .CODE_01FB6E:
     LDA.b SpriteXPosLow_E4,X
     STA.w IggyLarryTempXPos_14B8            ;$01FB70 |
