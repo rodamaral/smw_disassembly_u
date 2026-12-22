@@ -2307,7 +2307,7 @@ move_OW_certain_dir_04945D:
     JSR CODE_04F407                         ;$049625 |
     STZ.w OWTransitionFlag_1B8C             ;$049628 |
     REP #$20                                ;$04962B | A->16
-    STZ.w $0701                             ;$04962D |
+    STZ.w BackgroundColor_0701              ;$04962D |
     LDA.w #$7000                            ;$049630 |
     STA.w OWTransitionXCalc_1B8D            ;$049633 |
     LDA.w #$5400                            ;$049636 |
@@ -5424,10 +5424,10 @@ submap_swap_palette_loading_04DB9D:
     STA.w ObjectTileset_1931                ;$04DBAB |
     JSL CODE_00A594                         ;$04DBAE |
     LDA.b #$FE                              ;$04DBB2 |
-    STA.w $0703                             ;$04DBB4 |
+    STA.w MainPalette_0703                  ;$04DBB4 |
     LDA.b #$01                              ;$04DBB7 |
-    STA.w $0704                             ;$04DBB9 |
-    STZ.w $0803                             ;$04DBBC |
+    STA.w MainPalette_0703+1                ;$04DBB9 | $0704
+    STZ.w MainPalette_0703+$100             ;$04DBBC | $0803
     LDA.b #$06                              ;$04DBBF |
     STA.w PaletteIndexTable_0680            ;$04DBC1 |
     INC.w OWSubmapSwapProcess_1DE8          ;$04DBC4 |
@@ -6624,7 +6624,7 @@ CODE_04EA62:
     STZ.w ColorFadeDir_1494                 ;$04EA65 |
     LDX.b #$6F                              ;$04EA68 |
 CODE_04EA6A:
-    LDA.w $0703,X
+    LDA.w MainPalette_0703,X
     STA.w $0907,X                           ;$04EA6D |
     STZ.w $0979,X                           ;$04EA70 |
     DEX                                     ;$04EA73 |
@@ -6633,7 +6633,7 @@ CODE_04EA6A:
 CODE_04EA78:
     LDY.b #$10
 CODE_04EA7A:
-    LDA.w $0783,X
+    LDA.w MainPalette_0703+$80,X            ;$04EA7A | $0783,X
     STA.w $0907,X                           ;$04EA7D |
     DEX                                     ;$04EA80 |
     DEY                                     ;$04EA81 |
@@ -7501,7 +7501,7 @@ CODE_04F415:
     DEX                                     ;$04F487 ||
     DEX                                     ;$04F488 ||
     BPL -                                   ;$04F489 |/
-    STZ.w $0701                             ;$04F48B |
+    STZ.w BackgroundColor_0701              ;$04F48B |
     SEP #$20                                ;$04F48E | A->8
     LDA.b #$22                              ;$04F490 |
     STA.b Layer12Window_41                  ;$04F492 |
@@ -7779,9 +7779,9 @@ CODE_04F748:
     STA.w DynPaletteTable_0682,X            ;$04F750 |
     LDA.b #$47                              ;$04F753 |
     STA.w DynPaletteTable_0682+1,X          ;$04F755 | $0683,X
-    LDA.w $0753,Y                           ;$04F758 |
+    LDA.w MainPalette_0703+$50,Y            ;$04F758 | $0753,Y
     STA.w DynPaletteTable_0682+2,X          ;$04F75B | $0684,X
-    LDA.w $0754,Y                           ;$04F75E | $0754,Y
+    LDA.w MainPalette_0703+$51,Y            ;$04F75E | $0754,Y
     STA.w DynPaletteTable_0682+3,X          ;$04F761 | $0685,X
     STZ.w DynPaletteTable_0682+4,X          ;$04F764 | $0686,X
     TXA                                     ;$04F767 |

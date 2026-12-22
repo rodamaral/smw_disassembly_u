@@ -2856,7 +2856,7 @@ CODE_0CABB2:
     ASL                                     ;$0CABD5 |
     TAX                                     ;$0CABD6 |
     LDA.l palettes_00B0A0,X                 ;$0CABD7 |
-    STA.w $0701                             ;$0CABDB |
+    STA.w BackgroundColor_0701              ;$0CABDB |
     LDA.w #$B0B0                            ;$0CABDE |
     STA $00                                 ;$0CABE1 |
     LDA.w DATA_0CABAB,Y                     ;$0CABE3 |
@@ -4634,7 +4634,7 @@ CODE_0CCC51:
     TAX                                     ;$0CCC55 |
     REP #$20                                ;$0CCC56 | A->16
     LDA.w DATA_0CCC4D,X                     ;$0CCC58 |
-    STA.w $0701                             ;$0CCC5B |
+    STA.w BackgroundColor_0701              ;$0CCC5B |
     SEP #$20                                ;$0CCC5E | A->8
     DEC.w Layer2ScrollBits_1441             ;$0CCC60 |
     BPL CODE_0CCC82                         ;$0CCC63 |
@@ -4645,7 +4645,7 @@ CODE_0CCC51:
     TAX                                     ;$0CCC70 |
     REP #$20                                ;$0CCC71 | A->16
     LDA.l palettes_00B0A0,X                 ;$0CCC73 |
-    STA.w $0701                             ;$0CCC77 |
+    STA.w BackgroundColor_0701              ;$0CCC77 |
     SEP #$20                                ;$0CCC7A | A->8
     INC.w Layer1ScrollType_1442             ;$0CCC7C |
     BRL CODE_0CCC9A                         ;$0CCC7F |

@@ -5845,8 +5845,8 @@ CODE_03AC03:
     LDA.b #!AniFrozen_0B                    ;$03AC0D |
     STA.b PlayerAnimation_71                ;$03AC0F |
     INC.w FinalCutscene_190D                ;$03AC11 |
-    STZ.w $0701                             ;$03AC14 |
-    STZ.w $0702                             ;$03AC17 |
+    STZ.w BackgroundColor_0701              ;$03AC14 |
+    STZ.w BackgroundColor_0701+1            ;$03AC17 | $0702
     LDA.b #$03                              ;$03AC1A |
     STA.w PlayerBehindNet_13F9              ;$03AC1C |
     JSR CODE_03AC63                         ;$03AC1F |
@@ -8463,9 +8463,9 @@ CODE_03C500:
     AND.b #$01                              ;$03C516 |
     TAY                                     ;$03C518 |
     LDA.w DATA_03C4D8,Y                     ;$03C519 |
-    STA.w $0701                             ;$03C51C |
+    STA.w BackgroundColor_0701              ;$03C51C |
     LDA.w DATA_03C4DA,Y                     ;$03C51F |
-    STA.w $0702                             ;$03C522 |
+    STA.w BackgroundColor_0701+1            ;$03C522 | $0702
     LDA.b SpriteLock_9D                     ;$03C525 |
     BNE return_03C4F9                       ;$03C527 |
     LDA.w LightSkipInit_1482                ;$03C529 |
@@ -8693,9 +8693,9 @@ peach_fireworks_03C796:
     AND.b #$03                              ;$03C7AA |
     TAY                                     ;$03C7AC |
     LDA.w DATA_03C78A,Y                     ;$03C7AD |
-    STA.w $0701                             ;$03C7B0 |
+    STA.w BackgroundColor_0701              ;$03C7B0 |
     LDA.w DATA_03C78E,Y                     ;$03C7B3 |
-    STA.w $0702                             ;$03C7B6 |
+    STA.w BackgroundColor_0701+1            ;$03C7B6 | $0702
     LDA.w SpriteDisableTimer_1FE2+9         ;$03C7B9 | NOTE: hardcoded slot 9
     BNE return_03C80F                       ;$03C7BC |
     LDA.w Sprite_1534,X                     ;$03C7BE |
@@ -10405,7 +10405,7 @@ CODE_03DD97:
     LDY.b #$0B                              ;$03DDB0 |
 CODE_03DDB2:
     LDA [$00],Y
-    STA.w $0707,Y                           ;$03DDB4 |
+    STA.w MainPalette_0703+4,Y              ;$03DDB4 | $0707,Y
     DEY                                     ;$03DDB7 |
     BPL CODE_03DDB2                         ;$03DDB8 |
     LDA.b #$80                              ;$03DDBA |
@@ -10690,7 +10690,7 @@ CODE_03DFCC:
     LDA.w FinalCutscene_190D                ;$03DFE4 |
     BEQ CODE_03DFF0                         ;$03DFE7 |
     REP #$20                                ;$03DFE9 | A->16
-    LDA.w $0701                             ;$03DFEB |
+    LDA.w BackgroundColor_0701              ;$03DFEB |
     BRA CODE_03E031                         ;$03DFEE |
 
 CODE_03DFF0:

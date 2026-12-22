@@ -2506,9 +2506,9 @@ GM23_ending_enemy_scene_0095C1:
     BNE +                                   ;$0095FF |
     LDX.b #$0B                              ;$009601 |
 -   LDA.w bowser_end_palette_00B3C0,X       ;$009603 |\
-    STA.w $0807,X                           ;$009606 ||
+    STA.w MainPalette_0703+$104,X           ;$009606 || $0807,X
     LDA.w DATA_00B3CC,X                     ;$009609 ||
-    STA.w $0827,X                           ;$00960C ||
+    STA.w MainPalette_0703+$124,X           ;$00960C || $0827,X
     DEX                                     ;$00960F ||
     BPL -                                   ;$009610 |/
 +   JSR upload_palettes_to_CGRAM_00922F     ;$009612 |
@@ -2546,11 +2546,11 @@ GM27_the_end_load_00963D:
     JSR load_palette_00ABED                 ;$00965B |
     LDX.b #$0B                              ;$00965E |
 -   LDA.w the_end_palettes_00B70E,X         ;$009660 |\
-    STA.w $08A7,X                           ;$009663 ||
+    STA.w MainPalette_0703+$1A4,X           ;$009663 || $08A7,X
     LDA.w DATA_00B71A,X                     ;$009666 ||
-    STA.w $08C7,X                           ;$009669 ||
+    STA.w MainPalette_0703+$1C4,X           ;$009669 || $08C7,X
     LDA.w DATA_00B726,X                     ;$00966C ||
-    STA.w $08E7,X                           ;$00966F ||
+    STA.w MainPalette_0703+$1E4,X           ;$00966F || $08E7,X
     DEX                                     ;$009672 ||
     BPL -                                   ;$009673 |/
     JSR upload_palettes_to_CGRAM_00922F     ;$009675 |
@@ -3408,7 +3408,7 @@ CODE_009D29:
     JMP CODE_009ED4                         ;$009D2D |
 
 CODE_009D30:
-    STA.w $0701
+    STA.w BackgroundColor_0701
     STY.b ColorSettings_40                  ;$009D33 |
     SEP #$20                                ;$009D35 | A->8
     RTS                                     ;$009D37 |
@@ -3784,7 +3784,7 @@ load_layer3_009FB8:
 .CODE_00A007:
     LDX.b #$07
 -   LDA.w DATA_00B66C,X                     ;$00A009 |\
-    STA.w $071B,X                           ;$00A00C ||
+    STA.w MainPalette_0703+$18,X            ;$00A00C || $071B,X
     DEX                                     ;$00A00F ||
     BPL -                                   ;$00A010 |/
 .CODE_00A012:
@@ -3900,7 +3900,7 @@ GM0C_overworld_load_00A087:
     JSL decompress_OW_layer2_04DAAD
     REP #$20                                ;$00A105 | A->16
     LDA.w #$318C                            ;$00A107 |
-    STA.w $0701                             ;$00A10A |
+    STA.w BackgroundColor_0701              ;$00A10A |
     SEP #$20                                ;$00A10D | A->8
     LDA.b #$30                              ;$00A10F |
     STA.b OBJCWWindow_43                    ;$00A111 |
@@ -5235,7 +5235,7 @@ load_palette_00ABED:
     ASL                                     ;$00AC39 |
     TAY                                     ;$00AC3A |
     LDA.w palettes_00B0A0,Y                 ;$00AC3B |
-    STA.w $0701                             ;$00AC3E |
+    STA.w BackgroundColor_0701              ;$00AC3E |
     LDA.w #$B190                            ;$00AC41 |
     STA $00                                 ;$00AC44 |
     LDA.w ForegroundPalette_192D            ;$00AC46 |
@@ -5311,7 +5311,7 @@ load_palette_00ABED:
 load_col8_palette_00ACED:
     LDY.w #$0007                            ;$00ACED | Y: loop counter
 -   LDA $04                                 ;$00ACF0 |\
-    STA.w $0703,X                           ;$00ACF2 ||
+    STA.w MainPalette_0703,X                ;$00ACF2 ||
     TXA                                     ;$00ACF5 ||
     CLC                                     ;$00ACF6 ||
     ADC.w #$0020                            ;$00ACF7 ||
@@ -5324,7 +5324,7 @@ load_colors_00ACFE:
     LDX $04                                 ;$00ACFE |\
     LDY $06                                 ;$00AD01 ||
 -   LDA ($00)                               ;$00AD03 ||\
-    STA.w $0703,X                           ;$00AD05 |||
+    STA.w MainPalette_0703,X                ;$00AD05 |||
     INC $00                                 ;$00AD08 |||
     INC $00                                 ;$00AD0A |||
     INX                                     ;$00AD0C |||
@@ -5426,7 +5426,7 @@ CODE_00ADD9:
     JSR load_palette_00ABED
     REP #$30                                ;$00ADDC | AXY->16
     LDA.w #$0017                            ;$00ADDE |
-    STA.w $0701                             ;$00ADE1 |
+    STA.w BackgroundColor_0701              ;$00ADE1 |
     LDA.w #$B170                            ;$00ADE4 |
     STA $00                                 ;$00ADE7 |
     LDA.w #$0010                            ;$00ADE9 |
@@ -5456,7 +5456,7 @@ CODE_00AE15:
     JSR load_palette_00ABED                 ;$00AE1F |
     REP #$30                                ;$00AE22 | AXY->16
     LDA.w #$0017                            ;$00AE24 |
-    STA.w $0701                             ;$00AE27 |
+    STA.w BackgroundColor_0701              ;$00AE27 |
     LDA.w #$B5F4                            ;$00AE2A |
     STA $00                                 ;$00AE2D |
     LDA.w #$0018                            ;$00AE2F |
@@ -5478,7 +5478,7 @@ set_BG_color_00AE47:                        ;        \
     LDX.b #$02                              ;$00AE47 | Load number of color channels to process
 .next_channel                               ;        |
     REP #$20                                ;$00AE49 | Use 16 bit A to get the full color
-    LDA.w $0701                             ;$00AE4B | Load the current BG color
+    LDA.w BackgroundColor_0701              ;$00AE4B | Load the current BG color
     LDY.w RGB_offsets_00AE41,X              ;$00AE4E | Get the number of bits to shift
 .loop                                       ;        |\ Get the current channel to the last 5 bits of A
     DEY                                     ;$00AE51 ||
@@ -5557,7 +5557,7 @@ CODE_00AF35:
     STA $00                                 ;$00AF51 ||
 -   LDA.w $0905,X                           ;$00AF53 ||\
     STA $02                                 ;$00AF56 |||
-    LDA.w $0703,X                           ;$00AF58 |||
+    LDA.w MainPalette_0703,X                ;$00AF58 |||
     JSR CODE_00AFC0                         ;$00AF5B |||
     LDA $04                                 ;$00AF5E |||
     STA.w $0905,X                           ;$00AF60 |||
@@ -5573,19 +5573,19 @@ CODE_00AF35:
     LDX.w #$0004                            ;$00AF71 |
 -   LDA.w $091F,X                           ;$00AF74 |
     STA $02                                 ;$00AF77 |
-    LDA.w $071D,X                           ;$00AF79 |
+    LDA.w MainPalette_0703+$1A,X            ;$00AF79 | $071D,X
     JSR CODE_00AFC0                         ;$00AF7C |
     LDA $04                                 ;$00AF7F |
     STA.w $091F,X                           ;$00AF81 |
     DEX                                     ;$00AF84 |
     DEX                                     ;$00AF85 |
     BPL -                                   ;$00AF86 |
-    LDA.w $0701                             ;$00AF88 |
+    LDA.w BackgroundColor_0701              ;$00AF88 |
     STA $02                                 ;$00AF8B |
     LDA.w $0903                             ;$00AF8D |
     JSR CODE_00AFC0                         ;$00AF90 |
     LDA $04                                 ;$00AF93 |
-    STA.w $0701                             ;$00AF95 |
+    STA.w BackgroundColor_0701              ;$00AF95 |
     SEP #$30                                ;$00AF98 | AXY->8
     STZ.w $0A05                             ;$00AF9A |
     LDA.b #$03                              ;$00AF9D |
@@ -5662,15 +5662,15 @@ CODE_00B006:
 CODE_00B00F:
     LDY.w #$0008
 CODE_00B012:
-    LDA.w $0907,X
+    LDA.w $0907,X                           ;$00B012 | $0907,X
     STA $02                                 ;$00B015 |
-    LDA.w $0783,X                           ;$00B017 |
+    LDA.w MainPalette_0703+$80,X            ;$00B017 | $0783,X
     PHY                                     ;$00B01A |
     JSR CODE_00AFC0                         ;$00B01B |
     PLY                                     ;$00B01E |
     LDA $04                                 ;$00B01F |
     STA.w $0907,X                           ;$00B021 |
-    LDA.w $0783,X                           ;$00B024 |
+    LDA.w MainPalette_0703+$80,X            ;$00B024 | $0783,X
     SEC                                     ;$00B027 |
     SBC $04                                 ;$00B028 |
     STA.w $0979,X                           ;$00B02A |
@@ -5713,7 +5713,7 @@ CODE_00B068:
 CODE_00B06D:
     LDA.w $0A25,X
     STA $02                                 ;$00B070 |
-    LDA.w $0823,X                           ;$00B072 |
+    LDA.w MainPalette_0703+$120,X           ;$00B072 | $0823,X
     JSR CODE_00AFC0                         ;$00B075 |
     LDA $04                                 ;$00B078 |
     STA.w $0A25,X                           ;$00B07A |
