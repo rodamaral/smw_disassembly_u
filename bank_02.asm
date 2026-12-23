@@ -11350,7 +11350,7 @@ CODE_02D3E7:
     RTS                                     ;$02D3E9 |
 
 layer3_smash_main_02D3EA:
-    JSL CODE_00FF61
+    JSL set_layer3_pos_from_spr_00FF61
     LDA.b SpriteLock_9D                     ;$02D3EE |
     BNE return_02D444                       ;$02D3F0 |
     JSR CODE_02D49C                         ;$02D3F2 |

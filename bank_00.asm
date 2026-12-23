@@ -13999,31 +13999,29 @@ ADDR_00FF32:
     SEP #$20                                ;$00FF5E | A->8
     RTL                                     ;$00FF60 |
 
-CODE_00FF61:
-    LDA.w SpriteXPosHigh_14E0,X
+set_layer3_pos_from_spr_00FF61:
+    LDA.w SpriteXPosHigh_14E0,X             ;$00FF61 | load sprite X position high byte
     XBA                                     ;$00FF64 |
     LDA.b SpriteXPosLow_E4,X                ;$00FF65 |
     REP #$20                                ;$00FF67 | A->16
-    CMP.w #$FF00                            ;$00FF69 |
-    BMI .CODE_00FF73                        ;$00FF6C |
-    CMP.w #$0100                            ;$00FF6E |
-    BMI .CODE_00FF76                        ;$00FF71 |
-.CODE_00FF73:
-    LDA.w #$0100
-.CODE_00FF76:
-    STA.b Layer3XPos_22
+    CMP.w #$FF00                            ;$00FF69 | check whether sprite X is below -$0100
+    BMI +                                   ;$00FF6C |\
+    CMP.w #$0100                            ;$00FF6E || check whether sprite X is below $0100
+    BMI ++                                  ;$00FF71 ||
++   LDA.w #$0100                            ;$00FF73 || use $0100 when sprite X is outside the range
+++  STA.b Layer3XPos_22                     ;$00FF76 |/ set layer 3 X position
     SEP #$20                                ;$00FF78 | A->8
-    LDA.w SpriteYPosHigh_14D4,X             ;$00FF7A |
+    LDA.w SpriteYPosHigh_14D4,X             ;$00FF7A | load sprite Y position high byte
     XBA                                     ;$00FF7D |
     LDA.b SpriteYPosLow_D8,X                ;$00FF7E |
     REP #$20                                ;$00FF80 | A->16
-    STA $00                                 ;$00FF82 |
-    LDA.w #$00A0                            ;$00FF84 |
+    STA $00                                 ;$00FF82 | save sprite Y position
+    LDA.w #$00A0                            ;$00FF84 | start from layer 3 Y position $00A0
     SEC                                     ;$00FF87 |
-    SBC $00                                 ;$00FF88 |
+    SBC $00                                 ;$00FF88 | subtract sprite Y position
     CLC                                     ;$00FF8A |
-    ADC.w ScreenShakeYOffset_1888           ;$00FF8B |
-    STA.b Layer3YPos_24                     ;$00FF8E |
+    ADC.w ScreenShakeYOffset_1888           ;$00FF8B | add screen shake Y offset
+    STA.b Layer3YPos_24                     ;$00FF8E | set layer 3 Y position
     SEP #$20                                ;$00FF90 | A->8
     RTL                                     ;$00FF92 |
 
