@@ -2703,18 +2703,17 @@ check_non_lava_tile_01933B:                 ;        | Touching a non-lava tile
     BCC .CODE_0193B8                        ;$019341 || branch if 111..16D (solid blocks)
     CMP.b #!Map16SlopeAssistLow_D8          ;$019343 ||
     BCS .CODE_019386                        ;$019345 |/ branch if 1D8..1FF (non-slope tile)
-    JSL CODE_00FA19                         ;$019347 | handle 16E..1D7 (slopes):
-    LDA [$05],Y                             ;$01934B |
+    JSL get_slope_interaction_offset_00FA19 ;$019347 | handle 16E..1D7 (slopes):
+    LDA [$05],Y                             ;$01934B | get the slope boundary value at the interaction point
     CMP.b #$10                              ;$01934D |
-    BEQ .return_0193AF                      ;$01934F |
-    BCS .CODE_019386                        ;$019351 |
+    BEQ .return_0193AF                      ;$01934F |\
+    BCS .CODE_019386                        ;$019351 |/
     LDA $00                                 ;$019353 |
     CMP.b #$0C                              ;$019355 |
-    BCS .CODE_01935D                        ;$019357 |
-    CMP [$05],Y                             ;$019359 |
-    BCC .return_0193AF                      ;$01935B |
-.CODE_01935D
-    LDA [$05],Y
+    BCS +                                   ;$019357 |\
+    CMP [$05],Y                             ;$019359 ||
+    BCC .return_0193AF                      ;$01935B |/
++   LDA [$05],Y                             ;$01935D |
     STA.w SpriteBlockOffset_1694            ;$01935F |
     PHX                                     ;$019362 |
     LDX $08                                 ;$019363 |
@@ -2722,17 +2721,15 @@ check_non_lava_tile_01933B:                 ;        | Touching a non-lava tile
     PLX                                     ;$019369 |
     STA.w SpriteSlope_15B8,X                ;$01936A |
     CMP.b #$04                              ;$01936D |
-    BEQ .CODE_019375                        ;$01936F |
-    CMP.b #$FC                              ;$019371 |
-    BNE .CODE_019384                        ;$019373 |
-.CODE_019375
-    EOR.b SpriteXSpeed_B6,X
-    BPL .CODE_019380                        ;$019377 |
-    LDA.b SpriteXSpeed_B6,X                 ;$019379 |
-    BEQ .CODE_019380                        ;$01937B |
-    JSR flip_sprite_dir_019098              ;$01937D |
-.CODE_019380
-    JSL CODE_03C1CA
+    BEQ +                                   ;$01936F |\
+    CMP.b #$FC                              ;$019371 ||
+    BNE .CODE_019384                        ;$019373 |/
++   EOR.b SpriteXSpeed_B6,X                 ;$019375 |
+    BPL +                                   ;$019377 |\
+    LDA.b SpriteXSpeed_B6,X                 ;$019379 ||
+    BEQ +                                   ;$01937B ||
+    JSR flip_sprite_dir_019098              ;$01937D |/
++   JSL CODE_03C1CA                         ;$019380 |
 .CODE_019384
     BRA .CODE_0193B8
 
@@ -2915,7 +2912,7 @@ get_map16_without_clipping_019441:          ;        | Routine to use a specifie
     LDA.b SpriteYPosLow_D8,X
     CLC                                     ;$0194C1 |
     ADC.w sprite_obj_clipping_y_0190F7,Y    ;$0194C2 |
-    STA $0C                                 ;$0194C5 |
+    STA $0C                                 ;$0194C5 | $0A: interaction Y position
     AND.b #$F0                              ;$0194C7 |
     STA $00                                 ;$0194C9 |
     LDA.w SpriteYPosHigh_14D4,X             ;$0194CB |
@@ -2929,7 +2926,7 @@ get_map16_without_clipping_019441:          ;        | Routine to use a specifie
     LDA.b SpriteXPosLow_E4,X                ;$0194DD |
     CLC                                     ;$0194DF |
     ADC.w sprite_obj_clipping_x_0190BA,Y    ;$0194E0 |
-    STA $0A                                 ;$0194E3 |
+    STA $0A                                 ;$0194E3 | $0A: interaction X position
     STA $01                                 ;$0194E5 |
     LDA.w SpriteXPosHigh_14E0,X             ;$0194E7 |
     ADC.b #$00                              ;$0194EA |

@@ -13276,33 +13276,35 @@ empty_00F9F5:
     BPL -                                   ;$00FA16 |
     RTL                                     ;$00FA18 |
 
-CODE_00FA19:
-    LDY.b #$32
+; input: A = Map16 slope tile ($6E-$1D7)
+;        $0A/$0C = interaction X/Y positions
+; output: Y = slope interaction lookup offset, $00 = Y position within the tile
+get_slope_interaction_offset_00FA19:
+    LDY.b #$32                              ;$00FA19 |
     STY $05                                 ;$00FA1B |
     LDY.b #$E6                              ;$00FA1D |
     STY $06                                 ;$00FA1F |
-    LDY.b #$00                              ;$00FA21 |
-    STY $07                                 ;$00FA23 |
+    LDY.b #!Bank_00                         ;$00FA21 |
+    STY $07                                 ;$00FA23 | $05-$07: pointer to slope_ceiling_points_00E632
     SEC                                     ;$00FA25 |
-    SBC.b #$6E                              ;$00FA26 |
-    TAY                                     ;$00FA28 |
+    SBC.b #!Map16Slope_016E                 ;$00FA26 |
+    TAY                                     ;$00FA28 | Y: current Map16 - 0x6E
     LDA.b [SlopesPtr_82],Y                  ;$00FA29 |
-    STA $08                                 ;$00FA2B |
+    STA $08                                 ;$00FA2B | $08: slope lookup value
     ASL                                     ;$00FA2D |
     ASL                                     ;$00FA2E |
     ASL                                     ;$00FA2F |
     ASL                                     ;$00FA30 |
-    STA $01                                 ;$00FA31 |
-    BCC .CODE_00FA37                        ;$00FA33 |
-    INC $06                                 ;$00FA35 |
-.CODE_00FA37:
-    LDA $0C
+    STA $01                                 ;$00FA31 | $01: slope lookup value shifted into the high nibble
+    BCC +                                   ;$00FA33 |\ skip pointer page increment if the shift did not overflow
+    INC $06                                 ;$00FA35 |/
++   LDA $0C                                 ;$00FA37 | $0C: interaction Y position
     AND.b #$0F                              ;$00FA39 |
-    STA $00                                 ;$00FA3B |
-    LDA $0A                                 ;$00FA3D |
+    STA $00                                 ;$00FA3B | $00: Y position within the 16-pixel tile
+    LDA $0A                                 ;$00FA3D | $0A: interaction X position
     AND.b #$0F                              ;$00FA3F |
     ORA $01                                 ;$00FA41 |
-    TAY                                     ;$00FA43 |
+    TAY                                     ;$00FA43 | Y: slope lookup offset using X position and slope data
     RTL                                     ;$00FA44 |
 
 flat_palace_switch_00FA45:

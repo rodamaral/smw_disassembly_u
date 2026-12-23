@@ -5201,9 +5201,9 @@ CODE_02A611:
     BCS ..CODE_02A735                       ;$02A700 | branch if 1D8..1FF
     LDY.b InteractionPtXPos_9A              ;$02A702 | case 16E..1D7 (slopes):
     STY $0A                                 ;$02A704 |
-    LDY.b InteractionPtYPos_98              ;$02A706 |
-    STY $0C                                 ;$02A708 |
-    JSL CODE_00FA19                         ;$02A70A |
+    LDY.b InteractionPtYPos_98              ;$02A706 | inputs for $FA19:
+    STY $0C                                 ;$02A708 | $0A/$0C = interaction X/Y positions
+    JSL get_slope_interaction_offset_00FA19 ;$02A70A |
     LDA $00                                 ;$02A70E |
     CMP.b #$0C                              ;$02A710 |
     BCS +                                   ;$02A712 |\
