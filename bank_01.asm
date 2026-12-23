@@ -10635,27 +10635,27 @@ init_koopa_kid_01CD2F:
     LSR                                     ;$01CD34 |
     STA.b SpritePhase_C2,X                  ;$01CD35 |
     CMP.b #$05                              ;$01CD37 |
-    BCC CODE_01CD4E                         ;$01CD39 |
-    LDA.b #$78                              ;$01CD3B |
-    STA.b SpriteXPosLow_E4,X                ;$01CD3D |
-    LDA.b #$40                              ;$01CD3F |
-    STA.b SpriteYPosLow_D8,X                ;$01CD41 |
-    LDA.b #$01                              ;$01CD43 |
-    STA.w SpriteYPosHigh_14D4,X             ;$01CD45 |
-    LDA.b #$80                              ;$01CD48 |
-    STA.w SpriteStun_1540,X                 ;$01CD4A |
-    RTS                                     ;$01CD4D |
+    BCC .non_pipe_kid_01CD4E                ;$01CD39 |\ branch if Morton, Roy, Ludwig, Iggy or Larry
+    LDA.b #$78                              ;$01CD3B || position Lemmy/Wendy:
+    STA.b SpriteXPosLow_E4,X                ;$01CD3D ||
+    LDA.b #$40                              ;$01CD3F ||
+    STA.b SpriteYPosLow_D8,X                ;$01CD41 ||
+    LDA.b #$01                              ;$01CD43 ||
+    STA.w SpriteYPosHigh_14D4,X             ;$01CD45 ||
+    LDA.b #$80                              ;$01CD48 ||
+    STA.w SpriteStun_1540,X                 ;$01CD4A ||
+    RTS                                     ;$01CD4D |/
 
-CODE_01CD4E:
+.non_pipe_kid_01CD4E
     LDY.b #$90
     STY.b SpriteYPosLow_D8,X                ;$01CD50 |
     CMP.b #$03                              ;$01CD52 |
-    BCC CODE_01CD5E                         ;$01CD54 |
-    JSL CODE_00FCF5                         ;$01CD56 |
-    JSR face_mario_01857C                   ;$01CD5A |
-    RTS                                     ;$01CD5D |
+    BCC .morton_roy_ludwig_01CD5E           ;$01CD54 |\
+    JSL position_iggy_larry_00FCF5          ;$01CD56 ||
+    JSR face_mario_01857C                   ;$01CD5A ||
+    RTS                                     ;$01CD5D |/
 
-CODE_01CD5E:
+.morton_roy_ludwig_01CD5E
     LDA.b #$01
     STA.w SpriteDir_157C,X                  ;$01CD60 |
     LDA.b #$20                              ;$01CD63 |
@@ -10663,27 +10663,27 @@ CODE_01CD5E:
     STA.b Mode7YScale_39                    ;$01CD67 |
     JSL CODE_03DD7D                         ;$01CD69 |
     LDY.b SpritePhase_C2,X                  ;$01CD6D |
-    LDA.w DATA_01CD92,Y                     ;$01CD6F |
+    LDA.w .koopaling_type_01CD92,Y          ;$01CD6F |
     STA.w SpriteMisc_187B,X                 ;$01CD72 |
     CMP.b #$01                              ;$01CD75 |
-    BEQ CODE_01CD87                         ;$01CD77 |
-    CMP.b #$00                              ;$01CD79 |
-    BNE CODE_01CD81                         ;$01CD7B |
-    LDA.b #$70                              ;$01CD7D |
-    STA.b SpriteXPosLow_E4,X                ;$01CD7F |
-CODE_01CD81:
-    LDA.b #$01
-    STA.w SpriteXPosHigh_14E0,X             ;$01CD83 |
-    RTS                                     ;$01CD86 |
+    BEQ .morton_roy_01CD87                  ;$01CD77 |\
+    CMP.b #$00                              ;$01CD79 || if Ludwig:
+    BNE +                                   ;$01CD7B ||\
+    LDA.b #$70                              ;$01CD7D |||
+    STA.b SpriteXPosLow_E4,X                ;$01CD7F ||/
++   LDA.b #$01                              ;$01CD81 ||
+    STA.w SpriteXPosHigh_14E0,X             ;$01CD83 ||
+    RTS                                     ;$01CD86 |/
 
-CODE_01CD87:
+.morton_roy_01CD87
     LDA.b #$26
     STA.w Sprite_1534,X                     ;$01CD89 |
     LDA.b #$D8                              ;$01CD8C |
     STA.w Sprite_160E,X                     ;$01CD8E |
     RTS                                     ;$01CD91 |
 
-DATA_01CD92:
+; NOTE: only the first 3 bytes are reachable
+.koopaling_type_01CD92
     db $01,$01,$00,$02,$02,$03,$03
 
 DATA_01CD99:

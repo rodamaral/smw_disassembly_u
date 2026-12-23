@@ -13646,7 +13646,7 @@ routine_00FCEC:
     BPL .CODE_00FCEE                        ;$00FCF2 |
     RTS                                     ;$00FCF4 |
 
-CODE_00FCF5:
+position_iggy_larry_00FCF5:
     LDA.b #$A0
     STA.b SpriteXPosLow_E4,X                ;$00FCF7 |
     LDA.b #$00                              ;$00FCF9 |
