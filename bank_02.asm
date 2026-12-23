@@ -165,7 +165,7 @@ explode_bomb_02808A:
     BPL .outer_loop_0280C4                  ;$028130 |/
     LDY.b #$00                              ;$028132 |
     LDA.b #$04                              ;$028134 |
-    JMP CODE_02B7A7                         ;$028136 |
+    JMP finish_OAM_02B7A7                   ;$028136 |
 
 explode_sprites_028139:
     LDY.b #$09                              ;$028139 | Y: slot number
@@ -7484,7 +7484,7 @@ CODE_02B791:
     PLX                                     ;$02B7A2 |
     LDA.b #$04                              ;$02B7A3 |
     LDY.b #$02                              ;$02B7A5 |
-CODE_02B7A7:
+finish_OAM_02B7A7:
     JSL finish_OAM_write_01B7B3
     RTS                                     ;$02B7AB |
 
@@ -7726,7 +7726,7 @@ CODE_02B944:
     STA.w $0306,Y
     LDA.b #$01                              ;$02B947 |
     LDY.b #$02                              ;$02B949 |
-    JMP CODE_02B7A7                         ;$02B94B |
+    JMP finish_OAM_02B7A7                   ;$02B94B |
 
 DATA_02B94E:
     db $F4,$1C
@@ -8180,7 +8180,7 @@ CODE_02BC7F:
     STA.w $030B,Y                           ;$02BC85 |
     LDA.b #$02                              ;$02BC88 |
     LDY.b #$02                              ;$02BC8A |
-    JMP CODE_02B7A7                         ;$02BC8C |
+    JMP finish_OAM_02B7A7                   ;$02BC8C |
 
 DATA_02BC8F:
     db $08,$00,$F8,$00,$F8,$00,$08,$00
@@ -8498,7 +8498,7 @@ CODE_02BEC9:
     PHA                                     ;$02BEFC |
     LDY.b #$02                              ;$02BEFD |
     LDA.b #$03                              ;$02BEFF |
-    JSR CODE_02B7A7                         ;$02BF01 |
+    JSR finish_OAM_02B7A7                   ;$02BF01 |
     PLA                                     ;$02BF04 |
     STA $01                                 ;$02BF05 |
     PLA                                     ;$02BF07 |
@@ -8533,7 +8533,7 @@ CODE_02BF13:
     PLX                                     ;$02BF41 |
     LDY.b #$00                              ;$02BF42 |
     LDA.b #$00                              ;$02BF44 |
-    JMP CODE_02B7A7                         ;$02BF46 |
+    JMP finish_OAM_02B7A7                   ;$02BF46 |
 
 DATA_02BF49:
     db $08,$00,$10,$00,$10
@@ -9789,7 +9789,7 @@ CODE_02C81A:
     LDY.b #$FF                              ;$02C829 |
 CODE_02C82B:
     LDA.b #$04
-    JMP CODE_02B7A7                         ;$02C82D |
+    JMP finish_OAM_02B7A7                   ;$02C82D |
 
 DATA_02C830:
     db $F8,$F8,$F8,$00,$00,$FE,$00,$00
@@ -10455,7 +10455,7 @@ CODE_02CDB2:
     PLX                                     ;$02CDBC |
     LDY.b #$00                              ;$02CDBD |
     LDA.b #$07                              ;$02CDBF |
-    JMP CODE_02B7A7                         ;$02CDC1 |
+    JMP finish_OAM_02B7A7                   ;$02CDC1 |
 
     RTS                                     ;$02CDC4 |
 
@@ -10653,7 +10653,7 @@ CODE_02CF23:
 CODE_02CF4A:
     LDY.b #$00
     LDA.b #$04                              ;$02CF4C |
-    JMP CODE_02B7A7                         ;$02CF4E |
+    JMP finish_OAM_02B7A7                   ;$02CF4E |
 
 return_02CF51:
     RTS
@@ -11613,7 +11613,7 @@ CODE_02D5EA:
     PLX                                     ;$02D60F |
     LDY.b #$02                              ;$02D610 |
     LDA.b #$0F                              ;$02D612 |
-    JMP CODE_02B7A7                         ;$02D614 |
+    JMP finish_OAM_02B7A7                   ;$02D614 |
 
 banzai_p_rotating_02D617:
     PHB
@@ -11870,7 +11870,7 @@ ball_chain_and_gray_plat_02D62A:
     PLX                                     ;$02D7F8 |
     LDY.b #$02                              ;$02D7F9 |
     LDA.b #$05                              ;$02D7FB |
-    JMP CODE_02B7A7                         ;$02D7FD |
+    JMP finish_OAM_02B7A7                   ;$02D7FD |
 
 nop_wait_02D800:
     NOP
@@ -12212,7 +12212,7 @@ CODE_02DA37:
     PLX                                     ;$02DA4A |
     LDY.b #$FF                              ;$02DA4B |
     LDA.b #$04                              ;$02DA4D |
-    JMP CODE_02B7A7                         ;$02DA4F |
+    JMP finish_OAM_02B7A7                   ;$02DA4F |
 
 hammer_brother_main_02DA52:
     PHB
@@ -12353,7 +12353,7 @@ CODE_02DB44:
     PLX
     LDY.b #$FF                              ;$02DB45 |
     LDA.b #$03                              ;$02DB47 |
-    JMP CODE_02B7A7                         ;$02DB49 |
+    JMP finish_OAM_02B7A7                   ;$02DB49 |
 
 flying_platform_main_02DB4C:
     PHB
@@ -12784,7 +12784,7 @@ CODE_02DE84:
     PLX                                     ;$02DEA0 |
     LDY.b #$FF                              ;$02DEA1 |
     LDA.b #$03                              ;$02DEA3 |
-    JMP CODE_02B7A7                         ;$02DEA5 |
+    JMP finish_OAM_02B7A7                   ;$02DEA5 |
 
 sumos_lightning_main_02DEA8:
     PHB
@@ -13026,7 +13026,7 @@ volcano_lotus_gfx_02E00B:
     STA.w SpriteOAMIndex_15EA,X             ;$02E067 |
     LDY.b #$00                              ;$02E06A |
     LDA.b #$01                              ;$02E06C |
-    JMP CODE_02B7A7                         ;$02E06E |
+    JMP finish_OAM_02B7A7                   ;$02E06E |
 
 DATA_02E071:
     db $10,$F0,$06,$FA
@@ -13515,7 +13515,7 @@ CODE_02E3F9:
     PLX                                     ;$02E40F |
     LDY.b #$02                              ;$02E410 |
     LDA.b #$0F                              ;$02E412 |
-    JMP CODE_02B7A7                         ;$02E414 |
+    JMP finish_OAM_02B7A7                   ;$02E414 |
 
 exploding_blk_main_02E417:
     PHB
@@ -13731,7 +13731,7 @@ mushroom_scale_gfx_02E57E:
     STA.w $0307,Y                           ;$02E5AA |
     LDA.b #$01                              ;$02E5AD |
     LDY.b #$02                              ;$02E5AF |
-    JMP CODE_02B7A7                         ;$02E5B1 |
+    JMP finish_OAM_02B7A7                   ;$02E5B1 |
 
 moving_ledge_main_02E5B4:
     PHB
@@ -13831,7 +13831,7 @@ CODE_02E63D:
     PLX                                     ;$02E65E |
     LDA.b #$03                              ;$02E65F |
     LDY.b #$02                              ;$02E661 |
-    JMP CODE_02B7A7                         ;$02E663 |
+    JMP finish_OAM_02B7A7                   ;$02E663 |
 
 DATA_02E666:
     db $00,$08,$18,$20
@@ -13842,15 +13842,15 @@ moving_hole_tiles_02E66A:
 DATA_02E66E:
     db $71,$31,$31,$31
 
-CODE_02E672:
+fishing_lakitu_02E672:
     PHB
     PHK                                     ;$02E673 |
     PLB                                     ;$02E674 |
-    JSR CODE_02E67A                         ;$02E675 |
+    JSR .subroutine_02E67A                  ;$02E675 |
     PLB                                     ;$02E678 |
     RTL                                     ;$02E679 |
 
-CODE_02E67A:
+.subroutine_02E67A
     JSR get_draw_info2_02D378
     TYA                                     ;$02E67D |
     CLC                                     ;$02E67E |
@@ -13883,54 +13883,52 @@ CODE_02E67A:
     STA.w $0307,Y                           ;$02E6B8 |
     LDA.b #$01                              ;$02E6BB |
     LDY.b #$02                              ;$02E6BD |
-    JSR CODE_02B7A7                         ;$02E6BF |
+    JSR finish_OAM_02B7A7                   ;$02E6BF |
     LDA.w SpriteOffscreenX_15A0,X           ;$02E6C2 |
-    BNE CODE_02E6EB                         ;$02E6C5 |
-    LDY.w SpriteOAMIndex_15EA,X             ;$02E6C7 |
-    LDA.b PlayerXPosScrRel_7E               ;$02E6CA |
-    SEC                                     ;$02E6CC |
-    SBC.w $0304,Y                           ;$02E6CD |
-    CLC                                     ;$02E6D0 |
-    ADC.b #$0C                              ;$02E6D1 |
-    CMP.b #$18                              ;$02E6D3 |
-    BCS CODE_02E6EB                         ;$02E6D5 |
-    LDA.b PlayerYPosScrRel_80               ;$02E6D7 |
-    SEC                                     ;$02E6D9 |
-    SBC.w $0305,Y                           ;$02E6DA |
-    CLC                                     ;$02E6DD |
-    ADC.b #$0C                              ;$02E6DE |
-    CMP.b #$18                              ;$02E6E0 |
-    BCS CODE_02E6EB                         ;$02E6E2 |
-    STZ.w Sprite_151C,X                     ;$02E6E4 |
-    JSL CODE_00F388                         ;$02E6E7 |
-CODE_02E6EB:
-    PHX
-    LDA.b #$38                              ;$02E6EC |
+    BNE +                                   ;$02E6C5 |\ skip if Lakitu is horizontally offscreen
+    LDY.w SpriteOAMIndex_15EA,X             ;$02E6C7 || collision with 1-Up bait OAM:
+    LDA.b PlayerXPosScrRel_7E               ;$02E6CA ||
+    SEC                                     ;$02E6CC ||
+    SBC.w $0304,Y                           ;$02E6CD ||
+    CLC                                     ;$02E6D0 ||
+    ADC.b #$0C                              ;$02E6D1 ||
+    CMP.b #$18                              ;$02E6D3 ||\
+    BCS +                                   ;$02E6D5 ||/ branch if not touching it in the X axis
+    LDA.b PlayerYPosScrRel_80               ;$02E6D7 ||
+    SEC                                     ;$02E6D9 ||
+    SBC.w $0305,Y                           ;$02E6DA ||
+    CLC                                     ;$02E6DD ||
+    ADC.b #$0C                              ;$02E6DE ||
+    CMP.b #$18                              ;$02E6E0 ||\
+    BCS +                                   ;$02E6E2 ||/ branch if not touching it in the X axis
+    STZ.w Sprite_151C,X                     ;$02E6E4 || remove fishing flag from Lakitu
+    JSL give_player_1up_00F388              ;$02E6E7 |/ give player a life
++   PHX                                     ;$02E6EB |
+    LDA.b #$38                              ;$02E6EC | OAM index (from $0300) of the rope for Lakitu's fishing rod
     STA.w SpriteOAMIndex_15EA,X             ;$02E6EE |
     TAY                                     ;$02E6F1 |
-    LDX.b #$07                              ;$02E6F2 |
-CODE_02E6F4:
-    LDA.w LakituBaitRelY_185E
-    STA.w $0300,Y                           ;$02E6F7 |
-    LDA.w TileGenerateTrackB_18B6           ;$02E6FA |
-    STA.w $0301,Y                           ;$02E6FD |
-    CLC                                     ;$02E700 |
-    ADC.b #$08                              ;$02E701 |
-    STA.w TileGenerateTrackB_18B6           ;$02E703 |
-    LDA.b #$89                              ;$02E706 |
-    STA.w $0302,Y                           ;$02E708 |
-    LDA.b #$35                              ;$02E70B |
-    STA.w $0303,Y                           ;$02E70D |
-    INY                                     ;$02E710 |
-    INY                                     ;$02E711 |
-    INY                                     ;$02E712 |
-    INY                                     ;$02E713 |
-    DEX                                     ;$02E714 |
-    BPL CODE_02E6F4                         ;$02E715 |
+    LDX.b #$07                              ;$02E6F2 | X: number of rope tiles to draw
+-   LDA.w LakituBaitRelY_185E               ;$02E6F4 |\ draw rope tile:
+    STA.w $0300,Y                           ;$02E6F7 ||
+    LDA.w TileGenerateTrackB_18B6           ;$02E6FA ||
+    STA.w $0301,Y                           ;$02E6FD ||
+    CLC                                     ;$02E700 ||
+    ADC.b #$08                              ;$02E701 ||
+    STA.w TileGenerateTrackB_18B6           ;$02E703 ||
+    LDA.b #$89                              ;$02E706 ||
+    STA.w $0302,Y                           ;$02E708 ||
+    LDA.b #$35                              ;$02E70B ||
+    STA.w $0303,Y                           ;$02E70D ||
+    INY                                     ;$02E710 ||
+    INY                                     ;$02E711 ||
+    INY                                     ;$02E712 ||
+    INY                                     ;$02E713 ||
+    DEX                                     ;$02E714 ||
+    BPL -                                   ;$02E715 |/
     PLX                                     ;$02E717 |
     LDA.b #$07                              ;$02E718 |
     LDY.b #$00                              ;$02E71A |
-    JMP CODE_02B7A7                         ;$02E71C |
+    JMP finish_OAM_02B7A7                   ;$02E71C |
 
 swim_jump_fish_main_02E71F:
     PHB
@@ -14223,7 +14221,7 @@ CODE_02E902:
 CODE_02E92E:
     LDA.b #$01
     LDY.b #$02                              ;$02E930 |
-    JMP CODE_02B7A7                         ;$02E932 |
+    JMP finish_OAM_02B7A7                   ;$02E932 |
 
 pipe_lakitu_main_02E935:
     PHB
@@ -14786,7 +14784,7 @@ CODE_02ED5F:
     PLX                                     ;$02ED77 |
     LDY.b #$FF                              ;$02ED78 |
     LDA.b #$03                              ;$02ED7A |
-    JMP CODE_02B7A7                         ;$02ED7C |
+    JMP finish_OAM_02B7A7                   ;$02ED7C |
 
 DATA_02ED7F:
     db $10,$20,$30
@@ -15056,7 +15054,7 @@ ADDR_02EF1C:
     STA.w $0303,Y                           ;$02EF5C |
     LDY.b #$00                              ;$02EF5F |
     LDA.b #$00                              ;$02EF61 |
-    JSR CODE_02B7A7                         ;$02EF63 |
+    JSR finish_OAM_02B7A7                   ;$02EF63 |
     RTS                                     ;$02EF66 |
 
 ADDR_02EF67:
@@ -15433,7 +15431,7 @@ CODE_02F1EF:
     STA.w OAMTileSize_0420+$40,Y            ;$02F1F8 | $0460,Y
     LDA.b #$05                              ;$02F1FB |
     LDY.b #$FF                              ;$02F1FD |
-    JSR CODE_02B7A7                         ;$02F1FF |
+    JSR finish_OAM_02B7A7                   ;$02F1FF |
     LDA.b SpriteXPosLow_E4,X                ;$02F202 |
     STA $00                                 ;$02F204 |
     LDA.w SpriteXPosHigh_14E0,X             ;$02F206 |

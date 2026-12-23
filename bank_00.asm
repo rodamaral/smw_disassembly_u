@@ -12273,7 +12273,7 @@ try_get_coin_or_moon_00F309:
     CPY.b #!Map16MoonLow_6E                 ;$00F311 |\ If the tile is a 3up moon,
     BNE return_00F376                       ;$00F313 ||
     LDA.b #$0F                              ;$00F315 ||
-    JSL CODE_00F38A                         ;$00F317 || give the player three lives,
+    JSL give_points_coin_or_1up_00F38A      ;$00F317 || give the player three lives,
     INC.w MoonCounter_13C5                  ;$00F31B || increase an unused 3up moon flag,
     PHX                                     ;$00F31E ||
     JSR get_level_bit_flag_00F3B2           ;$00F31F ||
@@ -12333,11 +12333,11 @@ give_yoshi_coin_points_00F377:
     BCC .reached_maximum                    ;$00F382 |
     LDA.b #$0D                              ;$00F384 |
 .reached_maximum                            ;        |
-    BRA CODE_00F38A                         ;$00F386 /
+    BRA give_points_coin_or_1up_00F38A      ;$00F386 /
 
-CODE_00F388:
-    LDA.b #$0D
-CODE_00F38A:
+give_player_1up_00F388:
+    LDA.b #!Score1Up_0D
+give_points_coin_or_1up_00F38A:
     PHA
     JSL get_score_sprite_slot_02AD34        ;$00F38B |
     PLA                                     ;$00F38F |

@@ -2281,8 +2281,8 @@ main_lakitu_018F97:
     SBC.b #$03                              ;$018FB3 |
     STA.w $0305,Y                           ;$018FB5 |
 +   LDA.w Sprite_151C,X                     ;$018FB8 |
-    BEQ sprite_vs_sprite_or_mario_018FC1    ;$018FBB |\
-    JSL CODE_02E672                         ;$018FBD |/
+    BEQ sprite_vs_sprite_or_mario_018FC1    ;$018FBB |\ skip if Lakitu is not fishing
+    JSL fishing_lakitu_02E672               ;$018FBD |/
 sprite_vs_sprite_or_mario_018FC1:           ;        |
     JSR subsprite_sprite_interact_01A40D    ;$018FC1 |
     JMP mario_sprite_interact_01A7E4        ;$018FC4 |

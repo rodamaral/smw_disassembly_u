@@ -2207,6 +2207,30 @@ QuakeSprYPosHigh_16DD: skip 4 ;done
 
 
 ScoreSprNumber_16E1: skip 6 ;done
+;Valid Values
+!ScoreFree00 = $00
+!Score10Pts_01 = $01
+!Score20Pts_02 = $02
+!Score40Pts_03 = $03
+!Score80Pts_04 = $04
+!Score100Pts_05 = $05
+!Score200Pts_06 = $06
+!Score400Pts_07 = $07
+!Score800Pts_08 = $08
+!Score1000Pts_09 = $09
+!Score2000Pts_0A = $0A
+!Score4000Pts_0B = $0B
+!Score8000Pts_0C = $0C
+!Score1Up_0D = $0D
+!Score2Up_0E = $0E
+!Score3Up_0F = $0F
+!Score5Up_10 = $10
+!Score5Coins_11 = $11
+!Score10Coins_12 = $12
+!Score15Coins_13 = $13
+!Score20Coins_14 = $14
+!Score25Coins_15 = $15
+
 ScoreSprYPosLow_16E7: skip 6 ;done
 ScoreSprXPosLow_16ED: skip 6 ;done
 ScoreSprXPosHigh_16F3: skip 6 ;done
