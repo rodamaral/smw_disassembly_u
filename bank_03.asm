@@ -10382,16 +10382,15 @@ CODE_03DD7D:
     PLB                                     ;$03DD80 |
     LDY.b SpritePhase_C2,X                  ;$03DD81 |
     STY.w ActiveBoss_13FC                   ;$03DD83 |
-    CPY.b #$04                              ;$03DD86 |
-    BNE CODE_03DD97                         ;$03DD88 |
-    JSR CODE_03DE8E                         ;$03DD8A |
-    LDA.b #$48                              ;$03DD8D |
-    STA.b Mode7CenterY_2C                   ;$03DD8F |
-    LDA.b #$14                              ;$03DD91 |
-    STA.b Mode7XScale_38                    ;$03DD93 |
-    STA.b Mode7YScale_39                    ;$03DD95 |
-CODE_03DD97:
-    LDA.b #$FF
+    CPY.b #!BossReznor_04                   ;$03DD86 |
+    BNE +                                   ;$03DD88 |\ skip if not Reznor
+    JSR CODE_03DE8E                         ;$03DD8A ||
+    LDA.b #$48                              ;$03DD8D ||
+    STA.b Mode7CenterY_2C                   ;$03DD8F ||
+    LDA.b #$14                              ;$03DD91 ||
+    STA.b Mode7XScale_38                    ;$03DD93 ||
+    STA.b Mode7YScale_39                    ;$03DD95 |/
++   LDA.b #$FF                              ;$03DD97 |
     STA.b LevelScreens_5D                   ;$03DD99 |
     INC A                                   ;$03DD9B |
     STA.b LastScreenHoriz_5E                ;$03DD9C |
@@ -10402,19 +10401,18 @@ CODE_03DD97:
     LDA.w koopa_pal_ptr_hi_03DD73,Y         ;$03DDA9 |
     STA $01                                 ;$03DDAC |
     STZ $02                                 ;$03DDAE |
-    LDY.b #$0B                              ;$03DDB0 |
-CODE_03DDB2:
-    LDA [$00],Y
-    STA.w MainPalette_0703+4,Y              ;$03DDB4 | $0707,Y
-    DEY                                     ;$03DDB7 |
-    BPL CODE_03DDB2                         ;$03DDB8 |
+    LDY.b #$0B                              ;$03DDB0 | Y: loop counter
+-   LDA [$00],Y                             ;$03DDB2 |\
+    STA.w MainPalette_0703+4,Y              ;$03DDB4 || $0707,Y
+    DEY                                     ;$03DDB7 ||
+    BPL -                                   ;$03DDB8 |/
     LDA.b #$80                              ;$03DDBA |
     STA.w $2115                             ;$03DDBC |
     STZ.w $2116                             ;$03DDBF |
     STZ.w $2117                             ;$03DDC2 |
     TXY                                     ;$03DDC5 |
     BEQ CODE_03DDD7                         ;$03DDC6 |
-    JSL CODE_00BA28                         ;$03DDC8 |
+    JSL prepare_graphics_file_00BA28        ;$03DDC8 |
     LDA.b #$80                              ;$03DDCC |
     STA $03                                 ;$03DDCE |
 CODE_03DDD0:

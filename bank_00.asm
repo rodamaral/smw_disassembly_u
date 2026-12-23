@@ -2434,7 +2434,7 @@ GM1B_credits_castle_main_0094FD:
 
 CODE_00955E:
     LDY.b #$2F
-    JSL CODE_00BA28                         ;$009560 |
+    JSL prepare_graphics_file_00BA28        ;$009560 |
     LDA.b #$80                              ;$009564 |
     STA.w $2115                             ;$009566 |
     REP #$30                                ;$009569 | AXY->16
@@ -3928,7 +3928,7 @@ GM0C_overworld_load_00A087:
     SEP #$20                                ;$00A142 | A->8
     JSR upload_sprite_GFX_00A9DA            ;$00A144 |
     LDY.b #$14                              ;$00A147 |
-    JSL CODE_00BA28                         ;$00A149 |
+    JSL prepare_graphics_file_00BA28        ;$00A149 |
     JSR CODE_00AD25                         ;$00A14D |
     JSR upload_palettes_to_CGRAM_00922F     ;$00A150 |
     LDA.b #$06                              ;$00A153 |
@@ -4785,7 +4785,7 @@ DMA_transition_screen_00A7C2:               ;        \
 
 CODE_00A82D:
     LDY.b #$0F
-    JSL CODE_00BA28                         ;$00A82F |
+    JSL prepare_graphics_file_00BA28        ;$00A82F |
     LDA.w BonusGameFlag_1425                ;$00A833 |
     REP #$30                                ;$00A836 | AXY->16
     BEQ CODE_00A842                         ;$00A838 |
@@ -4820,7 +4820,7 @@ CODE_00A85A:
     BCC CODE_00A845                         ;$00A86D |
     SEP #$30                                ;$00A86F | AXY->8
     LDY.b #$00                              ;$00A871 |
-    JSL CODE_00BA28                         ;$00A873 |
+    JSL prepare_graphics_file_00BA28        ;$00A873 |
     REP #$30                                ;$00A877 | AXY->16
     LDA.w #$B3F0                            ;$00A879 |
     STA $00                                 ;$00A87C |
@@ -4902,7 +4902,7 @@ CODE_00A993:
 CODE_00A9A3:
     LDA $0E
     TAY                                     ;$00A9A5 |
-    JSL CODE_00BA28                         ;$00A9A6 |
+    JSL prepare_graphics_file_00BA28        ;$00A9A6 |
     REP #$30                                ;$00A9AA | AXY->16
     LDX.w #$03FF                            ;$00A9AC |
     LDY.w #$0000                            ;$00A9AF |
@@ -5010,13 +5010,13 @@ upload_sprite_GFX_00A9DA:
     RTS                                     ;$00AA6A |
 
 upload_GFX_file_00AA6B:
-    JSL CODE_00BA28
+    JSL prepare_graphics_file_00BA28
     CPY.b #$01                              ;$00AA6F |
     BNE .skip_special                       ;$00AA71 |\
     LDA.w OWLevelSettings_1EA2+$49          ;$00AA73 ||
     BPL .skip_special                       ;$00AA76 ||
     LDY.b #$31                              ;$00AA78 ||
-    JSL CODE_00BA28                         ;$00AA7A ||
+    JSL prepare_graphics_file_00BA28        ;$00AA7A ||
     LDY.b #$01                              ;$00AA7E |/
 .skip_special:
     REP #$20                                ;$pecial | A->16
@@ -5124,7 +5124,7 @@ upload_GFX_file_00AA6B:
 
 CODE_00AB42:
     LDY.b #$27
-    JSL CODE_00BA28                         ;$00AB44 |
+    JSL prepare_graphics_file_00BA28        ;$00AB44 |
     REP #$10                                ;$00AB48 | XY->16
     LDY.w #$0000                            ;$00AB4A |
     LDX.w #$03FF                            ;$00AB4D |
@@ -6199,7 +6199,7 @@ DATA_00B9F6:
     db $0B,$0B,$0B,$0B,$0B,$0B,$0B,$0B
     db $0B,$0B
 
-CODE_00BA28:
+prepare_graphics_file_00BA28:
     PHB
     PHY                                     ;$00BA29 |
     PHK                                     ;$00BA2A |
