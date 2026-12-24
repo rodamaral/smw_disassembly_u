@@ -3220,16 +3220,15 @@ CODE_009BB0:
     LDY.b #$06
     JSR CODE_009AD0                         ;$009BB2 |
     TXA                                     ;$009BB5 |
-    BNE CODE_009BC4                         ;$009BB6 |
-    STZ.w SPCIO3_1DFC                       ;$009BB8 |
-    LDA.b #!SFXMidwayPoint_05               ;$009BBB |
-    STA.w SPCIO0_1DF9                       ;$009BBD |
-    JSL CODE_009BC9                         ;$009BC0 |
-CODE_009BC4:
-    JSL CODE_009C13
+    BNE +                                   ;$009BB6 |\
+    STZ.w SPCIO3_1DFC                       ;$009BB8 ||
+    LDA.b #!SFXMidwayPoint_05               ;$009BBB ||
+    STA.w SPCIO0_1DF9                       ;$009BBD ||
+    JSL save_game_009BC9                    ;$009BC0 |/
++   JSL CODE_009C13                         ;$009BC4 |
     RTS                                     ;$009BC8 |
 
-CODE_009BC9:
+save_game_009BC9:
     PHB
     PHK                                     ;$009BCA |
     PLB                                     ;$009BCB |
@@ -3238,37 +3237,35 @@ CODE_009BC9:
     XBA                                     ;$009BD2 |
     LDA.w DATA_009CCE,X                     ;$009BD3 |
     REP #$10                                ;$009BD6 | XY->16
-    TAX                                     ;$009BD8 |
-CODE_009BD9:
-    LDY.w #$0000
-    STY $8A                                 ;$009BDC |
-CODE_009BDE:
-    LDA.w SaveDataBuffer_1F49,Y
-    STA.l $700000,X                         ;$009BE1 |
-    CLC                                     ;$009BE5 |
-    ADC $8A                                 ;$009BE6 |
-    STA $8A                                 ;$009BE8 |
-    BCC CODE_009BEE                         ;$009BEA |
-    INC.b OWScreenYCurrentTile_8B           ;$009BEC |
-CODE_009BEE:
-    INX
-    INY                                     ;$009BEF |
-    CPY.w #$008D                            ;$009BF0 |
-    BCC CODE_009BDE                         ;$009BF3 |
-    REP #$20                                ;$009BF5 | A->16
-    LDA.w #$5A5A                            ;$009BF7 |
-    SEC                                     ;$009BFA |
-    SBC $8A                                 ;$009BFB |
-    STA.l $700000,X                         ;$009BFD |
-    CPX.w #$01AD                            ;$009C01 |
-    BCS CODE_009C0F                         ;$009C04 |
-    TXA                                     ;$009C06 |
-    ADC.w #$0120                            ;$009C07 |
-    TAX                                     ;$009C0A |
-    SEP #$20                                ;$009C0B | A->8
-    BRA CODE_009BD9                         ;$009C0D |
+    TAX                                     ;$009BD8 | X: outer loop counter
+; checksum:
+--  LDY.w #$0000                            ;$009BD9 |\ Y: inner loop counter
+    STY.b PartialChecksum_8A                ;$009BDC ||
+-   LDA.w SaveDataBuffer_1F49,Y             ;$009BDE ||\
+    STA.l $700000,X                         ;$009BE1 |||
+    CLC                                     ;$009BE5 |||
+    ADC.b PartialChecksum_8A                ;$009BE6 |||
+    STA.b PartialChecksum_8A                ;$009BE8 |||
+    BCC +                                   ;$009BEA |||\ skip if ;;;
+    INC.b OWScreenYCurrentTile_8B           ;$009BEC ||||
++   INX                                     ;$009BEE |||/
+    INY                                     ;$009BEF |||
+    CPY.w #$008D                            ;$009BF0 |||
+    BCC -                                   ;$009BF3 ||/
+    REP #$20                                ;$009BF5 || A->16
+    LDA.w #$5A5A                            ;$009BF7 ||
+    SEC                                     ;$009BFA ||
+    SBC.b PartialChecksum_8A                ;$009BFB ||
+    STA.l $700000,X                         ;$009BFD ||
+    CPX.w #$01AD                            ;$009C01 ||
+    BCS .return_009C0F                      ;$009C04 || return if ;;;
+    TXA                                     ;$009C06 ||
+    ADC.w #$0120                            ;$009C07 ||
+    TAX                                     ;$009C0A ||
+    SEP #$20                                ;$009C0B || A->8
+    BRA --                                  ;$009C0D |/
 
-CODE_009C0F:
+.return_009C0F
     SEP #$30                                ;$009C0F | AXY->8
     PLB                                     ;$009C11 |
     RTL                                     ;$009C12 |

@@ -2682,7 +2682,7 @@ CODE_0498DE:
     CMP.b #$78                              ;$0498EF |
     BNE return_0498FA                       ;$0498F1 |
     STZ.w OWProcess_13D9                    ;$0498F3 |
-    JSL CODE_009BC9                         ;$0498F6 |
+    JSL save_game_009BC9                    ;$0498F6 |
 return_0498FA:
     RTS
 
