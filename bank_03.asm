@@ -4446,251 +4446,216 @@ bnk_3_call_spr_main_03A118:
     PLB                                     ;$03A11A |
     LDA.b SpriteNumber_9E,X                 ;$03A11B |
     CMP.b #!LightSwitch_C8                  ;$03A11D |
-    BNE CODE_03A126                         ;$03A11F |
-    JSR light_switch_03C1F5                 ;$03A121 |
-    PLB                                     ;$03A124 |
-    RTL                                     ;$03A125 |
+    BNE +                                   ;$03A11F |\
+    JSR light_switch_03C1F5                 ;$03A121 ||
+    PLB                                     ;$03A124 ||
+    RTL                                     ;$03A125 |/
 
-CODE_03A126:
-    CMP.b #!InvisibleMushroom_C7
-    BNE CODE_03A12F                         ;$03A128 |
-    JSR invis_mushroom_03C30F               ;$03A12A |
-    PLB                                     ;$03A12D |
-    RTL                                     ;$03A12E |
++   CMP.b #!InvisibleMushroom_C7            ;$03A124|
+    BNE +                                   ;$03A128 |\
+    JSR invis_mushroom_03C30F               ;$03A12A ||
+    PLB                                     ;$03A12D ||
+    RTL                                     ;$03A12E |/
 
-CODE_03A12F:
-    CMP.b #!Ninji_51
-    BNE CODE_03A138                         ;$03A131 |
-    JSR ninji_03C34C                        ;$03A133 |
-    PLB                                     ;$03A136 |
-    RTL                                     ;$03A137 |
++   CMP.b #!Ninji_51                        ;$03A12F |
+    BNE +                                   ;$03A131 |\
+    JSR ninji_03C34C                        ;$03A133 ||
+    PLB                                     ;$03A136 ||
+    RTL                                     ;$03A137 |/
 
-CODE_03A138:
-    CMP.b #$1B
-    BNE CODE_03A141                         ;$03A13A |
-    JSR football_038012                     ;$03A13C |
-    PLB                                     ;$03A13F |
-    RTL                                     ;$03A140 |
++   CMP.b #!Football_1B                     ;$03A138 |
+    BNE +                                   ;$03A13A |\
+    JSR football_038012                     ;$03A13C ||
+    PLB                                     ;$03A13F ||
+    RTL                                     ;$03A140 |/
 
-CODE_03A141:
-    CMP.b #$C6
-    BNE CODE_03A14A                         ;$03A143 |
-    JSR dark_room_with_light_03C4DC         ;$03A145 |
-    PLB                                     ;$03A148 |
-    RTL                                     ;$03A149 |
++   CMP.b #!Spotlight_C6                    ;$03A141 |
+    BNE +                                   ;$03A143 |\
+    JSR dark_room_with_light_03C4DC         ;$03A145 ||
+    PLB                                     ;$03A148 ||
+    RTL                                     ;$03A149 |/
 
-CODE_03A14A:
-    CMP.b #!Firework_7A
-    BNE CODE_03A153                         ;$03A14C |
-    JSR firework_03C816                     ;$03A14E |
-    PLB                                     ;$03A151 |
-    RTL                                     ;$03A152 |
++   CMP.b #!Firework_7A                     ;$03A14A |
+    BNE +                                   ;$03A14C |\
+    JSR firework_03C816                     ;$03A14E ||
+    PLB                                     ;$03A151 ||
+    RTL                                     ;$03A152 |/
 
-CODE_03A153:
-    CMP.b #!Peach_7C
-    BNE CODE_03A15C                         ;$03A155 |
-    JSR princess_peach_03AC97               ;$03A157 |
-    PLB                                     ;$03A15A |
-    RTL                                     ;$03A15B |
++   CMP.b #!Peach_7C                        ;$03A153 |
+    BNE +                                   ;$03A155 |\
+    JSR princess_peach_03AC97               ;$03A157 ||
+    PLB                                     ;$03A15A ||
+    RTL                                     ;$03A15B |/
 
-CODE_03A15C:
-    CMP.b #!BigBooBoss_C5
-    BNE CODE_03A165                         ;$03A15E |
-    JSR big_boo_boss_038087                 ;$03A160 |
-    PLB                                     ;$03A163 |
-    RTL                                     ;$03A164 |
++   CMP.b #!BigBooBoss_C5                   ;$03A15C |
+    BNE +                                   ;$03A15E |\
+    JSR big_boo_boss_038087                 ;$03A160 ||
+    PLB                                     ;$03A163 ||
+    RTL                                     ;$03A164 |/
 
-CODE_03A165:
-    CMP.b #!GrayPlatFalls_C4
-    BNE CODE_03A16E                         ;$03A167 |
-    JSR grey_falling_plat_038454            ;$03A169 |
-    PLB                                     ;$03A16C |
-    RTL                                     ;$03A16D |
++   CMP.b #!GrayPlatFalls_C4                ;$03A165 |
+    BNE +                                   ;$03A167 |\
+    JSR grey_falling_plat_038454            ;$03A169 ||
+    PLB                                     ;$03A16C ||
+    RTL                                     ;$03A16D |/
 
-CODE_03A16E:
-    CMP.b #$C2
-    BNE CODE_03A177                         ;$03A170 |
-    JSR blurp_0384CA                        ;$03A172 |
-    PLB                                     ;$03A175 |
-    RTL                                     ;$03A176 |
++   CMP.b #!Blurp_C2                        ;$03A16E |
+    BNE +                                   ;$03A170 |\
+    JSR blurp_0384CA                        ;$03A172 ||
+    PLB                                     ;$03A175 ||
+    RTL                                     ;$03A176 |/
 
-CODE_03A177:
-    CMP.b #!PorcuPuffer_C3
-    BNE CODE_03A180                         ;$03A179 |
-    JSR porcu_puffer_03852F                 ;$03A17B |
-    PLB                                     ;$03A17E |
-    RTL                                     ;$03A17F |
++   CMP.b #!PorcuPuffer_C3                  ;$03A177 |
+    BNE +                                   ;$03A179 |\
+    JSR porcu_puffer_03852F                 ;$03A17B ||
+    PLB                                     ;$03A17E ||
+    RTL                                     ;$03A17F |/
 
-CODE_03A180:
-    CMP.b #!FlyingBlocks_C1
-    BNE CODE_03A189                         ;$03A182 |
-    JSR flying_turn_blocks_0385F6           ;$03A184 |
-    PLB                                     ;$03A187 |
-    RTL                                     ;$03A188 |
++   CMP.b #!FlyingBlocks_C1                 ;$03A180 |
+    BNE +                                   ;$03A182 |\
+    JSR flying_turn_blocks_0385F6           ;$03A184 ||
+    PLB                                     ;$03A187 ||
+    RTL                                     ;$03A188 |/
 
-CODE_03A189:
-    CMP.b #!GrayLavaPlat_C0
-    BNE CODE_03A192                         ;$03A18B |
-    JSR gray_lava_platform_0386FF           ;$03A18D |
-    PLB                                     ;$03A190 |
-    RTL                                     ;$03A191 |
++   CMP.b #!GrayLavaPlat_C0                 ;$03A189 |
+    BNE +                                   ;$03A18B |\
+    JSR gray_lava_platform_0386FF           ;$03A18D ||
+    PLB                                     ;$03A190 ||
+    RTL                                     ;$03A191 |/
 
-CODE_03A192:
-    CMP.b #!MegaMole_BF
-    BNE CODE_03A19B                         ;$03A194 |
-    JSR mega_mole_038770                    ;$03A196 |
-    PLB                                     ;$03A199 |
-    RTL                                     ;$03A19A |
++   CMP.b #!MegaMole_BF                     ;$03A192 |
+    BNE +                                   ;$03A194 |\
+    JSR mega_mole_038770                    ;$03A196 ||
+    PLB                                     ;$03A199 ||
+    RTL                                     ;$03A19A |/
 
-CODE_03A19B:
-    CMP.b #!Swooper_BE
-    BNE CODE_03A1A4                         ;$03A19D |
-    JSR swooper_0388A3                      ;$03A19F |
-    PLB                                     ;$03A1A2 |
-    RTL                                     ;$03A1A3 |
++   CMP.b #!Swooper_BE                      ;$03A19B |
+    BNE +                                   ;$03A19D |\
+    JSR swooper_0388A3                      ;$03A19F ||
+    PLB                                     ;$03A1A2 ||
+    RTL                                     ;$03A1A3 |/
 
-CODE_03A1A4:
-    CMP.b #!SlidingKoopa_BD
-    BNE CODE_03A1AD                         ;$03A1A6 |
-    JSR sliding_koopa_038958                ;$03A1A8 |
-    PLB                                     ;$03A1AB |
-    RTL                                     ;$03A1AC |
++   CMP.b #!SlidingKoopa_BD                 ;$03A1A4 |
+    BNE +                                   ;$03A1A6 |\
+    JSR sliding_koopa_038958                ;$03A1A8 ||
+    PLB                                     ;$03A1AB ||
+    RTL                                     ;$03A1AC |/
 
-CODE_03A1AD:
-    CMP.b #!BowserStatue_BC
-    BNE CODE_03A1B6                         ;$03A1AF |
-    JSR bowser_statue_038A3C                ;$03A1B1 |
-    PLB                                     ;$03A1B4 |
-    RTL                                     ;$03A1B5 |
++   CMP.b #!BowserStatue_BC                 ;$03A1AD |
+    BNE +                                   ;$03A1AF |\
+    JSR bowser_statue_038A3C                ;$03A1B1 ||
+    PLB                                     ;$03A1B4 ||
+    RTL                                     ;$03A1B5 |/
 
-CODE_03A1B6:
-    CMP.b #!CarrotTopLeft_B8
-    BEQ CODE_03A1BE                         ;$03A1B8 |
-    CMP.b #!CarrotTopRight_B7               ;$03A1BA |
-    BNE CODE_03A1C3                         ;$03A1BC |
-CODE_03A1BE:
-    JSR carrot_top_lift_038C2F
++   CMP.b #!CarrotTopLeft_B8                ;$03A1B6 |
+    BEQ +                                   ;$03A1B8 |\
+    CMP.b #!CarrotTopRight_B7               ;$03A1BA ||
+    BNE ++                                  ;$03A1BC |/
++   JSR carrot_top_lift_038C2F              ;$03A1BE |
     PLB                                     ;$03A1C1 |
     RTL                                     ;$03A1C2 |
 
-CODE_03A1C3:
-    CMP.b #!InfoBox_B9
-    BNE CODE_03A1CC                         ;$03A1C5 |
-    JSR info_box_038D6F                     ;$03A1C7 |
-    PLB                                     ;$03A1CA |
-    RTL                                     ;$03A1CB |
+++  CMP.b #!InfoBox_B9                      ;$03A1C3 |
+    BNE +                                   ;$03A1C5 |\
+    JSR info_box_038D6F                     ;$03A1C7 ||
+    PLB                                     ;$03A1CA ||
+    RTL                                     ;$03A1CB |/
 
-CODE_03A1CC:
-    CMP.b #!TimedLift_BA
-    BNE CODE_03A1D5                         ;$03A1CE |
-    JSR timed_lift_038DBB                   ;$03A1D0 |
-    PLB                                     ;$03A1D3 |
-    RTL                                     ;$03A1D4 |
++   CMP.b #!TimedLift_BA                    ;$03A1CC |
+    BNE +                                   ;$03A1CE |\
+    JSR timed_lift_038DBB                   ;$03A1D0 ||
+    PLB                                     ;$03A1D3 ||
+    RTL                                     ;$03A1D4 |/
 
-CODE_03A1D5:
-    CMP.b #!CastleBlock_BB
-    BNE CODE_03A1DE                         ;$03A1D7 |
-    JSR grey_castle_block_038E79            ;$03A1D9 |
-    PLB                                     ;$03A1DC |
-    RTL                                     ;$03A1DD |
++   CMP.b #!CastleBlock_BB                  ;$03A1D5 |
+    BNE +                                   ;$03A1D7 |\
+    JSR grey_castle_block_038E79            ;$03A1D9 ||
+    PLB                                     ;$03A1DC ||
+    RTL                                     ;$03A1DD |/
 
-CODE_03A1DE:
-    CMP.b #!StatueFireball_B3
-    BNE CODE_03A1E7                         ;$03A1E0 |
-    JSR statue_fireball_038EEC              ;$03A1E2 |
-    PLB                                     ;$03A1E5 |
-    RTL                                     ;$03A1E6 |
++   CMP.b #!StatueFireball_B3               ;$03A1DE |
+    BNE +                                   ;$03A1E0 |\
+    JSR statue_fireball_038EEC              ;$03A1E2 ||
+    PLB                                     ;$03A1E5 ||
+    RTL                                     ;$03A1E6 |/
 
-CODE_03A1E7:
-    LDA.b SpriteNumber_9E,X
++   LDA.b SpriteNumber_9E,X                 ;$03A1E5 |
     CMP.b #!FallingSpike_B2                 ;$03A1E9 |
-    BNE CODE_03A1F2                         ;$03A1EB |
-    JSR falling_spike_039214                ;$03A1ED |
-    PLB                                     ;$03A1F0 |
-    RTL                                     ;$03A1F1 |
+    BNE +                                   ;$03A1EB |\
+    JSR falling_spike_039214                ;$03A1ED ||
+    PLB                                     ;$03A1F0 ||
+    RTL                                     ;$03A1F1 |/
 
-CODE_03A1F2:
-    CMP.b #!FishinBoo_AE
-    BNE CODE_03A1FB                         ;$03A1F4 |
-    JSR fishin_boo_039065                   ;$03A1F6 |
-    PLB                                     ;$03A1F9 |
-    RTL                                     ;$03A1FA |
++   CMP.b #!FishinBoo_AE                    ;$03A1F2 |
+    BNE +                                   ;$03A1F4 |\
+    JSR fishin_boo_039065                   ;$03A1F6 ||
+    PLB                                     ;$03A1F9 ||
+    RTL                                     ;$03A1FA |/
 
-CODE_03A1FB:
-    CMP.b #!ReflectingFireball_B6
-    BNE CODE_03A204                         ;$03A1FD |
-    JSR reflecting_fireball_038F75          ;$03A1FF |
-    PLB                                     ;$03A202 |
-    RTL                                     ;$03A203 |
++   CMP.b #!ReflectingFireball_B6           ;$03A1FB |
+    BNE +                                   ;$03A1FD |\
+    JSR reflecting_fireball_038F75          ;$03A1FF ||
+    PLB                                     ;$03A202 ||
+    RTL                                     ;$03A203 |/
 
-CODE_03A204:
-    CMP.b #!BooStream_B0
-    BNE CODE_03A20D                         ;$03A206 |
-    JSR boo_stream_038F7A                   ;$03A208 |
-    PLB                                     ;$03A20B |
-    RTL                                     ;$03A20C |
++   CMP.b #!BooStream_B0                    ;$03A204 |
+    BNE +                                   ;$03A206 |\
+    JSR boo_stream_038F7A                   ;$03A208 ||
+    PLB                                     ;$03A20B ||
+    RTL                                     ;$03A20C |/
 
-CODE_03A20D:
-    CMP.b #!CreateEatBlock_B1
-    BNE CODE_03A216                         ;$03A20F |
-    JSR create_eat_block_039284             ;$03A211 |
-    PLB                                     ;$03A214 |
-    RTL                                     ;$03A215 |
++   CMP.b #!CreateEatBlock_B1               ;$03A20D |
+    BNE +                                   ;$03A20F |\
+    JSR create_eat_block_039284             ;$03A211 ||
+    PLB                                     ;$03A214 ||
+    RTL                                     ;$03A215 |/
 
-CODE_03A216:
-    CMP.b #!WoodenSpikeDown_AC
-    BEQ CODE_03A21E                         ;$03A218 |
-    CMP.b #!WoodenSpikeUp_AD                ;$03A21A |
-    BNE CODE_03A223                         ;$03A21C |
-CODE_03A21E:
-    JSR wooden_spike_039423
++   CMP.b #!WoodenSpikeDown_AC              ;$03A216 |
+    BEQ +                                   ;$03A218 |\
+    CMP.b #!WoodenSpikeUp_AD                ;$03A21A ||
+    BNE ++                                  ;$03A21C |/
++   JSR wooden_spike_039423                 ;$03A21E |
     PLB                                     ;$03A221 |
     RTL                                     ;$03A222 |
 
-CODE_03A223:
-    CMP.b #!Rex_AB
-    BNE CODE_03A22C                         ;$03A225 |
-    JSR rex_main_rt_039517                  ;$03A227 |
-    PLB                                     ;$03A22A |
-    RTL                                     ;$03A22B |
+++  CMP.b #!Rex_AB                          ;$03A223 |
+    BNE +                                   ;$03A225 |\
+    JSR rex_main_rt_039517                  ;$03A227 ||
+    PLB                                     ;$03A22A ||
+    RTL                                     ;$03A22B |/
 
-CODE_03A22C:
-    CMP.b #!Fishbone_AA
-    BNE CODE_03A235                         ;$03A22E |
-    JSR fishbone_0396F6                     ;$03A230 |
-    PLB                                     ;$03A233 |
-    RTL                                     ;$03A234 |
++   CMP.b #!Fishbone_AA                     ;$03A22C |
+    BNE +                                   ;$03A22E |\
+    JSR fishbone_0396F6                     ;$03A230 ||
+    PLB                                     ;$03A233 ||
+    RTL                                     ;$03A234 |/
 
-CODE_03A235:
-    CMP.b #!Reznor_A9
-    BNE CODE_03A23E                         ;$03A237 |
-    JSR reznor_039890                       ;$03A239 |
-    PLB                                     ;$03A23C |
-    RTL                                     ;$03A23D |
++   CMP.b #!Reznor_A9                       ;$03A235 |
+    BNE +                                   ;$03A237 |\
+    JSR reznor_039890                       ;$03A239 ||
+    PLB                                     ;$03A23C ||
+    RTL                                     ;$03A23D |/
 
-CODE_03A23E:
-    CMP.b #!Blargg_A8
-    BNE CODE_03A247                         ;$03A240 |
-    JSR blargg_039F38                       ;$03A242 |
-    PLB                                     ;$03A245 |
-    RTL                                     ;$03A246 |
++   CMP.b #!Blargg_A8                       ;$03A23E |
+    BNE +                                   ;$03A240 |\
+    JSR blargg_039F38                       ;$03A242 ||
+    PLB                                     ;$03A245 ||
+    RTL                                     ;$03A246 |/
 
-CODE_03A247:
-    CMP.b #!BowserBall_A1
-    BNE CODE_03A250                         ;$03A249 |
-    JSR bowser_bowling_ball_03B163          ;$03A24B |
-    PLB                                     ;$03A24E |
-    RTL                                     ;$03A24F |
++   CMP.b #!BowserBall_A1                   ;$03A247 |
+    BNE +                                   ;$03A249 |\
+    JSR bowser_bowling_ball_03B163          ;$03A24B ||
+    PLB                                     ;$03A24E ||
+    RTL                                     ;$03A24F |/
 
-CODE_03A250:
-    CMP.b #!MechaKoopa_A2
-    BNE bowser_fight_03A259                 ;$03A252 |
-    JSR mecha_koopa_03B2A9                  ;$03A254 |
-    PLB                                     ;$03A257 |
-    RTL                                     ;$03A258 |
++   CMP.b #!MechaKoopa_A2                   ;$03A250 |
+    BNE .bowser_fight_03A259                ;$03A252 |\
+    JSR mecha_koopa_03B2A9                  ;$03A254 ||
+    PLB                                     ;$03A257 ||
+    RTL                                     ;$03A258 |/
 
-bowser_fight_03A259:
-    JSL CODE_03DFCC
+.bowser_fight_03A259
+    JSL CODE_03DFCC                         ;$03A259 |
     JSR CODE_03A279                         ;$03A25D |
     JSR CODE_03B43C                         ;$03A260 |
     PLB                                     ;$03A263 |
