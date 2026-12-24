@@ -2179,8 +2179,8 @@ run_game_mode_009322:
     dw GMs_transition_mosaic_009F37         ;13 Level: Fade in
     dw GM14_main_level_00A1DA               ;14 Level: Main
     dw GMs_transition_fade_009F6F           ;15 Fade out to Game Over / Time Up
-    dw GM16_game_over_load_009750           ;16 Game Over / Time Up: Load
-    dw GM17_game_over_main_009759           ;17 Game Over / Time Up: Main
+    dw GM16_game_over_time_up_load_009750   ;16 Game Over / Time Up: Load
+    dw GM17_game_over_time_up_main_009759   ;17 Game Over / Time Up: Main
     dw GMs_transition_fade_009F6F           ;18 Fade out to Credits / Castle Cutscene
     dw GM19_credits_castle_load_009468      ;19 Credits / Castle Cutscene: Load
     dw GMs_transition_fade_009F6F           ;1A Credits / Castle Cutscene: Fade in
@@ -2652,63 +2652,59 @@ hex_to_dec_00974C:
     JSR hex_to_dec_009045
     RTL                                     ;$00974F |
 
-GM16_game_over_load_009750:
+GM16_game_over_time_up_load_009750:
     JSR clear_out_layer3_0085FA
     JSR CODE_00A82D                         ;$009753 |
     JMP set_screen_increment_mode_0093CA    ;$009756 |
 
-GM17_game_over_main_009759:
+GM17_game_over_time_up_main_009759:
     JSL OAM_reset_7F8000
     LDA.w GameOverAnimation_143C            ;$00975D |
-    BNE CODE_00978B                         ;$009760 |
+    BNE .opposing_text_slide_in_00978B      ;$009760 | branch if the split-in animation is not finished
     DEC.w GameOverTimer_143D                ;$009762 |
-    BNE CODE_00978E                         ;$009765 |
-    LDA.w PlayerLives_0DBE                  ;$009767 |
-    BPL CODE_009788                         ;$00976A |
-    STZ.w CarryYoshiLevels_0DC1             ;$00976C |
-    LDA.w SavedPlayerLives_0DB4             ;$00976F |
-    ORA.w $0DB5                             ;$009772 |
-    BPL CODE_009788                         ;$009775 |
-    LDX.b #$0C                              ;$009777 |
-CODE_009779:
-    STZ.w AllDragonCoinsCollected_1F2F,X
-    STZ.w $0006,X                           ;$00977C |
-    STZ.w MoonCollected_1FEE,X              ;$00977F |
-    DEX                                     ;$009782 |
-    BPL CODE_009779                         ;$009783 |
-    INC.w ShowContinueEnd_13C9              ;$009785 |
-CODE_009788:
-    JMP CODE_009E62
+    BNE .draw_text_00978E                   ;$009765 | branch if game over/ time up timeout is not over
+    LDA.w PlayerLives_0DBE                  ;$009767 | animation and timeout are over:
+    BPL +                                   ;$00976A |\ skip if player has lives
+    STZ.w CarryYoshiLevels_0DC1             ;$00976C || remove Yoshi from the Overworld
+    LDA.w SavedPlayerLives_0DB4             ;$00976F ||
+    ORA.w LuigiLives_0DB5                   ;$009772 ||
+    BPL +                                   ;$009775 || skip if Mario or Luigi have lives
+    LDX.b #$0C                              ;$009777 || X: loop counter
+-   STZ.w AllDragonCoinsCollected_1F2F,X    ;$009779 ||\ clear collected Dragon Coins
+    STZ.w $0006,X                           ;$00977C ||| clear $06-$12
+    STZ.w MoonCollected_1FEE,X              ;$00977F ||| clear collected Moons
+    DEX                                     ;$009782 |||
+    BPL -                                   ;$009783 ||/
+    INC.w ShowContinueEnd_13C9              ;$009785 |/
++   JMP fade_to_overworld_mode_009E62       ;$009788 |
 
-CODE_00978B:
+.opposing_text_slide_in_00978B
     SEC
     SBC.b #$04                              ;$00978C |
-CODE_00978E:
+.draw_text_00978E
     STA.w GameOverAnimation_143C
     CLC                                     ;$009791 |
     ADC.b #$A0                              ;$009792 |
     STA $00                                 ;$009794 |
     ROL $01                                 ;$009796 |
     LDX.w DeathMessage_143B                 ;$009798 |
-    LDY.b #$48                              ;$00979B |
-CODE_00979D:
-    CPY.b #$28
-    BNE CODE_0097AE                         ;$00979F |
-    LDA.b #$78                              ;$0097A1 |
-    SEC                                     ;$0097A3 |
-    SBC.w GameOverAnimation_143C            ;$0097A4 |
-    STA $00                                 ;$0097A7 |
-    ROL                                     ;$0097A9 |
-    EOR.b #$01                              ;$0097AA |
-    STA $01                                 ;$0097AC |
-CODE_0097AE:
-    JSR draw_one_title_letter_0091E9
-    INX                                     ;$0097B1 |
-    TYA                                     ;$0097B2 |
-    SEC                                     ;$0097B3 |
-    SBC.b #$08                              ;$0097B4 |
-    TAY                                     ;$0097B6 |
-    BNE CODE_00979D                         ;$0097B7 |
+    LDY.b #$48                              ;$00979B | Y: loop counter
+-   CPY.b #$28                              ;$00979D |\
+    BNE +                                   ;$00979F ||\ branch if not Y = 0x28
+    LDA.b #$78                              ;$0097A1 |||
+    SEC                                     ;$0097A3 |||
+    SBC.w GameOverAnimation_143C            ;$0097A4 |||
+    STA $00                                 ;$0097A7 |||
+    ROL                                     ;$0097A9 |||
+    EOR.b #$01                              ;$0097AA |||
+    STA $01                                 ;$0097AC ||/
++   JSR draw_one_title_letter_0091E9        ;$0097AE ||
+    INX                                     ;$0097B1 ||
+    TYA                                     ;$0097B2 ||
+    SEC                                     ;$0097B3 ||
+    SBC.b #$08                              ;$0097B4 ||
+    TAY                                     ;$0097B6 ||
+    BNE -                                   ;$0097B7 |/
     JMP consolidate_OAM_008494              ;$0097B9 |
 
 load_boss_room_0097BC:
@@ -3068,25 +3064,24 @@ GM04_title_load_2_009A8B:
 DATA_009AC8:
     db $01,$FF,$FF
 
-CODE_009ACB:
+handle_title_screen_cursor_009ACB:
     PHY
     JSR update_joypad_presence_009A74       ;$009ACC |
     PLY                                     ;$009ACF |
-CODE_009AD0:
+handle_menu_cursor_009AD0:
     INC.w BlinkCursorTimer_1B91
-    JSR CODE_009E82                         ;$009AD3 |
+    JSR draw_selection_cursor_009E82        ;$009AD3 |
     LDX.w BlinkCursorPos_1B92               ;$009AD6 |
     LDA.b byetudlrPress_16                  ;$009AD9 |
     AND.b #!PressBT_90                      ;$009ADB |
-    BNE CODE_009AE3                         ;$009ADD |
-    LDA.b axlr0000Press_18                  ;$009ADF |
-    BPL CODE_009AEA                         ;$009AE1 |
-CODE_009AE3:
-    LDA.b #!SFXCoin_01
-    STA.w SPCIO3_1DFC                       ;$009AE5 |
-    BRA CODE_009B11                         ;$009AE8 |
+    BNE +                                   ;$009ADD |\ skip if A, B, or start not pressed this frame
+    LDA.b axlr0000Press_18                  ;$009ADF ||
+    BPL .CODE_009AEA                        ;$009AE1 |/ branch if ;;;
++   LDA.b #!SFXCoin_01                      ;$009AE3 |
+    STA.w SPCIO3_1DFC                       ;$009AE5 | play selection change SFX
+    BRA reset_cursor_pos_009B11             ;$009AE8 |
 
-CODE_009AEA:
+.CODE_009AEA
     PLA
     PLA                                     ;$009AEB |
     LDA.b byetudlrPress_16                  ;$009AEC |
@@ -3095,8 +3090,8 @@ CODE_009AEA:
     LSR                                     ;$009AF1 |
     LSR                                     ;$009AF2 |
     ORA.b byetudlrPress_16                  ;$009AF3 |
-    AND.b #!PressUD_0C                      ;$009AF5 |
-    BEQ return_009B16                       ;$009AF7 |
+    AND.b #!PressUD_0C                      ;$009AF5 |\
+    BEQ return_009B16                       ;$009AF7 |/ return if not pressing Up, Down, or Select this frame
     LDY.b #!SFXShootFireball_06             ;$009AF9 |
     STY.w SPCIO3_1DFC                       ;$009AFB |
     STZ.w BlinkCursorTimer_1B91             ;$009AFE |
@@ -3105,16 +3100,14 @@ CODE_009AEA:
     TAY                                     ;$009B03 |
     TXA                                     ;$009B04 |
     ADC.w DATA_009AC8-1,Y                   ;$009B05 |
-    BPL CODE_009B0D                         ;$009B08 |
-    LDA $8A                                 ;$009B0A |
-    DEC A                                   ;$009B0C |
-CODE_009B0D:
-    CMP $8A
-    BCC CODE_009B13                         ;$009B0F |
-CODE_009B11:
-    LDA.b #$00
-CODE_009B13:
-    STA.w BlinkCursorPos_1B92
+    BPL +                                   ;$009B08 |\
+    LDA.b MaxMenuOptions_8A                 ;$009B0A ||
+    DEC A                                   ;$009B0C |/
++   CMP.b MaxMenuOptions_8A                 ;$009B0D |
+    BCC +                                   ;$009B0F |\
+reset_cursor_pos_009B11:                    ;        ||
+    LDA.b #$00                              ;$009B11 |/
++   STA.w BlinkCursorPos_1B92               ;$009B13 |
 return_009B16:
     RTS
 
@@ -3129,16 +3122,16 @@ GM09_title_file_erase_009B1A:
     LDA.b byetudlrPress_16                  ;$009B24 |
     ORA.b axlr0000Press_18                  ;$009B26 |
     AND.b #!PressXorY_40                    ;$009B28 |
-    BEQ CODE_009B38                         ;$009B2A |
-CODE_009B2C:
-    DEC.w GameMode_0100
-    DEC.w GameMode_0100                     ;$009B2F |
-    JSR CODE_009B11                         ;$009B32 |
-    JMP set_intro_level_009CB0              ;$009B35 |
+    BEQ CODE_009B38                         ;$009B2A |\ branch if not pressing X or Y this frame
+back_to_file_select_009B2C:                 ;        ||
+    DEC.w GameMode_0100                     ;$009B2C ||
+    DEC.w GameMode_0100                     ;$009B2F ||
+    JSR reset_cursor_pos_009B11             ;$009B32 ||
+    JMP set_intro_level_009CB0              ;$009B35 |/
 
 CODE_009B38:
     LDY.b #$08
-    JSR CODE_009AD0                         ;$009B3A |
+    JSR handle_menu_cursor_009AD0           ;$009B3A |
     CPX.b #$03                              ;$009B3D |
     BNE CODE_009B6D                         ;$009B3F |
     LDY.b #$02                              ;$009B41 |
@@ -3180,52 +3173,52 @@ handle_continue_end_menu_009B80:
     PHB
     PHK                                     ;$009B81 |
     PLB                                     ;$009B82 |
-    JSR .execute_009B88                     ;$009B83 |
+    JSR .subroutine_009B88                  ;$009B83 |
     PLB                                     ;$009B86 |
     RTL                                     ;$009B87 |
 
-.execute_009B88:
+.subroutine_009B88:
     DEC A
     JSL execute_pointer_0086DF              ;$009B89 | uses $13C9 - 1
 
 ..Ptrs009B8D:
     dw no_load_009B91                       ;$009B8D | 1 freeze player, but don't load the text yet
-    dw CODE_009B9A                          ;$009B8D | 2 freeze player, load "Continue/End" menu
+    dw display_continue_end_menu_009B9A     ;$009B8D | 2 freeze player, load "Continue/End" menu
 
 no_load_009B91:
     LDY.b #$0C
-    JSR CODE_009D29                         ;$009B93 |
-    INC.w ShowContinueEnd_13C9              ;$009B96 |
+    JSR show_stripe_and_finish_009D29       ;$009B93 |
+    INC.w ShowContinueEnd_13C9              ;$009B96 | move to the next process
     RTS                                     ;$009B99 |
 
-CODE_009B9A:
+display_continue_end_menu_009B9A:
     LDY.b #$00
-    JSR CODE_009AD0                         ;$009B9C |
+    JSR handle_menu_cursor_009AD0           ;$009B9C |
     TXA                                     ;$009B9F |
-    BNE .ADDR_009BA5                        ;$009BA0 |
-    JMP CODE_009E17                         ;$009BA2 |
+    BNE .ADDR_009BA5                        ;$009BA0 |\
+    JMP CODE_009E17                         ;$009BA2 |/
 
 .ADDR_009BA5:
     JMP fade_to_title_screen_009C89
 
-CODE_009BA8:
+handle_ow_save_main_009BA8:
     PHB
     PHK                                     ;$009BA9 |
     PLB                                     ;$009BAA |
-    JSR CODE_009BB0                         ;$009BAB |
+    JSR .subroutine_009BB0                  ;$009BAB |
     PLB                                     ;$009BAE |
     RTL                                     ;$009BAF |
 
-CODE_009BB0:
+.subroutine_009BB0:
     LDY.b #$06
-    JSR CODE_009AD0                         ;$009BB2 |
+    JSR handle_menu_cursor_009AD0           ;$009BB2 |
     TXA                                     ;$009BB5 |
     BNE +                                   ;$009BB6 |\
-    STZ.w SPCIO3_1DFC                       ;$009BB8 ||
+    STZ.w SPCIO3_1DFC                       ;$009BB8 || cancel this SFX
     LDA.b #!SFXMidwayPoint_05               ;$009BBB ||
     STA.w SPCIO0_1DF9                       ;$009BBD ||
     JSL save_game_009BC9                    ;$009BC0 |/
-+   JSL CODE_009C13                         ;$009BC4 |
++   JSL close_overworld_prompt_009C13       ;$009BC4 |
     RTS                                     ;$009BC8 |
 
 save_game_009BC9:
@@ -3270,11 +3263,11 @@ save_game_009BC9:
     PLB                                     ;$009C11 |
     RTL                                     ;$009C12 |
 
-CODE_009C13:
+close_overworld_prompt_009C13:
     INC.w OWPromptProcess_1B87
     INC.w MessageBoxExpand_1B88             ;$009C16 |
     LDY.b #$1B                              ;$009C19 |
-    JSR CODE_009D29                         ;$009C1B |
+    JSR show_stripe_and_finish_009D29       ;$009C1B |
     RTL                                     ;$009C1E |
 
 intro_control_data_009C1F:
@@ -3360,7 +3353,7 @@ GM08_title_file_select_009CD1:
     LDY.b #$20                              ;$009CD6 |
     JSR CODE_009D30                         ;$009CD8 |
     LDY.b #$02                              ;$009CDB |
-    JSR CODE_009ACB                         ;$009CDD |
+    JSR handle_title_screen_cursor_009ACB   ;$009CDD |
     INC.w GameMode_0100                     ;$009CE0 |
     CPX.b #$03                              ;$009CE3 |
     BNE CODE_009CEF                         ;$009CE5 |
@@ -3399,10 +3392,10 @@ CODE_009D22:
     SEP #$10                                ;$009D22 | XY->8
     LDY.b #$12                              ;$009D24 |
     INC.w GameMode_0100                     ;$009D26 |
-CODE_009D29:
+show_stripe_and_finish_009D29:
     STY.b StripeImage_12
     LDX.b #$00                              ;$009D2B |
-    JMP CODE_009ED4                         ;$009D2D |
+    JMP wrap_up_dynamic_stripe_img_009ED4   ;$009D2D |
 
 CODE_009D30:
     STA.w BackgroundColor_0701
@@ -3529,13 +3522,13 @@ GM0A_title_player_select_009DFA:
     LDA.b byetudlrPress_16
     ORA.b axlr0000Press_18                  ;$009DFC |
     AND.b #!PressXorY_40                    ;$009DFE |
-    BEQ .CODE_009E08                        ;$009E00 |
-    DEC.w GameMode_0100                     ;$009E02 |
-    JMP CODE_009B2C                         ;$009E05 |
+    BEQ .CODE_009E08                        ;$009E00 |\ branch if not pressing X or Y this frame
+    DEC.w GameMode_0100                     ;$009E02 ||
+    JMP back_to_file_select_009B2C          ;$009E05 |/
 
 .CODE_009E08:
     LDY.b #$04
-    JSR CODE_009ACB                         ;$009E0A |
+    JSR handle_title_screen_cursor_009ACB   ;$009E0A |
     STX.w IsTwoPlayerGame_0DB2              ;$009E0D |
     JSR copy_from_save_buffer_00A195        ;$009E10 |
     JSL decompress_OW_layer2_04DAAD         ;$009E13 |
@@ -3569,7 +3562,7 @@ CODE_009E17:
     STZ.w PlayerScore_0F34+5                ;$009E59 |
     STZ.w LevelExitMode_0DD5                ;$009E5C |
     STZ.w CurrentPlayer_0DB3                ;$009E5F |
-CODE_009E62:
+fade_to_overworld_mode_009E62:
     JSR delay_game_mode_1_frame_009F29
     LDY.b #!FadeToOverworld_0B              ;$009E65 |
     JMP set_game_mode_009C8B                ;$009E67 |
@@ -3585,50 +3578,47 @@ DATA_009E74:
 DATA_009E7E:
     db $01,$02,$04,$08
 
-CODE_009E82:
+draw_selection_cursor_009E82:
     LDX.w BlinkCursorPos_1B92
     LDA.w DATA_009E7E,X                     ;$009E85 |
     TAX                                     ;$009E88 |
     LDA.w BlinkCursorTimer_1B91             ;$009E89 |
     EOR.b #$1F                              ;$009E8C |
     AND.b #$18                              ;$009E8E |
-    BNE CODE_009E94                         ;$009E90 |
-    LDX.b #$00                              ;$009E92 |
-CODE_009E94:
-    STX $00
+    BNE +                                   ;$009E90 |\
+    LDX.b #$00                              ;$009E92 |/
++   STX $00                                 ;$009E94 |
     LDA.l DynStripeImgSize_7F837B           ;$009E96 |
     TAX                                     ;$009E9A |
     REP #$20                                ;$009E9B | A->16
     LDA.w DATA_009E6A,Y                     ;$009E9D |
-    STA $8A                                 ;$009EA0 |
-    STA $02                                 ;$009EA2 |
+    STA.b MaxMenuOptions_8A                 ;$009EA0 |
+    STA $02                                 ;$009EA2 | $02: loop counter
     LDA.w DATA_009E74,Y                     ;$009EA4 |
-CODE_009EA7:
-    XBA
-    STA.l DynamicStripeImage_7F837D,X       ;$009EA8 |
-    XBA                                     ;$009EAC |
-    CLC                                     ;$009EAD |
-    ADC.w #$0040                            ;$009EAE |
-    PHA                                     ;$009EB1 |
-    LDA.w #$0100                            ;$009EB2 |
-    STA.l DynamicStripeImage_7F837D+2,X     ;$009EB5 |
-    LDA.w #$38FC                            ;$009EB9 |
-    LSR $00                                 ;$009EBC |
-    BCC CODE_009EC3                         ;$009EBE |
-    LDA.w #$3D2E                            ;$009EC0 |
-CODE_009EC3:
-    STA.l DynamicStripeImage_7F837D+4,X
-    PLA                                     ;$009EC7 |
-    INX                                     ;$009EC8 |
-    INX                                     ;$009EC9 |
-    INX                                     ;$009ECA |
-    INX                                     ;$009ECB |
-    INX                                     ;$009ECC |
-    INX                                     ;$009ECD |
-    DEC $02                                 ;$009ECE |
-    BNE CODE_009EA7                         ;$009ED0 |
+-   XBA                                     ;$009EA7 |\
+    STA.l DynamicStripeImage_7F837D,X       ;$009EA8 ||
+    XBA                                     ;$009EAC ||
+    CLC                                     ;$009EAD ||
+    ADC.w #$0040                            ;$009EAE ||
+    PHA                                     ;$009EB1 ||
+    LDA.w #$0100                            ;$009EB2 ||
+    STA.l DynamicStripeImage_7F837D+2,X     ;$009EB5 ||
+    LDA.w #$38FC                            ;$009EB9 ||
+    LSR $00                                 ;$009EBC ||
+    BCC +                                   ;$009EBE ||\
+    LDA.w #$3D2E                            ;$009EC0 ||/
++   STA.l DynamicStripeImage_7F837D+4,X     ;$009EC3 ||
+    PLA                                     ;$009EC7 ||
+    INX                                     ;$009EC8 ||
+    INX                                     ;$009EC9 ||
+    INX                                     ;$009ECA ||
+    INX                                     ;$009ECB ||
+    INX                                     ;$009ECC ||
+    INX                                     ;$009ECD ||
+    DEC $02                                 ;$009ECE ||
+    BNE -                                   ;$009ED0 |/
     SEP #$20                                ;$009ED2 | A->8
-CODE_009ED4:
+wrap_up_dynamic_stripe_img_009ED4:
     TXA
     STA.l DynStripeImgSize_7F837B           ;$009ED5 |
     LDA.b #$FF                              ;$009ED9 |

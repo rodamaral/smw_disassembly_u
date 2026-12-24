@@ -1622,7 +1622,8 @@ MosaicSize_0DB0: skip 1 ;done
 KeepModeActive_0DB1: skip 1 ;done
 IsTwoPlayerGame_0DB2: skip 1 ;done
 CurrentPlayer_0DB3: skip 1 ;done
-SavedPlayerLives_0DB4: skip 2 ;done
+SavedPlayerLives_0DB4: skip 1 ;done
+LuigiLives_0DB5: skip 1 ;done
 SavedPlayerCoins_0DB6: skip 2 ;done
 SavedPlayerPowerup_0DB8: skip 2 ;done
 SavedPlayerYoshi_0DBA: skip 2 ;done

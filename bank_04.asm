@@ -7416,11 +7416,11 @@ CODE_04F3E5:
     dw CODE_04F415                          ;$04F3F0 | 4 Life Exchange	Closing
     dw CODE_04F3FF                          ;$04F3F2 | 5 Save	Init
     dw CODE_04F415                          ;$04F3F4 | 6 Save	Opening
-    dw CODE_04F3FA                          ;$04F3F6 | 7 Save	Main
+    dw handle_ow_save_main_04F3FA           ;$04F3F6 | 7 Save	Main
     dw CODE_04F415                          ;$04F3F8 | 8 Save	Closing
 
-CODE_04F3FA:
-    JSL CODE_009BA8
+handle_ow_save_main_04F3FA:
+    JSL handle_ow_save_main_009BA8
     RTS                                     ;$04F3FE |
 
 CODE_04F3FF:
@@ -7543,12 +7543,12 @@ CODE_04F513:
     LDA.w byetudlrP1Frame_0DA6
     ORA.w byetudlrP2Frame_0DA7              ;$04F516 |
     AND.b #$10                              ;$04F519 |
-    BEQ .CODE_04F52B                        ;$04F51B |
-    LDX.w CurrentPlayer_0DB3                ;$04F51D |
-    LDA.w SavedPlayerLives_0DB4,X           ;$04F520 |
-    STA.w PlayerLives_0DBE                  ;$04F523 |
-    JSL CODE_009C13                         ;$04F526 |
-    RTS                                     ;$04F52A |
+    BEQ .CODE_04F52B                        ;$04F51B |\ branch if neither player is pressing Start this frame
+    LDX.w CurrentPlayer_0DB3                ;$04F51D ||
+    LDA.w SavedPlayerLives_0DB4,X           ;$04F520 ||
+    STA.w PlayerLives_0DBE                  ;$04F523 ||
+    JSL close_overworld_prompt_009C13       ;$04F526 ||
+    RTS                                     ;$04F52A |/
 
 .CODE_04F52B:
     LDA.w byetudlrP1Frame_0DA6
