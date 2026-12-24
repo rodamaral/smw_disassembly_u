@@ -2865,7 +2865,8 @@ skip 1 ;done
 
 NonMirroredWRAM_2000:
 MarioGraphics_2000: skip 23808 ;done
-AnimatedTiles_7D00: skip 15360 ;unreferenced
+AnimatedTiles_7D00: skip 12288 ;unreferenced
+GfxFileDecompBuf_AD00: skip 3072
 Layer2TilemapLow_B900: ;; TODO
 SwitchAniXPosHigh_B900: skip 40 ;done
 SwitchAniYPosHigh_B928: skip 40 ;done

@@ -6210,12 +6210,12 @@ prepare_graphics_file_00BA28:
     STA.b GFXFilePtr_8A+1                   ;$00BA34 |
     LDA.w DATA_00B9F6,Y                     ;$00BA36 |
     STA.b GFXFilePtr_8A+2                   ;$00BA39 |
-    LDA.b #$00                              ;$00BA3B |
+    LDA.b #GfxFileDecompBuf_AD00            ;$00BA3B | #$00
     STA $00                                 ;$00BA3D |
-    LDA.b #$AD                              ;$00BA3F |
+    LDA.b #GfxFileDecompBuf_AD00>>8         ;$00BA3F | #$AD
     STA $01                                 ;$00BA41 |
-    LDA.b #$7E                              ;$00BA43 |
-    STA $02                                 ;$00BA45 |
+    LDA.b #<:GfxFileDecompBuf_AD00          ;$00BA43 | #$7E
+    STA $02                                 ;$00BA45 | $02: $7EAD00
     JSR CODE_00B8DE                         ;$00BA47 |
     PLY                                     ;$00BA4A |
     PLB                                     ;$00BA4B |
