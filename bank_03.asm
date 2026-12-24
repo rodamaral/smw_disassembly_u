@@ -3271,12 +3271,11 @@ CODE_03986F:
 
 reznor_init_039872:
     CPX.b #$07
-    BNE CODE_03987E                         ;$039874 |
-    LDA.b #$04                              ;$039876 |
-    STA.b SpritePhase_C2,X                  ;$039878 |
-    JSL CODE_03DD7D                         ;$03987A |
-CODE_03987E:
-    JSL get_RNG_01ACF7
+    BNE +                                   ;$039874 |\ skip if not slot 7 (main Reznor)
+    LDA.b #$04                              ;$039876 ||
+    STA.b SpritePhase_C2,X                  ;$039878 ||
+    JSL init_mode7_bosses_03DD7D            ;$03987A |/
++   JSL get_RNG_01ACF7                      ;$03987E |
     STA.w SpriteAnimationTimer_1570,X       ;$039882 |
     RTL                                     ;$039885 |
 
@@ -4423,7 +4422,7 @@ CODE_03A0C3:
     JSL finish_OAM_write_01B7B3             ;$03A0EC |
     RTS                                     ;$03A0F0 |
 
-CODE_03A0F1:
+init_bowser_scene_03A0F1:
     JSL init_sprite_tables_07F7D2
     STZ.w SpriteOffscreenX_15A0,X           ;$03A0F5 |
     LDA.b #$80                              ;$03A0F8 |
@@ -4438,7 +4437,7 @@ CODE_03A0F1:
     STA.w SpriteMisc_187B,X                 ;$03A10C |
     LDA.b #$03                              ;$03A10F |
     STA.b SpritePhase_C2,X                  ;$03A111 |
-    JSL CODE_03DD7D                         ;$03A113 |
+    JSL init_mode7_bosses_03DD7D            ;$03A113 |
     RTL                                     ;$03A117 |
 
 bnk_3_call_spr_main_03A118:
@@ -10375,7 +10374,9 @@ koopa_pal_ptr_hi_03DD73:
 DATA_03DD78:
     db $0B,$0B,$0B,$21,$00
 
-CODE_03DD7D:
+; Input:
+; $C2 - Tilemap to load. 0 = Morton, 1 = Roy, 2 = Ludwig, 3 = Bowser, 4 = Reznor
+init_mode7_bosses_03DD7D:
     PHX
     PHB                                     ;$03DD7E |
     PHK                                     ;$03DD7F |
@@ -10384,7 +10385,7 @@ CODE_03DD7D:
     STY.w ActiveBoss_13FC                   ;$03DD83 |
     CPY.b #!BossReznor_04                   ;$03DD86 |
     BNE +                                   ;$03DD88 |\ skip if not Reznor
-    JSR CODE_03DE8E                         ;$03DD8A ||
+    JSR upload_reznor_wheel_to_VRAM_03DE8E  ;$03DD8A || Reznor:
     LDA.b #$48                              ;$03DD8D ||
     STA.b Mode7CenterY_2C                   ;$03DD8F ||
     LDA.b #$14                              ;$03DD91 ||
@@ -10411,70 +10412,64 @@ CODE_03DD7D:
     STZ.w $2116                             ;$03DDBF |
     STZ.w $2117                             ;$03DDC2 |
     TXY                                     ;$03DDC5 |
-    BEQ CODE_03DDD7                         ;$03DDC6 |
-    JSL prepare_graphics_file_00BA28        ;$03DDC8 |
-    LDA.b #$80                              ;$03DDCC |
-    STA $03                                 ;$03DDCE |
-CODE_03DDD0:
-    JSR CODE_03DDE5
-    DEC $03                                 ;$03DDD3 |
-    BNE CODE_03DDD0                         ;$03DDD5 |
-CODE_03DDD7:
-    LDX.b #$5F
-CODE_03DDD9:
-    LDA.b #$FF
-    STA.l Mode7BossTilemap_C680,X           ;$03DDDB |
-    DEX                                     ;$03DDDF |
-    BPL CODE_03DDD9                         ;$03DDE0 |
+    BEQ .skip_reznor_03DDD7                 ;$03DDC6 |\ skip if Reznor
+    JSL prepare_graphics_file_00BA28        ;$03DDC8 || decompress GFX file to RAM
+    LDA.b #$80                              ;$03DDCC ||
+    STA $03                                 ;$03DDCE || $03: loop counter
+-   JSR .upload_GFX_tile_to_VRAM_03DDE5     ;$03DDD0 ||\ upload 0x80 tiles to VRAM
+    DEC $03                                 ;$03DDD3 |||
+    BNE -                                   ;$03DDD5 ||/
+.skip_reznor_03DDD7
+    LDX.b #$5F                              ;$03DDD7 | X: loop counter
+-   LDA.b #$FF                              ;$03DDD9 |\
+    STA.l Mode7BossTilemap_C680,X           ;$03DDDB || clear out Mode 7 tilemap
+    DEX                                     ;$03DDDF ||
+    BPL -                                   ;$03DDE0 |/
     PLB                                     ;$03DDE2 |
     PLX                                     ;$03DDE3 |
     RTL                                     ;$03DDE4 |
 
-CODE_03DDE5:
+.upload_GFX_tile_to_VRAM_03DDE5:
     LDX.b #$00
     TXY                                     ;$03DDE7 |
-    LDA.b #$08                              ;$03DDE8 |
-    STA $05                                 ;$03DDEA |
-CODE_03DDEC:
-    JSR CODE_03DE39
-    PHY                                     ;$03DDEF |
-    TYA                                     ;$03DDF0 |
-    LSR                                     ;$03DDF1 |
-    CLC                                     ;$03DDF2 |
-    ADC.b #$0F                              ;$03DDF3 |
-    TAY                                     ;$03DDF5 |
-    JSR CODE_03DE3C                         ;$03DDF6 |
-    LDY.b #$08                              ;$03DDF9 |
-CODE_03DDFB:
-    LDA.w Mode7GfxBuffer_1BA3,X
-    ASL                                     ;$03DDFE |
-    ROL                                     ;$03DDFF |
-    ROL                                     ;$03DE00 |
-    ROL                                     ;$03DE01 |
-    AND.b #$07                              ;$03DE02 |
-    STA.w Mode7GfxBuffer_1BA3,X             ;$03DE04 |
-    STA.w $2119                             ;$03DE07 |
-    INX                                     ;$03DE0A |
-    DEY                                     ;$03DE0B |
-    BNE CODE_03DDFB                         ;$03DE0C |
-    PLY                                     ;$03DE0E |
-    DEC $05                                 ;$03DE0F |
-    BNE CODE_03DDEC                         ;$03DE11 |
-    LDA.b #$07                              ;$03DE13 |
-CODE_03DE15:
-    TAX
-    LDY.b #$08                              ;$03DE16 |
-    STY $05                                 ;$03DE18 |
-CODE_03DE1A:
-    LDY.w Mode7GfxBuffer_1BA3,X
-    STY.w $2119                             ;$03DE1D |
-    DEX                                     ;$03DE20 |
-    DEC $05                                 ;$03DE21 |
-    BNE CODE_03DE1A                         ;$03DE23 |
-    CLC                                     ;$03DE25 |
-    ADC.b #$08                              ;$03DE26 |
-    CMP.b #$40                              ;$03DE28 |
-    BCC CODE_03DE15                         ;$03DE2A |
+    LDA.b #$08                              ;$03DDE8 | upload one 8x8 of the GFX file to VRAM:
+    STA $05                                 ;$03DDEA | $05: outer loop counter
+--  JSR .read_two_GFX_bitplanes_03DE39      ;$03DDEC |\ 
+    PHY                                     ;$03DDEF ||
+    TYA                                     ;$03DDF0 ||
+    LSR                                     ;$03DDF1 ||
+    CLC                                     ;$03DDF2 ||
+    ADC.b #$0F                              ;$03DDF3 ||
+    TAY                                     ;$03DDF5 ||
+    JSR .read_GFX_bitplane_03DE3C           ;$03DDF6 ||
+    LDY.b #$08                              ;$03DDF9 || Y: loop counter
+-   LDA.w Mode7GfxBuffer_1BA3,X             ;$03DDFB ||\
+    ASL                                     ;$03DDFE |||
+    ROL                                     ;$03DDFF |||
+    ROL                                     ;$03DE00 |||
+    ROL                                     ;$03DE01 |||
+    AND.b #$07                              ;$03DE02 |||
+    STA.w Mode7GfxBuffer_1BA3,X             ;$03DE04 |||
+    STA.w $2119                             ;$03DE07 |||
+    INX                                     ;$03DE0A |||
+    DEY                                     ;$03DE0B |||
+    BNE -                                   ;$03DE0C ||/
+    PLY                                     ;$03DE0E ||
+    DEC $05                                 ;$03DE0F ||
+    BNE --                                  ;$03DE11 |/
+    LDA.b #$07                              ;$03DE13 | A: outer loop counter
+--  TAX                                     ;$03DE15 |\ upload the "mirrored" 8x8 tile to VRAM 
+    LDY.b #$08                              ;$03DE16 ||
+    STY $05                                 ;$03DE18 || $05: loop counter
+-   LDY.w Mode7GfxBuffer_1BA3,X             ;$03DE1A ||\
+    STY.w $2119                             ;$03DE1D |||
+    DEX                                     ;$03DE20 |||
+    DEC $05                                 ;$03DE21 |||
+    BNE -                                   ;$03DE23 ||/
+    CLC                                     ;$03DE25 ||
+    ADC.b #$08                              ;$03DE26 ||
+    CMP.b #$40                              ;$03DE28 ||
+    BCC --                                  ;$03DE2A |/
     REP #$20                                ;$03DE2C | A->16
     LDA $00                                 ;$03DE2E |
     CLC                                     ;$03DE30 |
@@ -10483,25 +10478,24 @@ CODE_03DE1A:
     SEP #$20                                ;$03DE36 | A->8
     RTS                                     ;$03DE38 |
 
-CODE_03DE39:
-    JSR CODE_03DE3C
-CODE_03DE3C:
-    PHX
+.read_two_GFX_bitplanes_03DE39:             ;        | subroutine to get two bits of each pixel's data in a row
+    JSR .read_GFX_bitplane_03DE3C           ;$03DE39 | 
+.read_GFX_bitplane_03DE3C:                  ;        | subroutine to get one bit of each pixel's data in a row, for 3bpp->8bpp conversion
+    PHX                                     ;$03DE3C |
     LDA [$00],Y                             ;$03DE3D |
     PHY                                     ;$03DE3F |
     LDY.b #$08                              ;$03DE40 |
-CODE_03DE42:
-    ASL
-    ROR.w Mode7GfxBuffer_1BA3,X             ;$03DE43 |
-    INX                                     ;$03DE46 |
-    DEY                                     ;$03DE47 |
-    BNE CODE_03DE42                         ;$03DE48 |
+-   ASL                                     ;$03DE42 |\
+    ROR.w Mode7GfxBuffer_1BA3,X             ;$03DE43 || get one bit for each pixel
+    INX                                     ;$03DE46 ||
+    DEY                                     ;$03DE47 ||
+    BNE -                                   ;$03DE48 |/
     PLY                                     ;$03DE4A |
     INY                                     ;$03DE4B |
     PLX                                     ;$03DE4C |
     RTS                                     ;$03DE4D |
 
-DATA_03DE4E:
+reznor_wheel_tiles_03DE4E:                  ;$03DE4E | Mode 7 tilemap for Reznor's wheel
     db $40,$41,$42,$43,$44,$45,$46,$47
     db $50,$51,$52,$53,$54,$55,$56,$57
     db $60,$61,$62,$63,$64,$65,$66,$67
@@ -10511,29 +10505,27 @@ DATA_03DE4E:
     db $68,$69,$6A,$6B,$6C,$6D,$6E,$6F
     db $78,$79,$7A,$7B,$7C,$7D,$7E,$3F
 
-CODE_03DE8E:
+upload_reznor_wheel_to_VRAM_03DE8E:
     STZ.w $2115
     REP #$20                                ;$03DE91 | A->16
     LDA.w #$0A1C                            ;$03DE93 |
     STA $00                                 ;$03DE96 |
-    LDX.b #$00                              ;$03DE98 |
-CODE_03DE9A:
-    REP #$20                                ;$03DE9A | A->16
-    LDA $00                                 ;$03DE9C |
-    CLC                                     ;$03DE9E |
-    ADC.w #$0080                            ;$03DE9F |
-    STA $00                                 ;$03DEA2 |
-    STA.w $2116                             ;$03DEA4 |
-    SEP #$20                                ;$03DEA7 | A->8
-    LDY.b #$08                              ;$03DEA9 |
-CODE_03DEAB:
-    LDA.l DATA_03DE4E,X
-    STA.w $2118                             ;$03DEAF |
-    INX                                     ;$03DEB2 |
-    DEY                                     ;$03DEB3 |
-    BNE CODE_03DEAB                         ;$03DEB4 |
-    CPX.b #$40                              ;$03DEB6 |
-    BCC CODE_03DE9A                         ;$03DEB8 |
+    LDX.b #$00                              ;$03DE98 | X: outer loop counter
+--  REP #$20                                ;$03DE9A |\ A->16
+    LDA $00                                 ;$03DE9C ||
+    CLC                                     ;$03DE9E ||
+    ADC.w #$0080                            ;$03DE9F || increase VRAM address to next row
+    STA $00                                 ;$03DEA2 ||
+    STA.w $2116                             ;$03DEA4 ||
+    SEP #$20                                ;$03DEA7 || A->8
+    LDY.b #$08                              ;$03DEA9 || Y: inner loop counter
+-   LDA.l reznor_wheel_tiles_03DE4E,X       ;$03DEAB ||\
+    STA.w $2118                             ;$03DEAF ||| write tile to VRAM
+    INX                                     ;$03DEB2 |||
+    DEY                                     ;$03DEB3 |||
+    BNE -                                   ;$03DEB4 ||/
+    CPX.b #$40                              ;$03DEB6 ||
+    BCC --                                  ;$03DEB8 |/
     RTS                                     ;$03DEBA |
 
 DATA_03DEBB:

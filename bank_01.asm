@@ -503,7 +503,7 @@ init_wood_spike_up_01836B:
     JMP init_monty_mole_0184CE
 
 init_bowser_scene_01836E:
-    JSL CODE_03A0F1
+    JSL init_bowser_scene_03A0F1
     RTS                                     ;$018372 |
 
 init_sumo_brother_018373:
@@ -10661,7 +10661,7 @@ init_koopa_kid_01CD2F:
     LDA.b #$20                              ;$01CD63 |
     STA.b Mode7XScale_38                    ;$01CD65 |
     STA.b Mode7YScale_39                    ;$01CD67 |
-    JSL CODE_03DD7D                         ;$01CD69 |
+    JSL init_mode7_bosses_03DD7D            ;$01CD69 |
     LDY.b SpritePhase_C2,X                  ;$01CD6D |
     LDA.w .koopaling_type_01CD92,Y          ;$01CD6F |
     STA.w SpriteMisc_187B,X                 ;$01CD72 |
