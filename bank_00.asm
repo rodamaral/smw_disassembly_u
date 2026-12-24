@@ -2274,12 +2274,12 @@ update_screen_settings_0093FD:
     RTS                                     ;$00940E |
 
 GM01_nintendo_main_00940F:
-    DEC.w NintendoPresentsTimer_1DF5
-    BNE return_00941A                       ;$009412 |
-    JSR CODE_00B888                         ;$009414 |
-increment_game_mode_009417:
-    INC.w GameMode_0100
-return_00941A:
+    DEC.w NintendoPresentsTimer_1DF5        ;$00940F |
+    BNE return_00941A                       ;$009412 |\ return if timer is not zero yet
+    JSR load_title_screen_graphics_00B888   ;$009414 ||
+increment_game_mode_009417:                 ;        ||
+    INC.w GameMode_0100                     ;$009417 |/
+return_00941A:                              ;        |
     RTS
 
 GM06_title_circle_00941B:
@@ -6011,7 +6011,7 @@ DATA_00B726:
     db $D5,$3A,$9C,$5B,$C0,$BF,$08,$00
     db $80,$08
 
-CODE_00B888:
+load_title_screen_graphics_00B888:
     REP #$10                                ;$00B888 | XY->16
     LDY.w #$BFC0                            ;$00B88A |
     STY.b GFXFilePtr_8A                     ;$00B88D |
@@ -6021,40 +6021,40 @@ CODE_00B888:
     STY $00                                 ;$00B896 |
     LDA.b #$7E                              ;$00B898 |
     STA $02                                 ;$00B89A |
-    JSR CODE_00B8DE                         ;$00B89C |
+    JSR decompress_graphics_file_00B8DE     ;$00B89C |
     LDA.b #$7E                              ;$00B89F |
-    STA $8F                                 ;$00B8A1 |
+    STA.b GraphicsUncompPtr_8D+2            ;$00B8A1 | $8F
     REP #$30                                ;$00B8A3 | AXY->16
     LDA.w #$ACFE                            ;$00B8A5 |
-    STA $8D                                 ;$00B8A8 |
+    STA.b GraphicsUncompPtr_8D              ;$00B8A8 |
     LDX.w #$23FF                            ;$00B8AA |
 .outer_loop_00B8AD                          ;        |\
     LDY.w #$0008                            ;$00B8AD || Y: loop counter
 -   LDA.l MarioGraphics_2000,X              ;$00B8B0 ||\
     AND.w #$00FF                            ;$00B8B4 |||
-    STA [$8D]                               ;$00B8B7 |||
+    STA.b [GraphicsUncompPtr_8D]            ;$00B8B7 |||
     DEX                                     ;$00B8B9 |||
-    DEC $8D                                 ;$00B8BA |||
-    DEC $8D                                 ;$00B8BC |||
+    DEC.b GraphicsUncompPtr_8D              ;$00B8BA |||
+    DEC.b GraphicsUncompPtr_8D              ;$00B8BC |||
     DEY                                     ;$00B8BE |||
     BNE -                                   ;$00B8BF ||/
     LDY.w #$0008                            ;$00B8C1 || Y: loop counter
 -   DEX                                     ;$00B8C4 ||\
     LDA.l MarioGraphics_2000,X              ;$00B8C5 |||
-    STA [$8D]                               ;$00B8C9 |||
+    STA.b [GraphicsUncompPtr_8D]            ;$00B8C9 |||
     DEX                                     ;$00B8CB |||
     BMI .break_00B8D7                       ;$00B8CC |||
-    DEC $8D                                 ;$00B8CE |||
-    DEC $8D                                 ;$00B8D0 |||
+    DEC.b GraphicsUncompPtr_8D              ;$00B8CE |||
+    DEC.b GraphicsUncompPtr_8D              ;$00B8D0 |||
     DEY                                     ;$00B8D2 |||
     BNE -                                   ;$00B8D3 ||/
     BRA .outer_loop_00B8AD                  ;$00B8D5 |/
 
 .break_00B8D7
     LDA.w #$8000
-    STA $8A                                 ;$00B8DA |
+    STA.b GFXFilePtr_8A                     ;$00B8DA |
     SEP #$20                                ;$00B8DC | A->8
-CODE_00B8DE:
+decompress_graphics_file_00B8DE:
     REP #$10                                ;$00B8DE | XY->16
     LDY.w #$0000                            ;$00B8E0 |
 .outer_loop_00B8E3
@@ -6065,31 +6065,31 @@ CODE_00B8DE:
     RTS                                     ;$00B8EC |/
 
 .continue_00B8ED
-    STA $8F
+    STA.b GraphicsUncompPtr_8D+2            ;$00B8ED | $8F
     AND.b #$E0                              ;$00B8EF |
     CMP.b #$E0                              ;$00B8F1 |
     BEQ .CODE_00B8FF                        ;$00B8F3 |\
     PHA                                     ;$00B8F5 ||
-    LDA $8F                                 ;$00B8F6 ||
+    LDA.b GraphicsUncompPtr_8D+2            ;$00B8F6 || $8F
     REP #$20                                ;$00B8F8 || A->16
     AND.w #$001F                            ;$00B8FA ||
     BRA .CODE_00B911                        ;$00B8FD |/
 
 .CODE_00B8FF
-    LDA $8F
+    LDA.b GraphicsUncompPtr_8D+2            ;$00B8FF | $8F
     ASL                                     ;$00B901 |
     ASL                                     ;$00B902 |
     ASL                                     ;$00B903 |
     AND.b #$E0                              ;$00B904 |
     PHA                                     ;$00B906 |
-    LDA $8F                                 ;$00B907 |
+    LDA.b GraphicsUncompPtr_8D+2            ;$00B907 | $8F
     AND.b #$03                              ;$00B909 |
     XBA                                     ;$00B90B |
     JSR read_byte_00B983                    ;$00B90C |
     REP #$20                                ;$00B90F | A->16
 .CODE_00B911
     INC A
-    STA $8D                                 ;$00B912 |
+    STA.b GraphicsUncompPtr_8D              ;$00B912 |
     SEP #$20                                ;$00B914 | A->8
     PLA                                     ;$00B916 |
     BEQ .CODE_00B930                        ;$00B917 |
@@ -6099,7 +6099,7 @@ CODE_00B8DE:
     ASL                                     ;$00B91E |
     BPL .CODE_00B94C                        ;$00B91F |
     JSR read_byte_00B983                    ;$00B921 |
-    LDX $8D                                 ;$00B924 | X: loop counter
+    LDX.b GraphicsUncompPtr_8D              ;$00B924 | X: loop counter
 -   STA [$00],Y                             ;$00B926 |\
     INC A                                   ;$00B928 ||
     INY                                     ;$00B929 ||
@@ -6111,15 +6111,15 @@ CODE_00B8DE:
     JSR read_byte_00B983                    ;$00B930 |\
     STA [$00],Y                             ;$00B933 ||
     INY                                     ;$00B935 ||
-    LDX $8D                                 ;$00B936 ||
+    LDX.b GraphicsUncompPtr_8D              ;$00B936 ||
     DEX                                     ;$00B938 ||
-    STX $8D                                 ;$00B939 ||
+    STX.b GraphicsUncompPtr_8D              ;$00B939 ||
     BNE .CODE_00B930                        ;$00B93B |/
     BRA .outer_loop_00B8E3                  ;$00B93D |
 
 .CODE_00B93F
     JSR read_byte_00B983
-    LDX $8D                                 ;$00B942 | X: loop counter
+    LDX.b GraphicsUncompPtr_8D              ;$00B942 | X: loop counter
 -   STA [$00],Y                             ;$00B944 |\
     INY                                     ;$00B946 ||
     DEX                                     ;$00B947 ||
@@ -6130,7 +6130,7 @@ CODE_00B8DE:
     JSR read_byte_00B983
     XBA                                     ;$00B94F |
     JSR read_byte_00B983                    ;$00B950 |
-    LDX $8D                                 ;$00B953 | X: loop counter
+    LDX.b GraphicsUncompPtr_8D              ;$00B953 | X: loop counter
 -   XBA                                     ;$00B955 |\
     STA [$00],Y                             ;$00B956 ||
     INY                                     ;$00B958 ||
@@ -6157,7 +6157,7 @@ CODE_00B8DE:
     INY                                     ;$00B976 ||
     INX                                     ;$00B977 ||
     REP #$20                                ;$00B978 || A->16
-    DEC $8D                                 ;$00B97A ||
+    DEC.b GraphicsUncompPtr_8D              ;$00B97A ||
     SEP #$20                                ;$00B97C || A->8
     BNE -                                   ;$00B97E |/
     JMP .outer_loop_00B8E3                  ;$00B980 |
@@ -6216,7 +6216,7 @@ prepare_graphics_file_00BA28:
     STA $01                                 ;$00BA41 |
     LDA.b #<:GfxFileDecompBuf_AD00          ;$00BA43 | #$7E
     STA $02                                 ;$00BA45 | $02: $7EAD00
-    JSR CODE_00B8DE                         ;$00BA47 |
+    JSR decompress_graphics_file_00B8DE     ;$00BA47 |
     PLY                                     ;$00BA4A |
     PLB                                     ;$00BA4B |
     RTL                                     ;$00BA4C |
