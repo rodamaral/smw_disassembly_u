@@ -3916,7 +3916,7 @@ GM0C_overworld_load_00A087:
     JSR upload_sprite_GFX_00A9DA            ;$00A144 |
     LDY.b #$14                              ;$00A147 |
     JSL prepare_graphics_file_00BA28        ;$00A149 |
-    JSR CODE_00AD25                         ;$00A14D |
+    JSR prepare_ow_palettes_00AD25          ;$00A14D |
     JSR upload_palettes_to_CGRAM_00922F     ;$00A150 |
     LDA.b #$06                              ;$00A153 |
     STA.b StripeImage_12                    ;$00A155 |
@@ -4428,11 +4428,11 @@ DMA_OW_tilemap_00A529:                      ;        \
 .OW_layer_1_DMA_settings
     db $01,$18,$00,$E4,$7E,$00,$08
 
-CODE_00A594:
+prepare_ow_palettes_00A594:
     PHB
     PHK                                     ;$00A595 |
     PLB                                     ;$00A596 |
-    JSR CODE_00AD25                         ;$00A597 |
+    JSR prepare_ow_palettes_00AD25          ;$00A597 |
     PLB                                     ;$00A59A |
     RTL                                     ;$00A59B |
 
@@ -5185,9 +5185,9 @@ DATA_00ABD3:
     db $00,$18,$30,$48,$60,$78,$90,$A8
     db $00,$14,$28,$3C
 
-DATA_00ABDF:
-    db $00,$00,$38,$00,$70,$00,$A8,$00
-    db $E0,$00,$18,$01,$50,$01
+ow_palette_offsets_00ABDF:
+    dw $0000,$0038,$0070,$00A8
+    dw $00E0,$0118,$0150
 
 load_palette_00ABED:
     REP #$30                                ;$00ABED | AXY->16
@@ -5326,26 +5326,25 @@ load_colors_00ACFE:
     BPL load_colors_00ACFE                  ;$00AD1B |/
     RTS                                     ;$00AD1D |
 
-DATA_00AD1E:
+ow_palette_indices_00AD1E:
     db $01,$00,$03,$04,$03,$05,$02
 
-CODE_00AD25:
+prepare_ow_palettes_00AD25:
     REP #$30                                ;$00AD25 | AXY->16
     LDY.w #$B3D8                            ;$00AD27 |
-    LDA.w OWLevelSettings_1EA2+$48          ;$00AD2A |
-    BPL CODE_00AD32                         ;$00AD2D |
-    LDY.w #$B732                            ;$00AD2F |
-CODE_00AD32:
-    STY $00
+    LDA.w OWLevelSettings_1EA2+$48          ;$00AD2A | get Funky level settings
+    BPL +                                   ;$00AD2D |\ skip if Funky is beaten
+    LDY.w #$B732                            ;$00AD2F |/
++   STY $00                                 ;$00AD32 |
     LDA.w ObjectTileset_1931                ;$00AD34 |
     AND.w #$000F                            ;$00AD37 |
     DEC A                                   ;$00AD3A |
     TAY                                     ;$00AD3B |
-    LDA.w DATA_00AD1E,Y                     ;$00AD3C |
+    LDA.w ow_palette_indices_00AD1E,Y       ;$00AD3C |
     AND.w #$00FF                            ;$00AD3F |
     ASL                                     ;$00AD42 |
     TAY                                     ;$00AD43 |
-    LDA.w DATA_00ABDF,Y                     ;$00AD44 |
+    LDA.w ow_palette_offsets_00ABDF,Y       ;$00AD44 |
     CLC                                     ;$00AD47 |
     ADC $00                                 ;$00AD48 |
     STA $00                                 ;$00AD4A |

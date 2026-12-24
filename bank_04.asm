@@ -5422,7 +5422,7 @@ submap_swap_palette_loading_04DB9D:
     TAX                                     ;$04DBA6 |
     LDA.l OW_tilesets_04DC02,X              ;$04DBA7 |
     STA.w ObjectTileset_1931                ;$04DBAB |
-    JSL CODE_00A594                         ;$04DBAE |
+    JSL prepare_ow_palettes_00A594          ;$04DBAE |
     LDA.b #$FE                              ;$04DBB2 |
     STA.w MainPalette_0703                  ;$04DBB4 |
     LDA.b #$01                              ;$04DBB7 |
