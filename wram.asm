@@ -804,7 +804,10 @@ InteractionPtsInWater_8A:
 ; 1 byte
 ; GFX file decompression
 ; 24-bit pointer to the current position in the compressed data
-GFXFilePtr_8A: skip 1
+GFXFilePtr_8A:
+
+; Frame counter used to slow down the path reveal animation in Forest of Illusion's submap.
+OWPathRevealSpeed_8A: skip 1
 
 ; === $7E008B ===
 ; 1 byte

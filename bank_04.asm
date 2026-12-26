@@ -6061,7 +6061,7 @@ activate_OW_events_04E570:
     LDA.w OWEventProcess_1B86
     JSL execute_pointer_0086DF              ;$04E573 |
 
-ptrs_04E577:
+.ptrs_04E577:
     dw CODE_04E5EE                          ;$04E577 | 0 Check if an event needs to run, and check if a "explosion" is needed
     dw CODE_04EBEB                          ;$04E579 | 1 Show the castle/P-switch "explosion"
     dw CODE_04E6D3                          ;$04E57B | 2 Set up the event index counters
@@ -6728,13 +6728,13 @@ CODE_04EAA4:
     LDY.b #$08                              ;$04EB38 |
     LDX.w CurrentPlayer_0DB3                ;$04EB3A |
     LDA.w OWPlayerSubmap_1F11,X             ;$04EB3D |
-    CMP.b #$03                              ;$04EB40 |
-    BNE +                                   ;$04EB42 |\
-    LDY.b #$01                              ;$04EB44 |/
-+   STY $8A                                 ;$04EB46 |
+    CMP.b #!SubmapForest_03                 ;$04EB40 |
+    BNE +                                   ;$04EB42 |\ skip if not Forest of Illusion
+    LDY.b #$01                              ;$04EB44 |/ slowdown path reveal for FoI
++   STY.b OWPathRevealSpeed_8A              ;$04EB46 | $8A: loop counter
 -   LDA.w ColorFadeTimer_1495               ;$04EB48 |\
-    JSL CODE_00B006                         ;$04EB4B ||
-    DEC $8A                                 ;$04EB4F ||
+    JSL fade_overworld_palette_00B006       ;$04EB4B ||
+    DEC.b OWPathRevealSpeed_8A              ;$04EB4F ||
     BNE -                                   ;$04EB51 |/
     JMP CODE_04EA8B                         ;$04EB53 |
 

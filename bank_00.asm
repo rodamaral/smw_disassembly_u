@@ -5480,16 +5480,16 @@ set_BG_color_00AE47:                        ;        \
     BPL .next_channel                       ;$00AE62 |/
     RTS                                     ;$00AE64 / Return after BG set
 
-DATA_00AE65:
+rgb555_channel_masks_00AE65:
     db $1F,$00,$E0,$03,$00,$7C
 
-DATA_00AE6B:
+fade_timer_adjusts_a_00AE6B:
     db $FF,$FF,$E0,$FF,$00,$FC
 
-DATA_00AE71:
+fade_timer_adjusts_b_00AE71:
     db $01,$00,$20,$00,$00,$04
 
-DATA_00AE77:
+color_fade_dither_00AE77:
     db $00,$00,$00,$00,$01,$00,$00,$00
     db $00,$80,$00,$80,$20,$80,$00,$04
     db $80,$80,$80,$80,$08,$82,$40,$10
@@ -5506,45 +5506,46 @@ DATA_00AE77:
     db $DE,$FB,$DE,$FB,$F7,$FD,$BE,$EF
     db $FE,$FE,$FE,$FE,$DF,$FF,$FE,$FB
     db $FE,$FF,$FE,$FF,$FF,$FF,$FE,$FF
-DATA_00AEF7:
+
+color_fade_phase_masks_00AEF7:
     db $00,$80,$00,$40,$00,$20,$00,$10
     db $00,$08,$00,$04,$00,$02,$00,$01
     db $80,$00,$40,$00,$20,$00,$10,$00
     db $08,$00,$04,$00,$02,$00,$01,$00
 
-CODE_00AF17:
+process_level_end_timers_00AF17:
     LDY.w EndLevelTimer_1493
     LDA.b Frame_13                          ;$00AF1A |
     LSR                                     ;$00AF1C |
-    BCC +                                   ;$00AF1D |
-    DEY                                     ;$00AF1F |
-    BEQ +                                   ;$00AF20 |
-    STY.w EndLevelTimer_1493                ;$00AF22 |
+    BCC +                                   ;$00AF1D |\ skip timer update on even frames
+    DEY                                     ;$00AF1F ||
+    BEQ +                                   ;$00AF20 || keep zero from wrapping to $FFFF
+    STY.w EndLevelTimer_1493                ;$00AF22 |/
 +   CPY.b #$A0                              ;$00AF25 |
-    BCS CODE_00AF35                         ;$00AF27 |
-    LDA.b #$04                              ;$00AF29 |
-    TRB.b ColorSettings_40                  ;$00AF2B |
-    LDA.b #$09                              ;$00AF2D |
-    STA.b MainBGMode_3E                     ;$00AF2F |
-    JSL CODE_05CBFF                         ;$00AF31 |
-CODE_00AF35:
+    BCS level_end_fade_effect_00AF35        ;$00AF27 |\ wait until end-level timer is below $A0
+    LDA.b #$04                              ;$00AF29 ||
+    TRB.b ColorSettings_40                  ;$00AF2B ||
+    LDA.b #$09                              ;$00AF2D ||
+    STA.b MainBGMode_3E                     ;$00AF2F ||
+    JSL run_end_march_phase_05CBFF          ;$00AF31 |/
+level_end_fade_effect_00AF35:
     LDA.b Frame_13                          ;$00AF35 |
     AND.b #$03                              ;$00AF37 |
-    BNE return_00AFA2                       ;$00AF39 |
+    BNE .return_00AFA2                      ;$00AF39 | update palette every fourth frame
     LDA.w ColorFadeTimer_1495               ;$00AF3B |
     CMP.b #$40                              ;$00AF3E |
-    BCS return_00AFA2                       ;$00AF40 |
-    JSR CODE_00AFA3                         ;$00AF42 |
+    BCS .return_00AFA2                      ;$00AF40 | stop changing colors once fade timer reaches $40
+    JSR prepare_color_fade_state_00AFA3     ;$00AF42 |
     LDA.w #$01FE                            ;$00AF45 |
     STA.w CopyPalette_0905                  ;$00AF48 |
-    LDX.w #$00EE                            ;$00AF4B |
+    LDX.w #$00EE                            ;$00AF4B | start at the last color in the main palette rows
 .loop_00AF4E:                               ;        |\
     LDA.w #$0007                            ;$00AF4E ||
     STA $00                                 ;$00AF51 ||
 -   LDA.w CopyPalette_0905,X                ;$00AF53 ||\
     STA $02                                 ;$00AF56 |||
     LDA.w MainPalette_0703,X                ;$00AF58 |||
-    JSR CODE_00AFC0                         ;$00AF5B |||
+    JSR blend_color_channels_00AFC0         ;$00AF5B |||
     LDA $04                                 ;$00AF5E |||
     STA.w CopyPalette_0905,X                ;$00AF60 |||
     DEX                                     ;$00AF63 |||
@@ -5556,11 +5557,11 @@ CODE_00AF35:
     SBC.w #$0012                            ;$00AF6B ||
     TAX                                     ;$00AF6E ||
     BPL .loop_00AF4E                        ;$00AF6F |/
-    LDX.w #$0004                            ;$00AF71 |
+    LDX.w #$0004                            ;$00AF71 | process the three remaining colors in the first row
 -   LDA.w CopyPalette_0905+$1A,X            ;$00AF74 | $091F,X
     STA $02                                 ;$00AF77 |
     LDA.w MainPalette_0703+$1A,X            ;$00AF79 | $071D,X
-    JSR CODE_00AFC0                         ;$00AF7C |
+    JSR blend_color_channels_00AFC0         ;$00AF7C |
     LDA $04                                 ;$00AF7F |
     STA.w CopyPalette_0905+$1A,X            ;$00AF81 | $091F,X
     DEX                                     ;$00AF84 |
@@ -5569,17 +5570,20 @@ CODE_00AF35:
     LDA.w BackgroundColor_0701              ;$00AF88 |
     STA $02                                 ;$00AF8B |
     LDA.w CopyBGColor_0903                  ;$00AF8D |
-    JSR CODE_00AFC0                         ;$00AF90 |
+    JSR blend_color_channels_00AFC0         ;$00AF90 |
     LDA $04                                 ;$00AF93 |
     STA.w BackgroundColor_0701              ;$00AF95 |
     SEP #$30                                ;$00AF98 | AXY->8
     STZ.w CopyPalette_0905+$100             ;$00AF9A | $0A05
     LDA.b #$03                              ;$00AF9D |
     STA.w PaletteIndexTable_0680            ;$00AF9F |
-return_00AFA2:
+.return_00AFA2
     RTS
 
-CODE_00AFA3:
+; prepares per-channel color interpolation state from the fade timer in A
+; output: ColorFadeTimer_1495 = input A + 2, $0C = channel enable mask,
+; $0E = lookup mask; also leaves Y as the color-component table index
+prepare_color_fade_state_00AFA3:
     TAY
     INC A                                   ;$00AFA4 |
     INC A                                   ;$00AFA5 |
@@ -5595,11 +5599,13 @@ CODE_00AFA3:
     TYA                                     ;$00AFB5 |
     AND.w #$001E                            ;$00AFB6 |
     TAY                                     ;$00AFB9 |
-    LDA.w DATA_00AEF7,Y                     ;$00AFBA |
+    LDA.w color_fade_phase_masks_00AEF7,Y   ;$00AFBA |
     STA $0E                                 ;$00AFBD |
     RTS                                     ;$00AFBF |
 
-CODE_00AFC0:
+; blends the RGB components of input color A toward the target color in $02
+; output: $04 receives the blended 15-bit color; uses $0C/$0E from $00AFA3
+blend_color_channels_00AFC0:
     STA $0A
     AND.w #$001F                            ;$00AFC2 |
     ASL                                     ;$00AFC5 |
@@ -5615,66 +5621,62 @@ CODE_00AFC0:
     AND.w #$007C                            ;$00AFD5 |
     STA $0A                                 ;$00AFD8 |
     STZ $04                                 ;$00AFDA |
-    LDY.w #$0004                            ;$00AFDC |
-CODE_00AFDF:
-    PHY
-    LDA.w $0006,Y                           ;$00AFE0 |
-    ORA $0C                                 ;$00AFE3 |
-    TAY                                     ;$00AFE5 |
-    LDA.w DATA_00AE77,Y                     ;$00AFE6 |
-    PLY                                     ;$00AFE9 |
-    AND $0E                                 ;$00AFEA |
-    BEQ CODE_00AFF9                         ;$00AFEC |
-    LDA.w DATA_00AE6B,Y                     ;$00AFEE |
-    BIT.w EndLevelTimer_1493                ;$00AFF1 |
-    BPL CODE_00AFF9                         ;$00AFF4 |
-    LDA.w DATA_00AE71,Y                     ;$00AFF6 |
-CODE_00AFF9:
-    CLC
-    ADC $02                                 ;$00AFFA |
-    AND.w DATA_00AE65,Y                     ;$00AFFC |
-    TSB $04                                 ;$00AFFF |
-    DEY                                     ;$00B001 |
-    DEY                                     ;$00B002 |
-    BPL CODE_00AFDF                         ;$00B003 |
+    LDY.w #$0004                            ;$00AFDC | Y: loop counter
+-   PHY                                     ;$00AFDF |\
+    LDA.w $0006,Y                           ;$00AFE0 ||
+    ORA $0C                                 ;$00AFE3 ||
+    TAY                                     ;$00AFE5 ||
+    LDA.w color_fade_dither_00AE77,Y        ;$00AFE6 ||
+    PLY                                     ;$00AFE9 ||
+    AND $0E                                 ;$00AFEA || test this channel's dither bit for the current fade step
+    BEQ +                                   ;$00AFEC ||\ skip adjustment when this channel is not selected this step
+    LDA.w fade_timer_adjusts_a_00AE6B,Y     ;$00AFEE |||
+    BIT.w EndLevelTimer_1493                ;$00AFF1 ||| check whether the end-level timer is negative
+    BPL +                                   ;$00AFF4 ||| use adjustment A when timer is nonnegative
+    LDA.w fade_timer_adjusts_b_00AE71,Y     ;$00AFF6 ||/
++   CLC                                     ;$00AFF9 ||
+    ADC $02                                 ;$00AFFA ||
+    AND.w rgb555_channel_masks_00AE65,Y     ;$00AFFC ||
+    TSB $04                                 ;$00AFFF ||
+    DEY                                     ;$00B001 ||
+    DEY                                     ;$00B002 ||
+    BPL -                                   ;$00B003 |/
     RTS                                     ;$00B005 |
 
-CODE_00B006:
+fade_overworld_palette_00B006:
     PHB
     PHK                                     ;$00B007 |
     PLB                                     ;$00B008 |
-    JSR CODE_00AFA3                         ;$00B009 |
-    LDX.w #$006E                            ;$00B00C |
-CODE_00B00F:
-    LDY.w #$0008
-CODE_00B012:
-    LDA.w CopyPalette_0905+2,X              ;$00B012 | $0907,X
-    STA $02                                 ;$00B015 |
-    LDA.w MainPalette_0703+$80,X            ;$00B017 | $0783,X
-    PHY                                     ;$00B01A |
-    JSR CODE_00AFC0                         ;$00B01B |
-    PLY                                     ;$00B01E |
-    LDA $04                                 ;$00B01F |
-    STA.w CopyPalette_0905+2,X              ;$00B021 | $0907,X
-    LDA.w MainPalette_0703+$80,X            ;$00B024 | $0783,X
-    SEC                                     ;$00B027 |
-    SBC $04                                 ;$00B028 |
-    STA.w CopyPalette_0905+$74,X            ;$00B02A | $0979,X
-    DEX                                     ;$00B02D |
-    DEX                                     ;$00B02E |
-    DEY                                     ;$00B02F |
-    BNE CODE_00B012                         ;$00B030 |
-    TXA                                     ;$00B032 |
-    SEC                                     ;$00B033 |
-    SBC.w #$0010                            ;$00B034 |
-    TAX                                     ;$00B037 |
-    BPL CODE_00B00F                         ;$00B038 |
+    JSR prepare_color_fade_state_00AFA3     ;$00B009 |
+    LDX.w #$006E                            ;$00B00C | X: outer loop counter
+--  LDY.w #$0008                            ;$00B00F |\ Y: inner loop counter
+-   LDA.w CopyPalette_0905+2,X              ;$00B012 ||\ $0907,X
+    STA $02                                 ;$00B015 |||
+    LDA.w MainPalette_0703+$80,X            ;$00B017 ||| $0783,X
+    PHY                                     ;$00B01A |||
+    JSR blend_color_channels_00AFC0         ;$00B01B |||
+    PLY                                     ;$00B01E |||
+    LDA $04                                 ;$00B01F |||
+    STA.w CopyPalette_0905+2,X              ;$00B021 ||| $0907,X
+    LDA.w MainPalette_0703+$80,X            ;$00B024 ||| $0783,X
+    SEC                                     ;$00B027 |||
+    SBC $04                                 ;$00B028 |||
+    STA.w CopyPalette_0905+$74,X            ;$00B02A ||| $0979,X
+    DEX                                     ;$00B02D |||
+    DEX                                     ;$00B02E |||
+    DEY                                     ;$00B02F |||
+    BNE -                                   ;$00B030 ||/
+    TXA                                     ;$00B032 ||
+    SEC                                     ;$00B033 ||
+    SBC.w #$0010                            ;$00B034 ||
+    TAX                                     ;$00B037 ||
+    BPL --                                  ;$00B038 |/
     SEP #$30                                ;$00B03A | AXY->8
     PLB                                     ;$00B03C |
     RTL                                     ;$00B03D |
 
 CODE_00B03E:
-    JSR CODE_00AF35
+    JSR level_end_fade_effect_00AF35
     LDA.w PaletteIndexTable_0680            ;$00B041 |
     CMP.b #$03                              ;$00B044 |
     BNE return_00B090                       ;$00B046 |
@@ -5700,7 +5702,7 @@ CODE_00B06D:
     LDA.w CopyPalette_0905+$120,X           ;$00B06D | $0A25,X
     STA $02                                 ;$00B070 |
     LDA.w MainPalette_0703+$120,X           ;$00B072 | $0823,X
-    JSR CODE_00AFC0                         ;$00B075 |
+    JSR blend_color_channels_00AFC0         ;$00B075 |
     LDA $04                                 ;$00B078 |
     STA.w CopyPalette_0905+$120,X           ;$00B07A | $0A25,X
     DEX                                     ;$00B07D |
@@ -7722,22 +7724,25 @@ ending_level_00C915:
     STZ.w PlayerSlopePose_13ED              ;$00C91E |
     LDA.b ScreenMode_5B                     ;$00C921 |
     LSR                                     ;$00C923 |
-    BCS .CODE_00C944                        ;$00C924 |\
+    BCS .vertical_00C944                    ;$00C924 |\ skip if vertical level
+; Horizontal Level                          ;        ||
     LDA.w CutsceneID_13C6                   ;$00C926 ||
-    ORA.w SwitchPalaceColor_13D2            ;$00C929 ||
-    BEQ ending_normal_level_00C96B          ;$00C92C ||
+    ORA.w SwitchPalaceColor_13D2            ;$00C929 ||\
+    BEQ ending_normal_level_00C96B          ;$00C92C ||/ branch if not ending a castle boss room or switch palace
+; Castle Boss Room or Switch Palace         ;        ||
     LDA.b PlayerInAir_72                    ;$00C92E ||
-    BEQ +                                   ;$00C930 ||
-    JSR not_frozen_physics_00CCD3           ;$00C932 ||
-+   LDA.w SwitchPalaceColor_13D2            ;$00C935 ||
-    BNE .CODE_00C948                        ;$00C938 ||
+    BEQ +                                   ;$00C930 ||\ skip if not airborne
+    JSR not_frozen_physics_00CCD3           ;$00C932 ||/
++   LDA.w SwitchPalaceColor_13D2            ;$00C935 ||\
+    BNE .switch_palace_00C948               ;$00C938 ||/ branch if in a switch palace
+; Castle Boss Room                          ;        ||
     JSR CODE_00B03E                         ;$00C93A ||
     LDA.w ColorFadeTimer_1495               ;$00C93D ||
     CMP.b #$40                              ;$00C940 ||
-    BCC return_00C96A                       ;$00C942 |/
-.CODE_00C944:                               ;        |
-    JSL CODE_05CBFF                         ;        |
-.CODE_00C948:                               ;        |
+    BCC return_00C96A                       ;$00C942 |/ return if fade timer less than 0x40
+.vertical_00C944                            ;        |
+    JSL run_end_march_phase_05CBFF          ;        |
+.switch_palace_00C948                       ;        |
     LDY.b #$01                              ;        |
     STY.b SpriteLock_9D                     ;$00C94A |
     LDA.b Frame_13                          ;$00C94C |
@@ -7760,7 +7765,7 @@ return_00C96A:
     RTS
 
 ending_normal_level_00C96B:
-    JSR CODE_00AF17
+    JSR process_level_end_timers_00AF17
     LDA.w ShowPeaceSign_1B99                ;$00C96E |
     BNE CODE_00C9AF                         ;$00C971 |
     LDA.w EndLevelTimer_1493                ;$00C973 |

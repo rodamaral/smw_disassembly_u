@@ -5522,15 +5522,15 @@ DATA_05CBF6:
     db $72,$60,$42,$20,$10,$40,$22,$20
     db $10
 
-CODE_05CBFF:
+run_end_march_phase_05CBFF:
     PHB
     PHK                                     ;$05CC00 |
     PLB                                     ;$05CC01 |
-    JSR CODE_05CC07                         ;$05CC02 |
+    JSR .subroutine_05CC07                  ;$05CC02 |
     PLB                                     ;$05CC05 |
     RTL                                     ;$05CC06 |
 
-CODE_05CC07:
+.subroutine_05CC07:
     LDA.w EndMarchPhase_13D9
     JSL execute_pointer_0086DF              ;$05CC0A |
 
