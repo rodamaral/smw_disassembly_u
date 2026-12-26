@@ -7649,7 +7649,7 @@ castle_enter_animation_00C870:
     BRA .animation_input_00C88D             ;$00C887 |
 
 .lower_y_position_00C889
-    JSL CODE_02F584
+    JSL castle_entrance_door_main_02F584
 .animation_input_00C88D
     LDX.b NoYoshiInputIndex_88
     LDA.b byetudlrPress_16                  ;$00C88F |\
