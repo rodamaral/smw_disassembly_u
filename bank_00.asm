@@ -7641,7 +7641,7 @@ castle_enter_animation_00C870:
     BIT.w tileset_behaviour_config_00A625,X ;$00C876 |
     BMI .lower_y_position_00C889            ;$00C879 |\ branch if bit 7 is set
     BVS .higher_y_position_00C883           ;$00C87B || branch if bit 6 is set
-    JSL CODE_02F57C                         ;$00C87D ||
+    JSL ghost_house_entrance_main_02F57C    ;$00C87D ||
     BRA .animation_input_00C88D             ;$00C881 |/
 
 .higher_y_position_00C883

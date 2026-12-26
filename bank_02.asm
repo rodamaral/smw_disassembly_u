@@ -15931,11 +15931,11 @@ CODE_02F553:
     PLX                                     ;$02F57A |
     RTS                                     ;$02F57B |
 
-CODE_02F57C:
+ghost_house_entrance_main_02F57C:
     PHB
     PHK                                     ;$02F57D |
     PLB                                     ;$02F57E |
-    JSR CODE_02F759                         ;$02F57F |
+    JSR ghost_house_entrance_main_02F759    ;$02F57F |
     PLB                                     ;$02F582 |
     RTL                                     ;$02F583 |
 
@@ -16145,125 +16145,125 @@ CODE_02F6BC:
     BPL CODE_02F6BC                         ;$02F6EE |
     RTS                                     ;$02F6F0 |
 
-DATA_02F6F1:
-    db $00,$00,$00,$00,$10,$10,$10,$10
-    db $00,$00,$00,$00,$10,$10,$10,$10
-    db $00,$00,$00,$00,$10,$10,$10,$10
-    db $F2,$F2,$F2,$F2,$1E,$1E,$1E,$1E
-DATA_02F711:
+gh_entrance_x_offsets_02F6F1:
+    db $00,$00,$00,$00,$10,$10,$10,$10      ;$02F6F1 | Closed
+    db $00,$00,$00,$00,$10,$10,$10,$10      ;$02F6F9 | Slightly open
+    db $00,$00,$00,$00,$10,$10,$10,$10      ;$02F701 | Mostly open
+    db $F2,$F2,$F2,$F2,$1E,$1E,$1E,$1E      ;$02F709 | Fully open
+
+gh_entrance_y_offsets_02F711:
     db $00,$08,$18,$20,$00,$08,$18,$20
-DATA_02F719:
+
+gh_entrance_YXPPCCCT_02F719:
     db $7D,$7D,$FD,$FD,$3D,$3D,$BD,$BD
-DATA_02F721:
-    db $A0,$B0,$B0,$A0,$A0,$B0,$B0,$A0
-    db $A3,$B3,$B3,$A3,$A3,$B3,$B3,$A3
-    db $A2,$B2,$B2,$A2,$A2,$B2,$B2,$A2
-    db $A3,$B3,$B3,$A3,$A3,$B3,$B3,$A3
-DATA_02F741:
+
+gh_entrance_tiles_02F721:
+    db $A0,$B0,$B0,$A0,$A0,$B0,$B0,$A0      ;$02F721 | Closed
+    db $A3,$B3,$B3,$A3,$A3,$B3,$B3,$A3      ;$02F729 | Slightly open
+    db $A2,$B2,$B2,$A2,$A2,$B2,$B2,$A2      ;$02F731 | Mostly open
+    db $A3,$B3,$B3,$A3,$A3,$B3,$B3,$A3      ;$02F739 | Fully open
+
+gh_entrance_OAM_indices_02F741:
     db $40,$44,$48,$4C,$F0,$F4,$F8,$FC
-DATA_02F749:
+
+gh_entrance_ani_frames_02F749:
     db $00,$01,$02,$03,$03,$03,$03,$03
     db $03,$03,$03,$03,$03,$02,$01,$00
 
-CODE_02F759:
-    LDA.w NoYoshiIntroTimer_18D9
-    BEQ CODE_02F761                         ;$02F75C |
-    DEC.w NoYoshiIntroTimer_18D9            ;$02F75E |
-CODE_02F761:
-    CMP.b #$76
-    BNE CODE_02F76A                         ;$02F763 |
-    LDY.b #!SFXDoor_0F                      ;$02F765 |
-    STY.w SPCIO3_1DFC                       ;$02F767 |
-CODE_02F76A:
-    CMP.b #$08
-    BNE CODE_02F773                         ;$02F76C |
-    LDY.b #!SFXBulletBill_10                ;$02F76E |
-    STY.w SPCIO3_1DFC                       ;$02F770 |
-CODE_02F773:
-    LSR
+ghost_house_entrance_main_02F759:
+    LDA.w NoYoshiIntroTimer_18D9            ;$02F759 | 
+    BEQ +                                   ;$02F75C |\ skip decrement if timer is zero
+    DEC.w NoYoshiIntroTimer_18D9            ;$02F75E |/ decrement it
++   CMP.b #$76                              ;$02F761 |
+    BNE +                                   ;$02F763 |\ skip sound unless timer is $76
+    LDY.b #!SFXDoor_0F                      ;$02F765 || play the SFX for the door opening
+    STY.w SPCIO3_1DFC                       ;$02F767 |/
++   CMP.b #$08                              ;$02F76A |
+    BNE +                                   ;$02F76C |\ skip sound unless timer is $08
+    LDY.b #!SFXBulletBill_10                ;$02F76E || play the SFX for the door closing
+    STY.w SPCIO3_1DFC                       ;$02F770 |/
++   LSR                                     ;$02F773 |
     LSR                                     ;$02F774 |
     LSR                                     ;$02F775 |
-    TAY                                     ;$02F776 |
-    LDA.w DATA_02F749,Y                     ;$02F777 |
-    STA $03                                 ;$02F77A |
-    LDX.b #$07                              ;$02F77C |
+    TAY                                     ;$02F776 | divide it by 8
+    LDA.w gh_entrance_ani_frames_02F749,Y   ;$02F777 |
+    STA $03                                 ;$02F77A | $03: animation frame for the door
+    LDX.b #$07                              ;$02F77C | X: loop counter
     LDA.b #$B8                              ;$02F77E |
     SEC                                     ;$02F780 |
     SBC.b Layer1XPos_1A                     ;$02F781 |
-    STA $00                                 ;$02F783 |
+    STA $00                                 ;$02F783 | $00: base X position
     LDA.b #$60                              ;$02F785 |
     SEC                                     ;$02F787 |
     SBC.b Layer1YPos_1C                     ;$02F788 |
-    STA $01                                 ;$02F78A |
-CODE_02F78C:
-    STX $02
-    LDY.w DATA_02F741,X                     ;$02F78E |
+    STA $01                                 ;$02F78A | $01: base Y position
+.loop_02F78C
+    STX $02                                 ;$02F78C | $02: saved tile index for later table lookups
+    LDY.w gh_entrance_OAM_indices_02F741,X  ;$02F78E |
     LDA $03                                 ;$02F791 |
     ASL                                     ;$02F793 |
     ASL                                     ;$02F794 |
-    ASL                                     ;$02F795 |
+    ASL                                     ;$02F795 | get index to the current tile
     CLC                                     ;$02F796 |
     ADC $02                                 ;$02F797 |
     TAX                                     ;$02F799 |
     TYA                                     ;$02F79A |
-    BMI CODE_02F7D0                         ;$02F79B |
-    LDA $00                                 ;$02F79D |
-    CLC                                     ;$02F79F |
-    ADC.w DATA_02F6F1,X                     ;$02F7A0 |
-    STA.w $0300,Y                           ;$02F7A3 |
-    LDA.w DATA_02F721,X                     ;$02F7A6 |
-    STA.w $0302,Y                           ;$02F7A9 |
-    LDX $02                                 ;$02F7AC |
-    LDA $01                                 ;$02F7AE |
-    CLC                                     ;$02F7B0 |
-    ADC.w DATA_02F711,X                     ;$02F7B1 |
-    STA.w $0301,Y                           ;$02F7B4 |
-    LDA $03                                 ;$02F7B7 |
-    CMP.b #$03                              ;$02F7B9 |
-    LDA.w DATA_02F719,X                     ;$02F7BB |
-    BCC CODE_02F7C2                         ;$02F7BE |
-    EOR.b #$40                              ;$02F7C0 |
-CODE_02F7C2:
-    STA.w $0303,Y
-    TYA                                     ;$02F7C5 |
-    LSR                                     ;$02F7C6 |
-    LSR                                     ;$02F7C7 |
-    TAY                                     ;$02F7C8 |
-    LDA.b #$02                              ;$02F7C9 |
-    STA.w OAMTileSize_0420+$40,Y            ;$02F7CB | $0460,Y
-    BRA CODE_02F801                         ;$02F7CE |
+    BMI .CODE_02F7D0                        ;$02F79B |\ use the $0200 OAM buffer for indices $80 and above
+    LDA $00                                 ;$02F79D ||
+    CLC                                     ;$02F79F ||
+    ADC.w gh_entrance_x_offsets_02F6F1,X    ;$02F7A0 ||
+    STA.w $0300,Y                           ;$02F7A3 || set X position
+    LDA.w gh_entrance_tiles_02F721,X        ;$02F7A6 ||
+    STA.w $0302,Y                           ;$02F7A9 || set tile number
+    LDX $02                                 ;$02F7AC ||
+    LDA $01                                 ;$02F7AE ||
+    CLC                                     ;$02F7B0 ||
+    ADC.w gh_entrance_y_offsets_02F711,X    ;$02F7B1 ||
+    STA.w $0301,Y                           ;$02F7B4 || set Y position
+    LDA $03                                 ;$02F7B7 ||
+    CMP.b #$03                              ;$02F7B9 ||
+    LDA.w gh_entrance_YXPPCCCT_02F719,X     ;$02F7BB ||
+    BCC +                                   ;$02F7BE ||\ skip horizontal flip unless the door is fully open
+    EOR.b #$40                              ;$02F7C0 ||/
++   STA.w $0303,Y                           ;$02F7C2 || set YXPPCCCT
+    TYA                                     ;$02F7C5 ||
+    LSR                                     ;$02F7C6 ||
+    LSR                                     ;$02F7C7 ||
+    TAY                                     ;$02F7C8 ||
+    LDA.b #$02                              ;$02F7C9 ||
+    STA.w OAMTileSize_0420+$40,Y            ;$02F7CB || $0460,Y
+    BRA .continue_02F801                    ;$02F7CE |/
 
-CODE_02F7D0:
+.CODE_02F7D0
     LDA $00
     CLC                                     ;$02F7D2 |
-    ADC.w DATA_02F6F1,X                     ;$02F7D3 |
-    STA.w OAMMirror_0200,Y                  ;$02F7D6 |
-    LDA.w DATA_02F721,X                     ;$02F7D9 |
-    STA.w $0202,Y                           ;$02F7DC |
+    ADC.w gh_entrance_x_offsets_02F6F1,X    ;$02F7D3 |
+    STA.w OAMMirror_0200,Y                  ;$02F7D6 | set X position
+    LDA.w gh_entrance_tiles_02F721,X        ;$02F7D9 |
+    STA.w $0202,Y                           ;$02F7DC | set tile number
     LDX $02                                 ;$02F7DF |
     LDA $01                                 ;$02F7E1 |
     CLC                                     ;$02F7E3 |
-    ADC.w DATA_02F711,X                     ;$02F7E4 |
-    STA.w $0201,Y                           ;$02F7E7 |
+    ADC.w gh_entrance_y_offsets_02F711,X    ;$02F7E4 |
+    STA.w $0201,Y                           ;$02F7E7 | set Y position
     LDA $03                                 ;$02F7EA |
     CMP.b #$03                              ;$02F7EC |
-    LDA.w DATA_02F719,X                     ;$02F7EE |
-    BCC CODE_02F7F5                         ;$02F7F1 |
-    EOR.b #$40                              ;$02F7F3 |
-CODE_02F7F5:
-    STA.w $0203,Y
+    LDA.w gh_entrance_YXPPCCCT_02F719,X     ;$02F7EE |
+    BCC +                                   ;$02F7F1 |\ skip horizontal flip unless the door is fully open
+    EOR.b #$40                              ;$02F7F3 |/
++   STA.w $0203,Y                           ;$02F7F5 | set YXPPCCCT
     TYA                                     ;$02F7F8 |
     LSR                                     ;$02F7F9 |
     LSR                                     ;$02F7FA |
     TAY                                     ;$02F7FB |
     LDA.b #$02                              ;$02F7FC |
     STA.w OAMTileSize_0420,Y                ;$02F7FE |
-CODE_02F801:
+.continue_02F801
     DEX
-    BMI return_02F807                       ;$02F802 |
-    JMP CODE_02F78C                         ;$02F804 |
+    BMI .return_02F807                      ;$02F802 |\ return if X is negative
+    JMP .loop_02F78C                        ;$02F804 |/ or loop back
 
-return_02F807:
+.return_02F807
     RTS
 
 cluster_sprites_02F808:
