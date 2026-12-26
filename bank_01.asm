@@ -2533,7 +2533,7 @@ sprite_layers_interaction_019140:
     BCS .CODE_01920C                        ;$019200 |
     BIT.w IRQNMICommand_0D9B                ;$019202 |
     BMI .CODE_01920C                        ;$019205 |
-    JSL CODE_0284C0                         ;$019207 |
+    JSL handle_sprite_water_splash_0284C0   ;$019207 |
     RTS                                     ;$01920B |
 
 .CODE_01920C:
@@ -6625,27 +6625,27 @@ DATA_01B031:
 main_fish_01B033:
     LDA.w SpriteStatus_14C8,X
     CMP.b #!StatusNormal_08                 ;$01B036 |
-    BNE CODE_01B03E                         ;$01B038 |
+    BNE .CODE_01B03E                        ;$01B038 |
     LDA.b SpriteLock_9D                     ;$01B03A |
-    BEQ CODE_01B041                         ;$01B03C |
-CODE_01B03E:
+    BEQ .CODE_01B041                        ;$01B03C |
+.CODE_01B03E
     JMP CODE_01B10A
 
-CODE_01B041:
+.CODE_01B041
     JSR set_animation_frame_018E5F
     LDA.w SpriteInLiquid_164A,X             ;$01B044 |
     BNE CODE_01B0A7                         ;$01B047 |
     JSR update_sprite_pos_019032            ;$01B049 |
     JSR is_touching_obj_side_018008         ;$01B04C |
-    BEQ CODE_01B054                         ;$01B04F |
+    BEQ .CODE_01B054                        ;$01B04F |
     JSR flip_sprite_dir_019098              ;$01B051 |
-CODE_01B054:
+.CODE_01B054
     JSR is_on_ground_01800E
-    BEQ CODE_01B09C                         ;$01B057 |
+    BEQ .CODE_01B09C                        ;$01B057 |
     LDA.w SpriteBuoyancy_190E               ;$01B059 |
-    BEQ CODE_01B062                         ;$01B05C |
-    JSL CODE_0284BC                         ;$01B05E |
-CODE_01B062:
+    BEQ .CODE_01B062                        ;$01B05C |
+    JSL handle_fish_water_splash_0284BC     ;$01B05E |
+.CODE_01B062
     JSL get_RNG_01ACF7
     ADC.b Frame_13                          ;$01B066 |
     AND.b #$07                              ;$01B068 |
@@ -6660,17 +6660,17 @@ CODE_01B062:
     STA.b SpriteYSpeed_AA,X                 ;$01B07D |
     LDA.w RandomNumber_148D                 ;$01B07F |
     AND.b #$40                              ;$01B082 |
-    BNE CODE_01B08E                         ;$01B084 |
+    BNE .CODE_01B08E                        ;$01B084 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01B086 |
     EOR.b #$80                              ;$01B089 |
     STA.w SpriteYXPPCCCT_15F6,X             ;$01B08B |
-CODE_01B08E:
+.CODE_01B08E
     JSL get_RNG_01ACF7
     LDA.w RandomNumber_148D                 ;$01B092 |
     AND.b #$80                              ;$01B095 |
-    BNE CODE_01B09C                         ;$01B097 |
+    BNE .CODE_01B09C                        ;$01B097 |
     JSR update_direction_019A15             ;$01B099 |
-CODE_01B09C:
+.CODE_01B09C
     LDA.w SpriteAnimation_1602,X
     CLC                                     ;$01B09F |
     ADC.b #$02                              ;$01B0A0 |

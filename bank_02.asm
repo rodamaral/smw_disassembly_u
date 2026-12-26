@@ -542,52 +542,55 @@ is_spr_offscreen_02849F:
     ORA.w SpriteOffscreenVert_186C,X        ;$0284A2 |
     RTS                                     ;$0284A5 |
 
-CODE_0284A6:
+try_spawn_3_water_splashes_0284A6:
     STA $03
     LDA.b #$02                              ;$0284A8 |
-    STA $01                                 ;$0284AA |
-CODE_0284AC:
-    JSL CODE_0284D8
-    LDA $02                                 ;$0284B0 |
-    CLC                                     ;$0284B2 |
-    ADC $03                                 ;$0284B3 |
-    STA $02                                 ;$0284B5 |
-    DEC $01                                 ;$0284B7 |
-    BPL CODE_0284AC                         ;$0284B9 |
+    STA $01                                 ;$0284AA | $01: loop counter
+-   JSL try_spawn_minor_water_splash_0284D8 ;$0284AC |\
+    LDA $02                                 ;$0284B0 ||
+    CLC                                     ;$0284B2 ||
+    ADC $03                                 ;$0284B3 ||
+    STA $02                                 ;$0284B5 ||
+    DEC $01                                 ;$0284B7 ||
+    BPL -                                   ;$0284B9 |/
     RTL                                     ;$0284BB |
 
-CODE_0284BC:
+; Scratch RAM usage:
+; $00: initial timer for the water splash (#$00 = full; #$12 = small)
+; $01: number of splashes to spawn (dolphins only)
+; $02: X position offset from the sprite
+; $03: distance between splashes (dolphins only)
+handle_fish_water_splash_0284BC:
     LDA.b #$12
-    BRA CODE_0284C2                         ;$0284BE |
+    BRA set_timer_param_0284C2              ;$0284BE |
 
-CODE_0284C0:
+handle_sprite_water_splash_0284C0:
     LDA.b #$00
-CODE_0284C2: ;;; rt
+set_timer_param_0284C2:
     STA $00
     STZ $02                                 ;$0284C4 |
     LDA.b SpriteNumber_9E,X                 ;$0284C6 |
     CMP.b #!DolphinLong_41                  ;$0284C8 |
-    BEQ .CODE_0284D0                        ;$0284CA |
-    CMP.b #!DolphinShort_42                 ;$0284CC |
-    BNE CODE_0284D8                         ;$0284CE |
-.CODE_0284D0
-    LDA.b SpriteYSpeed_AA,X
-    BPL return_0284E7                       ;$0284D2 |
+    BEQ +                                   ;$0284CA |\ skip if a Dolphin (long)
+    CMP.b #!DolphinShort_42                 ;$0284CC ||
+    BNE try_spawn_minor_water_splash_0284D8 ;$0284CE |/ branch if not a Dolphin (short)
++   LDA.b SpriteYSpeed_AA,X                 ;$0284D0 |\
+    BPL return_0284E7                       ;$0284D2 |/ return if not moving upward
     LDA.b #$0A                              ;$0284D4 |
-    BRA CODE_0284A6                         ;$0284D6 |
+    BRA try_spawn_3_water_splashes_0284A6   ;$0284D6 |
 
-CODE_0284D8: ;;; rt
+try_spawn_minor_water_splash_0284D8:
     JSR is_spr_offscreen_02849F
     BNE return_0284E7                       ;$0284DB |
     LDY.b #$0B                              ;$0284DD |
 -   LDA.w MinorSprNumber_17F0,Y             ;$0284DF |
-    BEQ CODE_0284E8                         ;$0284E2 |
+    BEQ spawn_minor_water_splash_0284E8     ;$0284E2 |
     DEY                                     ;$0284E4 |
     BPL -                                   ;$0284E5 |
 return_0284E7:
     RTL
 
-CODE_0284E8:
+spawn_minor_water_splash_0284E8:
     LDA.b SpriteYPosLow_D8,X
     CLC                                     ;$0284EA |
     ADC.b #$00                              ;$0284EB |
