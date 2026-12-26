@@ -4502,10 +4502,10 @@ CODE_01A162:
 CODE_01A169:
     LDA.w SpriteStatus_14C8,X               ;$01A169 |
     CMP.b #!StatusCarried_0B                ;$01A16C |
-    BNE return_01A177                       ;$01A16E |
-    LDA.b PlayerDir_76                      ;$01A170 |
-    EOR.b #$01                              ;$01A172 |
-    STA.w SpriteDir_157C,X                  ;$01A174 |
+    BNE return_01A177                       ;$01A16E |\ return if not normal status
+    LDA.b PlayerDir_76                      ;$01A170 ||
+    EOR.b #$01                              ;$01A172 ||
+    STA.w SpriteDir_157C,X                  ;$01A174 |/
 return_01A177:
     RTS                                     ;$01A177 |
 
@@ -4681,9 +4681,9 @@ stun_baby_yoshi_01A22C:
     TAY                                     ;$01A2A9 |
     LDA.w changing_item_sprite_01C313,Y     ;$01A2AA |
 +   CMP.b #!Mushroom_74                     ;$01A2AD |
-    BCC CODE_01A2F4                         ;$01A2AF |
-    CMP.b #!1Up_78                          ;$01A2B1 |
-    BCS CODE_01A2F4                         ;$01A2B3 |
+    BCC CODE_01A2F4                         ;$01A2AF |\
+    CMP.b #!1Up_78                          ;$01A2B1 ||
+    BCS CODE_01A2F4                         ;$01A2B3 |/
 transform_into_yoshi_01A2B5:
     STZ.w YoshiSwallowTimer_18AC            ;$01A2B5 |
     STZ.w YoshiHasWings_141E                ;$01A2B8 |
@@ -4716,8 +4716,8 @@ CODE_01A2F4:
     INC.w SpriteAnimationTimer_1570,X       ;$01A2F4 |
     LDA.w SpriteAnimationTimer_1570,X       ;$01A2F7 |
     CMP.b #$05                              ;$01A2FA |
-    BNE +                                   ;$01A2FC |
-    BRA transform_into_yoshi_01A2B5         ;$01A2FE |
+    BNE +                                   ;$01A2FC |\
+    BRA transform_into_yoshi_01A2B5         ;$01A2FE |/
 
 +   JSL collect_1_coin_05B34A               ;$01A300 |
     LDA.b #$01                              ;$01A304 |
@@ -4759,7 +4759,7 @@ CODE_01A30A:
 CODE_01A34F:
     JSR CODE_01A169                         ;$01A34F |
     JSR draw_16x16_sprite_019F0D            ;$01A352 |
-    JSL CODE_02EA25                         ;$01A355 |
+    JSL setup_baby_yoshi_DMA_upload_02EA25  ;$01A355 |
     RTS                                     ;$01A359 |
 
 DATA_01A35A:

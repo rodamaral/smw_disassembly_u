@@ -14371,7 +14371,7 @@ CODE_02E9EC:
     STA.w $0307,Y                           ;$02EA1F |
     JMP CODE_02E92E                         ;$02EA22 |
 
-CODE_02EA25:
+setup_baby_yoshi_DMA_upload_02EA25:
     LDY.w SpriteOAMIndex_15EA,X             ;$02EA25 |
     LDA.w $0302,Y                           ;$02EA28 |
     STA $00                                 ;$02EA2B |
@@ -14387,7 +14387,7 @@ CODE_02EA25:
     ASL                                     ;$02EA3C |
     CLC                                     ;$02EA3D |
     ADC.w #$8500                            ;$02EA3E |
-    STA.w DynGfxTilePtr_0D85+6              ;$02EA41 |
+    STA.w DynGfxTilePtr_0D85+6              ;$02EA41 | store the pointer of the Baby Yoshi's graphics for DMA upload
     CLC                                     ;$02EA44 |
     ADC.w #$0200                            ;$02EA45 |
     STA.w DynGfxTilePtr_0D85+16             ;$02EA48 |
