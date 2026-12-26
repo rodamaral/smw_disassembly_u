@@ -2537,7 +2537,7 @@ sprite_layers_interaction_019140:
     RTS                                     ;$01920B |
 
 .CODE_01920C:
-    JSL CODE_028528                         ;$01920C |
+    JSL try_spawn_5_lava_splashes_028528    ;$01920C |
 return_019210:
     RTS                                     ;$019210 |
 

@@ -4336,7 +4336,7 @@ CODE_03A045:
     PHA                                     ;$03A050 |
     SBC.b #$00                              ;$03A051 |
     STA.w SpriteYPosHigh_14D4,X             ;$03A053 |
-    JSL CODE_028528                         ;$03A056 |
+    JSL try_spawn_5_lava_splashes_028528    ;$03A056 |
     PLA                                     ;$03A05A |
     STA.w SpriteYPosHigh_14D4,X             ;$03A05B |
     PLA                                     ;$03A05E |
@@ -9515,7 +9515,7 @@ CODE_03CE69:
     STA.w SpriteStun_1540,X                 ;$03CE7B |
     LDA.b #!SFXLemmyWendyLava_20            ;$03CE7E |
     STA.w SPCIO3_1DFC                       ;$03CE80 |
-    JSL CODE_028528                         ;$03CE83 |
+    JSL try_spawn_5_lava_splashes_028528    ;$03CE83 |
 CODE_03CE87:
     BRA CODE_03CE2F                         ;$03CE87 |
 

@@ -611,19 +611,21 @@ spawn_minor_water_splash_0284E8:
     STA.w MinorSprTimer_1850,Y              ;$02850C |
     RTL                                     ;$02850F |
 
-DATA_028510:
+lava_splash_x_speeds_028510:
     db $04,$FC,$06,$FA,$08,$F8,$0A,$F6
-DATA_028518:
+
+lava_splash_y_speeds_028518:
     db $E0,$E1,$E2,$E3,$E4,$E6,$E8,$EA
-DATA_028520:
+
+lava_splash_timers_028520:
     db $1F,$13,$10,$1C,$17,$1A,$0F,$1E
 
-CODE_028528:
+try_spawn_5_lava_splashes_028528:
     JSR is_spr_offscreen_02849F             ;$028528 |
     LDA.w SpriteOffscreenVert_186C,X        ;$02852B |
     BNE return_0284E7                       ;$02852E |
     LDA.b #$04                              ;$028530 |
-    STA $00                                 ;$028532 |
+    STA $00                                 ;$028532 | $00: number of flames to spawn, plus 1
     LDY.b #$07                              ;$028534 |
 .loop_028536:
     LDA.w ExtSprNumber_170B,Y               ;$028536 |
@@ -650,17 +652,17 @@ CODE_028528:
     PHX                                     ;$028563 |
     AND.b #$07                              ;$028564 |
     TAX                                     ;$028566 |
-    LDA.l DATA_028510,X                     ;$028567 |
+    LDA.l lava_splash_x_speeds_028510,X     ;$028567 |
     STA.w ExtSprXSpeed_1747,Y               ;$02856B |
     LDA.w RandomNumber_148D+1               ;$02856E |
     AND.b #$07                              ;$028571 |
     TAX                                     ;$028573 |
-    LDA.l DATA_028518,X                     ;$028574 |
+    LDA.l lava_splash_y_speeds_028518,X     ;$028574 |
     STA.w ExtSprYSpeed_173D,Y               ;$028578 |
     JSL get_RNG_01ACF7                      ;$02857B |
     AND.b #$07                              ;$02857F |
     TAX                                     ;$028581 |
-    LDA.l DATA_028520,X                     ;$028582 |
+    LDA.l lava_splash_timers_028520,X       ;$028582 |
     STA.w ExtSprTimer_176F,Y                ;$028586 |
     PLX                                     ;$028589 |
     DEC $00                                 ;$02858A |
