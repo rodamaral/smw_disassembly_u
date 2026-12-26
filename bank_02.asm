@@ -15935,7 +15935,7 @@ ghost_house_entrance_main_02F57C:
     PHB
     PHK                                     ;$02F57D |
     PLB                                     ;$02F57E |
-    JSR ghost_house_entrance_main_02F759    ;$02F57F |
+    JSR ghost_house_entrance_02F759         ;$02F57F |
     PLB                                     ;$02F582 |
     RTL                                     ;$02F583 |
 
@@ -15943,15 +15943,15 @@ castle_entrance_door_main_02F584:
     PHB
     PHK                                     ;$02F585 |
     PLB                                     ;$02F586 |
-    JSR castle_entrance_door_main_02F66E    ;$02F587 |
+    JSR castle_entrance_door_02F66E         ;$02F587 |
     PLB                                     ;$02F58A |
     RTL                                     ;$02F58B |
 
-ADDR_02F58C:
+no_yoshi_sign_main_02F58C:
     PHB
     PHK                                     ;$02F58D |
     PLB                                     ;$02F58E |
-    JSR draw_castle_door_02F639             ;$02F58F |
+    JSR draw_no_yoshi_sign_02F639           ;$02F58F |
     PLB                                     ;$02F592 |
     RTL                                     ;$02F593 |
 
@@ -16028,48 +16028,47 @@ CODE_02F5ED:
 return_02F618:
     RTS
 
-door_x_offsets_02F619:
+no_yoshi_sign_x_offsets_02F619:
     db $F8,$08,$F8,$08,$00,$00,$00,$00
-door_y_offsets_02F621:
+no_yoshi_sign_y_offsets_02F621:
     db $00,$00,$10,$10,$20,$30,$40,$08
-door_tiles_02F629:
+no_yoshi_sign_tiles_02F629:
     db $C7,$A7,$A7,$C7,$A9,$C9,$C9,$E0
-door_props_02F631:
+no_yoshi_sign_props_02F631:
     db $A9,$69,$A9,$69,$29,$29,$29,$6B
 
-draw_castle_door_02F639:
-    LDX.b #$07                              ;$02F639 | X: door tile index
+draw_no_yoshi_sign_02F639:
+    LDX.b #$07                              ;$02F639 | X: no-sign tile index
     LDY.b #$B0                              ;$02F63B |
-.loop_02F63D
-    LDA.b #$C0                              ;$02F63D | base X position
-    CLC                                     ;$02F63F |
-    ADC.w door_x_offsets_02F619,X           ;$02F640 |
-    STA.w $0300,Y                           ;$02F643 |
-    LDA.b #$70                              ;$02F646 |
-    CLC                                     ;$02F648 |
-    ADC.w door_y_offsets_02F621,X           ;$02F649 |
-    STA.w $0301,Y                           ;$02F64C |
-    LDA.w door_tiles_02F629,X               ;$02F64F |
-    STA.w $0302,Y                           ;$02F652 |
-    LDA.w door_props_02F631,X               ;$02F655 |
-    STA.w $0303,Y                           ;$02F658 |
-    PHY                                     ;$02F65B |
-    TYA                                     ;$02F65C |
-    LSR                                     ;$02F65D |
-    LSR                                     ;$02F65E |
-    TAY                                     ;$02F65F |
-    LDA.b #$02                              ;$02F660 |
-    STA.w OAMTileSize_0420+$40,Y            ;$02F662 | $0460,Y
-    PLY                                     ;$02F665 |
-    INY                                     ;$02F666 |
-    INY                                     ;$02F667 |
-    INY                                     ;$02F668 |
-    INY                                     ;$02F669 |
-    DEX                                     ;$02F66A |
-    BPL .loop_02F63D                        ;$02F66B |
+-   LDA.b #$C0                              ;$02F63D |\ base X position
+    CLC                                     ;$02F63F ||
+    ADC.w no_yoshi_sign_x_offsets_02F619,X  ;$02F640 ||
+    STA.w $0300,Y                           ;$02F643 || set X position
+    LDA.b #$70                              ;$02F646 ||
+    CLC                                     ;$02F648 ||
+    ADC.w no_yoshi_sign_y_offsets_02F621,X  ;$02F649 ||
+    STA.w $0301,Y                           ;$02F64C || set Y position
+    LDA.w no_yoshi_sign_tiles_02F629,X      ;$02F64F ||
+    STA.w $0302,Y                           ;$02F652 || set tile number
+    LDA.w no_yoshi_sign_props_02F631,X      ;$02F655 ||
+    STA.w $0303,Y                           ;$02F658 || set YXPPCCCT
+    PHY                                     ;$02F65B ||
+    TYA                                     ;$02F65C ||
+    LSR                                     ;$02F65D ||
+    LSR                                     ;$02F65E ||
+    TAY                                     ;$02F65F ||
+    LDA.b #$02                              ;$02F660 || set size as 16x16
+    STA.w OAMTileSize_0420+$40,Y            ;$02F662 || $0460,Y
+    PLY                                     ;$02F665 ||
+    INY                                     ;$02F666 ||
+    INY                                     ;$02F667 ||
+    INY                                     ;$02F668 ||
+    INY                                     ;$02F669 ||
+    DEX                                     ;$02F66A ||
+    BPL -                                   ;$02F66B |/
     RTS                                     ;$02F66D |
 
-castle_entrance_door_main_02F66E:
+castle_entrance_door_02F66E:
     LDA.w NoYoshiIntroTimer_18D9            ;$02F66E | current door animation timer
     BEQ +                                   ;$02F671 |\ skip decrement when the timer is zero
     DEC.w NoYoshiIntroTimer_18D9            ;$02F673 |/
@@ -16166,7 +16165,7 @@ gh_entrance_ani_frames_02F749:
     db $00,$01,$02,$03,$03,$03,$03,$03
     db $03,$03,$03,$03,$03,$02,$01,$00
 
-ghost_house_entrance_main_02F759:
+ghost_house_entrance_02F759:
     LDA.w NoYoshiIntroTimer_18D9            ;$02F759 | 
     BEQ +                                   ;$02F75C |\ skip decrement if timer is zero
     DEC.w NoYoshiIntroTimer_18D9            ;$02F75E |/ decrement it

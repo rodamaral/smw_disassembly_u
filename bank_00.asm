@@ -7645,7 +7645,7 @@ castle_enter_animation_00C870:
     BRA .animation_input_00C88D             ;$00C881 |/
 
 .higher_y_position_00C883
-    JSL ADDR_02F58C
+    JSL no_yoshi_sign_main_02F58C
     BRA .animation_input_00C88D             ;$00C887 |
 
 .lower_y_position_00C889
