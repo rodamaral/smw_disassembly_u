@@ -198,7 +198,7 @@ write_map16_VRAM_pointers_058126:
     STA $00                                 ;$0581A0 |
     LDX.w #$0000                            ;$0581A2 |
 .CODE_0581A5
-    LDA $00
+    LDA $00                                 ;$0581A5 |
     STA.w Map16Pointers_0FBE,X              ;$0581A7 |
     LDA $00                                 ;$0581AA |
     CLC                                     ;$0581AC |
@@ -254,7 +254,7 @@ CODE_058237:
     LDA [$0D],Y                             ;$058239 |
     STA $0C                                 ;$05823B |
 CODE_05823D:
-    ASL $0C
+    ASL $0C                                 ;$05823D |
     BCC CODE_058253                         ;$05823F |
     REP #$20                                ;$058241 | A->16
     LDA $02                                 ;$058243 |
@@ -303,7 +303,7 @@ CODE_058262:
     STA $00                                 ;$058298 |
     LDX.w #$0003                            ;$05829A |
 CODE_05829D:
-    LDA $00
+    LDA $00                                 ;$05829D |
     STA.w Map16Pointers_0FBE,Y              ;$05829F |
     CLC                                     ;$0582A2 |
     ADC.w #$0008                            ;$0582A3 |
@@ -317,7 +317,7 @@ CODE_05829D:
     TAY                                     ;$0582B1 |
     LDX.w #$0003                            ;$0582B2 |
 CODE_0582B5:
-    LDA $00
+    LDA $00                                 ;$0582B5 |
     STA.w Map16Pointers_0FBE,Y              ;$0582B7 |
     CLC                                     ;$0582BA |
     ADC.w #$0008                            ;$0582BB |
@@ -331,7 +331,7 @@ CODE_0582C5:
     RTS                                     ;$0582C7 |
 
 create_air_tiles_low_0582C8:
-    STA.l Map16TilesLow_C800,X
+    STA.l Map16TilesLow_C800,X              ;$0582C8 |
     STA.l Map16TilesLow_C800+$0200,X        ;$0582CC |
     STA.l Map16TilesLow_C800+$0400,X        ;$0582D0 |
     STA.l Map16TilesLow_C800+$0600,X        ;$0582D4 |
@@ -363,7 +363,7 @@ create_air_tiles_low_0582C8:
     RTS                                     ;$058339 |
 
 create_air_tiles_high_05833A:
-    STA.l Map16TilesHigh_7FC800,X
+    STA.l Map16TilesHigh_7FC800,X           ;$05833A |
     STA.l Map16TilesHigh_7FC800+$200,X      ;$05833E |
     STA.l Map16TilesHigh_7FC800+$400,X      ;$058342 |
     STA.l Map16TilesHigh_7FC800+$600,X      ;$058346 |
@@ -401,7 +401,7 @@ load_level_0583AC:
     JSR CODE_0584E3                         ;$0583B2 |
     JSR CODE_0581FB                         ;$0583B5 |
 .load_again_0583B5:
-    LDA.w LevelModeSetting_1925
+    LDA.w LevelModeSetting_1925             ;$0583B8 |
     CMP.b #$09                              ;$0583BB |
     BEQ .done_058412                        ;$0583BD |
     CMP.b #$0B                              ;$0583BF |
@@ -445,7 +445,7 @@ load_level_0583AC:
     JMP .load_again_0583B5                  ;$05840F |
 
 .done_058412:
-    STZ.w LayerProcessing_1933
+    STZ.w LayerProcessing_1933              ;$058412 |
     PLP                                     ;$058415 |
     RTS                                     ;$058416 |
 
@@ -486,7 +486,7 @@ level_music_table_0584DB:
     db $02,$06,$01,$08,$07,$03,$05,$12
 
 CODE_0584E3:
-    LDY.b #$00
+    LDY.b #$00                              ;$0584E3 |
     LDA.b [Layer1DataPtr_65],Y              ;$0584E5 |
     TAX                                     ;$0584E7 |
     AND.b #$1F                              ;$0584E8 |
@@ -617,13 +617,13 @@ CODE_0584E3:
     RTS                                     ;$0585D7 |
 
 CODE_0585D8:
-    LDA.b LvlLoadObjNo_5A
+    LDA.b LvlLoadObjNo_5A                   ;$0585D8 |
     BNE CODE_0585E2                         ;$0585DA |
     LDA.b LvlLoadObjSize_59                 ;$0585DC |
     CMP.b #$02                              ;$0585DE |
     BCC return_0585FE                       ;$0585E0 |
 CODE_0585E2:
-    LDA $0A
+    LDA $0A                                 ;$0585E2 |
     AND.b #$0F                              ;$0585E4 |
     STA $00                                 ;$0585E6 |
     LDA $0B                                 ;$0585E8 |
@@ -638,7 +638,7 @@ CODE_0585E2:
     ORA $00                                 ;$0585FA |
     STA $0B                                 ;$0585FC |
 return_0585FE:
-    RTS
+    RTS                                     ;$0585FE |
 
 load_level_data_0585FF:
     SEP #$30                                ;$elData | AXY->8
@@ -675,11 +675,11 @@ load_level_data_0585FF:
     BEQ CODE_058637                         ;$058634 |
     LSR                                     ;$058636 |
 CODE_058637:
-    AND.b #$01
+    AND.b #$01                              ;$058637 |
     BEQ CODE_05863E                         ;$058639 |
     JSR CODE_0585D8                         ;$05863B |
 CODE_05863E:
-    LDA $0A
+    LDA $0A                                 ;$05863E |
     AND.b #$0F                              ;$058640 |
     ASL                                     ;$058642 |
     ASL                                     ;$058643 |
@@ -749,13 +749,13 @@ CODE_05863E:
     INC.b Map16LowPtr_6B+1                  ;$0586C1 |
     INC.b Map16HighPtr_6E+1                 ;$0586C3 |
 load_no_hi_coord_0586C5:
-    LDA.b LvlLoadObjNo_5A
+    LDA.b LvlLoadObjNo_5A                   ;$0586C5 |
     BNE lev_load_jsr_nrm_0586CF             ;$0586C7 |
     JSR lev_load_ext_obj_0586E3             ;$0586C9 |
     JMP lev_load_continue_0586D2            ;$0586CC |
 
 lev_load_jsr_nrm_0586CF:
-    JSR lev_load_nrm_obj_0586EA
+    JSR lev_load_nrm_obj_0586EA             ;$0586CF |
 lev_load_continue_0586D2:
     SEP #$20                                ;$ntinue | A->8
     REP #$10                                ;$0586D4 | XY->16
@@ -766,7 +766,7 @@ lev_load_continue_0586D2:
     JMP load_level_data_0585FF              ;$0586DF |
 
 level_data_end_0586E2:
-    RTS
+    RTS                                     ;$0586E2 |
 
 lev_load_ext_obj_0586E3:
     SEP #$30                                ;$ExtObj | AXY->8
@@ -806,7 +806,7 @@ process_level_mode_setting_0586F1:
     CMP.b Layer1PrevTileUp_4D,X             ;$058720 |
     BEQ .CODE_058737                        ;$058722 |
 .common_058724:
-    STA.b Layer1PrevTileUp_4D,X
+    STA.b Layer1PrevTileUp_4D,X             ;$058724 |
     TXA                                     ;$058726 |
     EOR.w #$0002                            ;$058727 |
     TAX                                     ;$05872A |
@@ -839,7 +839,7 @@ process_level_mode_setting_0586F1:
     CMP.b Layer2PrevTileUp_51,X             ;$058760 |
     BEQ .return_058774                      ;$058762 |
 .CODE_058764:
-    STA.b Layer2PrevTileUp_51,X
+    STA.b Layer2PrevTileUp_51,X             ;$058764 |
     TXA                                     ;$058766 |
     EOR.w #$0002                            ;$058767 |
     TAX                                     ;$05876A |
@@ -1144,7 +1144,7 @@ horizontal_layer1_0589CE:
     BEQ CODE_058A10                         ;$058A0B |
     LDY.w #$0024                            ;$058A0D |
 CODE_058A10:
-    TYA
+    TYA                                     ;$058A10 |
     STA.w Layer1VramAddr_1BE4               ;$058A11 |
     REP #$20                                ;$058A14 | A->16
     LDA.b Layer1TileUp_45,X                 ;$058A16 |
@@ -1182,7 +1182,7 @@ CODE_058A10:
     STA $08                                 ;$058A50 |
     LDX.w #$0000                            ;$058A52 |
 CODE_058A55:
-    LDY $08
+    LDY $08                                 ;$058A55 |
     LDA.b [Map16LowPtr_6B],Y                ;$058A57 |
     AND.w #$00FF                            ;$058A59 |
     STA $00                                 ;$058A5C |
@@ -1220,7 +1220,7 @@ CODE_058A55:
     BCC CODE_058A55                         ;$058A97 |
     PLP                                     ;$058A99 |
 return_058A9A:
-    RTL
+    RTL                                     ;$058A9A |
 
 vertical_layer1_058A9B:
     PHP
@@ -1249,7 +1249,7 @@ vertical_layer1_058A9B:
     BEQ CODE_058AD5                         ;$058AD0 |
     LDY.w #$0028                            ;$058AD2 |
 CODE_058AD5:
-    TYA
+    TYA                                     ;$058AD5 |
     STA $00                                 ;$058AD6 |
     LDA.b Layer1TileUp_45,X                 ;$058AD8 |
     LSR                                     ;$058ADA |
@@ -1306,7 +1306,7 @@ CODE_058AD5:
     STA $08                                 ;$058B30 |
     LDX.w #$0000                            ;$058B32 |
 CODE_058B35:
-    LDY $08
+    LDY $08                                 ;$058B35 |
     LDA.b [Map16LowPtr_6B],Y                ;$058B37 |
     AND.w #$00FF                            ;$058B39 |
     STA $00                                 ;$058B3C |
@@ -1349,7 +1349,7 @@ CODE_058B35:
     ADC.w #$0100                            ;$058B7F |
     STA $08                                 ;$058B82 |
 CODE_058B84:
-    LDA $08
+    LDA $08                                 ;$058B84 |
     AND.w #$010F                            ;$058B86 |
     BNE CODE_058B35                         ;$058B89 |
     PLP                                     ;$058B8B |
@@ -1470,7 +1470,7 @@ horizontal_layer2_058B8D: ; TODO name
     BCC -                                   ;$058C6D |/
     PLP                                     ;$058C6F |
 return_058C70:
-    RTL
+    RTL                                     ;$058C70 |
 
 vertical_layer2_058C71: ; TODO name
     PHP
@@ -2909,7 +2909,7 @@ message_box_triggered_05B10C:
     BRA return_05B18E                       ;$05B130 |/
 
 .message_fully_expanded_05B132:
-    LDA.w OverworldOverride_0109
+    LDA.w OverworldOverride_0109            ;$05B132 |
     ORA.w SwitchPalaceColor_13D2            ;$05B135 |
     BEQ check_input_05B16E                  ;$05B138 |\
     LDA.w SwitchPalaceTimer_1DF5            ;$05B13A ||
@@ -2935,13 +2935,13 @@ side_exit_level_05B160:
     STZ.w OverworldOverride_0109            ;$05B160 |
     LDA.b #!ExitNothing_00                  ;$05B163 |
 exit_level_05B165:
-    STA.w LevelExitMode_0DD5
+    STA.w LevelExitMode_0DD5                ;$05B165 |
     LDA.b #!FadeToOverworld_0B              ;$05B168 |
     STA.w GameMode_0100                     ;$05B16A |
     RTL                                     ;$05B16D |
 
 check_input_05B16E:
-    LDA.b byetudlrHold_15
+    LDA.b byetudlrHold_15                   ;$05B16E |
     AND.b #!HeldBYET_F0                     ;$05B170 |
     BEQ return_05B18E                       ;$05B172 | branch if BYET held
     EOR.b byetudlrPress_16                  ;$05B174 |
@@ -2957,10 +2957,10 @@ check_input_05B16E:
     BNE mario_to_yoshi_island_05B15A        ;$05B189 |/ prepare Mario to start Yoshi Island 
     INC.w MessageBoxExpand_1B88             ;$05B18B | set message to shrink
 return_05B18E:
-    JMP return_05B299
+    JMP return_05B299                       ;$05B18E |
 
 message_partially_expanded_05B191:
-    CMP.w message_size_trigger_05B106,X
+    CMP.w message_size_trigger_05B106,X     ;$05B191 |
     BNE +                                   ;$05B194 |\
     TXA                                     ;$05B196 || X: $1B89
     BEQ .message_lookup_05B1A3              ;$05B197 || if box just stopped expanding
@@ -3057,7 +3057,7 @@ message_partially_expanded_05B191:
     STZ.b Layer3YPos_24                     ;$05B24C |
     STZ.b Layer3YPos_24+1                   ;$05B24E |
 .handle_box_sizing_05B250:
-    LDX.w MessageBoxExpand_1B88
+    LDX.w MessageBoxExpand_1B88             ;$05B250 |
     LDA.w MessageBoxTimer_1B89              ;$05B253 |
     CLC                                     ;$05B256 |
     ADC.w message_size_incrementer_05B10A,X ;$05B257 |
@@ -3142,7 +3142,7 @@ palace_message_OAM_05B2EB:
     RTS                                     ;$05B31A |
 
 CODE_05B31B:
-    LDY.b #$1C
+    LDY.b #$1C                              ;$05B31B |
     LDA.b #$F0                              ;$05B31D |
 -   STA.w $0201,Y                           ;$05B31F |
     DEY                                     ;$05B322 |
@@ -3158,7 +3158,7 @@ ADDR_05B329:
     STA.w SPCIO3_1DFC                       ;$05B32C | Coin sfx
     PLA                                     ;$05B32F |
 CODE_05B330:
-    STA $00
+    STA $00                                 ;$05B330 |
     CLC                                     ;$05B332 |
     ADC.w CoinAdder_13CC                    ;$05B333 |
     STA.w CoinAdder_13CC                    ;$05B336 |
@@ -3172,14 +3172,14 @@ CODE_05B330:
     BRA return_05B35A                       ;$05B348 |
 
 collect_1_coin_05B34A:
-    INC.w CoinAdder_13CC
+    INC.w CoinAdder_13CC                    ;$05B34A |
     LDA.b #!SFXCoin_01                      ;$05B34D |
     STA.w SPCIO3_1DFC                       ;$05B34F | Coin sfx
     LDA.w GreenStarBlockCoins_0DC0          ;$05B352 |
     BEQ return_05B35A                       ;$05B355 |\
     DEC.w GreenStarBlockCoins_0DC0          ;$05B357 |/
 return_05B35A:
-    RTL
+    RTL                                     ;$05B35A |
 
 level_bit_masks_05B35B:
     db $80,$40,$20,$10,$08,$04,$02,$01
@@ -3529,7 +3529,7 @@ buffer_animated_tile_gfx_05BB39:
     BRA .set_source_address_gfx_05BB88      ;$05BB7F |/
 
 .tileset_variant_05BB81:
-    LDY.w ObjectTileset_1931
+    LDY.w ObjectTileset_1931                ;$05BB81 |
     CLC                                     ;$05BB84 | Determine which group of animated tiles to use for current FG/BG tileset
     ADC.w tile_variants_05B98B,Y            ;$05BB85 |
 .set_source_address_gfx_05BB88:
@@ -3605,7 +3605,7 @@ scroll_commands_and_layer_3_05BC00:
     RTL                                     ;$05BC48 |
 
 return_05BC49:
-    RTS
+    RTS                                     ;$05BC49 |
 
 set_current_tide_offsets_05BC4A:
     REP #$20                                ;$05BC4A | A->16
@@ -3619,24 +3619,24 @@ set_current_tide_offsets_05BC4A:
     BRA .CODE_05BC69                        ;$05BC5D |
 
 .CODE_05BC5F:
-    LDA.b Layer3XPos_22
+    LDA.b Layer3XPos_22                     ;$05BC5F |
     SEC                                     ;$05BC61 |
     SBC.w NextLayer1XPos_1462               ;$05BC62 |
     STA.b LayerXDiff_26                     ;$05BC65 |
     LDA.b Layer3YPos_24                     ;$05BC67 |
 .CODE_05BC69:
-    SEC
+    SEC                                     ;$05BC69 |
     SBC.w NextLayer1YPos_1464               ;$05BC6A |
     STA.b LayerYDiff_28                     ;$05BC6D |
     SEP #$20                                ;$05BC6F | A->8
     RTS                                     ;$05BC71 |
 
 CODE_05BC72:
-    JSR set_current_tide_offsets_05BC4A
+    JSR set_current_tide_offsets_05BC4A     ;$05BC72 |
     RTL                                     ;$05BC75 |
 
 execute_scroll_layer_1_05BC76:
-    STZ.w ScrollLayerIndex_1456
+    STZ.w ScrollLayerIndex_1456             ;$05BC76 |
     LDA.w SpriteLock_9D                     ;$05BC79 |
     BNE return_05BC49                       ;$05BC7C |
     LDA.w Layer1ScrollCmd_143E              ;$05BC7E |
@@ -3661,7 +3661,7 @@ execute_scroll_layer_1_05BC76:
     dw return_05BC49                        ;$05BCA3 | E Layer 2 sink/rise when touched (Sprite F5)
 
 execute_scroll_layer_2_05BCA5:
-    LDA.b #$04
+    LDA.b #$04                              ;$05BCA5 |
     STA.w ScrollLayerIndex_1456             ;$05BCA7 |
     LDA.w Layer2ScrollCmd_143F              ;$05BCAA |
     BEQ return_05BC49                       ;$05BCAD |
@@ -3699,7 +3699,7 @@ CODE_05BCD6:
     RTL                                     ;$05BCE8 |
 
 CODE_05BCE9:
-    LDA.w Layer1ScrollCmd_143E
+    LDA.w Layer1ScrollCmd_143E              ;$05BCE9 |
     JSL execute_pointer_0086DF              ;$05BCEC |
 
 .Ptrs05BCF0:
@@ -3720,7 +3720,7 @@ CODE_05BCE9:
     dw CODE_05C036                          ;$05BD0C | E Layer 2 sink/rise when touched (Sprite F5)
 
 CODE_05BD0E:
-    LDA.w Layer2ScrollCmd_143F
+    LDA.w Layer2ScrollCmd_143F              ;$05BD0E |
     BEQ return_05BD35                       ;$05BD11 |
     JSL execute_pointer_0086DF              ;$05BD13 |
 
@@ -3742,10 +3742,10 @@ CODE_05BD0E:
     dw return_05BC49                        ;$05BD33 | E  
 
 return_05BD35:
-    RTS
+    RTS                                     ;$05BD35 |
 
 CODE_05BD36:
-    STZ.w HorizLayer1Setting_1411
+    STZ.w HorizLayer1Setting_1411           ;$05BD36 |
     LDA.w Layer1ScrollBits_1440             ;$05BD39 |
     ASL                                     ;$05BD3C |
     TAY                                     ;$05BD3D |
@@ -3755,7 +3755,7 @@ CODE_05BD36:
     LDA.w DATA_05C9DB,Y                     ;$05BD46 |
     STA.w Layer1ScrollBits_1440             ;$05BD49 |
 CODE_05BD4C:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05BD4C |
     REP #$20                                ;$05BD4F | A->16
     STZ.w Layer1ScrollXSpeed_1446,X         ;$05BD51 |
     STZ.w Layer1ScrollYSpeed_1448,X         ;$05BD54 |
@@ -3771,7 +3771,7 @@ CODE_05BD4C:
     BEQ CODE_05BD6E                         ;$05BD69 |
     LDY.w Layer2ScrollBits_1441             ;$05BD6B |
 CODE_05BD6E:
-    LDA.w DATA_05CA61,Y
+    LDA.w DATA_05CA61,Y                     ;$05BD6E |
     STA.w Layer1ScrollType_1442,X           ;$05BD71 |
     LDA.w DATA_05CA68,Y                     ;$05BD74 |
     STA.w Layer1ScrollTimer_1444,X          ;$05BD77 |
@@ -3792,7 +3792,7 @@ CODE_05BD6E:
     BEQ ADDR_05BD9E                         ;$05BD99 |
     LDY.w Layer2ScrollBits_1441             ;$05BD9B |
 ADDR_05BD9E:
-    LDA.w ScrollLayerIndex_1456
+    LDA.w ScrollLayerIndex_1456             ;$05BD9E |
     AND.w #$00FF                            ;$05BDA1 |
     LSR                                     ;$05BDA4 |
     LSR                                     ;$05BDA5 |
@@ -3805,14 +3805,14 @@ ADDR_05BD9E:
     EOR.w #$FFFF                            ;$05BDB5 |
     INC A                                   ;$05BDB8 |
 ADDR_05BDB9:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05BDB9 |
     CLC                                     ;$05BDBC |
     ADC.w NextLayer1YPos_1464,X             ;$05BDBD |
     AND.w #$00FF                            ;$05BDC0 |
     STA.w Layer1ScrollXPosUpd_144E,X        ;$05BDC3 |
     STZ.w Layer1ScrollYPosUpd_1450,X        ;$05BDC6 |
 CODE_05BDC9:
-    STZ.w Layer1ScrollXSpeed_1446,X
+    STZ.w Layer1ScrollXSpeed_1446,X         ;$05BDC9 |
     STZ.w Layer1ScrollYSpeed_1448,X         ;$05BDCC |
 CODE_05BDCF:
     SEP #$20                                ;$05BDCF | A->8
@@ -3826,7 +3826,7 @@ CODE_05BDCF:
     RTS                                     ;$05BDDC |
 
 ADDR_05BDDD:
-    LDA.w Layer1ScrollBits_1440
+    LDA.w Layer1ScrollBits_1440             ;$05BDDD |
     ASL                                     ;$05BDE0 |
     TAY                                     ;$05BDE1 |
     REP #$20                                ;$05BDE2 | A->16
@@ -3842,7 +3842,7 @@ ADDR_05BDF0:
     BEQ ADDR_05BE00                         ;$05BDFB |
     LDY.w Layer2ScrollBits_1441             ;$05BDFD |
 ADDR_05BE00:
-    LDA.w ScrollLayerIndex_1456
+    LDA.w ScrollLayerIndex_1456             ;$05BE00 |
     AND.w #$00FF                            ;$05BE03 |
     LSR                                     ;$05BE06 |
     LSR                                     ;$05BE07 |
@@ -3864,7 +3864,7 @@ ADDR_05BE00:
     EOR.w #$FFFF                            ;$05BE23 |
     INC A                                   ;$05BE26 |
 ADDR_05BE27:
-    CLC
+    CLC                                     ;$05BE27 |
     ADC.w NextLayer1YPos_1464,X             ;$05BE28 |
     STA.w Layer1ScrollXPosUpd_144E,X        ;$05BE2B |
     STZ.w Layer1ScrollXSpeed_1446,X         ;$05BE2E |
@@ -3874,7 +3874,7 @@ ADDR_05BE27:
     RTS                                     ;$05BE39 |
 
 ADDR_05BE3A:
-    LDA.w Layer1ScrollBits_1440
+    LDA.w Layer1ScrollBits_1440             ;$05BE3A |
     ASL                                     ;$05BE3D |
     TAY                                     ;$05BE3E |
     REP #$20                                ;$05BE3F | A->16
@@ -3890,7 +3890,7 @@ ADDR_05BE4D:
     BEQ ADDR_05BE5D                         ;$05BE58 |
     LDY.w Layer2ScrollBits_1441             ;$05BE5A |
 ADDR_05BE5D:
-    LDA.w ScrollLayerIndex_1456
+    LDA.w ScrollLayerIndex_1456             ;$05BE5D |
     AND.w #$00FF                            ;$05BE60 |
     LSR                                     ;$05BE63 |
     LSR                                     ;$05BE64 |
@@ -3905,7 +3905,7 @@ ADDR_05BE5D:
     EOR.w #$FFFF                            ;$05BE77 |
     INC A                                   ;$05BE7A |
 ADDR_05BE7B:
-    STA.w Layer1ScrollYPosUpd_1450,X
+    STA.w Layer1ScrollYPosUpd_1450,X        ;$05BE7B |
     STZ.w Layer1ScrollXSpeed_1446,X         ;$05BE7E |
     STZ.w Layer1ScrollYSpeed_1448,X         ;$05BE81 |
     STZ.w Layer1ScrollXPosUpd_144E,X        ;$05BE84 |
@@ -3929,7 +3929,7 @@ reset_layer3_05BE8A:
     RTL                                     ;$05BEA5 |
 
 CODE_05BEA6:
-    STZ.w HorizLayer1Setting_1411
+    STZ.w HorizLayer1Setting_1411           ;$05BEA6 |
     LDA.w Layer1ScrollBits_1440             ;$05BEA9 |
     ASL                                     ;$05BEAC |
     TAY                                     ;$05BEAD |
@@ -3950,7 +3950,7 @@ CODE_05BEC6:
     BEQ CODE_05BED6                         ;$05BED1 |
     LDY.w Layer2ScrollBits_1441             ;$05BED3 |
 CODE_05BED6:
-    LDA.w ScrollLayerIndex_1456
+    LDA.w ScrollLayerIndex_1456             ;$05BED6 |
     AND.w #$00FF                            ;$05BED9 |
     LSR                                     ;$05BEDC |
     LSR                                     ;$05BEDD |
@@ -3968,7 +3968,7 @@ CODE_05BED6:
     EOR.w #$FFFF                            ;$05BEF3 |
     INC A                                   ;$05BEF6 |
 CODE_05BEF7:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05BEF7 |
     CLC                                     ;$05BEFA |
     ADC.w NextLayer1XPos_1462,X             ;$05BEFB |
     AND.w #$00FF                            ;$05BEFE |
@@ -3977,7 +3977,7 @@ CODE_05BEF7:
     JMP CODE_05BDC9                         ;$05BF07 |
 
 CODE_05BF0A:
-    STZ.w VertLayer2Setting_1414
+    STZ.w VertLayer2Setting_1414            ;$05BF0A |
     LDA.w Layer1ScrollBits_1440             ;$05BF0D |
     ASL                                     ;$05BF10 |
     TAY                                     ;$05BF11 |
@@ -3994,7 +3994,7 @@ CODE_05BF20:
     BEQ CODE_05BF30                         ;$05BF2B |
     LDY.w Layer2ScrollBits_1441             ;$05BF2D |
 CODE_05BF30:
-    LDA.w ScrollLayerIndex_1456
+    LDA.w ScrollLayerIndex_1456             ;$05BF30 |
     AND.w #$00FF                            ;$05BF33 |
     LSR                                     ;$05BF36 |
     LSR                                     ;$05BF37 |
@@ -4012,7 +4012,7 @@ CODE_05BF30:
     EOR.w #$FFFF                            ;$05BF4D |
     INC A                                   ;$05BF50 |
 CODE_05BF51:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05BF51 |
     CLC                                     ;$05BF54 |
     ADC.w NextLayer1YPos_1464,X             ;$05BF55 |
     AND.w #$00FF                            ;$05BF58 |
@@ -4023,7 +4023,7 @@ CODE_05BF51:
     JMP CODE_05BDCF                         ;$05BF67 |
 
 CODE_05BF6A:
-    LDY.w Layer1ScrollBits_1440
+    LDY.w Layer1ScrollBits_1440             ;$05BF6A |
     LDA.w DATA_05C94F,Y                     ;$05BF6D |
     STA.w Layer1ScrollBits_1440             ;$05BF70 |
     LDA.w DATA_05C952,Y                     ;$05BF73 |
@@ -4043,7 +4043,7 @@ CODE_05BF6A:
     JMP CODE_05C32B                         ;$05BF94 |
 
 ADDR_05BF97:
-    STZ.w HorizLayer1Setting_1411
+    STZ.w HorizLayer1Setting_1411           ;$05BF97 |
     REP #$20                                ;$05BF9A | A->16
     STZ.b Layer1XPos_1A                     ;$05BF9C |
     STZ.w NextLayer1XPos_1462               ;$05BF9E |
@@ -4059,7 +4059,7 @@ ADDR_05BF97:
     RTS                                     ;$05BFB9 |
 
 ADDR_05BFBA:
-    STZ.w HorizLayer1Setting_1411
+    STZ.w HorizLayer1Setting_1411           ;$05BFBA |
     REP #$20                                ;$05BFBD | A->16
     STZ.b Layer2XPos_1E                     ;$05BFBF |
     STZ.w NextLayer2XPos_1466               ;$05BFC1 |
@@ -4069,9 +4069,9 @@ ADDR_05BFBA:
     STZ.w Layer1ScrollBits_1440             ;$05BFCC |
     LDA.w #$0005                            ;$05BFCF |
 CODE_05BFD2:
-    STZ.w Layer1ScrollTimer_1444
+    STZ.w Layer1ScrollTimer_1444            ;$05BFD2 |
 CODE_05BFD5:
-    STZ.w Layer1ScrollType_1442
+    STZ.w Layer1ScrollType_1442             ;$05BFD5 |
     STA.w Layer1ScrollCmd_143E              ;$05BFD8 |
     STZ.w Layer1ScrollXSpeed_1446           ;$05BFDB |
     STZ.w Layer1ScrollYSpeed_1448           ;$05BFDE |
@@ -4083,7 +4083,7 @@ CODE_05BFD5:
     STZ.w Layer2ScrollYPosUpd_1454          ;$05BFF0 |
     SEP #$20                                ;$05BFF3 | A->8
 return_05BFF5:
-    RTS
+    RTS                                     ;$05BFF5 |
 
 CODE_05BFF6:
     REP #$20                                ;$05BFF6 | A->16
@@ -4097,7 +4097,7 @@ DATA_05C001:
     db $80,$00,$00,$01
 
 CODE_05C005:
-    STZ.w HorizLayer1Setting_1411
+    STZ.w HorizLayer1Setting_1411           ;$05C005 |
     LDA.w Layer1ScrollBits_1440             ;$05C008 |
     ASL                                     ;$05C00B |
     TAY                                     ;$05C00C |
@@ -4112,7 +4112,7 @@ CODE_05C01A:
     LDA.w #$0D00                            ;$05C01C |
     JSR CODE_05BFD2                         ;$05C01F |
 CODE_05C022:
-    STZ.w HorizLayer2Setting_1413
+    STZ.w HorizLayer2Setting_1413           ;$05C022 |
     REP #$20                                ;$05C025 | A->16
     STZ.w Layer2ScrollXSpeed_144A           ;$05C027 |
     STZ.w Layer2ScrollYSpeed_144C           ;$05C02A |
@@ -4122,7 +4122,7 @@ CODE_05C022:
     RTS                                     ;$05C035 |
 
 CODE_05C036:
-    LDY.w Layer1ScrollBits_1440
+    LDY.w Layer1ScrollBits_1440             ;$05C036 |
     LDA.w DATA_05C808,Y                     ;$05C039 |
     STA.w Layer1ScrollTimer_1444            ;$05C03C |
     LDA.w DATA_05C80B,Y                     ;$05C03F |
@@ -4132,7 +4132,7 @@ CODE_05C036:
     JMP CODE_05BFD5                         ;$05C04A |
 
 CODE_05C04D:
-    LDA.w ScrollLayerIndex_1456
+    LDA.w ScrollLayerIndex_1456             ;$05C04D |
     LSR                                     ;$05C050 |
     LSR                                     ;$05C051 |
     TAX                                     ;$05C052 |
@@ -4169,7 +4169,7 @@ CODE_05C05F:
     BRA CODE_05C0AD                         ;$05C096 |
 
 CODE_05C098:
-    ASL
+    ASL                                     ;$05C098 |
     ASL                                     ;$05C099 |
     ASL                                     ;$05C09A |
     ASL                                     ;$05C09B |
@@ -4181,10 +4181,10 @@ CODE_05C098:
     EOR.w #$FFFF                            ;$05C0A5 |
     INC A                                   ;$05C0A8 |
 CODE_05C0A9:
-    STA $04
+    STA $04                                 ;$05C0A9 |
     STX $08                                 ;$05C0AB |
 CODE_05C0AD:
-    LDX.b #$00
+    LDX.b #$00                              ;$05C0AD |
     LDA.w DATA_05CABF,Y                     ;$05C0AF |
     AND.w #$00FF                            ;$05C0B2 |
     CMP $06                                 ;$05C0B5 |
@@ -4193,7 +4193,7 @@ CODE_05C0AD:
     BRA CODE_05C0D0                         ;$05C0BB |
 
 CODE_05C0BD:
-    ASL
+    ASL                                     ;$05C0BD |
     ASL                                     ;$05C0BE |
     ASL                                     ;$05C0BF |
     ASL                                     ;$05C0C0 |
@@ -4205,14 +4205,14 @@ CODE_05C0BD:
     EOR.w #$FFFF                            ;$05C0CA |
     INC A                                   ;$05C0CD |
 CODE_05C0CE:
-    STA $06
+    STA $06                                 ;$05C0CE |
 CODE_05C0D0:
-    LDA.b ScreenMode_5B
+    LDA.b ScreenMode_5B                     ;$05C0D0 |
     LSR                                     ;$05C0D2 |
     BCS CODE_05C0D7                         ;$05C0D3 |
     LDX $08                                 ;$05C0D5 |
 CODE_05C0D7:
-    STX.b Layer1ScrollDir_55
+    STX.b Layer1ScrollDir_55                ;$05C0D7 |
     LDA.w #$FFFF                            ;$05C0D9 |
     STA $08                                 ;$05C0DC |
     LDA $04                                 ;$05C0DE |
@@ -4227,7 +4227,7 @@ CODE_05C0D7:
     LDA.w #$0001                            ;$05C0F0 |
     STA $08                                 ;$05C0F3 |
 CODE_05C0F5:
-    LDA $0A
+    LDA $0A                                 ;$05C0F5 |
     STA.w $4204                             ;$05C0F7 |
     SEP #$20                                ;$05C0FA | A->8
     LDA.w DATA_05CB0F,Y                     ;$05C0FC |
@@ -4252,7 +4252,7 @@ CODE_05C0F5:
     JMP CODE_05C04D                         ;$05C120 |
 
 CODE_05C123:
-    STA $0A
+    STA $0A                                 ;$05C123 |
     LDA $0C                                 ;$05C125 |
     ASL                                     ;$05C127 |
     ASL                                     ;$05C128 |
@@ -4263,13 +4263,13 @@ CODE_05C123:
     LDA.w #$0000                            ;$05C12F |
     STA $0E                                 ;$05C132 |
 CODE_05C134:
-    ASL $0C
+    ASL $0C                                 ;$05C134 |
     ROL                                     ;$05C136 |
     CMP $0A                                 ;$05C137 |
     BCC CODE_05C13D                         ;$05C139 |
     SBC $0A                                 ;$05C13B |
 CODE_05C13D:
-    ROL $0E
+    ROL $0E                                 ;$05C13D |
     DEY                                     ;$05C13F |
     BNE CODE_05C134                         ;$05C140 |
     LDA.w ScrollLayerIndex_1456             ;$05C142 |
@@ -4288,15 +4288,15 @@ CODE_05C13D:
     STA $0A                                 ;$05C159 |
     LDX.b #$02                              ;$05C15B |
 CODE_05C15D:
-    LDA $08
+    LDA $08                                 ;$05C15D |
     BMI CODE_05C165                         ;$05C15F |
     LDA $0A                                 ;$05C161 |
     BRA CODE_05C167                         ;$05C163 |
 
 CODE_05C165:
-    LDA $0E
+    LDA $0E                                 ;$05C165 |
 CODE_05C167:
-    BIT $00,X
+    BIT $00,X                               ;$05C167 |
     BPL CODE_05C16F                         ;$05C169 |
     EOR.w #$FFFF                            ;$05C16B |
     INC A                                   ;$05C16E |
@@ -4314,12 +4314,12 @@ CODE_05C16F:
     BPL CODE_05C183                         ;$05C17F |
     LDY.b #$02                              ;$05C181 |
 CODE_05C183:
-    LDA.w Layer1ScrollXSpeed_1446,X
+    LDA.w Layer1ScrollXSpeed_1446,X         ;$05C183 |
     CLC                                     ;$05C186 |
     ADC.w DATA_05CB5F,Y                     ;$05C187 |
     STA.w Layer1ScrollXSpeed_1446,X         ;$05C18A |
 CODE_05C18D:
-    JSR CODE_05C4F9
+    JSR CODE_05C4F9                         ;$05C18D |
     PLX                                     ;$05C190 |
     DEX                                     ;$05C191 |
     DEX                                     ;$05C192 |
@@ -4328,7 +4328,7 @@ CODE_05C18D:
     RTS                                     ;$05C197 |
 
 CODE_05C198:
-    JSR CODE_05C04D
+    JSR CODE_05C04D                         ;$05C198 |
     REP #$20                                ;$05C19B | A->16
     LDA.w NextLayer2XPos_1466               ;$05C19D |
     STA.w NextLayer1XPos_1462               ;$05C1A0 |
@@ -4355,7 +4355,7 @@ CODE_05C198:
     EOR.w #$0001                            ;$05C1CB |
     STA.w NextLayer1YPos_1464,X             ;$05C1CE |
 ADDR_05C1D1:
-    JMP CODE_05C32B
+    JMP CODE_05C32B                         ;$05C1D1 |
 
 ADDR_05C1D4:
     REP #$30                                ;$05C1D4 | AXY->16
@@ -4370,7 +4370,7 @@ ADDR_05C1D4:
     BRA ADDR_05C1EF                         ;$05C1E9 |
 
 ADDR_05C1EB:
-    STA $02
+    STA $02                                 ;$05C1EB |
     STX $04                                 ;$05C1ED |
 ADDR_05C1EF:
     SEP #$10                                ;$05C1EF | XY->8
@@ -4395,7 +4395,7 @@ ADDR_05C1EF:
     BEQ ADDR_05C21F                         ;$05C21A |
     LDY.w Layer2ScrollBits_1441             ;$05C21C |
 ADDR_05C21F:
-    LDA.w DATA_05CBC7,Y
+    LDA.w DATA_05CBC7,Y                     ;$05C21F |
     AND.w #$00FF                            ;$05C222 |
     STA $00                                 ;$05C225 |
     TXA                                     ;$05C227 |
@@ -4412,13 +4412,13 @@ ADDR_05C21F:
     INC A                                   ;$05C23E |
     STA $00                                 ;$05C23F |
 ADDR_05C241:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05C241 |
     LDA $00                                 ;$05C244 |
     CLC                                     ;$05C246 |
     ADC.w Layer1ScrollXPosUpd_144E,X        ;$05C247 |
     STA.w Layer1ScrollXPosUpd_144E,X        ;$05C24A |
 ADDR_05C24D:
-    LDA.w ScrollLayerIndex_1456
+    LDA.w ScrollLayerIndex_1456             ;$05C24D |
     AND.w #$00FF                            ;$05C250 |
     LSR                                     ;$05C253 |
     LSR                                     ;$05C254 |
@@ -4432,19 +4432,19 @@ ADDR_05C24D:
     EOR.w #$FFFF                            ;$05C264 |
     INC A                                   ;$05C267 |
 ADDR_05C268:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05C268 |
     LDY.b #$00                              ;$05C26B |
     CMP.w Layer1ScrollYSpeed_1448,X         ;$05C26D |
     BEQ ADDR_05C280                         ;$05C270 |
     BPL ADDR_05C276                         ;$05C272 |
     LDY.b #$02                              ;$05C274 |
 ADDR_05C276:
-    LDA.w Layer1ScrollYSpeed_1448,X
+    LDA.w Layer1ScrollYSpeed_1448,X         ;$05C276 |
     CLC                                     ;$05C279 |
     ADC.w DATA_05CB7B,Y                     ;$05C27A |
     STA.w Layer1ScrollYSpeed_1448,X         ;$05C27D |
 ADDR_05C280:
-    JMP ADDR_05C31D
+    JMP ADDR_05C31D                         ;$05C280 |
 
 ADDR_05C283:
     REP #$20                                ;$05C283 | A->16
@@ -4456,7 +4456,7 @@ ADDR_05C283:
     EOR.w #$FFFF                            ;$05C291 |
     INC A                                   ;$05C294 |
 ADDR_05C295:
-    STA $02
+    STA $02                                 ;$05C295 |
     LDA.w ScrollLayerIndex_1456             ;$05C297 |
     AND.w #$00FF                            ;$05C29A |
     LSR                                     ;$05C29D |
@@ -4495,17 +4495,17 @@ ADDR_05C295:
     EOR.w #$FFFF                            ;$05C2DA |
     INC A                                   ;$05C2DD |
 ADDR_05C2DE:
-    CLC
+    CLC                                     ;$05C2DE |
     ADC.w NextLayer1YPos_1464,X             ;$05C2DF |
     STA.w NextLayer1YPos_1464,X             ;$05C2E2 |
 ADDR_05C2E5:
-    LDX.w Layer1ScrollBits_1440
+    LDX.w Layer1ScrollBits_1440             ;$05C2E5 |
     LDA.w ScrollLayerIndex_1456             ;$05C2E8 |
     AND.w #$00FF                            ;$05C2EB |
     BEQ ADDR_05C2F3                         ;$05C2EE |
     LDX.w Layer2ScrollBits_1441             ;$05C2F0 |
 ADDR_05C2F3:
-    LDA.w DATA_05CBE3,X
+    LDA.w DATA_05CBE3,X                     ;$05C2F3 |
     AND.w #$00FF                            ;$05C2F6 |
     ASL                                     ;$05C2F9 |
     ASL                                     ;$05C2FA |
@@ -4516,25 +4516,25 @@ ADDR_05C2F3:
     EOR.w #$FFFF                            ;$05C301 |
     INC A                                   ;$05C304 |
 ADDR_05C305:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05C305 |
     LDY.b #$00                              ;$05C308 |
     CMP.w Layer1ScrollYSpeed_1448,X         ;$05C30A |
     BEQ ADDR_05C31D                         ;$05C30D |
     BPL ADDR_05C313                         ;$05C30F |
     LDY.b #$02                              ;$05C311 |
 ADDR_05C313:
-    LDA.w Layer1ScrollYSpeed_1448,X
+    LDA.w Layer1ScrollYSpeed_1448,X         ;$05C313 |
     CLC                                     ;$05C316 |
     ADC.w DATA_05CB9B,Y                     ;$05C317 |
     STA.w Layer1ScrollYSpeed_1448,X         ;$05C31A |
 ADDR_05C31D:
-    LDA.w ScrollLayerIndex_1456
+    LDA.w ScrollLayerIndex_1456             ;$05C31D |
     AND.w #$00FF                            ;$05C320 |
     CLC                                     ;$05C323 |
     ADC.w #$0002                            ;$05C324 |
     TAX                                     ;$05C327 |
 CODE_05C328:
-    JSR CODE_05C4F9
+    JSR CODE_05C4F9                         ;$05C328 |
 CODE_05C32B:
     SEP #$20                                ;$05C32B | A->8
     RTS                                     ;$05C32D |
@@ -4549,7 +4549,7 @@ ADDR_05C32E:
     EOR.w #$FFFF                            ;$05C33C |
     INC A                                   ;$05C33F |
 ADDR_05C340:
-    STA $02
+    STA $02                                 ;$05C340 |
     LDA.w ScrollLayerIndex_1456             ;$05C342 |
     AND.w #$00FF                            ;$05C345 |
     LSR                                     ;$05C348 |
@@ -4588,7 +4588,7 @@ ADDR_05C340:
     EOR.w #$FFFF                            ;$05C385 |
     INC A                                   ;$05C388 |
 ADDR_05C389:
-    CLC
+    CLC                                     ;$05C389 |
     ADC.w NextLayer1XPos_1462,X             ;$05C38A |
     STA.w NextLayer1XPos_1462,X             ;$05C38D |
     LDA.w #$FFF8                            ;$05C390 |
@@ -4597,7 +4597,7 @@ ADDR_05C389:
     STA.w Layer1TileDown_47,X               ;$05C399 |
     STZ.w PlayerXPos_94+1                   ;$05C39C |
 ADDR_05C39F:
-    LDA.w ScrollLayerIndex_1456
+    LDA.w ScrollLayerIndex_1456             ;$05C39F |
     AND.w #$00FF                            ;$05C3A2 |
     LSR                                     ;$05C3A5 |
     LSR                                     ;$05C3A6 |
@@ -4613,7 +4613,7 @@ ADDR_05C39F:
     LDX.b #$00                              ;$05C3B9 |
     LDY.b #$01                              ;$05C3BB |
 ADDR_05C3BD:
-    TXA
+    TXA                                     ;$05C3BD |
     STA.w Layer1ScrollDir_55,Y              ;$05C3BE |
     REP #$20                                ;$05C3C1 | A->16
     PLA                                     ;$05C3C3 |
@@ -4624,7 +4624,7 @@ ADDR_05C3BD:
     BEQ ADDR_05C3D3                         ;$05C3CE |
     LDX.w Layer2ScrollBits_1441             ;$05C3D0 |
 ADDR_05C3D3:
-    LDA.w DATA_05CBE5,X
+    LDA.w DATA_05CBE5,X                     ;$05C3D3 |
     AND.w #$00FF                            ;$05C3D6 |
     ASL                                     ;$05C3D9 |
     ASL                                     ;$05C3DA |
@@ -4635,19 +4635,19 @@ ADDR_05C3D3:
     EOR.w #$FFFF                            ;$05C3E1 |
     INC A                                   ;$05C3E4 |
 ADDR_05C3E5:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05C3E5 |
     LDY.b #$00                              ;$05C3E8 |
     CMP.w Layer1ScrollXSpeed_1446,X         ;$05C3EA |
     BEQ ADDR_05C3FD                         ;$05C3ED |
     BPL ADDR_05C3F3                         ;$05C3EF |
     LDY.b #$02                              ;$05C3F1 |
 ADDR_05C3F3:
-    LDA.w Layer1ScrollXSpeed_1446,X
+    LDA.w Layer1ScrollXSpeed_1446,X         ;$05C3F3 |
     CLC                                     ;$05C3F6 |
     ADC.w DATA_05CBA3,Y                     ;$05C3F7 |
     STA.w Layer1ScrollXSpeed_1446,X         ;$05C3FA |
 ADDR_05C3FD:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05C3FD |
     JSR CODE_05C4F9                         ;$05C400 |
     SEP #$20                                ;$05C403 | A->8
     RTS                                     ;$05C405 |
@@ -4662,7 +4662,7 @@ DATA_05C40A:
     db $30,$A0
 
 process_layer_3_05C40C:
-    LDA.w Layer3TideSetting_1403
+    LDA.w Layer3TideSetting_1403            ;$05C40C |
     BEQ +                                   ;$05C40F |
     JMP .not_a_tide_05C494                  ;$05C411 |
 +   REP #$20                                ;$05C414 | A->16
@@ -4729,7 +4729,7 @@ process_layer_3_05C40C:
     RTS                                     ;$05C493 |
 
 .not_a_tide_05C494:
-    DEC A
+    DEC A                                   ;$05C494 |
     BNE .CODE_05C4EC                        ;$05C495 |
     LDA.w SpriteLock_9D                     ;$05C497 |
     BNE .CODE_05C4EC                        ;$05C49A |
@@ -4749,7 +4749,7 @@ process_layer_3_05C40C:
 +   LDA.b #$4B                              ;$05C4BB |
     STA.w Layer3TideTimer_1B9D              ;$05C4BD |
 .CODE_05C4C0:
-    LDA.b Layer3YPos_24
+    LDA.b Layer3YPos_24                     ;$05C4C0 |
     CMP.w DATA_05C40A,Y                     ;$05C4C2 |
     BNE +                                   ;$05C4C5 |
     TYA                                     ;$05C4C7 |
@@ -4775,7 +4775,7 @@ process_layer_3_05C40C:
 +   ADC.b Layer3YPos_24                     ;$05C4E8 |
     STA.b Layer3YPos_24                     ;$05C4EA |
 .CODE_05C4EC:
-    LDA.b Layer3XPos_22
+    LDA.b Layer3XPos_22                     ;$05C4EC |
     SEC                                     ;$05C4EE |
     ADC.w Layer1DXPos_17BD                  ;$05C4EF |
     STA.b Layer3XPos_22                     ;$05C4F2 |
@@ -4784,7 +4784,7 @@ process_layer_3_05C40C:
     RTS                                     ;$05C4F8 |
 
 CODE_05C4F9:
-    LDA.w Layer1ScrollXPosUpd_144E,X
+    LDA.w Layer1ScrollXPosUpd_144E,X        ;$05C4F9 |
     AND.w #$00FF                            ;$05C4FC |
     CLC                                     ;$05C4FF |
     ADC.w Layer1ScrollXSpeed_1446,X         ;$05C500 |
@@ -4793,7 +4793,7 @@ CODE_05C4F9:
     BPL CODE_05C50E                         ;$05C509 |
     ORA.w #$00FF                            ;$05C50B |
 CODE_05C50E:
-    XBA
+    XBA                                     ;$05C50E |
     CLC                                     ;$05C50F |
     ADC.w NextLayer1XPos_1462,X             ;$05C510 |
     STA.w NextLayer1XPos_1462,X             ;$05C513 |
@@ -4817,7 +4817,7 @@ CODE_05C51F:
     BRA CODE_05C53C                         ;$05C536 |
 
 CODE_05C538:
-    STA $02
+    STA $02                                 ;$05C538 |
     STX $04                                 ;$05C53A |
 CODE_05C53C:
     SEP #$10                                ;$05C53C | XY->8
@@ -4829,7 +4829,7 @@ CODE_05C53C:
     BEQ CODE_05C54F                         ;$05C54A |
     LDY.w Layer2ScrollBits_1441             ;$05C54C |
 CODE_05C54F:
-    TYA
+    TYA                                     ;$05C54F |
     ASL                                     ;$05C550 |
     TAY                                     ;$05C551 |
     LDA.w DATA_05CBEE,Y                     ;$05C552 |
@@ -4850,13 +4850,13 @@ CODE_05C54F:
     INC A                                   ;$05C576 |
     STA $00                                 ;$05C577 |
 CODE_05C579:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05C579 |
     LDA $00                                 ;$05C57C |
     CLC                                     ;$05C57E |
     ADC.w Layer1ScrollYPosUpd_1450,X        ;$05C57F |
     STA.w Layer1ScrollYPosUpd_1450,X        ;$05C582 |
 CODE_05C585:
-    LDA.w ScrollLayerIndex_1456
+    LDA.w ScrollLayerIndex_1456             ;$05C585 |
     AND.w #$00FF                            ;$05C588 |
     LSR                                     ;$05C58B |
     LSR                                     ;$05C58C |
@@ -4870,19 +4870,19 @@ CODE_05C585:
     EOR.w #$FFFF                            ;$05C59C |
     INC A                                   ;$05C59F |
 CODE_05C5A0:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05C5A0 |
     LDY.b #$00                              ;$05C5A3 |
     CMP.w Layer1ScrollXSpeed_1446,X         ;$05C5A5 |
     BEQ CODE_05C5B8                         ;$05C5A8 |
     BPL CODE_05C5AE                         ;$05C5AA |
     LDY.b #$02                              ;$05C5AC |
 CODE_05C5AE:
-    LDA.w Layer1ScrollXSpeed_1446,X
+    LDA.w Layer1ScrollXSpeed_1446,X         ;$05C5AE |
     CLC                                     ;$05C5B1 |
     ADC.w DATA_05CBC3,Y                     ;$05C5B2 |
     STA.w Layer1ScrollXSpeed_1446,X         ;$05C5B5 |
 CODE_05C5B8:
-    JMP CODE_05C328
+    JMP CODE_05C328                         ;$05C5B8 |
 
 CODE_05C5BB:
     REP #$30                                ;$05C5BB | AXY->16
@@ -4898,7 +4898,7 @@ CODE_05C5BB:
     BRA CODE_05C5D8                         ;$05C5D2 |
 
 CODE_05C5D4:
-    STA $02
+    STA $02                                 ;$05C5D4 |
     STX $04                                 ;$05C5D6 |
 CODE_05C5D8:
     SEP #$10                                ;$05C5D8 | XY->8
@@ -4910,7 +4910,7 @@ CODE_05C5D8:
     BEQ CODE_05C5EB                         ;$05C5E6 |
     LDY.w Layer2ScrollBits_1441             ;$05C5E8 |
 CODE_05C5EB:
-    TYA
+    TYA                                     ;$05C5EB |
     ASL                                     ;$05C5EC |
     TAY                                     ;$05C5ED |
     LDA.w DATA_05CBF6,Y                     ;$05C5EE |
@@ -4931,13 +4931,13 @@ CODE_05C5EB:
     INC A                                   ;$05C612 |
     STA $00                                 ;$05C613 |
 CODE_05C615:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05C615 |
     LDA $00                                 ;$05C618 |
     CLC                                     ;$05C61A |
     ADC.w Layer1ScrollXPosUpd_144E,X        ;$05C61B |
     STA.w Layer1ScrollXPosUpd_144E,X        ;$05C61E |
 CODE_05C621:
-    LDA.w ScrollLayerIndex_1456
+    LDA.w ScrollLayerIndex_1456             ;$05C621 |
     AND.w #$00FF                            ;$05C624 |
     LSR                                     ;$05C627 |
     LSR                                     ;$05C628 |
@@ -4951,24 +4951,24 @@ CODE_05C621:
     EOR.w #$FFFF                            ;$05C638 |
     INC A                                   ;$05C63B |
 CODE_05C63C:
-    LDX.w ScrollLayerIndex_1456
+    LDX.w ScrollLayerIndex_1456             ;$05C63C |
     LDY.b #$00                              ;$05C63F |
     CMP.w Layer1ScrollYSpeed_1448,X         ;$05C641 |
     BEQ CODE_05C654                         ;$05C644 |
     BPL CODE_05C64A                         ;$05C646 |
     LDY.b #$02                              ;$05C648 |
 CODE_05C64A:
-    LDA.w Layer1ScrollYSpeed_1448,X
+    LDA.w Layer1ScrollYSpeed_1448,X         ;$05C64A |
     CLC                                     ;$05C64D |
     ADC.w DATA_05CBC3,Y                     ;$05C64E |
     STA.w Layer1ScrollYSpeed_1448,X         ;$05C651 |
 CODE_05C654:
-    INX
+    INX                                     ;$05C654 |
     INX                                     ;$05C655 |
     JMP CODE_05C328                         ;$05C656 |
 
 ADDR_05C659:
-    LDA.w Layer2ScrollBits_1441
+    LDA.w Layer2ScrollBits_1441             ;$05C659 |
     BEQ ADDR_05C674                         ;$05C65C |
     DEC.w Layer2ScrollBits_1441             ;$05C65E |
     CMP.w #$B020                            ;$05C661 |
@@ -4981,7 +4981,7 @@ ADDR_05C659:
     RTS                                     ;$05C673 |
 
 ADDR_05C674:
-    STZ.b Layer2ScrollDir_56
+    STZ.b Layer2ScrollDir_56                ;$05C674 |
     REP #$20                                ;$05C676 | A->16
     LDA.w Layer2ScrollYSpeed_144C           ;$05C678 |
     CMP.w #$FFC0                            ;$05C67B |
@@ -4989,21 +4989,21 @@ ADDR_05C674:
     DEC A                                   ;$05C680 |
     STA.w Layer2ScrollYSpeed_144C           ;$05C681 |
 ADDR_05C684:
-    LDA.w NextLayer2YPos_1468
+    LDA.w NextLayer2YPos_1468               ;$05C684 |
     CMP.w #$0031                            ;$05C687 |
     BPL ADDR_05C68F                         ;$05C68A |
     STZ.w Layer2ScrollYSpeed_144C           ;$05C68C |
 ADDR_05C68F:
-    BNE ADDR_05C696
+    BNE ADDR_05C696                         ;$05C68F |
     LDY.b #$20                              ;$05C691 |
     STY.w Layer2ScrollBits_1441             ;$05C693 |
 ADDR_05C696:
-    LDX.b #$06
+    LDX.b #$06                              ;$05C696 |
     JSR CODE_05C4F9                         ;$05C698 |
     JMP CODE_05C32B                         ;$05C69B |
 
 ADDR_05C69E:
-    LDA.w #$8502
+    LDA.w #$8502                            ;$05C69E |
     EOR.b SpriteYXPPCCCT_64,X               ;$05C6A1 | TODO: investigate index usage
     LSR.b SpritePhase_C2,X                  ;$05C6A3 |
     JSR $40AE                               ;$05C6A5 |
@@ -5013,7 +5013,7 @@ ADDR_05C69E:
     BEQ ADDR_05C6B4                         ;$05C6B1 |
     INC A                                   ;$05C6B3 |
 ADDR_05C6B4:
-    STA.w Layer1ScrollXSpeed_1446
+    STA.w Layer1ScrollXSpeed_1446           ;$05C6B4 |
     LDY.b LastScreenHoriz_5E                ;$05C6B7 |
     DEY                                     ;$05C6B9 |
     CPY.w NextLayer1XPos_1462+1             ;$05C6BA |
@@ -5031,16 +5031,16 @@ ADDR_05C6B4:
     BEQ ADDR_05C6DB                         ;$05C6D8 |
     DEC A                                   ;$05C6DA |
 ADDR_05C6DB:
-    STA.w Layer2ScrollYSpeed_144C
+    STA.w Layer2ScrollYSpeed_144C           ;$05C6DB |
     STA.w Layer1ScrollYSpeed_1448           ;$05C6DE |
     LDA.w NextLayer2YPos_1468               ;$05C6E1 |
     BNE ADDR_05C6EC                         ;$05C6E4 |
     STZ.w Layer2ScrollYSpeed_144C           ;$05C6E6 |
     STZ.w Layer1ScrollYSpeed_1448           ;$05C6E9 |
 ADDR_05C6EC:
-    LDX.b #$06
+    LDX.b #$06                              ;$05C6EC |
 ADDR_05C6EE:
-    JSR CODE_05C4F9
+    JSR CODE_05C4F9                         ;$05C6EE |
     DEX                                     ;$05C6F1 |
     DEX                                     ;$05C6F2 |
     BPL ADDR_05C6EE                         ;$05C6F3 |
@@ -5059,7 +5059,7 @@ ADDR_05C6EE:
     LDA.w #$0000                            ;$05C70C |
     LDY.b #!Layer2Vert_02                   ;$05C70F |
 ADDR_05C711:
-    STA.w NextLayer2XPos_1466
+    STA.w NextLayer2XPos_1466               ;$05C711 |
     STA.b Layer2XPos_1E                     ;$05C714 |
     STY.b ScreenMode_5B                     ;$05C716 |
     JMP CODE_05C32B                         ;$05C718 |
@@ -5074,17 +5074,17 @@ DATA_05C723:
     db $FF,$FF,$01,$00
 
 CODE_05C727:
-    LDX.w OnOffSwitch_14AF
+    LDX.w OnOffSwitch_14AF                  ;$05C727 |
     BEQ CODE_05C72E                         ;$05C72A |
     LDX.b #$02                              ;$05C72C |
 CODE_05C72E:
-    CPX.w Layer2ScrollType_1443
+    CPX.w Layer2ScrollType_1443             ;$05C72E |
     BEQ CODE_05C74A                         ;$05C731 |
     DEC.w Layer2ScrollTimer_1445            ;$05C733 |
     BPL CODE_05C73B                         ;$05C736 |
     STX.w Layer2ScrollType_1443             ;$05C738 |
 CODE_05C73B:
-    LDA.w NextLayer2YPos_1468
+    LDA.w NextLayer2YPos_1468               ;$05C73B |
     EOR.b #$01                              ;$05C73E |
     STA.w NextLayer2YPos_1468               ;$05C740 |
     STZ.w Layer2ScrollYSpeed_144C           ;$05C743 |
@@ -5092,7 +5092,7 @@ CODE_05C73B:
     RTS                                     ;$05C749 |
 
 CODE_05C74A:
-    LDA.b #$10
+    LDA.b #$10                              ;$05C74A |
     STA.w Layer2ScrollTimer_1445            ;$05C74C |
     REP #$20                                ;$05C74F | A->16
     LDA.w NextLayer2YPos_1468               ;$05C751 |
@@ -5105,25 +5105,25 @@ CODE_05C74A:
     LDA.w #$0020                            ;$05C763 |
     STA.w ScreenShakeTimer_1887             ;$05C766 |
 CODE_05C769:
-    LDX.b #$00
+    LDX.b #$00                              ;$05C769 |
     STX.w OnOffSwitch_14AF                  ;$05C76B |
     BRA CODE_05C784                         ;$05C76E |
 
 CODE_05C770:
-    LDA.w Layer2ScrollYSpeed_144C
+    LDA.w Layer2ScrollYSpeed_144C           ;$05C770 |
     CMP.w DATA_05C71F,X                     ;$05C773 |
     BEQ CODE_05C77F                         ;$05C776 |
     CLC                                     ;$05C778 |
     ADC.w DATA_05C723,X                     ;$05C779 |
     STA.w Layer2ScrollYSpeed_144C           ;$05C77C |
 CODE_05C77F:
-    LDX.b #$06
+    LDX.b #$06                              ;$05C77F |
     JSR CODE_05C4F9                         ;$05C781 |
 CODE_05C784:
-    JMP CODE_05C32B
+    JMP CODE_05C32B                         ;$05C784 |
 
 CODE_05C787:
-    LDA.b #!ScrollRightDown_02
+    LDA.b #!ScrollRightDown_02              ;$05C787 |
     STA.b Layer1ScrollDir_55                ;$05C789 |
     STA.b Layer2ScrollDir_56                ;$05C78B |
     LDA.w ScrollLayerIndex_1456             ;$05C78D |
@@ -5138,7 +5138,7 @@ CODE_05C787:
     BEQ CODE_05C7A4                         ;$05C7A1 |
     INC A                                   ;$05C7A3 |
 CODE_05C7A4:
-    STA.w Layer1ScrollXSpeed_1446,X
+    STA.w Layer1ScrollXSpeed_1446,X         ;$05C7A4 |
     LDA.b LastScreenHoriz_5E                ;$05C7A7 |
     DEC A                                   ;$05C7A9 |
     XBA                                     ;$05C7AA |
@@ -5147,14 +5147,14 @@ CODE_05C7A4:
     BNE CODE_05C7B6                         ;$05C7B1 |
     STZ.w Layer1ScrollXSpeed_1446,X         ;$05C7B3 |
 CODE_05C7B6:
-    JSR CODE_05C4F9
+    JSR CODE_05C4F9                         ;$05C7B6 |
     JMP CODE_05C32B                         ;$05C7B9 |
 
 CODE_05C7BC:
-    LDA.w BGFastScrollActive_1B9A
+    LDA.w BGFastScrollActive_1B9A           ;$05C7BC |
     BEQ CODE_05C7ED                         ;$05C7BF |
 CODE_05C7C1:
-    LDA.b #!ScrollRightDown_02
+    LDA.b #!ScrollRightDown_02              ;$05C7C1 |
     STA.b Layer2ScrollDir_56                ;$05C7C3 |
     REP #$20                                ;$05C7C5 | A->16
     LDA.w Layer2ScrollXSpeed_144A           ;$05C7C7 |
@@ -5162,7 +5162,7 @@ CODE_05C7C1:
     BEQ CODE_05C7D0                         ;$05C7CD |
     INC A                                   ;$05C7CF |
 CODE_05C7D0:
-    STA.w Layer2ScrollXSpeed_144A
+    STA.w Layer2ScrollXSpeed_144A           ;$05C7D0 |
     LDX.b #$04                              ;$05C7D3 |
     JSR CODE_05C4F9                         ;$05C7D5 |
     LDA.w Layer1DXPos_17BD                  ;$05C7D8 |
@@ -5171,11 +5171,11 @@ CODE_05C7D0:
     BCC CODE_05C7E6                         ;$05C7E1 |
     ORA.w #$FF00                            ;$05C7E3 |
 CODE_05C7E6:
-    CLC
+    CLC                                     ;$05C7E6 |
     ADC.w NextLayer2XPos_1466               ;$05C7E7 |
     STA.w NextLayer2XPos_1466               ;$05C7EA |
 CODE_05C7ED:
-    JMP CODE_05C32B
+    JMP CODE_05C32B                         ;$05C7ED |
 
 DATA_05C7F0:
     db $00,$00,$F0,$02,$B0,$08,$00,$00
@@ -5214,7 +5214,7 @@ CODE_05C81C:
     BCC CODE_05C830                         ;$05C82C |
     LDY.b #$02                              ;$05C82E |
 CODE_05C830:
-    LDA.w NextLayer2XPos_1466
+    LDA.w NextLayer2XPos_1466               ;$05C830 |
     CMP.w DATA_05C7F0,X                     ;$05C833 |
     BCC CODE_05C84C                         ;$05C836 |
     CMP.w DATA_05C7FC,X                     ;$05C838 |
@@ -5225,7 +5225,7 @@ CODE_05C830:
     STZ.w Layer2ScrollYSpeed_144C           ;$05C846 |
     STZ.w Layer2ScrollYPosUpd_1454          ;$05C849 |
 CODE_05C84C:
-    INX
+    INX                                     ;$05C84C |
     INX                                     ;$05C84D |
     DEC $00                                 ;$05C84E |
     BNE CODE_05C830                         ;$05C850 |
@@ -5244,7 +5244,7 @@ CODE_05C84C:
     CLC                                     ;$05C871 |
     ADC.w DATA_05C818,Y                     ;$05C872 |
 CODE_05C875:
-    STA.w Layer2ScrollYSpeed_144C
+    STA.w Layer2ScrollYSpeed_144C           ;$05C875 |
     LDX.b #$06                              ;$05C878 |
     JSR CODE_05C4F9                         ;$05C87A |
 CODE_05C87D:
@@ -5296,12 +5296,12 @@ DATA_05C952:
     db $05,$05,$05
 
 CODE_05C955:
-    LDX.w Layer1ScrollBits_1440
+    LDX.w Layer1ScrollBits_1440             ;$05C955 |
     LDY.w Layer2ScrollBits_1441             ;$05C958 |
 CODE_05C95B:
     REP #$20                                ;$05C95B | A->16
 CODE_05C95D:
-    LDA.w NextLayer2XPos_1466
+    LDA.w NextLayer2XPos_1466               ;$05C95D |
     CMP.w DATA_05C880,X                     ;$05C960 |
     BCC CODE_05C97B                         ;$05C963 |
     CMP.w DATA_05C8A4,X                     ;$05C965 |
@@ -5314,7 +5314,7 @@ CODE_05C95D:
     STA.w NextLayer2YPos_1468               ;$05C975 |
     STZ.w Layer1ScrollTimer_1444            ;$05C978 |
 CODE_05C97B:
-    INX
+    INX                                     ;$05C97B |
     INX                                     ;$05C97C |
     DEY                                     ;$05C97D |
     BNE CODE_05C95D                         ;$05C97E |
@@ -5325,7 +5325,7 @@ CODE_05C97B:
     RTS                                     ;$05C98A |
 
 CODE_05C98B:
-    LDA.w Layer1ScrollType_1442
+    LDA.w Layer1ScrollType_1442             ;$05C98B |
     CLC                                     ;$05C98E |
     ADC.w Layer2ScrollType_1443             ;$05C98F |
     TAY                                     ;$05C992 |
@@ -5341,7 +5341,7 @@ CODE_05C98B:
     JMP CODE_05C875                         ;$05C9A6 |
 
 CODE_05C9A9:
-    LDA.w DATA_05C8C8,Y
+    LDA.w DATA_05C8C8,Y                     ;$05C9A9 |
     STA.w NextLayer2YPos_1468               ;$05C9AC |
     SEP #$20                                ;$05C9AF | A->8
     LDA.w DATA_05C934,X                     ;$05C9B1 |
@@ -5357,7 +5357,7 @@ CODE_05C9A9:
     STA.w ScreenShakeTimer_1887             ;$05C9C8 |
     LDA.b #$00                              ;$05C9CB |
 CODE_05C9CD:
-    STA.w Layer2ScrollType_1443
+    STA.w Layer2ScrollType_1443             ;$05C9CD |
     RTS                                     ;$05C9D0 |
 
 DATA_05C9D1:
@@ -5531,7 +5531,7 @@ run_end_march_phase_05CBFF:
     RTL                                     ;$05CC06 |
 
 .subroutine_05CC07:
-    LDA.w EndMarchPhase_13D9
+    LDA.w EndMarchPhase_13D9                ;$05CC07 |
     JSL execute_pointer_0086DF              ;$05CC0A |
 
 .Ptrs05CC0E:
@@ -5556,24 +5556,24 @@ DATA_05CC61:
     db $40,$41,$42,$43,$44
 
 CODE_05CC66:
-    LDY.b #$00
+    LDY.b #$00                              ;$05CC66 |
     LDX.w CurrentPlayer_0DB3                ;$05CC68 |
     LDA.w PlayerBonusStars_0F48,X           ;$05CC6B |
 CODE_05CC6E:
-    CMP.b #$0A
+    CMP.b #$0A                              ;$05CC6E |
     BCC CODE_05CC77                         ;$05CC70 |
     SBC.b #$0A                              ;$05CC72 |
     INY                                     ;$05CC74 |
     BRA CODE_05CC6E                         ;$05CC75 |
 
 CODE_05CC77:
-    CPY.w InGameTimerTens_0F32
+    CPY.w InGameTimerTens_0F32              ;$05CC77 |
     BNE CODE_05CC84                         ;$05CC7A |
     CPY.w InGameTimerOnes_0F33              ;$05CC7C |
     BNE CODE_05CC84                         ;$05CC7F |
     INC.w GivePlayerLives_18E4              ;$05CC81 |
 CODE_05CC84:
-    LDA.b #$01
+    LDA.b #$01                              ;$05CC84 |
     STA.w Layer3ScrollType_13D5             ;$05CC86 |
     LDA.b #$08                              ;$05CC89 |
     TSB.b MainBGMode_3E                     ;$05CC8B |
@@ -5586,7 +5586,7 @@ CODE_05CC84:
     ADC.l DynStripeImgSize_7F837B           ;$05CC98 |
     TAX                                     ;$05CC9C |
 CODE_05CC9D:
-    LDA.w DATA_05CC16,Y
+    LDA.w DATA_05CC16,Y                     ;$05CC9D |
     STA.l DynamicStripeImage_7F837D,X       ;$05CCA0 |
     DEX                                     ;$05CCA4 |
     DEX                                     ;$05CCA5 |
@@ -5600,7 +5600,7 @@ CODE_05CC9D:
     BEQ CODE_05CCC8                         ;$05CCB4 |
     LDY.w #$0000                            ;$05CCB6 |
 CODE_05CCB9:
-    LDA.w DATA_05CC61,Y
+    LDA.w DATA_05CC61,Y                     ;$05CCB9 |
     STA.l DynamicStripeImage_7F837D+4,X     ;$05CCBC |
     INX                                     ;$05CCC0 |
     INX                                     ;$05CCC1 |
@@ -5608,13 +5608,13 @@ CODE_05CCB9:
     CPY.w #$0005                            ;$05CCC3 |
     BNE CODE_05CCB9                         ;$05CCC6 |
 CODE_05CCC8:
-    LDY.w #$0002
+    LDY.w #$0002                            ;$05CCC8 |
     LDA.b #$04                              ;$05CCCB |
     CLC                                     ;$05CCCD |
     ADC.l DynStripeImgSize_7F837B           ;$05CCCE |
     TAX                                     ;$05CCD2 |
 CODE_05CCD3:
-    LDA.w InGameTimerHundreds_0F31,Y
+    LDA.w InGameTimerHundreds_0F31,Y        ;$05CCD3 |
     STA.l DynamicStripeImage_7F837D+50,X    ;$05CCD6 |
     DEY                                     ;$05CCDA |
     DEX                                     ;$05CCDB |
@@ -5623,7 +5623,7 @@ CODE_05CCD3:
     LDA.l DynStripeImgSize_7F837B           ;$05CCDF |
     TAX                                     ;$05CCE3 |
 CODE_05CCE4:
-    LDA.l DynamicStripeImage_7F837D+50,X
+    LDA.l DynamicStripeImage_7F837D+50,X    ;$05CCE4 |
     AND.b #$0F                              ;$05CCE8 |
     BNE CODE_05CCF9                         ;$05CCEA |
     LDA.b #$FC                              ;$05CCEC |
@@ -5644,7 +5644,7 @@ CODE_05CCF9:
     JSR CODE_05CDFD                         ;$05CD0B |
     LDX.b #$00                              ;$05CD0E |
 CODE_05CD10:
-    LDA.l DynamicStripeImage_7F837D+$40,X
+    LDA.l DynamicStripeImage_7F837D+$40,X   ;$05CD10 |
     AND.w #$000F                            ;$05CD14 |
     BNE CODE_05CD26                         ;$05CD17 |
     LDA.w #$38FC                            ;$05CD19 |
@@ -5682,7 +5682,7 @@ DATA_05CD63:
     db $C4,$B7,$C5
 
 CODE_05CD76:
-    LDA.w BonusStarsGained_1900
+    LDA.w BonusStarsGained_1900             ;$05CD76 |
     BEQ CODE_05CDD5                         ;$05CD79 |
     DEC.w DisplayBonusStars_1424            ;$05CD7B |
     BPL return_05CDE8                       ;$05CD7E |
@@ -5692,7 +5692,7 @@ CODE_05CD76:
     ADC.l DynStripeImgSize_7F837B           ;$05CD84 |
     TAX                                     ;$05CD88 |
 CODE_05CD89:
-    LDA.w DATA_05CD3F,Y
+    LDA.w DATA_05CD3F,Y                     ;$05CD89 |
     STA.l DynamicStripeImage_7F837D,X       ;$05CD8C |
     DEX                                     ;$05CD90 |
     DEY                                     ;$05CD91 |
@@ -5721,13 +5721,13 @@ CODE_05CD89:
     LDA.w DATA_05CD62,Y                     ;$05CDC2 |
     STA.l DynamicStripeImage_7F837D+30,X    ;$05CDC5 |
 CODE_05CDC9:
-    LDA.b #$22
+    LDA.b #$22                              ;$05CDC9 |
     CLC                                     ;$05CDCB |
     ADC.l DynStripeImgSize_7F837B           ;$05CDCC |
     INC A                                   ;$05CDD0 |
     STA.l DynStripeImgSize_7F837B           ;$05CDD1 |
 CODE_05CDD5:
-    DEC.w DrumrollTimer_13D6
+    DEC.w DrumrollTimer_13D6                ;$05CDD5 |
     BPL return_05CDE8                       ;$05CDD8 |
     LDA.w BonusStarsGained_1900             ;$05CDDA |
     STA.w DisplayBonusStars_1424            ;$05CDDD |
@@ -5735,7 +5735,7 @@ CODE_05CDD5:
     LDA.b #!SFXDrumrollStart_11             ;$05CDE3 |
     STA.w SPCIO3_1DFC                       ;$05CDE5 |
 return_05CDE8:
-    RTS
+    RTS                                     ;$05CDE8 |
 
 DATA_05CDE9:
     db $00,$00
@@ -5746,7 +5746,7 @@ DATA_05CDEB:
     db $01,$00
 
 CODE_05CDFD:
-    LDA.l DynStripeImgSize_7F837B,X
+    LDA.l DynStripeImgSize_7F837B,X         ;$05CDFD |
     AND.w #$FF00                            ;$05CE01 |
     STA.l DynStripeImgSize_7F837B,X         ;$05CE04 |
 CODE_05CE08:
@@ -5771,7 +5771,7 @@ CODE_05CE08:
     BRA CODE_05CE08                         ;$05CE2D |
 
 CODE_05CE2F:
-    INX
+    INX                                     ;$05CE2F |
     INX                                     ;$05CE30 |
     INY                                     ;$05CE31 |
     INY                                     ;$05CE32 |
@@ -5856,14 +5856,14 @@ CODE_05CECA:
     BEQ CODE_05CEDB                         ;$05CED7 |
     LDX.b #$03                              ;$05CED9 |
 CODE_05CEDB:
-    LDY.b #$02
+    LDY.b #$02                              ;$05CEDB |
     LDA.w ScoreIncrement_0F40               ;$05CEDD |
     BEQ CODE_05CF05                         ;$05CEE0 |
     CMP.w #$0063                            ;$05CEE2 |
     BCS CODE_05CEE9                         ;$05CEE5 |
     LDY.b #$00                              ;$05CEE7 |
 CODE_05CEE9:
-    SEC
+    SEC                                     ;$05CEE9 |
     SBC.w DATA_05CEC2,Y                     ;$05CEEA |
     STA.w ScoreIncrement_0F40               ;$05CEED |
     STA $02                                 ;$05CEF0 |
@@ -5875,7 +5875,7 @@ CODE_05CEE9:
     ADC.w #$0000                            ;$05CEFF |
     STA.w PlayerScore_0F34+2,X              ;$05CF02 |
 CODE_05CF05:
-    LDX.w BonusStarsGained_1900
+    LDX.w BonusStarsGained_1900             ;$05CF05 |
     BEQ CODE_05CF36                         ;$05CF08 |
     SEP #$20                                ;$05CF0A | A->8
     LDA.b Frame_13                          ;$05CF0C |
@@ -5899,7 +5899,7 @@ CODE_05CF05:
 CODE_05CF34:
     REP #$20                                ;$05CF34 | A->16
 CODE_05CF36:
-    LDA.w ScoreIncrement_0F40
+    LDA.w ScoreIncrement_0F40               ;$05CF36 |
     BNE CODE_05CF4D                         ;$05CF39 |
     LDX.w BonusStarsGained_1900             ;$05CF3B |
     BNE CODE_05CF4D                         ;$05CF3E |
@@ -5909,7 +5909,7 @@ CODE_05CF36:
     LDX.b #!SFXDrumrollEnd_12               ;$05CF48 |
     STX.w SPCIO3_1DFC                       ;$05CF4A |
 CODE_05CF4D:
-    LDY.b #$1E
+    LDY.b #$1E                              ;$05CF4D |
     TYA                                     ;$05CF4F |
     CLC                                     ;$05CF50 |
     ADC.l DynStripeImgSize_7F837B           ;$05CF51 |
@@ -5917,7 +5917,7 @@ CODE_05CF4D:
     INC A                                   ;$05CF56 |
     STA $0A                                 ;$05CF57 |
 CODE_05CF59:
-    LDA.w DATA_05CEA3,Y
+    LDA.w DATA_05CEA3,Y                     ;$05CF59 |
     STA.l DynamicStripeImage_7F837D,X       ;$05CF5C |
     DEX                                     ;$05CF60 |
     DEX                                     ;$05CF61 |
@@ -5940,7 +5940,7 @@ CODE_05CF59:
     LDA.l DynStripeImgSize_7F837B           ;$05CF85 |
     TAX                                     ;$05CF89 |
 CODE_05CF8A:
-    LDA.l DynamicStripeImage_7F837D+4,X
+    LDA.l DynamicStripeImage_7F837D+4,X     ;$05CF8A |
     AND.w #$000F                            ;$05CF8E |
     BNE CODE_05CFA0                         ;$05CF91 |
     LDA.w #$38FC                            ;$05CF93 |
@@ -5983,7 +5983,7 @@ CODE_05CFDC:
     SEP #$30                                ;$05CFE6 | AXY->8
     PLB                                     ;$05CFE8 |
 return_05CFE9:
-    RTS
+    RTS                                     ;$05CFE9 |
 
 .unused_05CFEA
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -6365,7 +6365,7 @@ setup_level_environment_05D796:
     AND.b #$07                              ;$05D836 || get player entrance action
     STA.w LevelEntranceType_192A            ;$05D838 |/
 ..skip_secondary_exit_05D83B
-    JMP .set_data_pointers_05D8B7
+    JMP .set_data_pointers_05D8B7           ;$05D83B |
 
 .setup_first_room_05D83E
     STZ $0F                                 ;$05D83E | $0F: current submap - 00 Main map
@@ -6544,7 +6544,7 @@ setup_level_environment_05D796:
     LDA.w secondary_level_NUVEEEEE_05F600,Y ;$05D99C ||
     STA $01                                 ;$05D99F |/ $01: NUVEEEEE
 ..skip_secondary_room_05D9A1
-    LDA.b ScreenMode_5B
+    LDA.b ScreenMode_5B                     ;$05D9A1 |
     AND.b #!Layer1Vert_01                   ;$05D9A3 |
     BEQ +                                   ;$05D9A5 |\ skip if level is horizontal
     LDY.w #$0000                            ;$05D9A7 || vertical level:
@@ -6624,7 +6624,7 @@ setup_level_environment_05D796:
     DEX                                     ;$05DA32 ||
     BPL -                                   ;$05DA33 |/
 ..check_CI2_sublevel_05DA35
-    JMP ..check_CI2_sublevel_05DAD7
+    JMP ..check_CI2_sublevel_05DAD7         ;$05DA35 |
 
 ..star_castle_ghost_rope_05DA38
     LDA.w SublevelCount_141A                ;$05DA38 |
@@ -6696,10 +6696,10 @@ setup_level_environment_05D796:
     LDA.w castle_layer2_pointers_05D778+2,Y ;$05DACB ||
     STA.b Layer2DataPtr_68+2                ;$05DACE |/
 ..bypass_castle_intro_05DAD0
-    LDA.l tilesets_05D760,X
+    LDA.l tilesets_05D760,X                 ;$05DAD0 |
     STA.w ObjectTileset_1931                ;$05DAD4 | set room tileset
 ..check_CI2_sublevel_05DAD7
-    LDA.w SublevelCount_141A
+    LDA.w SublevelCount_141A                ;$05DAD7 |
     BEQ +                                   ;$05DADA |\ skip if entering from overworld
     LDA.w BonusGameFlag_1425                ;$05DADC ||
     BNE +                                   ;$05DADF || skip if a bonus
@@ -6812,7 +6812,7 @@ load_CI2_room_sublevel_05DAEF:
     BMI ..set_pointers_05DBA6               ;$05DBA2 || select room for timer below 250
     LDX.b #$10                              ;$05DBA4 |/ select room for timer 250 or above
 ..set_pointers_05DBA6
-    JMP .set_CI2_pointers_05DB49
+    JMP .set_CI2_pointers_05DB49            ;$05DBA6 |
 
 DATA_05DBA9:
     db $00,$C8,$00
@@ -6846,7 +6846,7 @@ CODE_05DBF2:
     PLB                                     ;$05DBF4 |
     LDX.b #$08                              ;$05DBF5 |
 CODE_05DBF7:
-    LDA.w DATA_05DBC9,X
+    LDA.w DATA_05DBC9,X                     ;$05DBF7 |
     STA.l DynamicStripeImage_7F837D,X       ;$05DBFA |
     DEX                                     ;$05DBFE |
     BPL CODE_05DBF7                         ;$05DBFF |
@@ -6855,7 +6855,7 @@ CODE_05DBF7:
     BEQ CODE_05DC0A                         ;$05DC06 |
     LDX.b #$01                              ;$05DC08 |
 CODE_05DC0A:
-    LDA.w SavedPlayerLives_0DB4,X
+    LDA.w SavedPlayerLives_0DB4,X           ;$05DC0A |
     INC A                                   ;$05DC0D |
     JSR CODE_05DC3A                         ;$05DC0E |
     CPX.b #$00                              ;$05DC11 |
@@ -6867,7 +6867,7 @@ CODE_05DC0A:
     STA.l DynamicStripeImage_7F837D+7       ;$05DC1E |
     TXA                                     ;$05DC22 |
 CODE_05DC23:
-    CLC
+    CLC                                     ;$05DC23 |
     ADC.b #$22                              ;$05DC24 |
     STA.l DynamicStripeImage_7F837D+4       ;$05DC26 |
     LDA.b #$39                              ;$05DC2A |
@@ -6879,16 +6879,16 @@ CODE_05DC23:
     RTL                                     ;$05DC39 |
 
 CODE_05DC3A:
-    LDX.b #$00
+    LDX.b #$00                              ;$05DC3A |
 CODE_05DC3C:
-    CMP.b #$0A
+    CMP.b #$0A                              ;$05DC3C |
     BCC return_05DC45                       ;$05DC3E |
     SBC.b #$0A                              ;$05DC40 |
     INX                                     ;$05DC42 |
     BRA CODE_05DC3C                         ;$05DC43 |
 
 return_05DC45:
-    RTS
+    RTS                                     ;$05DC45 |
 
 .empty_05DC46
     fillbyte $FF

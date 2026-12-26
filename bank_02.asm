@@ -67,11 +67,11 @@ bomb_explosion_y_02807C:
     db $02,$FA
 
 explode_bomb_028086:
-    JSR explode_bomb_02808A
+    JSR explode_bomb_02808A                 ;$028086 |
     RTL                                     ;$028089 |
 
 explode_bomb_02808A:
-    STZ.w sSjJcccc_1656,X
+    STZ.w sSjJcccc_1656,X                   ;$02808A |
     LDA.b #$11                              ;$02808D |
     STA.w dscccccc_1662,X                   ;$02808F |
     JSR get_draw_info2_02D378               ;$028092 |
@@ -84,7 +84,7 @@ explode_bomb_02808A:
     RTS                                     ;$0280A4 |
 
 .ExplodeBombGfx_0280A5
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$0280A5 |
     LSR                                     ;$0280A8 |
     AND.b #$03                              ;$0280A9 |
     CMP.b #$03                              ;$0280AB |
@@ -97,7 +97,7 @@ explode_bomb_02808A:
     BCS .CODE_0280C0                        ;$0280BA |
     JSL mario_sprite_interact_01A7DC        ;$0280BC |
 .CODE_0280C0
-    LDY.b #$04
+    LDY.b #$04                              ;$0280C0 |
     STY $0F                                 ;$0280C2 |
 .outer_loop_0280C4                          ;        |\
     LDA.w SpriteStun_1540,X                 ;$0280C4 ||
@@ -200,7 +200,7 @@ explode_kill_spr_028150:
     LDA.b #$00                              ;$028172 |
     STA.w SpriteXSpeed_B6,Y                 ;$028174 |
 return_028177:
-    RTS
+    RTS                                     ;$028177 |
 
 koopa_kid_bgs_028178:
     db $F8,$38,$78,$B8,$00,$10,$20,$D0
@@ -242,7 +242,7 @@ koopa_kid_bgs_028226:
     db $CE,$CC,$CE,$CC,$CE,$CC,$CE
 
 morton_roy_ludwig_02827D:
-    LDA.b Layer1XPos_1A
+    LDA.b Layer1XPos_1A                     ;$02827D |
     STA.w BossBGSpriteXCalc_188D            ;$02827F |
     EOR.b #$FF                              ;$028282 |
     INC A                                   ;$028284 |
@@ -382,7 +382,7 @@ morton_roy_ludwig_02827D:
     BRA .handle_pillars_0283C4              ;$028396 |/
 
 ..update_ludwig_background_028398
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$028398 |
     AND.b #$03                              ;$02839A |\
     BNE .handle_pillars_0283C4              ;$02839C |/ skip if frame not multiple of 4
     STZ $00                                 ;$02839E | $00: loop counter (0..3)
@@ -402,7 +402,7 @@ morton_roy_ludwig_02827D:
     CMP.b #$04                              ;$0283C0 ||
     BNE -                                   ;$0283C2 |/
 .handle_pillars_0283C4
-    JSR handle_boss_pillars_0283CE
+    JSR handle_boss_pillars_0283CE          ;$0283C4 |
     RTL                                     ;$0283C7 |
 
 .pillar_OAM_indices_0283C8
@@ -435,7 +435,7 @@ handle_boss_pillars_0283CE:
 
 ; X: current pillar ($00 = left, $01 = right)
 update_falling_pillar_0283F8:
-    LDA.w BossPillarYPos_18AA,X
+    LDA.w BossPillarYPos_18AA,X             ;$0283F8 |
     LSR                                     ;$0283FB |
     LSR                                     ;$0283FC |
     LSR                                     ;$0283FD |
@@ -466,9 +466,9 @@ update_falling_pillar_0283F8:
     STZ.b SpriteLock_9D                     ;$02842E | freeze player and sprites
     STZ.w PlayerIsFrozen_13FB               ;$028430 |
 .set_pillar_on_ground_028433
-    LDA.b #$B0
+    LDA.b #$B0                              ;$028433 |
 .store_pillar_y_028435
-    STA.w BossPillarYPos_18AA,X
+    STA.w BossPillarYPos_18AA,X             ;$028435 |
     RTS                                     ;$028438 |
 
 ; X: current pillar ($00 = left, $01 = right)
@@ -517,14 +517,14 @@ draw_falling_boss_pillar_028439:
     CMP.b #$90                              ;$028488 ||
     BCC -                                   ;$02848A |/ loop back if $00 < 0x90
 .return_02848C
-    RTS
+    RTS                                     ;$02848C |
 
 ; Output:
 ; $0F: absolute horizontal distance between the player and sprite (low byte)
 ; Y: 00 = player is at or to the right of the sprite
 ;    01 = player is to the left of the sprite
 get_player_spr_relative_x_02848D:
-    LDY.b #$00
+    LDY.b #$00                              ;$02848D |
     LDA.b PlayerXPos_94                     ;$02848F | NOTE: unlike get_player_spr_relative_x_01AD30
     SEC                                     ;$028491 |  this uses $94 instead of $D1
     SBC.b SpriteXPosLow_E4,X                ;$028492 |
@@ -538,12 +538,12 @@ get_player_spr_relative_x_02848D:
 ; Returns Z flag: set if sprite is on-screen, clear if offscreen
 ; A: combined horizontal and vertical offscreen flags
 is_spr_offscreen_02849F:
-    LDA.w SpriteOffscreenX_15A0,X
+    LDA.w SpriteOffscreenX_15A0,X           ;$02849F |
     ORA.w SpriteOffscreenVert_186C,X        ;$0284A2 |
     RTS                                     ;$0284A5 |
 
 try_spawn_3_water_splashes_0284A6:
-    STA $03
+    STA $03                                 ;$0284A6 |
     LDA.b #$02                              ;$0284A8 |
     STA $01                                 ;$0284AA | $01: loop counter
 -   JSL try_spawn_minor_water_splash_0284D8 ;$0284AC |\
@@ -561,13 +561,13 @@ try_spawn_3_water_splashes_0284A6:
 ; $02: X position offset from the sprite
 ; $03: distance between splashes (dolphins only)
 handle_fish_water_splash_0284BC:
-    LDA.b #$12
+    LDA.b #$12                              ;$0284BC |
     BRA set_timer_param_0284C2              ;$0284BE |
 
 handle_sprite_water_splash_0284C0:
-    LDA.b #$00
+    LDA.b #$00                              ;$0284C0 |
 set_timer_param_0284C2:
-    STA $00
+    STA $00                                 ;$0284C2 |
     STZ $02                                 ;$0284C4 |
     LDA.b SpriteNumber_9E,X                 ;$0284C6 |
     CMP.b #!DolphinLong_41                  ;$0284C8 |
@@ -580,7 +580,7 @@ set_timer_param_0284C2:
     BRA try_spawn_3_water_splashes_0284A6   ;$0284D6 |
 
 try_spawn_minor_water_splash_0284D8:
-    JSR is_spr_offscreen_02849F
+    JSR is_spr_offscreen_02849F             ;$0284D8 |
     BNE return_0284E7                       ;$0284DB |
     LDY.b #$0B                              ;$0284DD |
 -   LDA.w MinorSprNumber_17F0,Y             ;$0284DF |
@@ -588,10 +588,10 @@ try_spawn_minor_water_splash_0284D8:
     DEY                                     ;$0284E4 |
     BPL -                                   ;$0284E5 |
 return_0284E7:
-    RTL
+    RTL                                     ;$0284E7 |
 
 spawn_minor_water_splash_0284E8:
-    LDA.b SpriteYPosLow_D8,X
+    LDA.b SpriteYPosLow_D8,X                ;$0284E8 |
     CLC                                     ;$0284EA |
     ADC.b #$00                              ;$0284EB |
     AND.b #$F0                              ;$0284ED |
@@ -619,7 +619,7 @@ DATA_028520:
     db $1F,$13,$10,$1C,$17,$1A,$0F,$1E
 
 CODE_028528:
-    JSR is_spr_offscreen_02849F
+    JSR is_spr_offscreen_02849F             ;$028528 |
     LDA.w SpriteOffscreenVert_186C,X        ;$02852B |
     BNE return_0284E7                       ;$02852E |
     LDA.b #$04                              ;$028530 |
@@ -633,7 +633,7 @@ CODE_028528:
     RTL                                     ;$02853E |
 
 .empty_slot_02853F:
-    LDA.b #!LavaSplash_07
+    LDA.b #!LavaSplash_07                   ;$02853F |
     STA.w ExtSprNumber_170B,Y               ;$028541 |
     LDA.b SpriteYPosLow_D8,X                ;$028544 |
     STA.w ExtSprYPosLow_1715,Y              ;$028546 |
@@ -669,7 +669,7 @@ CODE_028528:
 
 ; unused sparkles around the player, like from the stars
 spawn_star_sparkles_02858F:
-    LDY.b #$1F
+    LDY.b #$1F                              ;$02858F |
     LDX.b #$00                              ;$028591 |
     LDA.b Powerup_19                        ;$028593 |
     BNE +                                   ;$028595 |
@@ -692,7 +692,7 @@ spawn_star_sparkles_02858F:
     ADC.b PlayerXPos_94                     ;$0285B6 |
     STA $02                                 ;$0285B8 |
 create_sparkle_if_free_0285BA:
-    LDY.b #$0B
+    LDY.b #$0B                              ;$0285BA |
 -   LDA.w MinorSprNumber_17F0,Y             ;$0285BC |\
     BEQ .create_smarkle_0285C5              ;$0285BF ||
     DEY                                     ;$0285C1 ||
@@ -700,7 +700,7 @@ create_sparkle_if_free_0285BA:
     RTL                                     ;$0285C4 |
 
 .create_smarkle_0285C5:
-    LDA.b #!MinorSparkle_05
+    LDA.b #!MinorSparkle_05                 ;$0285C5 |
     STA.w MinorSprNumber_17F0,Y             ;$0285C7 |
     LDA.b #$00                              ;$0285CA |
     STA.w MinorSprYSpeed_1820,Y             ;$0285CC |
@@ -713,19 +713,19 @@ create_sparkle_if_free_0285BA:
     RTL                                     ;$0285DE |
 
 CODE_0285DF:
-    JSR is_spr_offscreen_02849F
+    JSR is_spr_offscreen_02849F             ;$0285DF |
     BNE return_0285EE                       ;$0285E2 |
     LDY.b #$0B                              ;$0285E4 |
 CODE_0285E6:
-    LDA.w MinorSprNumber_17F0,Y
+    LDA.w MinorSprNumber_17F0,Y             ;$0285E6 |
     BEQ CODE_0285EF                         ;$0285E9 |
     DEY                                     ;$0285EB |
     BPL CODE_0285E6                         ;$0285EC |
 return_0285EE:
-    RTL
+    RTL                                     ;$0285EE |
 
 CODE_0285EF:
-    JSL get_RNG_01ACF7
+    JSL get_RNG_01ACF7                      ;$0285EF |
     LDA.b #!MinorPodobooFlame_04            ;$0285F3 |
     STA.w MinorSprNumber_17F0,Y             ;$0285F5 |
     LDA.b #$00                              ;$0285F8 |
@@ -785,19 +785,19 @@ shatter_block_028663:
     LDY.b #$03                              ;$028666 |
     LDX.b #$0B                              ;$028668 |
 CODE_02866A:
-    LDA.w MinorSprNumber_17F0,X
+    LDA.w MinorSprNumber_17F0,X             ;$02866A |
     BEQ CODE_02867F                         ;$02866D |
 CODE_02866F:
-    DEX
+    DEX                                     ;$02866F |
     BPL CODE_02866A                         ;$028670 |
     DEC.w MinorSprSlotIdx_185D              ;$028672 |
     BPL CODE_02867C                         ;$028675 |
     LDA.b #$0B                              ;$028677 |
     STA.w MinorSprSlotIdx_185D              ;$028679 |
 CODE_02867C:
-    LDX.w MinorSprSlotIdx_185D
+    LDX.w MinorSprSlotIdx_185D              ;$02867C |
 CODE_02867F:
-    LDA.b #!SFXShatterBlock_07
+    LDA.b #!SFXShatterBlock_07              ;$02867F |
     STA.w SPCIO3_1DFC                       ;$028681 |
     LDA.b #!MinorBrick_01                   ;$028684 |
     STA.w MinorSprNumber_17F0,X             ;$028686 |
@@ -827,7 +827,7 @@ CODE_02867F:
     RTL                                     ;$0286BE |
 
 yoshi_stomp_routine_0286BF:
-    LDA.w SpriteStompCounter_1697
+    LDA.w SpriteStompCounter_1697           ;$0286BF |
     BNE return_0286EC                       ;$0286C2 |
     PHB                                     ;$0286C4 |
     PHK                                     ;$0286C5 |
@@ -849,18 +849,18 @@ yoshi_stomp_routine_0286BF:
     JSR CODE_029BE4                         ;$0286E8 |
     PLB                                     ;$0286EB |
 return_0286EC:
-    RTL
+    RTL                                     ;$0286EC |
 
 spr_blk_interact_0286ED:
-    LDY.b #$03
+    LDY.b #$03                              ;$0286ED |
 CODE_0286EF:
-    LDA.w QuakeSprNumber_16CD,Y
+    LDA.w QuakeSprNumber_16CD,Y             ;$0286EF |
     BEQ CODE_0286F8                         ;$0286F2 |
     DEY                                     ;$0286F4 |
     BPL CODE_0286EF                         ;$0286F5 |
     INY                                     ;$0286F7 |
 CODE_0286F8:
-    LDA.b InteractionPtXPos_9A
+    LDA.b InteractionPtXPos_9A              ;$0286F8 |
     STA.w QuakeSprXPosLow_16D1,Y            ;$0286FA |
     LDA.b InteractionPtXPos_9A+1            ;$0286FD |
     STA.w QuakeSprXPosHigh_16D5,Y           ;$0286FF |
@@ -885,7 +885,7 @@ CODE_0286F8:
     SBC.b LayerYDiff_28+1                   ;$02872A |
     STA.w QuakeSprYPosHigh_16DD,Y           ;$02872C |
 CODE_02872F:
-    LDA.b #$01
+    LDA.b #$01                              ;$02872F |
     STA.w QuakeSprNumber_16CD,Y             ;$028731 |
     LDA.b #$06                              ;$028734 |
     STA.w BounceSprIntTimer_18F8,Y          ;$028736 |
@@ -940,7 +940,7 @@ handle_interactive_blocks_028752:
     db $0A
 
 .not_breakable_028792:
-    LDY.b #$03
+    LDY.b #$03                              ;$028792 |
 -   LDA.w BounceSprNumber_1699,Y            ;$028794 |\
     BEQ .found_empty_bounce_slot_028807     ;$028797 ||
     DEY                                     ;$028799 ||
@@ -1145,7 +1145,7 @@ key_wings_balloon_status_0288D9:
     db !StatusCarryable_09, !StatusNormal_08, !StatusNormal_08
 
 create_sprite_from_block_0288DC:
-    LDY $05
+    LDY $05                                 ;$0288DC |
     CPY.b #!BlockObjKeyWingsBalloon_0B      ;$0288DE |
     BNE +                                   ;$0288E0 |\ generate Key/P-Balloon/Wings/Green Shell:
     LDA.b InteractionPtXPos_9A              ;$0288E2 ||
@@ -1215,7 +1215,7 @@ create_sprite_from_block_0288DC:
     JMP create_coin_spr_return_02889D       ;$028964 |/  and spawn a coin sprite instead
 
 .start_directional_coins_028967
-    LDA.b #!MusicPSwitch_0E
+    LDA.b #!MusicPSwitch_0E                 ;$028967 |
     STA.w SPCIO2_1DFB                       ;$028969 | SFX for P-Switch / Directional coin
     INC.w DirectCoinInit_1432               ;$02896C | NOTE: prevents spawning more directional coins from blocks in the level
     STZ.w DirectCoinTimer_190C              ;$02896F |
@@ -1267,12 +1267,12 @@ create_sprite_from_block_0288DC:
     RTL                                     ;$0289CC |/
 
 .not_pballoon_0289CD
-    CMP.b #!YoshiWings_7E
+    CMP.b #!YoshiWings_7E                   ;$0289CD |
     BEQ .yoshi_wings_028A03                 ;$0289CF |
     BRA .key_or_green_shell_028A01          ;$0289D1 |
 
 .not_wings_block_0289D3
-    CMP.b #!GreenShell_04
+    CMP.b #!GreenShell_04                   ;$0289D3 |
     BEQ .green_shell_block_028A08           ;$0289D5 | NOTE: tiles 127..128, not the glitched Green Shell from the Key/P-Balloon block
     CMP.b #!PSwitch_3E                      ;$0289D7 |
     BEQ .init_pswitch_028A2A                ;$0289D9 |
@@ -1296,29 +1296,29 @@ create_sprite_from_block_0288DC:
     LDY.w YoshiSlotMirror_18E2              ;$0289F6 |
     BNE ..found_yoshi_0289EF                ;$0289F9 | if $18E2 == 0, egg to become a Yoshi later
 .set_sprite_inside_egg_0289FB
-    LDA.w yoshi_egg_sprite_0288A1,Y
+    LDA.w yoshi_egg_sprite_0288A1,Y         ;$0289FB |
     STA.w Sprite_151C,X                     ;$0289FE |
 .key_or_green_shell_028A01
-    BRA .key_egg_shell_pow_028A0D
+    BRA .key_egg_shell_pow_028A0D           ;$028A01 |
 
 .yoshi_wings_028A03
-    INC.b SpritePhase_C2,X
+    INC.b SpritePhase_C2,X                  ;$028A03 |
     INC.b SpritePhase_C2,X                  ;$028A05 | set Wings + Sparkle
     RTL                                     ;$028A07 |
 
 .green_shell_block_028A08
-    LDA.b #$FF
+    LDA.b #$FF                              ;$028A08 |
     STA.w SpriteStun_1540,X                 ;$028A0A |
 .key_egg_shell_pow_028A0D
-    LDA.b #$D0
+    LDA.b #$D0                              ;$028A0D |
     BRA .prepare_to_escape_block_028A18     ;$028A0F |
 
 .powerups_and_vine_028A11
-    LDA.b #$3E
+    LDA.b #$3E                              ;$028A11 |
     STA.w SpriteStun_1540,X                 ;$028A13 |
     LDA.b #$D0                              ;$028A16 |
 .prepare_to_escape_block_028A18
-    STA.b SpriteYSpeed_AA,X
+    STA.b SpriteYSpeed_AA,X                 ;$028A18 |
     LDA.b #$2C                              ;$028A1A |
     STA.w SpritePlayerContact_154C,X        ;$028A1C |
     LDA.w wcdj5sDp_190F,X                   ;$028A1F | return if Don't get stuck in walls
@@ -1328,7 +1328,7 @@ create_sprite_from_block_0288DC:
 +   RTL                                     ;$028A29 |/
 
 .init_pswitch_028A2A
-    LDA.b SpriteXPosLow_E4,X
+    LDA.b SpriteXPosLow_E4,X                ;$028A2A |
     LSR                                     ;$028A2C |
     LSR                                     ;$028A2D |
     LSR                                     ;$028A2E |
@@ -1375,7 +1375,7 @@ create_coin_sprite_028A66:
     STA.w CoinSprSlotIdx_1865               ;$028A77 |/
 +   LDX.w CoinSprSlotIdx_1865               ;$028A7A |
 .empty_slot_028A7D
-    JSL collect_1_coin_05B34A
+    JSL collect_1_coin_05B34A               ;$028A7D |
     INC.w CoinSpriteExists_17D0,X           ;$028A81 | create spinning coin
     LDA.b InteractionPtXPos_9A              ;$028A84 |
     STA.w CoinSpriteXPosLow_17E0,X          ;$028A86 |
@@ -1413,11 +1413,11 @@ minor_sprites_and_loading_028AB1:
     LDA.b #$23                              ;$028AC8 |
     STA.w GiveLivesTimer_18E5               ;$028ACA |
 .increment_lives_028ACD:
-    LDA.b #!SFX1Up_05
+    LDA.b #!SFX1Up_05                       ;$028ACD |
     STA.w SPCIO3_1DFC                       ;$028ACF |
     INC.w PlayerLives_0DBE                  ;$028AD2 |
 .process_starman_028AD5:
-    LDA.w StarTimer_1490
+    LDA.w StarTimer_1490                    ;$028AD5 |
     BEQ .process_star_sparkles_028AEB       ;$028AD8 |
     CMP.b #$08                              ;$028ADA |
     BCC .process_star_sparkles_028AEB       ;$028ADC |
@@ -1432,12 +1432,12 @@ minor_sprites_and_loading_028AB1:
     BRA .try_spawn_star_sparkles            ;$028AE9 |
 
 .process_star_sparkles_028AEB:
-    LDA.w PlayerSparkleTimer_18D3
+    LDA.w PlayerSparkleTimer_18D3           ;$028AEB |
     BEQ +                                   ;$028AEE |
     DEC.w PlayerSparkleTimer_18D3           ;$028AF0 |
     AND.b #$01                              ;$028AF3 |
 .try_spawn_star_sparkles:
-    ORA.b PlayerXPosScrRel_7E+1
+    ORA.b PlayerXPosScrRel_7E+1             ;$028AF5 |
     ORA.b PlayerYPosScrRel_80+1             ;$028AF7 |
     BNE +                                   ;$028AF9 |
     LDA.b PlayerYPosScrRel_80               ;$028AFB |
@@ -1486,17 +1486,17 @@ minor_sprites_and_loading_028AB1:
     RTL                                     ;$028B66 |
 
 minor_extended_sprites_028B67:
-    LDX.b #$0B
+    LDX.b #$0B                              ;$028B67 |
 CODE_028B69:
-    LDA.w MinorSprNumber_17F0,X
+    LDA.w MinorSprNumber_17F0,X             ;$028B69 |
     BEQ CODE_028B74                         ;$028B6C |
     STX.w CurrentMinorSprite_1698           ;$028B6E |
     JSR CODE_028B94                         ;$028B71 |
 CODE_028B74:
-    DEX
+    DEX                                     ;$028B74 |
     BPL CODE_028B69                         ;$028B75 |
 return_028B77:
-    RTS
+    RTS                                     ;$028B77 |
 
 broken_block_028B78:
     db $50,$54,$58,$5C,$60,$64,$68,$6C
@@ -1508,7 +1508,7 @@ DATA_028B8C:
     db $00,$00,$80,$80,$80,$C0,$40,$00
 
 CODE_028B94:
-    JSL execute_pointer_0086DF
+    JSL execute_pointer_0086DF              ;$028B94 |
 
 .Ptrs028B98:
     dw return_028B77                        ;$028B98 | 00 Empty
@@ -1533,23 +1533,23 @@ disabled_add_smoke_rt_028BB0:
     RTL                                     ;$028BB7 |
 
 return_028BB8:
-    RTS
+    RTS                                     ;$028BB8 |
 
 unused_yoshi_smoke_028BB9:
-    STZ $00
+    STZ $00                                 ;$028BB9 |
     JSR ADDR_028BC0                         ;$028BBB |
     INC $00                                 ;$028BBE |
 ADDR_028BC0:
-    LDY.b #$0B
+    LDY.b #$0B                              ;$028BC0 |
 ADDR_028BC2:
-    LDA.w MinorSprNumber_17F0,Y
+    LDA.w MinorSprNumber_17F0,Y             ;$028BC2 |
     BEQ ADDR_028BCB                         ;$028BC5 |
     DEY                                     ;$028BC7 |
     BPL ADDR_028BC2                         ;$028BC8 |
     RTS                                     ;$028BCA |
 
 ADDR_028BCB:
-    LDA.b #!MinorYoshiSmoke_0B
+    LDA.b #!MinorYoshiSmoke_0B              ;$028BCB |
     STA.w MinorSprNumber_17F0,Y             ;$028BCD |
     LDA.b #$00                              ;$028BD0 |
     STA.w MinorSprTimer_1850,Y              ;$028BD2 |
@@ -1588,7 +1588,7 @@ DATA_028C0D:
     db $00,$FF
 
 ADDR_028C0F:
-    LDA.w MinorSprTimer_1850,X
+    LDA.w MinorSprTimer_1850,X              ;$028C0F |
     BNE ADDR_028C61                         ;$028C12 |
     LDA.w MinorSprXSpeed_182C,X             ;$028C14 |
     BEQ ADDR_028C66                         ;$028C17 |
@@ -1598,10 +1598,10 @@ ADDR_028C0F:
     BRA ADDR_028C23                         ;$028C1E |
 
 ADDR_028C20:
-    SEC
+    SEC                                     ;$028C20 |
     SBC.b #$08                              ;$028C21 |
 ADDR_028C23:
-    STA.w MinorSprXSpeed_182C,X
+    STA.w MinorSprXSpeed_182C,X             ;$028C23 |
     JSR CODE_02B5BC                         ;$028C26 |
     TXA                                     ;$028C29 |
     EOR.b Frame_13                          ;$028C2A |
@@ -1609,14 +1609,14 @@ ADDR_028C23:
     BNE return_028C60                       ;$028C2E |
     LDY.b #$0B                              ;$028C30 |
 ADDR_028C32:
-    LDA.w MinorSprNumber_17F0,Y
+    LDA.w MinorSprNumber_17F0,Y             ;$028C32 |
     BEQ ADDR_028C3B                         ;$028C35 |
     DEY                                     ;$028C37 |
     BPL ADDR_028C32                         ;$028C38 |
     RTS                                     ;$028C3A |
 
 ADDR_028C3B:
-    LDA.b #!MinorYoshiSmoke_0B
+    LDA.b #!MinorYoshiSmoke_0B              ;$028C3B |
     STA.w MinorSprNumber_17F0,Y             ;$028C3D |
     STA.w MinorSprYSpeed_1820,Y             ;$028C40 |
     LDA.w MinorSprXPosLow_1808,X            ;$028C43 |
@@ -1630,20 +1630,20 @@ ADDR_028C3B:
     LDA.b #$10                              ;$028C5B |
     STA.w MinorSprTimer_1850,Y              ;$028C5D |
 return_028C60:
-    RTS
+    RTS                                     ;$028C60 |
 
 ADDR_028C61:
-    DEC.w MinorSprTimer_1850,X
+    DEC.w MinorSprTimer_1850,X              ;$028C61 |
     BNE ADDR_028C6E                         ;$028C64 |
 ADDR_028C66:
-    STZ.w MinorSprNumber_17F0,X
+    STZ.w MinorSprNumber_17F0,X             ;$028C66 |
     RTS                                     ;$028C69 |
 
 DATA_028C6A:
     db $66,$66,$64,$62
 
 ADDR_028C6E:
-    LDY.w broken_block_028B78,X
+    LDY.w broken_block_028B78,X             ;$028C6E |
     LDA.w MinorSprXPosLow_1808,X            ;$028C71 |
     SEC                                     ;$028C74 |
     SBC.b Layer1XPos_1A                     ;$028C75 |
@@ -1686,7 +1686,7 @@ boo_stream_tiles_028CB8:
     db $AA,$8C,$8E,$AE
 
 CODE_028CC4:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$028CC4 |
     BNE CODE_028CFF                         ;$028CC6 |
     LDA.w MinorSprXPosLow_1808,X            ;$028CC8 |
     CLC                                     ;$028CCB |
@@ -1710,10 +1710,10 @@ CODE_028CC4:
     BCC CODE_028CFA                         ;$028CF4 |
     JSL hurt_mario_00F5B7                   ;$028CF6 |
 CODE_028CFA:
-    DEC.w MinorSprTimer_1850,X
+    DEC.w MinorSprTimer_1850,X              ;$028CFA |
     BEQ CODE_028D62                         ;$028CFD |
 CODE_028CFF:
-    LDY.w broken_block_028B78,X
+    LDY.w broken_block_028B78,X             ;$028CFF |
     LDA.w MinorSprXPosLow_1808,X            ;$028D02 |
     SEC                                     ;$028D05 |
     SBC.b Layer1XPos_1A                     ;$028D06 |
@@ -1745,14 +1745,14 @@ CODE_028CFF:
     LDA.b #$02                              ;$028D3C |
     STA.w OAMTileSize_0420,Y                ;$028D3E |
 return_028D41:
-    RTS
+    RTS                                     ;$028D41 |
 
 water_splash_tiles_028D42:
     db $68,$68,$6A,$6A,$6A,$62,$62,$62
     db $64,$64,$64,$64,$66
 
 CODE_028D4F:
-    LDA.w MinorSprXPosLow_1808,X
+    LDA.w MinorSprXPosLow_1808,X            ;$028D4F |
     CMP.b Layer1XPos_1A                     ;$028D52 |
     LDA.w MinExtSpriteXPosHigh_18EA,X       ;$028D54 |
     SBC.b Layer1XPos_1A+1                   ;$028D57 |
@@ -1761,11 +1761,11 @@ CODE_028D4F:
     CMP.b #$20                              ;$028D5E |
     BNE CODE_028D66                         ;$028D60 |
 CODE_028D62:
-    STZ.w MinorSprNumber_17F0,X
+    STZ.w MinorSprNumber_17F0,X             ;$028D62 |
     RTS                                     ;$028D65 |
 
 CODE_028D66:
-    STZ $00
+    STZ $00                                 ;$028D66 |
     CMP.b #$10                              ;$028D68 |
     BCC CODE_028D8B                         ;$028D6A |
     AND.b #$01                              ;$028D6C |
@@ -1773,7 +1773,7 @@ CODE_028D66:
     BNE CODE_028D75                         ;$028D70 |
     INC.w MinorSprYPosLow_17FC,X            ;$028D72 |
 CODE_028D75:
-    LDA.w MinorSprTimer_1850,X
+    LDA.w MinorSprTimer_1850,X              ;$028D75 |
     SEC                                     ;$028D78 |
     SBC.b #$10                              ;$028D79 |
     LSR                                     ;$028D7B |
@@ -1786,9 +1786,9 @@ CODE_028D75:
     EOR.b #$FF                              ;$028D86 |
     INC A                                   ;$028D88 |
 CODE_028D89:
-    STA $00
+    STA $00                                 ;$028D89 |
 CODE_028D8B:
-    LDY.w broken_block_028B78,X
+    LDY.w broken_block_028B78,X             ;$028D8B |
     LDA.w MinorSprXPosLow_1808,X            ;$028D8E |
     CLC                                     ;$028D91 |
     ADC $00                                 ;$028D92 |
@@ -1810,7 +1810,7 @@ CODE_028D8B:
     BCC CODE_028DB6                         ;$028DB2 |
     LDX.b #$0C                              ;$028DB4 |
 CODE_028DB6:
-    LDA.w water_splash_tiles_028D42,X
+    LDA.w water_splash_tiles_028D42,X       ;$028DB6 |
     LDX.w CurrentMinorSprite_1698           ;$028DB9 |
     STA.w $0202,Y                           ;$028DBC |
     LDA.b SpriteYXPPCCCT_64                 ;$028DBF |
@@ -1826,19 +1826,19 @@ CODE_028DB6:
     BNE return_028DD6                       ;$028DD1 |
     INC.w MinorSprTimer_1850,X              ;$028DD3 |
 return_028DD6:
-    RTS
+    RTS                                     ;$028DD6 |
 
 rip_van_fish_zs_tiles_028DD7:
     db $F1,$F0,$E1,$E0
 
 CODE_028DDB:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$028DDB |
     BNE .CODE_028E20                        ;$028DDD |
     LDA.w MinorSprTimer_1850,X              ;$028DDF |
     BEQ .CODE_028DE7                        ;$028DE2 |
     DEC.w MinorSprTimer_1850,X              ;$028DE4 |
 .CODE_028DE7
-    LDA.w MinorSprTimer_1850,X
+    LDA.w MinorSprTimer_1850,X              ;$028DE7 |
     AND.b #$00                              ;$028DEA |
     BNE .CODE_028DFE                        ;$028DEC |
     LDA.w MinorSprTimer_1850,X              ;$028DEE |
@@ -1848,7 +1848,7 @@ CODE_028DDB:
     DEC.w MinorSprXSpeed_182C,X             ;$028DF8 |
     DEC.w MinorSprXSpeed_182C,X             ;$028DFB |
 .CODE_028DFE
-    LDA.w MinorSprXSpeed_182C,X
+    LDA.w MinorSprXSpeed_182C,X             ;$028DFE |
     PHA                                     ;$028E01 |
     LDY.w MinorSprNumber_17F0,X             ;$028E02 |
     CPY.b #!MinorLeftNote_09                ;$028E05 |
@@ -1857,7 +1857,7 @@ CODE_028DDB:
     INC A                                   ;$028E0B |
     STA.w MinorSprXSpeed_182C,X             ;$028E0C |
 .CODE_028E0F
-    JSR CODE_02B5BC
+    JSR CODE_02B5BC                         ;$028E0F |
     PLA                                     ;$028E12 |
     STA.w MinorSprXSpeed_182C,X             ;$028E13 |
     LDA.w MinorSprTimer_1850,X              ;$028E16 |
@@ -1865,7 +1865,7 @@ CODE_028DDB:
     BNE .CODE_028E20                        ;$028E1B |
     DEC.w MinorSprYPosLow_17FC,X            ;$028E1D |
 .CODE_028E20
-    LDY.w broken_block_028B78,X
+    LDY.w broken_block_028B78,X             ;$028E20 |
     LDA.w MinorSprXPosLow_1808,X            ;$028E23 |
     SEC                                     ;$028E26 |
     SBC.b Layer1XPos_1A                     ;$028E27 |
@@ -1900,7 +1900,7 @@ CODE_028DDB:
     TAX                                     ;$028E62 |
     LDA.w rip_van_fish_zs_tiles_028DD7,X    ;$028E63 |
 .CODE_028E66
-    STA.w $0202,Y
+    STA.w $0202,Y                           ;$028E66 |
     TYA                                     ;$028E69 |
     LSR                                     ;$028E6A |
     LSR                                     ;$028E6B |
@@ -1911,14 +1911,14 @@ CODE_028DDB:
     RTS                                     ;$028E75 |
 
 CODE_028E76:
-    STZ.w MinorSprNumber_17F0,X
+    STZ.w MinorSprNumber_17F0,X             ;$028E76 |
     RTS                                     ;$028E79 |
 
 DATA_028E7A:
     db $03,$43,$83,$C3
 
 CODE_028E7E:
-    DEC.w MinorSprTimer_1850,X
+    DEC.w MinorSprTimer_1850,X              ;$028E7E |
     LDA.w MinorSprTimer_1850,X              ;$028E81 |
     AND.b #$3F                              ;$028E84 |
     BEQ CODE_028ED7                         ;$028E86 |
@@ -1958,13 +1958,13 @@ star_sparkle_tiles_028ECC:
     db $66,$6E,$FF,$6D,$6C,$5C
 
 CODE_028ED2:
-    LDA.w MinorSprTimer_1850,X
+    LDA.w MinorSprTimer_1850,X              ;$028ED2 |
     BNE CODE_028EDA                         ;$028ED5 |
 CODE_028ED7:
-    JMP erase_minor_ext_spr_028F87
+    JMP erase_minor_ext_spr_028F87          ;$028ED7 |
 
 CODE_028EDA:
-    LDY.b SpriteLock_9D
+    LDY.b SpriteLock_9D                     ;$028EDA |
     BNE +                                   ;$028EDC |\ skip if sprites locked
     DEC.w MinorSprTimer_1850,X              ;$028EDE |/
 +   LDY.w broken_block_028B78,X             ;$028EE1 |
@@ -2011,7 +2011,7 @@ lava_splash_tiles_028F2B:
     db $D7,$C7,$D6,$C6
 
 CODE_028F2F:
-    LDA.w MinorSprXPosLow_1808,X
+    LDA.w MinorSprXPosLow_1808,X            ;$028F2F |
     CMP.b Layer1XPos_1A                     ;$028F32 |
     LDA.w MinExtSpriteXPosHigh_18EA,X       ;$028F34 |
     SBC.b Layer1XPos_1A+1                   ;$028F37 |
@@ -2024,7 +2024,7 @@ CODE_028F2F:
     JSR CODE_02B5C8                         ;$028F47 |
     INC.w MinorSprYSpeed_1820,X             ;$028F4A |
 CODE_028F4D:
-    LDY.w broken_block_028B78,X
+    LDY.w broken_block_028B78,X             ;$028F4D |
     LDA.w MinorSprXPosLow_1808,X            ;$028F50 |
     SEC                                     ;$028F53 |
     SBC.b Layer1XPos_1A                     ;$028F54 |
@@ -2055,11 +2055,11 @@ CODE_028F4D:
     RTS                                     ;$028F86 |
 
 erase_minor_ext_spr_028F87:
-    STZ.w MinorSprNumber_17F0,X
+    STZ.w MinorSprNumber_17F0,X             ;$028F87 |
     RTS                                     ;$028F8A |
 
 CODE_028F8B:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$028F8B |
     BNE CODE_028FCA                         ;$028F8D |
     LDA.b Frame_13                          ;$028F8F |
     AND.b #$03                              ;$028F91 |
@@ -2069,19 +2069,19 @@ CODE_028F8B:
     BPL CODE_028F9D                         ;$028F9A |
     DEY                                     ;$028F9C |
 CODE_028F9D:
-    CLC
+    CLC                                     ;$028F9D |
     ADC.w MinorSprXPosLow_1808,X            ;$028F9E |
     STA.w MinorSprXPosLow_1808,X            ;$028FA1 |
     TYA                                     ;$028FA4 |
     ADC.w MinExtSpriteXPosHigh_18EA,X       ;$028FA5 |
     STA.w MinExtSpriteXPosHigh_18EA,X       ;$028FA8 |
 CODE_028FAB:
-    LDY.b #$00
+    LDY.b #$00                              ;$028FAB |
     LDA.w MinorSprYSpeed_1820,X             ;$028FAD |
     BPL CODE_028FB3                         ;$028FB0 |
     DEY                                     ;$028FB2 |
 CODE_028FB3:
-    CLC
+    CLC                                     ;$028FB3 |
     ADC.w MinorSprYPosLow_17FC,X            ;$028FB4 |
     STA.w MinorSprYPosLow_17FC,X            ;$028FB7 |
     TYA                                     ;$028FBA |
@@ -2092,7 +2092,7 @@ CODE_028FB3:
     BNE CODE_028FCA                         ;$028FC5 |
     INC.w MinorSprYSpeed_1820,X             ;$028FC7 |
 CODE_028FCA:
-    LDA.w MinorSprYPosLow_17FC,X
+    LDA.w MinorSprYPosLow_17FC,X            ;$028FCA |
     SEC                                     ;$028FCD |
     SBC.b Layer1YPos_1C                     ;$028FCE |
     STA $00                                 ;$028FD0 |
@@ -2102,7 +2102,7 @@ CODE_028FCA:
     BPL erase_minor_ext_spr_028F87          ;$028FD9 |
     BMI return_02902C                       ;$028FDB |
 CODE_028FDD:
-    LDY.w broken_block_028B78,X
+    LDY.w broken_block_028B78,X             ;$028FDD |
     LDA.w MinorSprXPosLow_1808,X            ;$028FE0 |
     SEC                                     ;$028FE3 |
     SBC.b Layer1XPos_1A                     ;$028FE4 |
@@ -2131,7 +2131,7 @@ CODE_028FDD:
     LDA.b Frame_13                          ;$029014 |
     AND.b #$0E                              ;$029016 |
 CODE_029018:
-    EOR.w DATA_028B8C,X
+    EOR.w DATA_028B8C,X                     ;$029018 |
     ORA.b SpriteYXPPCCCT_64                 ;$02901B |
     STA.w $0203,Y                           ;$02901D |
     LDX.w CurrentMinorSprite_1698           ;$029020 |
@@ -2142,10 +2142,10 @@ CODE_029018:
     LDA.b #$00                              ;$029027 |
     STA.w OAMTileSize_0420,Y                ;$029029 |
 return_02902C:
-    RTS
+    RTS                                     ;$02902C |
 
 multicoin_and_other_sprites_02902D:
-    LDA.w MulticoinTimer_186B
+    LDA.w MulticoinTimer_186B               ;$02902D |
     CMP.b #$02                              ;$029030 |
     BCC +                                   ;$029032 |\
     LDA.b SpriteLock_9D                     ;$029034 ||
@@ -2159,10 +2159,10 @@ multicoin_and_other_sprites_02902D:
     DEX                                     ;$029049 ||
     BPL -                                   ;$02904A |/
 return_02904C:
-    RTS
+    RTS                                     ;$02904C |
 
 handle_bounce_sprite_02904D:
-    LDA.w BounceSprNumber_1699,X
+    LDA.w BounceSprNumber_1699,X            ;$02904D |
     BEQ return_02904C                       ;$029050 |
     LDY.b SpriteLock_9D                     ;$029052 |
     BNE CODE_02905E                         ;$029054 |
@@ -2170,7 +2170,7 @@ handle_bounce_sprite_02904D:
     BEQ CODE_02905E                         ;$029059 |
     DEC.w BounceSprTimer_16C5,X             ;$02905B |
 CODE_02905E:
-    JSL execute_pointer_0086DF
+    JSL execute_pointer_0086DF              ;$02905E |
 
 bounce_sprite_ptrs_029062:
     dw return_02904C                        ;$029062 | 00 Free slot
@@ -2186,14 +2186,14 @@ DATA_029072:
     db $13,$00,$00,$ED
 
 turn_block_spr_029076:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$029076 |
     BNE return_0290CD                       ;$029078 |
     LDA.w BounceSprInit_169D,X              ;$02907A |
     BNE CODE_029085                         ;$02907D |
     INC.w BounceSprInit_169D,X              ;$02907F |
     JSR gen_invis_solid_block_0291B8        ;$029082 |
 CODE_029085:
-    LDA.w BounceSprTimer_16C5,X
+    LDA.w BounceSprTimer_16C5,X             ;$029085 |
     BEQ CODE_0290BB                         ;$029088 |
     CMP.b #$01                              ;$02908A |
     BNE CODE_0290A8                         ;$02908C |
@@ -2210,7 +2210,7 @@ CODE_029085:
     BRA CODE_0290BB                         ;$0290A6 |
 
 CODE_0290A8:
-    JSR CODE_02B526
+    JSR CODE_02B526                         ;$0290A8 |
     LDY.w BounceSprFlags_16C9,X             ;$0290AB |
     LDA.w BounceSprYSpeed_16B1,X            ;$0290AE |
     CLC                                     ;$0290B1 |
@@ -2218,17 +2218,17 @@ CODE_0290A8:
     STA.w BounceSprYSpeed_16B1,X            ;$0290B5 |
     JSR bounce_spr_gfx_0291F8               ;$0290B8 |
 CODE_0290BB:
-    LDA.w TurnBlockSpinTimer_18CE,X
+    LDA.w TurnBlockSpinTimer_18CE,X         ;$0290BB |
     BEQ CODE_0290C4                         ;$0290BE |
     DEC.w TurnBlockSpinTimer_18CE,X         ;$0290C0 |
     RTS                                     ;$0290C3 |
 
 CODE_0290C4:
-    LDA.w BounceSprTile_16C1,X
+    LDA.w BounceSprTile_16C1,X              ;$0290C4 |
     JSR gen_tile_from_bounce_spr_0291BA     ;$0290C7 |
     STZ.w BounceSprNumber_1699,X            ;$0290CA |
 return_0290CD:
-    RTS
+    RTS                                     ;$0290CD |
 
 DATA_0290CE:
     db $10,$00,$00,$F0
@@ -2243,7 +2243,7 @@ DATA_0290DA:
     db $80,$E0,$20,$80
 
 bounce_block_spr_0290DE:
-    JSR bounce_spr_gfx_0291F8
+    JSR bounce_spr_gfx_0291F8               ;$0290DE |
     LDA.b SpriteLock_9D                     ;$0290E1 |
     BNE return_0290CD                       ;$0290E3 |
     LDA.w BounceSprInit_169D,X              ;$0290E5 |
@@ -2259,12 +2259,12 @@ bounce_block_spr_0290DE:
     BEQ CODE_029102                         ;$0290FE |
     STA.b PlayerYSpeed_7D                   ;$029100 |
 CODE_029102:
-    LDA.w DATA_0290DA,Y
+    LDA.w DATA_0290DA,Y                     ;$029102 |
     CMP.b #$80                              ;$029105 |
     BEQ CODE_02910B                         ;$029107 |
     STA.b PlayerXSpeed_7B                   ;$029109 |
 CODE_02910B:
-    JSR CODE_02B526
+    JSR CODE_02B526                         ;$02910B |
     JSR CODE_02B51A                         ;$02910E |
     LDA.w BounceSprFlags_16C9,X             ;$029111 |
     AND.b #$03                              ;$029114 |
@@ -2289,7 +2289,7 @@ CODE_02910B:
     BEQ CODE_029143                         ;$02913F |
     LDA.b #$30                              ;$029141 |
 CODE_029143:
-    STA $00
+    STA $00                                 ;$029143 |
     LDA.w BounceSprYPosLow_16A1,X           ;$029145 |
     SEC                                     ;$029148 |
     SBC $00                                 ;$029149 |
@@ -2302,7 +2302,7 @@ CODE_029143:
     STA.w NoteBlockActive_1402              ;$029159 |
     STZ.b PlayerYSpeed_7D                   ;$02915C |
 CODE_02915E:
-    LDA.w BounceSprTimer_16C5,X
+    LDA.w BounceSprTimer_16C5,X             ;$02915E |
     BNE return_02919C                       ;$029161 |
     LDA.w BounceSprFlags_16C9,X             ;$029163 |
     AND.b #$03                              ;$029166 |
@@ -2320,7 +2320,7 @@ CODE_02915E:
     LDA.b #!SFXSpringboard_08               ;$02917D |
     STA.w SPCIO3_1DFC                       ;$02917F |
 CODE_029182:
-    JSR tile_from_bounce_spr0_02919F
+    JSR tile_from_bounce_spr0_02919F        ;$029182 |
     LDY.w BounceSprNumber_1699,X            ;$029185 |
     CPY.b #$06                              ;$029188 |
     BCC CODE_029199                         ;$02918A |
@@ -2330,15 +2330,15 @@ CODE_029182:
     EOR.b #$01                              ;$029194 |
     STA.w OnOffSwitch_14AF                  ;$029196 |
 CODE_029199:
-    STZ.w BounceSprNumber_1699,X
+    STZ.w BounceSprNumber_1699,X            ;$029199 |
 return_02919C:
-    RTS
+    RTS                                     ;$02919C |
 
 DATA_02919D:
     db $01,$00
 
 tile_from_bounce_spr0_02919F:
-    LDA.w BounceSprTile_16C1,X
+    LDA.w BounceSprTile_16C1,X              ;$02919F |
     CMP.b #!GenTurnMulticoin_0A             ;$0291A2 |
     BEQ +                                   ;$0291A4 |\
     CMP.b #!GenQMulticoin_0B                ;$0291A6 ||
@@ -2349,7 +2349,7 @@ tile_from_bounce_spr0_02919F:
     STZ.w MulticoinTimer_186B               ;$0291B1 |
     LDA.b #!GenUsedBlock_0D                 ;$0291B4 |
 .tile_from_bounce_0291B6
-    BRA gen_tile_from_bounce_spr_0291BA
+    BRA gen_tile_from_bounce_spr_0291BA     ;$0291B6 |
 
 gen_invis_solid_block_0291B8:
     LDA.b #!GenSolidEmpty_09                ;$0291B8 |
@@ -2378,7 +2378,7 @@ gen_tile_from_bounce_spr_0291BA:            ;        |
     STA.w LayerProcessing_1933              ;$0291E5 |
     JSL generate_tile_00BEB0                ;$0291E8 |
 return_0291EC:
-    RTS
+    RTS                                     ;$0291EC |
 
 DATA_0291ED:
     db $10,$14,$18
@@ -2387,12 +2387,12 @@ bounce_sprite_tiles_0291F0:
     db $1C,$40,$6B,$2A,$42,$EA,$8A,$40
 
 bounce_spr_gfx_0291F8:
-    LDY.b #$00
+    LDY.b #$00                              ;$0291F8 |
     LDA.w BounceSprFlags_16C9,X             ;$0291FA |
     BPL CODE_029201                         ;$0291FD |
     LDY.b #$04                              ;$0291FF |
 CODE_029201:
-    LDA.w Layer1YPos_1C,y
+    LDA.w Layer1YPos_1C,y                   ;$029201 |
     STA $02                                 ;$029204 |
     LDA.w Layer1XPos_1A,y                   ;$029206 |
     STA $03                                 ;$029209 |
@@ -2438,7 +2438,7 @@ CODE_029201:
     RTS                                     ;$029264 |
 
 CODE_029265:
-    LDA.b #$01
+    LDA.b #$01                              ;$029265 |
     LDY.w BounceSprFlags_16C9,X             ;$029267 |
     STY $0F                                 ;$02926A |
     BPL +                                   ;$02926C |\
@@ -2487,10 +2487,10 @@ CODE_029265:
     BRA .process_bounce_map16_02931A        ;$0292C7 |
 
 .return_0292C9
-    RTS
+    RTS                                     ;$0292C9 |
 
 .horizontal_level_0292CA
-    LDA.w BounceSprYPosLow_16A1,X
+    LDA.w BounceSprYPosLow_16A1,X           ;$0292CA |
     SEC                                     ;$0292CD |
     SBC.b #$03                              ;$0292CE |
     AND.b #$F0                              ;$0292D0 |
@@ -2528,7 +2528,7 @@ CODE_029265:
 +   ADC $02                                 ;$029316 |
     STA $06                                 ;$029318 |
 .process_bounce_map16_02931A
-    LDA.b #!Bank_7E
+    LDA.b #!Bank_7E                         ;$02931A |
     STA $07                                 ;$02931C |
     LDX.w CurrentMinorSprite_1698           ;$02931E |
     LDA [$05]                               ;$029321 |
@@ -2582,18 +2582,18 @@ CODE_029265:
     LDA.b #$D0                              ;$02938C |
     STA.w CoinSpriteYSpeed_17D8,Y           ;$02938E |
 return_029391:
-    RTS
+    RTS                                     ;$029391 |
 
 DATA_029392:
     db $F8,$08
 
 erase_quake_029394:
-    STZ.w QuakeSprNumber_16CD,X
+    STZ.w QuakeSprNumber_16CD,X             ;$029394 |
 return_029397:
-    RTS
+    RTS                                     ;$029397 |
 
 handle_quake_sprite_029398:
-    LDA.w QuakeSprNumber_16CD,X
+    LDA.w QuakeSprNumber_16CD,X             ;$029398 |
     BEQ return_029397                       ;$02939B |
     DEC.w BounceSprIntTimer_18F8,X          ;$02939D |
     BEQ erase_quake_029394                  ;$0293A0 |
@@ -2632,9 +2632,9 @@ try_hit_sprites_0293AE:                     ;        |
     BRA .check_punch_contact_0293EE         ;$0293E9 |
 
 .check_quake_contact_0293EB:
-    JSR get_quake_clipping_029663
+    JSR get_quake_clipping_029663           ;$0293EB |
 .check_punch_contact_0293EE:
-    JSL check_for_contact_03B72B
+    JSL check_for_contact_03B72B            ;$0293EE |
     BCC .no_contact_0293F7                  ;$0293F2 |
     JSR quakefy_sprite_029404               ;$0293F4 |
 .no_contact_0293F7:
@@ -2667,7 +2667,7 @@ quakefy_sprite_029404:
 +   RTS                                     ;$029426 |/
 
 .quakefy_sprite_029427:
-    CMP.b #!BabyYoshi_2D
+    CMP.b #!BabyYoshi_2D                    ;$029427 |
     BEQ .clear_lava_skip_stun_029448        ;$029429 |
     LDA.w dpmksPiS_167A,X                   ;$02942B |
     AND.b #$02                              ;$02942E |
@@ -2722,7 +2722,7 @@ quakefy_sprite_029404:
     STA.b SpriteNumber_9E,X                 ;$02949C ||
     JSL load_sprite_tables_07F78B           ;$02949E |/
 .CODE_0294A2:
-    LDA.b #$C0
+    LDA.b #$C0                              ;$0294A2 |
     LDY $0E                                 ;$0294A4 |
     BEQ +                                   ;$0294A6 |\
     LDA.b #$B0                              ;$0294A8 ||
@@ -2739,7 +2739,7 @@ quakefy_sprite_029404:
     RTS                                     ;$0294C0 |
 
 ground_pound_0294C1:
-    LDA.b #$30
+    LDA.b #$30                              ;$0294C1 |
     STA.w ScreenShakeTimer_1887             ;$0294C3 |
     STZ.w UnusedGroundPoundTimer_14A9       ;$0294C6 |
     PHB                                     ;$0294C9 |
@@ -2766,7 +2766,7 @@ ground_pound_0294C1:
     RTL                                     ;$0294F4 |
 
 cape_spin_interactions_0294F5:
-    LDA.w CapeInteracts_13E8
+    LDA.w CapeInteracts_13E8                ;$0294F5 |
     BEQ ++                                  ;$0294F8 |
     STA $0E                                 ;$0294FA | $0E = quake  01
     LDA.b Frame_13                          ;$0294FC |
@@ -2778,7 +2778,7 @@ cape_spin_interactions_0294F5:
 ++  RTS                                     ;$02950A |
 
 cape_layers_interact_02950B:
-    STZ $0F
+    STZ $0F                                 ;$02950B |
     JSR cape_layer_interaction_029540       ;$02950D |
     LDA.b ScreenMode_5B                     ;$029510 |
     BPL return_02953B                       ;$029512 | if there is collision with either Layer 2 or 3
@@ -2799,7 +2799,7 @@ cape_layers_interact_02950B:
     STA.w CapeInteractionYPos_13EB+1        ;$029535 |
     JSR cape_layer_interaction_029540       ;$029538 |
 return_02953B:
-    RTS
+    RTS                                     ;$02953B |
 
 DATA_02953C:
     db $08,$08
@@ -2808,7 +2808,7 @@ DATA_02953E:
     db $02,$0E
 
 cape_layer_interaction_029540:
-    LDA.b Frame_13
+    LDA.b Frame_13                          ;$029540 |
     AND.b #$01                              ;$029542 |
     TAY                                     ;$029544 |
     LDA $0F                                 ;$029545 |
@@ -2862,10 +2862,10 @@ cape_layer_interaction_029540:
     BRA .lookup_cape_map16_02960D           ;$0295AB |
 
 .return_0295AD:
-    RTS
+    RTS                                     ;$0295AD |
 
 .cape_horizontal_layer_0295AE:
-    LDA.w CapeInteractionYPos_13EB
+    LDA.w CapeInteractionYPos_13EB          ;$0295AE |
     CLC                                     ;$0295B1 |
     ADC.w DATA_02953C,Y                     ;$0295B2 |
     AND.b #$F0                              ;$0295B5 |
@@ -2910,7 +2910,7 @@ cape_layer_interaction_029540:
 +   ADC $02                                 ;$029609 |
     STA $06                                 ;$02960B |
 .lookup_cape_map16_02960D
-    LDA.b #!Bank_7E
+    LDA.b #!Bank_7E                         ;$02960D |
     STA $07                                 ;$02960F |
     LDA [$05]                               ;$029611 |
     STA.w Map16_1693                        ;$029613 | Cape spin, X: 0, fim do level, Y: 0, 1FF. Pega finalzinho da parte debaixo de horizontal
@@ -2927,7 +2927,7 @@ cape_layer_interaction_029540:
 +   RTS                                     ;$029630 |
 
 cape_extspr_interact_029631:
-    LDX.b #$07
+    LDX.b #$07                              ;$029631 |
 -   STX.w CurrentSprite_15E9                ;$029633 |
     LDA.w ExtSprNumber_170B,X               ;$029636 |
     CMP.b #!ReznorFireball_02               ;$029639 |
@@ -2942,7 +2942,7 @@ cape_extspr_interact_029631:
     JSR kill_extended_sprite_02A4DE         ;$029650 ||||
 +   DEX                                     ;$029653 |
     BPL -                                   ;$029654 |
-    RTS
+    RTS                                     ;$029656 |
 
 DATA_029657:
     db $FC
@@ -2988,7 +2988,7 @@ get_quake_clipping_029663:
     RTS                                     ;$029695 |
 
 get_cape_clipping_029696:
-    LDA.w CapeInteractionXPos_13E9
+    LDA.w CapeInteractionXPos_13E9          ;$029696 |
     SEC                                     ;$029699 |
     SBC.b #$02                              ;$02969A |
     STA $00                                 ;$02969C |
@@ -3012,7 +3012,7 @@ DATA_0296BC:
     db $90,$94,$98,$9C
 
 handle_smoke_sprite_0296C0:
-    LDA.w SmokeSprNumber_17C0,X
+    LDA.w SmokeSprNumber_17C0,X             ;$0296C0 |
     BEQ .return_0296D7                      ;$0296C3 |
     AND.b #$7F                              ;$0296C5 |
     JSL execute_pointer_0086DF              ;$0296C7 |
@@ -3026,24 +3026,24 @@ handle_smoke_sprite_0296C0:
     dw CODE_0298CA                          ;$0296D5 | 5 Glitter sprite
 
 .return_0296D7:
-    RTS
+    RTS                                     ;$0296D7 |
 
 DATA_0296D8:
     db $66,$66,$64,$62,$60,$62,$60
 
 CODE_0296DF:
-    STZ.w SmokeSprNumber_17C0,X
+    STZ.w SmokeSprNumber_17C0,X             ;$0296DF |
     RTS                                     ;$0296E2 |
 
 CODE_0296E3:
-    LDA.w SmokeSprTimer_17CC,X
+    LDA.w SmokeSprTimer_17CC,X              ;$0296E3 |
     BEQ CODE_0296DF                         ;$0296E6 |
     LDA.w SmokeSprNumber_17C0,X             ;$0296E8 |
     BMI CODE_0296F1                         ;$0296EB |
     LDA.b SpriteLock_9D                     ;$0296ED |
     BNE CODE_0296F4                         ;$0296EF |
 CODE_0296F1:
-    DEC.w SmokeSprTimer_17CC,X
+    DEC.w SmokeSprTimer_17CC,X              ;$0296F1 |
 CODE_0296F4:
     LDA.b SpriteNumber_9E+7                 ;$0296F4 | NOTE: hardcoded slot 7
     CMP.b #!Reznor_A9                       ;$0296F6 |
@@ -3074,7 +3074,7 @@ CODE_0296F4:
     ASL                                     ;$02972A |
     AND.b #$40                              ;$02972B |
 CODE_02972D:
-    ORA.b SpriteYXPPCCCT_64
+    ORA.b SpriteYXPPCCCT_64                 ;$02972D |
     STA.w $0303,Y                           ;$02972F |
     LDA.w SmokeSprTimer_17CC,X              ;$029732 |
     PHY                                     ;$029735 |
@@ -3093,7 +3093,7 @@ CODE_02972D:
     RTS                                     ;$029749 |
 
 CODE_02974A:
-    LDY.w DATA_0296B8,X
+    LDY.w DATA_0296B8,X                     ;$02974A |
     LDA.w SmokeSprXPos_17C8,X               ;$02974D |
     SEC                                     ;$029750 |
     SBC.b Layer1XPos_1A                     ;$029751 |
@@ -3116,7 +3116,7 @@ CODE_02974A:
     ASL                                     ;$029773 |
     AND.b #$40                              ;$029774 |
 CODE_029776:
-    ORA.b SpriteYXPPCCCT_64
+    ORA.b SpriteYXPPCCCT_64                 ;$029776 |
     STA.w $0203,Y                           ;$029778 |
     LDA.w SmokeSprTimer_17CC,X              ;$02977B |
     PHY                                     ;$02977E |
@@ -3135,17 +3135,17 @@ CODE_029776:
     RTS                                     ;$029792 |
 
 CODE_029793:
-    STZ.w SmokeSprNumber_17C0,X
+    STZ.w SmokeSprNumber_17C0,X             ;$029793 |
     RTS                                     ;$029796 |
 
 CODE_029797:
-    LDA.w SmokeSprTimer_17CC,X
+    LDA.w SmokeSprTimer_17CC,X              ;$029797 |
     BEQ CODE_029793                         ;$02979A |
     LDY.b SpriteLock_9D                     ;$02979C |
     BNE CODE_0297A3                         ;$02979E |
     DEC.w SmokeSprTimer_17CC,X              ;$0297A0 |
 CODE_0297A3:
-    BIT.w IRQNMICommand_0D9B
+    BIT.w IRQNMICommand_0D9B                ;$0297A3 |
     BVC CODE_0297B2                         ;$0297A6 |
     LDA.w IRQNMICommand_0D9B                ;$0297A8 |
     CMP.b #!IRQNMIBowser_C1                 ;$0297AB |
@@ -3153,7 +3153,7 @@ CODE_0297A3:
     JMP CODE_029838                         ;$0297AF |
 
 CODE_0297B2:
-    LDY.b #$F0
+    LDY.b #$F0                              ;$0297B2 |
     LDA.w SmokeSprXPos_17C8,X               ;$0297B4 |
     SEC                                     ;$0297B7 |
     SBC.b Layer1XPos_1A                     ;$0297B8 |
@@ -3199,14 +3199,14 @@ CODE_0297B2:
     BRA CODE_029825                         ;$029813 |
 
 CODE_029815:
-    LDA.b #$7D
+    LDA.b #$7D                              ;$029815 |
     STA.w $0202,Y                           ;$029817 |
     STA.w $020E,Y                           ;$02981A |
     LDA.b #$7C                              ;$02981D |
     STA.w $0206,Y                           ;$02981F |
     STA.w $020A,Y                           ;$029822 |
 CODE_029825:
-    TYA
+    TYA                                     ;$029825 |
     LSR                                     ;$029826 |
     LSR                                     ;$029827 |
     TAY                                     ;$029828 |
@@ -3218,7 +3218,7 @@ CODE_029825:
     RTS                                     ;$029837 |
 
 CODE_029838:
-    LDY.b #$90
+    LDY.b #$90                              ;$029838 |
     LDA.w SmokeSprXPos_17C8,X               ;$02983A |
     SEC                                     ;$02983D |
     SBC.b Layer1XPos_1A                     ;$02983E |
@@ -3264,14 +3264,14 @@ CODE_029838:
     BRA CODE_0298AB                         ;$029899 |
 
 CODE_02989B:
-    LDA.b #$7D
+    LDA.b #$7D                              ;$02989B |
     STA.w $0302,Y                           ;$02989D |
     STA.w $030E,Y                           ;$0298A0 |
     LDA.b #$7C                              ;$0298A3 |
     STA.w $0306,Y                           ;$0298A5 |
     STA.w $030A,Y                           ;$0298A8 |
 CODE_0298AB:
-    TYA
+    TYA                                     ;$0298AB |
     LSR                                     ;$0298AC |
     LSR                                     ;$0298AD |
     TAY                                     ;$0298AE |
@@ -3283,7 +3283,7 @@ CODE_0298AB:
     RTS                                     ;$0298BD |
 
 CODE_0298BE:
-    STZ.w SmokeSprNumber_17C0,X
+    STZ.w SmokeSprNumber_17C0,X             ;$0298BE |
     RTS                                     ;$0298C1 |
 
 DATA_0298C2:
@@ -3293,7 +3293,7 @@ DATA_0298C6:
     db $FC,$04,$0C,$04
 
 CODE_0298CA:
-    LDA.w SmokeSprTimer_17CC,X
+    LDA.w SmokeSprTimer_17CC,X              ;$0298CA |
     BEQ CODE_0298BE                         ;$0298CD |
     LDY.b SpriteLock_9D                     ;$0298CF |
     BNE return_029921                       ;$0298D1 |
@@ -3302,7 +3302,7 @@ CODE_0298CA:
     BNE return_029921                       ;$0298D8 |
     LDY.b #$0B                              ;$0298DA |
 CODE_0298DC:
-    LDA.w MinorSprNumber_17F0,Y
+    LDA.w MinorSprNumber_17F0,Y             ;$0298DC |
     BEQ CODE_0298F1                         ;$0298DF |
     DEY                                     ;$0298E1 |
     BPL CODE_0298DC                         ;$0298E2 |
@@ -3311,9 +3311,9 @@ CODE_0298DC:
     LDA.b #$0B                              ;$0298E9 |
     STA.w MinorSprSlotIdx_185D              ;$0298EB |
 CODE_0298EE:
-    LDY.w MinorSprSlotIdx_185D
+    LDY.w MinorSprSlotIdx_185D              ;$0298EE |
 CODE_0298F1:
-    LDA.b #!MinorStar_02
+    LDA.b #!MinorStar_02                    ;$0298F1 |
     STA.w MinorSprNumber_17F0,Y             ;$0298F3 |
     LDA.w SmokeSprYPos_17C4,X               ;$0298F6 |
     STA $01                                 ;$0298F9 |
@@ -3337,13 +3337,13 @@ CODE_0298F1:
     LDA.b #$17                              ;$02991C |
     STA.w MinorSprTimer_1850,Y              ;$02991E |
 return_029921:
-    RTS
+    RTS                                     ;$029921 |
 
 DATA_029922:
     db $66,$66,$64,$62,$62
 
 CODE_029927:
-    LDA.w SmokeSprTimer_17CC,X
+    LDA.w SmokeSprTimer_17CC,X              ;$029927 |
     BNE CODE_029941                         ;$02992A |
     BIT.w IRQNMICommand_0D9B                ;$02992C |
     BVC CODE_02993E                         ;$02992F |
@@ -3353,10 +3353,10 @@ CODE_029927:
     LDA.b #$F0                              ;$029939 |
     STA.w $0301,Y                           ;$02993B |
 CODE_02993E:
-    JMP CODE_029793
+    JMP CODE_029793                         ;$02993E |
 
 CODE_029941:
-    LDY.b SpriteLock_9D
+    LDY.b SpriteLock_9D                     ;$029941 |
     BNE CODE_02994F                         ;$029943 |
     DEC.w SmokeSprTimer_17CC,X              ;$029945 |
     AND.b #$07                              ;$029948 |
@@ -3375,13 +3375,13 @@ CODE_02994F:
     AND.b #$40                              ;$029963 |
     BNE CODE_02999F                         ;$029965 |
 CODE_029967:
-    LDY.w DATA_0296BC,X
+    LDY.w DATA_0296BC,X                     ;$029967 |
     BRA CODE_02996F                         ;$02996A |
 
 CODE_02996C:
-    LDY.w DATA_0296B8,X
+    LDY.w DATA_0296B8,X                     ;$02996C |
 CODE_02996F:
-    LDA.w SmokeSprXPos_17C8,X
+    LDA.w SmokeSprXPos_17C8,X               ;$02996F |
     SEC                                     ;$029972 |
     SBC.b Layer1XPos_1A                     ;$029973 |
     STA.w OAMMirror_0200,Y                  ;$029975 |
@@ -3407,7 +3407,7 @@ CODE_02996F:
     RTS                                     ;$02999E |
 
 CODE_02999F:
-    LDY.w DATA_0296BC,X
+    LDY.w DATA_0296BC,X                     ;$02999F |
     LDA.w SmokeSprXPos_17C8,X               ;$0299A2 |
     SEC                                     ;$0299A5 |
     SBC.b Layer1XPos_1A                     ;$0299A6 |
@@ -3434,19 +3434,19 @@ CODE_02999F:
     RTS                                     ;$0299D1 |
 
 spinning_coin_sprites_0299D2:
-    LDX.b #$03
+    LDX.b #$03                              ;$0299D2 |
 CODE_0299D4:
-    STX.w CurrentSprite_15E9
+    STX.w CurrentSprite_15E9                ;$0299D4 |
     LDA.w CoinSpriteExists_17D0,X           ;$0299D7 |
     BEQ CODE_0299DF                         ;$0299DA |
     JSR CODE_0299F1                         ;$0299DC |
 CODE_0299DF:
-    DEX
+    DEX                                     ;$0299DF |
     BPL CODE_0299D4                         ;$0299E0 |
     RTS                                     ;$0299E2 |
 
 CODE_0299E3:
-    LDA.b #$00
+    LDA.b #$00                              ;$0299E3 |
     STA.w CoinSpriteExists_17D0,X           ;$0299E5 |
     RTS                                     ;$0299E8 |
 
@@ -3454,7 +3454,7 @@ DATA_0299E9:
     db $30,$38,$40,$48,$EC,$EA,$E8,$EC
 
 CODE_0299F1:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$0299F1 |
     BNE CODE_029A08                         ;$0299F3 |
     JSR CODE_02B58E                         ;$0299F5 |
     LDA.w CoinSpriteYSpeed_17D8,X           ;$0299F8 |
@@ -3466,7 +3466,7 @@ CODE_0299F1:
     JMP CODE_029AA8                         ;$029A05 |
 
 CODE_029A08:
-    LDA.w CoinSpriteLayer_17E4,X
+    LDA.w CoinSpriteLayer_17E4,X            ;$029A08 |
     ASL                                     ;$029A0B |
     ASL                                     ;$029A0C |
     TAY                                     ;$029A0D |
@@ -3517,13 +3517,13 @@ CODE_029A08:
     AND.b #$03                              ;$029A69 |
     BNE CODE_029A71                         ;$029A6B |
 return_029A6D:
-    RTS
+    RTS                                     ;$029A6D |
 
 rolling_coin_tiles_029A6E:
     db $EA,$FA,$EA
 
 CODE_029A71:
-    LDY $0F
+    LDY $0F                                 ;$029A71 |
     PHX                                     ;$029A73 |
     TAX                                     ;$029A74 |
     LDA $00                                 ;$029A75 |
@@ -3552,7 +3552,7 @@ CODE_029A71:
     RTS                                     ;$029AA7 |
 
 CODE_029AA8:
-    JSL get_score_sprite_slot_02AD34
+    JSL get_score_sprite_slot_02AD34        ;$029AA8 |
     LDA.b #$01                              ;$029AAC |
     STA.w ScoreSprNumber_16E1,Y             ;$029AAE |
     LDA.w CoinSpriteYPosLow_17D4,X          ;$029AB1 |
@@ -3571,16 +3571,16 @@ CODE_029AA8:
     JMP CODE_0299E3                         ;$029AD7 |
 
 CODE_029ADA:
-    LDY.b #$03
+    LDY.b #$03                              ;$029ADA |
 CODE_029ADC:
-    LDA.w SmokeSprNumber_17C0,Y
+    LDA.w SmokeSprNumber_17C0,Y             ;$029ADC |
     BEQ CODE_029AE5                         ;$029ADF |
     DEY                                     ;$029AE1 |
     BPL CODE_029ADC                         ;$029AE2 |
     RTS                                     ;$029AE4 |
 
 CODE_029AE5:
-    LDA.b #$05
+    LDA.b #$05                              ;$029AE5 |
     STA.w SmokeSprNumber_17C0,Y             ;$029AE7 |
     LDA.w CoinSpriteLayer_17E4,X            ;$029AEA |
     LSR                                     ;$029AED |
@@ -3589,28 +3589,28 @@ CODE_029AE5:
     BCC CODE_029AF6                         ;$029AF2 |
     SBC.b LayerXDiff_26                     ;$029AF4 |
 CODE_029AF6:
-    STA.w SmokeSprXPos_17C8,Y
+    STA.w SmokeSprXPos_17C8,Y               ;$029AF6 |
     LDA.w CoinSpriteYPosLow_17D4,X          ;$029AF9 |
     PLP                                     ;$029AFC |
     BCC CODE_029B01                         ;$029AFD |
     SBC.b LayerYDiff_28                     ;$029AFF |
 CODE_029B01:
-    STA.w SmokeSprYPos_17C4,Y
+    STA.w SmokeSprYPos_17C4,Y               ;$029B01 |
     LDA.b #$10                              ;$029B04 |
     STA.w SmokeSprTimer_17CC,Y              ;$029B06 |
     RTS                                     ;$029B09 |
 
 extended_sprites_029B0A:
-    LDX.b #$09
+    LDX.b #$09                              ;$029B0A |
 -   STX.w CurrentSprite_15E9                ;$029B0C |
     JSR .process_slot_029B16                ;$029B0F |
     DEX                                     ;$029B12 |
     BPL -                                   ;$029B13 |
 .return_029B15:
-    RTS
+    RTS                                     ;$029B15 |
 
 .process_slot_029B16:
-    LDA.w ExtSprNumber_170B,X
+    LDA.w ExtSprNumber_170B,X               ;$029B16 |
     BEQ .return_029B15                      ;$029B19 |\ skip empty slots
     LDY.b SpriteLock_9D                     ;$029B1B || or if sprites are frozen
     BNE +                                   ;$029B1D ||
@@ -3641,7 +3641,7 @@ extended_sprites_029B0A:
     dw water_bubble_029EEE                  ;$029B4F| 12
 
 .volcano_lotus_fire_029B51:
-    LDY.w DATA_02A153,X
+    LDY.w DATA_02A153,X                     ;$029B51 |
     LDA.w ExtSprXPosLow_171F,X              ;$029B54 |
     SEC                                     ;$029B57 |
     SBC.b Layer1XPos_1A                     ;$029B58 |
@@ -3683,7 +3683,7 @@ extended_sprites_029B0A:
     LDA.b #$00                              ;$029BA0 |
     STA.w OAMTileSize_0420,Y                ;$029BA2 |
 ..interact_029BA5:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$029BA5 |
     BNE ..return_029BD9                     ;$029BA7 |
     JSR player_extspr_interaction_02A3F6    ;$029BA9 |
     JSR CODE_02B554                         ;$029BAC |
@@ -3709,10 +3709,10 @@ extended_sprites_029B0A:
 +   TYA                                     ;$029BD5 |
     STA.w ExtSprXSpeed_1747,X               ;$029BD6 |
 ..return_029BD9:
-    RTS
+    RTS                                     ;$029BD9 |
 
 ..kill_fire_029BDA:
-    STZ.w ExtSprNumber_170B,X
+    STZ.w ExtSprNumber_170B,X               ;$029BDA |
     RTS                                     ;$029BDD |
 
 DATA_029BDE:
@@ -3725,7 +3725,7 @@ DATA_029BE2:
     db $18,$E8
 
 CODE_029BE4:
-    LDA.b #$05
+    LDA.b #$05                              ;$029BE4 |
     STA.w ScreenShakeTimer_1887             ;$029BE6 |
     LDA.b #!SFXBulletBill_09                ;$029BE9 |
     STA.w SPCIO3_1DFC                       ;$029BEB |
@@ -3733,16 +3733,16 @@ CODE_029BE4:
     JSR CODE_029BF5                         ;$029BF0 |
     INC $00                                 ;$029BF3 |
 CODE_029BF5:
-    LDY.b #$07
+    LDY.b #$07                              ;$029BF5 |
 CODE_029BF7:
-    LDA.w ExtSprNumber_170B,Y
+    LDA.w ExtSprNumber_170B,Y               ;$029BF7 |
     BEQ CODE_029C00                         ;$029BFA |
     DEY                                     ;$029BFC |
     BPL CODE_029BF7                         ;$029BFD |
     RTS                                     ;$029BFF |
 
 CODE_029C00:
-    LDA.b #$0F
+    LDA.b #$0F                              ;$029C00 |
     STA.w ExtSprNumber_170B,Y               ;$029C02 |
     LDA.b PlayerYPos_96                     ;$029C05 |
     CLC                                     ;$029C07 |
@@ -3770,7 +3770,7 @@ smoke_trail_tiles_029C33:
     db $60,$60,$60
 
 smoke_trail_029C3E:
-    JSR CODE_02A1A4
+    JSR CODE_02A1A4                         ;$029C3E |
     LDY.w DATA_02A153,X                     ;$029C41 |
     LDA.w ExtSprTimer_176F,X                ;$029C44 |
     LSR                                     ;$029C47 |
@@ -3803,16 +3803,16 @@ smoke_trail_029C3E:
     ASL                                     ;$029C77 |
     ROR.w ExtSprXSpeed_1747,X               ;$029C78 |
 CODE_029C7B:
-    JSR CODE_02B554
+    JSR CODE_02B554                         ;$029C7B |
 return_029C7E:
-    RTS
+    RTS                                     ;$029C7E |
 
 CODE_029C7F:
-    STZ.w ExtSprNumber_170B,X
+    STZ.w ExtSprNumber_170B,X               ;$029C7F |
     RTS                                     ;$029C82 |
 
 spin_jump_stars_029C83:
-    LDA.w ExtSprTimer_176F,X
+    LDA.w ExtSprTimer_176F,X                ;$029C83 |
     BEQ CODE_029C7F                         ;$029C86 |
     JSR CODE_02A1A4                         ;$029C88 |
     LDY.w DATA_02A153,X                     ;$029C8B |
@@ -3832,13 +3832,13 @@ spin_jump_stars_029C83:
     JSR CODE_02B554                         ;$029CA9 |
     JSR CODE_02B560                         ;$029CAC |
 return_029CAF:
-    RTS
+    RTS                                     ;$029CAF |
 
 DATA_029CB0:
     db $FF,$07,$01,$00,$00
 
 cloud_coin_029CB5:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$029CB5 |
     BNE .CODE_029CF8                        ;$029CB7 |
     JSR CODE_02B560                         ;$029CB9 |
     LDA.w ExtSprYSpeed_173D,X               ;$029CBC |
@@ -3861,7 +3861,7 @@ cloud_coin_029CB5:
     BRA .CODE_029CF8                        ;$029CE1 |
 
 .ADDR_029CE3:
-    LDA.w ExtSprMisc_1765,X
+    LDA.w ExtSprMisc_1765,X                 ;$029CE3 |
     BNE +                                   ;$029CE6 |
     JSR CODE_02A56E                         ;$029CE8 |
     BCC +                                   ;$029CEB |
@@ -3870,7 +3870,7 @@ cloud_coin_029CB5:
     INC.w ExtSprMisc_1765,X                 ;$029CF2 |
 +   JSR player_extspr_interaction_02A3F6    ;$029CF5 | check for contact with Player
 .CODE_029CF8:
-    LDA.w ExtSprYPosLow_1715,X
+    LDA.w ExtSprYPosLow_1715,X              ;$029CF8 |
     SEC                                     ;$029CFB |
     SBC.b Layer1YPos_1C                     ;$029CFC |
     CMP.b #$F0                              ;$029CFE |
@@ -3899,7 +3899,7 @@ cloud_coin_029CB5:
     STA.w $0202,Y                           ;$029D31 |
     LDA.b #$0B                              ;$029D34 |
 .CODE_029D36:
-    ORA.b SpriteYXPPCCCT_64
+    ORA.b SpriteYXPPCCCT_64                 ;$029D36 |
     STA.w $0203,Y                           ;$029D38 |
     TYA                                     ;$029D3B |
     LSR                                     ;$029D3C |
@@ -3910,7 +3910,7 @@ cloud_coin_029CB5:
     RTS                                     ;$029D44 |
 
 .ADDR_029D45:
-    LDA $01
+    LDA $01                                 ;$029D45 |
     STA.w $0201,Y                           ;$029D47 |
     LDA.b #$C2                              ;$029D4A |
     STA.w $0202,Y                           ;$029D4C |
@@ -3921,9 +3921,9 @@ cloud_coin_029CB5:
     RTS                                     ;$029D59 |
 
 .kill_cloud_coin_029D5A:
-    STZ.w ExtSprNumber_170B,X
+    STZ.w ExtSprNumber_170B,X               ;$029D5A |
 return_029D5D:
-    RTS
+    RTS                                     ;$029D5D |
 
 DATA_029D5E:
     db $00,$01,$02,$03,$02,$03,$02,$03
@@ -3947,11 +3947,11 @@ unused_ex_spr_tile_size_029D95:
     db $00,$00,$02,$02
 
 ADDR_029D99:
-    STZ.w ExtSprNumber_170B,X
+    STZ.w ExtSprNumber_170B,X               ;$029D99 |
     RTS                                     ;$029D9C |
 
 unused_extended_spr_029D9D:
-    JSR player_extspr_interaction_02A3F6
+    JSR player_extspr_interaction_02A3F6    ;$029D9D |
     LDY.w ExtSprXSpeed_1747,X               ;$029DA0 |
     LDA.w SpriteStatus_14C8,Y               ;$029DA3 |
     CMP.b #!StatusNormal_08                 ;$029DA6 |
@@ -4029,17 +4029,17 @@ unused_extended_spr_029D9D:
     JMP touch_harmful_ext_sprite_02A469     ;$029E32 |
 
 return_029E35:
-    RTS
+    RTS                                     ;$029E35 |
 
 DATA_029E36:
     db $08,$00,$F8
 
 CODE_029E39:
-    STZ.w ExtSprNumber_170B,X
+    STZ.w ExtSprNumber_170B,X               ;$029E39 |
     RTS                                     ;$029E3C |
 
 launcher_arm_029E3D:
-    LDY.b #$00
+    LDY.b #$00                              ;$029E3D |
     LDA.w ExtSprTimer_176F,X                ;$029E3F |
     BEQ CODE_029E39                         ;$029E42 |
     CMP.b #$60                              ;$029E44 |
@@ -4056,7 +4056,7 @@ CODE_029E4E:
     STA.w ExtSprYSpeed_173D,X               ;$029E56 |
     JSR CODE_02B560                         ;$029E59 |
 CODE_029E5C:
-    JSR CODE_02A1A4
+    JSR CODE_02A1A4                         ;$029E5C |
     LDY.w DATA_02A153,X                     ;$029E5F |
     PLA                                     ;$029E62 |
     CMP.b #$01                              ;$029E63 |
@@ -4064,7 +4064,7 @@ CODE_029E5C:
     BCC CODE_029E6B                         ;$029E67 |
     LDA.b #$A4                              ;$029E69 |
 CODE_029E6B:
-    STA.w $0202,Y
+    STA.w $0202,Y                           ;$029E6B |
     LDA.w $0203,Y                           ;$029E6E |
     AND.b #$00                              ;$029E71 |
     ORA.b #$13                              ;$029E73 |
@@ -4081,7 +4081,7 @@ lava_splash_tiles2_029E82:
     db $D7,$C7,$D6,$C6
 
 lava_splash_029E86:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$029E86 |
     BNE CODE_029E9D                         ;$029E88 |
     JSR CODE_02B554                         ;$029E8A |
     JSR CODE_02B560                         ;$029E8D |
@@ -4092,7 +4092,7 @@ lava_splash_029E86:
     CMP.b #$30                              ;$029E99 |
     BPL CODE_029EE6                         ;$029E9B |
 CODE_029E9D:
-    LDY.w DATA_02A153,X
+    LDY.w DATA_02A153,X                     ;$029E9D |
     LDA.w ExtSprXPosLow_171F,X              ;$029EA0 |
     SEC                                     ;$029EA3 |
     SBC.b Layer1XPos_1A                     ;$029EA4 |
@@ -4131,14 +4131,14 @@ CODE_029E9D:
     RTS                                     ;$029EE5 |
 
 CODE_029EE6:
-    STZ.w ExtSprNumber_170B,X
+    STZ.w ExtSprNumber_170B,X               ;$029EE6 |
     RTS                                     ;$029EE9 |
 
 DATA_029EEA:
     db $00,$01,$00,$FF
 
 water_bubble_029EEE:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$029EEE |
     BNE CODE_029F2A                         ;$029EF0 |
     INC.w ExtSprMisc_1765,X                 ;$029EF2 |
     LDA.w ExtSprMisc_1765,X                 ;$029EF5 |
@@ -4150,7 +4150,7 @@ water_bubble_029EEE:
     BNE CODE_029F08                         ;$029F03 |
     DEC.w ExtSprYPosHigh_1729,X             ;$029F05 |
 CODE_029F08:
-    TXA
+    TXA                                     ;$029F08 |
     EOR.b Frame_13                          ;$029F09 |
     LSR                                     ;$029F0B |
     BCS CODE_029F2A                         ;$029F0C | presumably, draw gfx???
@@ -4170,7 +4170,7 @@ CODE_029F27:
     JMP CODE_02A211                         ; TODO: erase Water Bubble
 
 CODE_029F2A:
-    LDA.w ExtSprYPosLow_1715,X
+    LDA.w ExtSprYPosLow_1715,X              ;$029F2A |
     CMP.b Layer1YPos_1C                     ;$029F2D |
     LDA.w ExtSprYPosHigh_1729,X             ;$029F2F |
     SBC.b Layer1YPos_1C+1                   ;$029F32 |
@@ -4197,13 +4197,13 @@ CODE_029F2A:
     RTS                                     ;$029F60 |
 
 yoshi_fireball_029F61:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$029F61 |
     BNE CODE_029F6E                         ;$029F63 |
     JSR CODE_02B554                         ;$029F65 |
     JSR CODE_02B560                         ;$029F68 |
     JSR process_fireball_02A0AC             ;$029F6B |
 CODE_029F6E:
-    JSR CODE_02A1A4
+    JSR CODE_02A1A4                         ;$029F6E |
     LDA.b Frame_14                          ;$029F71 |
     LSR                                     ;$029F73 |
     LSR                                     ;$029F74 |
@@ -4213,7 +4213,7 @@ CODE_029F6E:
     BCC CODE_029F7F                         ;$029F7B |
     LDA.b #$2B                              ;$029F7D |
 CODE_029F7F:
-    STA.w $0202,Y
+    STA.w $0202,Y                           ;$029F7F |
     LDA.w ExtSprXSpeed_1747,X               ;$029F82 |
     AND.b #$80                              ;$029F85 |
     EOR.b #$80                              ;$029F87 |
@@ -4243,7 +4243,7 @@ DATA_029FA5:
     db $A0,$A4
 
 mario_fireball_029FAF:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$029FAF |
     BNE CODE_02A02C                         ;$029FB1 |
     LDA.w ExtSprYPosLow_1715,X              ;$029FB3 |
     CMP.b Layer1YPos_1C                     ;$029FB6 |
@@ -4253,7 +4253,7 @@ mario_fireball_029FAF:
     JMP CODE_02A211                         ;$029FBF | erase fireball
 
 CODE_029FC2:
-    INC.w ExtSprMisc_1765,X
+    INC.w ExtSprMisc_1765,X                 ;$029FC2 |
     JSR process_fireball_02A0AC             ;$029FC5 |
     LDA.w ExtSprYSpeed_173D,X               ;$029FC8 |
     CMP.b #$30                              ;$029FCB |
@@ -4263,7 +4263,7 @@ CODE_029FC2:
     ADC.b #$04                              ;$029FD3 |
     STA.w ExtSprYSpeed_173D,X               ;$029FD5 |
 CODE_029FD8:
-    JSR CODE_02A56E
+    JSR CODE_02A56E                         ;$029FD8 |
     BCC CODE_02A010                         ;$029FDB |
     INC.w ExtSprXPosSpx_175B,X              ;$029FDD |
     LDA.w ExtSprXPosSpx_175B,X              ;$029FE0 |
@@ -4276,7 +4276,7 @@ CODE_029FD8:
     INC A                                   ;$029FF0 |
     STA $0B                                 ;$029FF1 |
 CODE_029FF3:
-    LDA $0B
+    LDA $0B                                 ;$029FF3 |
     CLC                                     ;$029FF5 |
     ADC.b #$04                              ;$029FF6 |
     TAY                                     ;$029FF8 |
@@ -4289,17 +4289,17 @@ CODE_029FF3:
     BCS CODE_02A00E                         ;$02A009 |
     DEC.w ExtSprYPosHigh_1729,X             ;$02A00B |
 CODE_02A00E:
-    BRA CODE_02A013
+    BRA CODE_02A013                         ;$02A00E |
 
 CODE_02A010:
-    STZ.w ExtSprXPosSpx_175B,X
+    STZ.w ExtSprXPosSpx_175B,X              ;$02A010 |
 CODE_02A013:
-    LDY.b #$00
+    LDY.b #$00                              ;$02A013 |
     LDA.w ExtSprXSpeed_1747,X               ;$02A015 |
     BPL CODE_02A01B                         ;$02A018 |
     DEY                                     ;$02A01A |
 CODE_02A01B:
-    CLC
+    CLC                                     ;$02A01B |
     ADC.w ExtSprXPosLow_171F,X              ;$02A01C |
     STA.w ExtSprXPosLow_171F,X              ;$02A01F |
     TYA                                     ;$02A022 |
@@ -4315,20 +4315,20 @@ CODE_02A02C:
     AND.b #$40                              ;$02A037 |
     BNE ADDR_02A04F                         ;$02A039 |
 CODE_02A03B:
-    LDY.w DATA_029FA3,X
+    LDY.w DATA_029FA3,X                     ;$02A03B |
     JSR CODE_02A1A7                         ;$02A03E |
     RTS                                     ;$02A041 |
 
 CODE_02A042:
-    JSR CODE_02A02C
+    JSR CODE_02A02C                         ;$02A042 |
 CODE_02A045:
-    LDA.b #!SFXHitHead_01
+    LDA.b #!SFXHitHead_01                   ;$02A045 |
     STA.w SPCIO0_1DF9                       ;$02A047 |
     LDA.b #$0F                              ;$02A04A |
     JMP kill_extended_sprite_02A4E0         ;$02A04C |
 
 ADDR_02A04F:
-    LDY.w DATA_029FA5,X
+    LDY.w DATA_029FA5,X                     ;$02A04F |
     LDA.w ExtSprXSpeed_1747,X               ;$02A052 |
     AND.b #$80                              ;$02A055 |
     LSR                                     ;$02A057 |
@@ -4364,7 +4364,7 @@ ADDR_02A04F:
     ORA.b #$10                              ;$02A097 |
     STA.w $0303,Y                           ;$02A099 |
 ADDR_02A09C:
-    TYA
+    TYA                                     ;$02A09C |
     LSR                                     ;$02A09D |
     LSR                                     ;$02A09E |
     TAY                                     ;$02A09F |
@@ -4372,13 +4372,13 @@ ADDR_02A09C:
     STA.w OAMTileSize_0420+$40,Y            ;$02A0A2 | $0460,Y
     LDX.w CurrentSprite_15E9                ;$02A0A5 |
 return_02A0A8:
-    RTS
+    RTS                                     ;$02A0A8 |
 
 ADDR_02A0A9:
-    JMP CODE_02A211
+    JMP CODE_02A211                         ;$02A0A9 |
 
 process_fireball_02A0AC:
-    TXA
+    TXA                                     ;$02A0AC |
     EOR.b Frame_13                          ;$02A0AD |
     AND.b #$03                              ;$02A0AF |
     BNE return_02A0A8                       ;$02A0B1 |
@@ -4419,7 +4419,7 @@ process_fireball_02A0AC:
     CMP.b #$05                              ;$02A102 |
     BCC .FireRtNExtSprite                   ;$02A104 |
 .ChuckFireKill:
-    LDA.b #!SFXSpinJumpSpiky_02
+    LDA.b #!SFXSpinJumpSpiky_02             ;$02A106 |
     STA.w SPCIO0_1DF9                       ;$02A108 |
     LDA.b #!StatusFall_02                   ;$02A10B |
     STA.w SpriteStatus_14C8,X               ;$02A10D |
@@ -4433,7 +4433,7 @@ process_fireball_02A0AC:
     BRA .FireRtNExtSprite                   ;$02A122 |
 
 .TurnSpriteToCoin:
-    LDA.b #!SFXKickShell_03
+    LDA.b #!SFXKickShell_03                 ;$02A124 |
     STA.w SPCIO0_1DF9                       ;$02A126 |
     LDA.b #!Coin_21                         ;$02A129 |
     STA.b SpriteNumber_9E,X                 ;$02A12B |
@@ -4447,7 +4447,7 @@ process_fireball_02A0AC:
     EOR.b #$01                              ;$02A13E |
     STA.w SpriteDir_157C,X                  ;$02A140 |
 .FireRtNExtSprite:
-    LDY.w FireballSlot_185E
+    LDY.w FireballSlot_185E                 ;$02A143 |
     DEX                                     ;$02A146 |
     BMI .CODE_02A14C                        ;$02A147 |
     JMP .FireRtLoopStart                    ;$02A149 |
@@ -4475,13 +4475,13 @@ DATA_02A167:
     db $35,$35,$F5,$F5
 
 reznor_fireball_02A16B:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02A16B |
     BNE CODE_02A178                         ;$02A16D |
     JSR CODE_02B554                         ;$02A16F |
     JSR CODE_02B560                         ;$02A172 |
     JSR player_extspr_interaction_02A3F6    ;$02A175 |
 CODE_02A178:
-    LDA.w IRQNMICommand_0D9B
+    LDA.w IRQNMICommand_0D9B                ;$02A178 |
     BPL CODE_02A1A4                         ;$02A17B |
     JSR CODE_02A1A4                         ;$02A17D |
     LDY.w DATA_02A153,X                     ;$02A180 |
@@ -4506,9 +4506,9 @@ CODE_02A178:
     RTS                                     ;$02A1A3 |
 
 CODE_02A1A4:
-    LDY.w DATA_02A153,X
+    LDY.w DATA_02A153,X                     ;$02A1A4 |
 CODE_02A1A7:
-    LDA.w ExtSprXSpeed_1747,X
+    LDA.w ExtSprXSpeed_1747,X               ;$02A1A7 |
     AND.b #$80                              ;$02A1AA |
     EOR.b #$80                              ;$02A1AC |
     LSR                                     ;$02A1AE |
@@ -4552,7 +4552,7 @@ CODE_02A1A7:
     ORA.b #$10                              ;$02A1FF |
     STA.w $0203,Y                           ;$02A201 |
 CODE_02A204:
-    TYA
+    TYA                                     ;$02A204 |
     LSR                                     ;$02A205 |
     LSR                                     ;$02A206 |
     TAY                                     ;$02A207 |
@@ -4562,7 +4562,7 @@ CODE_02A204:
     RTS                                     ;$02A210 |
 
 CODE_02A211:
-    LDA.b #$00
+    LDA.b #$00                              ;$02A211 |
     STA.w ExtSprNumber_170B,X               ;$02A213 |
     RTS                                     ;$02A216 |
 
@@ -4570,7 +4570,7 @@ small_flame_tiles_02A217:
     db $AC,$AD
 
 flame_remnant_02A219:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02A219 |
     BNE CODE_02A22F                         ;$02A21B |
     INC.w ExtSprMisc_1765,X                 ;$02A21D |
     LDA.w ExtSprTimer_176F,X                ;$02A220 |
@@ -4581,9 +4581,9 @@ flame_remnant_02A219:
     BNE return_02A253                       ;$02A22B |
     BEQ CODE_02A232                         ;$02A22D |
 CODE_02A22F:
-    JSR player_extspr_interaction_02A3F6
+    JSR player_extspr_interaction_02A3F6    ;$02A22F |
 CODE_02A232:
-    JSR CODE_02A1A4
+    JSR CODE_02A1A4                         ;$02A232 |
     LDY.w DATA_02A153,X                     ;$02A235 |
     LDA.w ExtSprMisc_1765,X                 ;$02A238 |
     LSR                                     ;$02A23B |
@@ -4598,10 +4598,10 @@ CODE_02A232:
     STA.w $0203,Y                           ;$02A24D |
     LDX.w CurrentSprite_15E9                ;$02A250 |
 return_02A253:
-    RTS
+    RTS                                     ;$02A253 |
 
 baseball_02A254:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02A254 |
     BNE CODE_02A26A                         ;$02A256 |
     JSR CODE_02B554                         ;$02A258 |
     INC.w ExtSprMisc_1765,X                 ;$02A25B |
@@ -4610,9 +4610,9 @@ baseball_02A254:
     BNE CODE_02A267                         ;$02A262 |
     INC.w ExtSprMisc_1765,X                 ;$02A264 |
 CODE_02A267:
-    JSR player_extspr_interaction_02A3F6
+    JSR player_extspr_interaction_02A3F6    ;$02A267 |
 CODE_02A26A:
-    LDA.w ExtSprNumber_170B,X
+    LDA.w ExtSprNumber_170B,X               ;$02A26A |
     CMP.b #$0D                              ;$02A26D |
     BNE CODE_02A2C3                         ;$02A26F |
     LDA.w ExtSprXPosLow_171F,X              ;$02A271 |
@@ -4626,7 +4626,7 @@ CODE_02A26A:
     BPL CODE_02A2BF                         ;$02A283 |
     BMI return_02A2BE                       ;$02A285 |
 CODE_02A287:
-    LDY.w DATA_02A153,X
+    LDY.w DATA_02A153,X                     ;$02A287 |
     LDA $00                                 ;$02A28A |
     STA.w OAMMirror_0200,Y                  ;$02A28C |
     LDA.w ExtSprYPosLow_1715,X              ;$02A28F |
@@ -4655,21 +4655,21 @@ CODE_02A287:
     LDA.b #$00                              ;$02A2B9 |
     STA.w OAMTileSize_0420,Y                ;$02A2BB |
 return_02A2BE:
-    RTS
+    RTS                                     ;$02A2BE |
 
 CODE_02A2BF:
-    STZ.w ExtSprNumber_170B,X
+    STZ.w ExtSprNumber_170B,X               ;$02A2BF |
     RTS                                     ;$02A2C2 |
 
 CODE_02A2C3:
-    JSR CODE_02A317
+    JSR CODE_02A317                         ;$02A2C3 |
     LDA.w $0202,Y                           ;$02A2C6 |
     CMP.b #$26                              ;$02A2C9 |
     LDA.b #$80                              ;$02A2CB |
     BCS CODE_02A2D1                         ;$02A2CD |
     LDA.b #$82                              ;$02A2CF |
 CODE_02A2D1:
-    STA.w $0202,Y
+    STA.w $0202,Y                           ;$02A2D1 |
     LDA.w $0203,Y                           ;$02A2D4 |
     AND.b #$F1                              ;$02A2D7 |
     ORA.b #$02                              ;$02A2D9 |
@@ -4682,7 +4682,7 @@ hammer_gfx_prop_02A2E7:
     db $47,$47,$07,$07,$87,$87,$C7,$C7
 
 hammer_02A2EF:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02A2EF |
     BNE CODE_02A30C                         ;$02A2F1 |
     JSR CODE_02B554                         ;$02A2F3 |
     JSR CODE_02B560                         ;$02A2F6 |
@@ -4692,17 +4692,17 @@ hammer_02A2EF:
     INC.w ExtSprYSpeed_173D,X               ;$02A300 |
     INC.w ExtSprYSpeed_173D,X               ;$02A303 |
 CODE_02A306:
-    JSR player_extspr_interaction_02A3F6
+    JSR player_extspr_interaction_02A3F6    ;$02A306 |
     INC.w ExtSprMisc_1765,X                 ;$02A309 |
 CODE_02A30C:
-    LDA.w ExtSprNumber_170B,X
+    LDA.w ExtSprNumber_170B,X               ;$02A30C |
     CMP.b #$0B                              ;$02A30F |
     BNE CODE_02A317                         ;$02A311 |
     JSR CODE_02A178                         ;$02A313 |
     RTS                                     ;$02A316 |
 
 CODE_02A317:
-    JSR CODE_02A1A4
+    JSR CODE_02A1A4                         ;$02A317 |
     LDY.w DATA_02A153,X                     ;$02A31A |
     LDA.w ExtSprMisc_1765,X                 ;$02A31D |
     LSR                                     ;$02A320 |
@@ -4728,7 +4728,7 @@ CODE_02A317:
     RTS                                     ;$02A343 |
 
 CODE_02A344:
-    JMP CODE_02A211
+    JMP CODE_02A211                         ;$02A344 |
 
 dust_cloud_tiles_02A347:
     db $66,$64,$60,$62
@@ -4737,7 +4737,7 @@ DATA_02A34B:
     db $00,$40,$C0,$80
 
 smoke_pull_02A34F:
-    LDA.w ExtSprTimer_176F,X
+    LDA.w ExtSprTimer_176F,X                ;$02A34F |
     BEQ CODE_02A344                         ;$02A352 |
     LDA.w ReznorOAMIndex_140F               ;$02A354 |
     BNE CODE_02A362                         ;$02A357 |
@@ -4746,12 +4746,12 @@ smoke_pull_02A34F:
     AND.b #$40                              ;$02A35E |
     BNE ADDR_02A3B1                         ;$02A360 |
 CODE_02A362:
-    LDY.w DATA_02A153,X
+    LDY.w DATA_02A153,X                     ;$02A362 |
     CPX.b #$08                              ;$02A365 |
     BCC CODE_02A36C                         ;$02A367 |
     LDY.w DATA_029FA3,X                     ;$02A369 |
 CODE_02A36C:
-    LDA.w ExtSprXPosLow_171F,X
+    LDA.w ExtSprXPosLow_171F,X              ;$02A36C |
     SEC                                     ;$02A36F |
     SBC.b Layer1XPos_1A                     ;$02A370 |
     CMP.b #$F8                              ;$02A372 |
@@ -4787,10 +4787,10 @@ CODE_02A36C:
     RTS                                     ;$02A3AD |
 
 CODE_02A3AE:
-    JMP CODE_02A211
+    JMP CODE_02A211                         ;$02A3AE |
 
 ADDR_02A3B1:
-    LDY.w DATA_029FA5,X
+    LDY.w DATA_029FA5,X                     ;$02A3B1 |
     LDA.w ExtSprXPosLow_171F,X              ;$02A3B4 |
     SEC                                     ;$02A3B7 |
     SBC.b Layer1XPos_1A                     ;$02A3B8 |
@@ -4827,7 +4827,7 @@ ADDR_02A3B1:
     RTS                                     ;$02A3F5 |
 
 player_extspr_interaction_02A3F6:
-    LDA.w PlayerBehindNet_13F9
+    LDA.w PlayerBehindNet_13F9              ;$02A3F6 |
     EOR.w ExtSprPriority_1779,X             ;$02A3F9 |
     BNE .return_02A468                      ;$02A3FC |\
     JSL get_mario_hitbox_03B664             ;$02A3FE ||
@@ -4870,10 +4870,10 @@ player_extspr_interaction_02A3F6:
     LDA.b #$00                              ;$02A463 ||||
     STA.w ScoreSprLayer_1705,Y              ;$02A465 ||||
 .return_02A468:
-    RTS
+    RTS                                     ;$02A468 |
 
 touch_harmful_ext_sprite_02A469:
-    LDA.w StarTimer_1490
+    LDA.w StarTimer_1490                    ;$02A469 |
     BNE kill_ext_sprite_star_02A4B5         ;$02A46C |
     LDA.w RidingYoshi_187A                  ;$02A46E |
     BEQ hurt_mario_02A4AE                   ;$02A471 |
@@ -4905,14 +4905,14 @@ hurt_yoshi_02A473:
     RTS                                     ;$02A4AD |
 
 hurt_mario_02A4AE:
-    JSL hurt_mario_00F5B7
+    JSL hurt_mario_00F5B7                   ;$02A4AE |
     RTS                                     ;$02A4B2 |
 
 hurt_yoshi_x_speeds_02A4B3:
     db $10,$F0
 
 kill_ext_sprite_star_02A4B5:
-    LDA.w ExtSprNumber_170B,X
+    LDA.w ExtSprNumber_170B,X               ;$02A4B5 |
     CMP.b #!Hammer_04                       ;$02A4B8 |
     BEQ kill_extended_sprite_02A4DE         ;$02A4BA |\
     LDA.w ExtSprXPosLow_171F,X              ;$02A4BC ||
@@ -4930,9 +4930,9 @@ kill_ext_sprite_star_02A4B5:
     SBC.b #$00                              ;$02A4D9 ||
     STA.w ExtSprYPosHigh_1729,X             ;$02A4DB |/
 kill_extended_sprite_02A4DE:
-    LDA.b #$07
+    LDA.b #$07                              ;$02A4DE |
 kill_extended_sprite_02A4E0:
-    STA.w ExtSprTimer_176F,X
+    STA.w ExtSprTimer_176F,X                ;$02A4E0 |
     LDA.b #!SmokePuff_01                    ;$02A4E3 |
     STA.w ExtSprNumber_170B,x               ;$02A4E5 |
     RTS                                     ;$02A4E8 |
@@ -4956,7 +4956,7 @@ ext_clipping_height_02A50B:
 ; 0E to 12 overflow to the next code: $bc,$0b,$17,$bd,$1f
 
 get_ext_sprite_clipping_02A519:
-    LDY.w ExtSprNumber_170B,X
+    LDY.w ExtSprNumber_170B,X               ;$02A519 |
     LDA.w ExtSprXPosLow_171F,X              ;$02A51C |
     CLC                                     ;$02A51F |
     ADC.w ext_clipping_off_x_02A4E9-2,Y     ;$02A520 |
@@ -4978,7 +4978,7 @@ get_ext_sprite_clipping_02A519:
     RTS                                     ;$02A546 |
 
 get_fireball_clipping_02A547:
-    LDA.w ExtSprXPosLow_171F,Y
+    LDA.w ExtSprXPosLow_171F,Y              ;$02A547 |
     SEC                                     ;$02A54A |
     SBC.b #$02                              ;$02A54B |
     STA $00                                 ;$02A54D |
@@ -4999,7 +4999,7 @@ get_fireball_clipping_02A547:
     RTS                                     ;$02A56D |
 
 CODE_02A56E:
-    STZ $0F
+    STZ $0F                                 ;$02A56E |
     STZ $0E                                 ;$02A570 |
     STZ $0B                                 ;$02A572 |
     STZ.w SpriteBlockOffset_1694            ;$02A574 | reset scratch memory
@@ -5036,7 +5036,7 @@ CODE_02A56E:
     RTS                                     ;$02A5BB |
 
 .normal_check_02A5BC:
-    JSR CODE_02A611
+    JSR CODE_02A611                         ;$02A5BC |
     ROL $0E                                 ;$02A5BF |
     LDA.w Map16_1693                        ;$02A5C1 | possibly reads uninit $1693
     STA $0C                                 ;$02A5C4 |
@@ -5074,7 +5074,7 @@ CODE_02A56E:
     PLA                                     ;$02A608 ||
     STA.w ExtSprXPosLow_171F,X              ;$02A609 |/
 ..has_layer2_collision_02A60C
-    LDA $0E
+    LDA $0E                                 ;$02A60C |
     CMP.b #$01                              ;$02A60E |
     RTS                                     ;$02A610 |
 
@@ -5130,11 +5130,11 @@ CODE_02A611:
     BRA .process_ext_spr_map16_02A6DB       ;$02A675 |
 
 .return_02A677
-    CLC
+    CLC                                     ;$02A677 |
     RTS                                     ;$02A678 |
 
 .horizontal_level_02A679
-    LDA.w ExtSprYPosLow_1715,X
+    LDA.w ExtSprYPosLow_1715,X              ;$02A679 |
     CLC                                     ;$02A67C |
     ADC.b #$08                              ;$02A67D |
     STA.b InteractionPtYPos_98              ;$02A67F |
@@ -5182,7 +5182,7 @@ CODE_02A611:
 +   ADC $02                                 ;$02A6D7 |
     STA $06                                 ;$02A6D9 |
 .process_ext_spr_map16_02A6DB
-    LDA.b #!Bank_7E
+    LDA.b #!Bank_7E                         ;$02A6DB |
     STA $07                                 ;$02A6DD |
     LDX.w CurrentSprite_15E9                ;$02A6DF |
     LDA [$05]                               ;$02A6E2 | TODO: remove comment in portuguese
@@ -5217,15 +5217,15 @@ CODE_02A611:
     PLX                                     ;$02A724 |
     STA $0B                                 ;$02A725 |
 ..return_SEC_02A727
-    SEC
+    SEC                                     ;$02A727 |
     RTS                                     ;$02A728 |
 
 ..return_CLC_02A729
-    CLC
+    CLC                                     ;$02A729 |
     RTS                                     ;$02A72A |
 
 ..CODE_02A72B
-    LDA.b InteractionPtYPos_98
+    LDA.b InteractionPtYPos_98              ;$02A72B |
     AND.b #$0F                              ;$02A72D |
     CMP.b #$06                              ;$02A72F |
     BCS ..return_CLC_02A729                 ;$02A731 |
@@ -5233,7 +5233,7 @@ CODE_02A611:
     RTS                                     ;$02A734 |
 
 ..CODE_02A735
-    LDA.b InteractionPtYPos_98
+    LDA.b InteractionPtYPos_98              ;$02A735 |
     AND.b #$0F                              ;$02A737 |
     CMP.b #$06                              ;$02A739 |
     BCS ..return_CLC_02A729                 ;$02A73B |
@@ -5305,11 +5305,11 @@ DATA_02A7F9:
     db $FF,$00,$01
 
 load_sprites_from_level_02A7FC:
-    LDA.b Frame_13
+    LDA.b Frame_13                          ;$02A7FC |
     AND.b #$01                              ;$02A7FE |
     BNE return_02A84B                       ;$02A800 |
 CODE_02A802:
-    LDY.b Layer1ScrollDir_55
+    LDY.b Layer1ScrollDir_55                ;$02A802 |
     LDA.b ScreenMode_5B                     ;$02A804 |
     LSR                                     ;$02A806 |
     BCC CODE_02A817                         ;$02A807 |
@@ -5322,20 +5322,20 @@ CODE_02A802:
     BRA CODE_02A823                         ;$02A815 |
 
 CODE_02A817:
-    LDA.b Layer1XPos_1A
+    LDA.b Layer1XPos_1A                     ;$02A817 |
     CLC                                     ;$02A819 |
     ADC.w DATA_02A7F6,Y                     ;$02A81A |
     AND.b #$F0                              ;$02A81D |
     STA $00                                 ;$02A81F |
     LDA.b Layer1XPos_1A+1                   ;$02A821 |
 CODE_02A823:
-    ADC.w DATA_02A7F9,Y
+    ADC.w DATA_02A7F9,Y                     ;$02A823 |
     BMI return_02A84B                       ;$02A826 |
     STA $01                                 ;$02A828 |
     LDX.b #$00                              ;$02A82A |
     LDY.b #$01                              ;$02A82C |
 load_sprite_loop_strt_02A82E:
-    LDA.b [SpriteDataPtr_CE],Y
+    LDA.b [SpriteDataPtr_CE],Y              ;$02A82E |
     CMP.b #$FF                              ;$02A830 |
     BEQ return_02A84B                       ;$02A832 |
     ASL                                     ;$02A834 |
@@ -5350,16 +5350,16 @@ load_sprite_loop_strt_02A82E:
     CMP $01                                 ;$02A842 |
     BCS CODE_02A84C                         ;$02A844 |
 load_n_ext_spr_02A846:
-    INY
+    INY                                     ;$02A846 |
     INY                                     ;$02A847 |
     INX                                     ;$02A848 |
     BRA load_sprite_loop_strt_02A82E        ;$02A849 |
 
 return_02A84B:
-    RTS
+    RTS                                     ;$02A84B |
 
 CODE_02A84C:
-    BNE return_02A84B
+    BNE return_02A84B                       ;$02A84C |
     LDA.b [SpriteDataPtr_CE],Y              ;$02A84E |
     AND.b #$F0                              ;$02A850 |
     CMP $00                                 ;$02A852 |
@@ -5375,7 +5375,7 @@ CODE_02A84C:
     CMP.b #$E7                              ;$02A866 |
     BCC CODE_02A88C                         ;$02A868 |
 load_scroll_sprite_02A86A:
-    LDA.w Layer1ScrollCmd_143E
+    LDA.w Layer1ScrollCmd_143E              ;$02A86A |
     ORA.w Layer2ScrollCmd_143F              ;$02A86D |
     BNE CODE_02A88A                         ;$02A870 |
     PHY                                     ;$02A872 |
@@ -5393,10 +5393,10 @@ load_scroll_sprite_02A86A:
     PLX                                     ;$02A888 |
     PLY                                     ;$02A889 |
 CODE_02A88A:
-    BRA load_n_ext_spr_02A846
+    BRA load_n_ext_spr_02A846               ;$02A88A |
 
 CODE_02A88C:
-    CMP.b #!5Eeries_DE
+    CMP.b #!5Eeries_DE                      ;$02A88C |
     BNE CODE_02A89C                         ;$02A88E |
     PHY                                     ;$02A890 |
     PHX                                     ;$02A891 |
@@ -5406,10 +5406,10 @@ CODE_02A88C:
     PLX                                     ;$02A898 |
     PLY                                     ;$02A899 |
 CODE_02A89A:
-    BRA load_n_ext_spr_02A846
+    BRA load_n_ext_spr_02A846               ;$02A89A |
 
 CODE_02A89C:
-    CMP.b #!3GrayPlats_E0
+    CMP.b #!3GrayPlats_E0                   ;$02A89C |
     BNE CODE_02A8AC                         ;$02A89E |
     PHY                                     ;$02A8A0 |
     PHX                                     ;$02A8A1 |
@@ -5421,12 +5421,12 @@ CODE_02A89C:
     BRA CODE_02A89A                         ;$02A8AA |
 
 CODE_02A8AC:
-    CMP.b #!EerieGenerator_CB
+    CMP.b #!EerieGenerator_CB               ;$02A8AC |
     BCC CODE_02A8D4                         ;$02A8AE |
     CMP.b #!GreenShell_DA                   ;$02A8B0 |
     BCS CODE_02A8C0                         ;$02A8B2 |
 init_generator_02A8B4:
-    SEC
+    SEC                                     ;$02A8B4 |
     SBC.b #!EerieGenerator_CB               ;$02A8B5 |
     INC A                                   ;$02A8B7 |
     STA.w CurrentGenerator_18B9             ;$02A8B8 |
@@ -5434,7 +5434,7 @@ init_generator_02A8B4:
     BRA CODE_02A89A                         ;$02A8BE |
 
 CODE_02A8C0:
-    CMP.b #!BooCeiling_E1
+    CMP.b #!BooCeiling_E1                   ;$02A8C0 |
     BCC .CODE_02A8D0                        ;$02A8C2 |
     PHX                                     ;$02A8C4 |
     PHY                                     ;$02A8C5 |
@@ -5446,19 +5446,19 @@ CODE_02A8C0:
     BRA CODE_02A89A                         ;$02A8CE |
 
 .CODE_02A8D0:
-    LDA.b #!StatusCarryable_09
+    LDA.b #!StatusCarryable_09              ;$02A8D0 |
     BRA CODE_02A8DF                         ;$02A8D2 |
 
 CODE_02A8D4:
-    CMP.b #!BulletBillShooter_C9
+    CMP.b #!BulletBillShooter_C9            ;$02A8D4 |
     BCC load_normal_sprite_02A8DD           ;$02A8D6 |
     JSR load_shooter_02AB78                 ;$02A8D8 |
     BRA CODE_02A89A                         ;$02A8DB |
 
 load_normal_sprite_02A8DD:
-    LDA.b #!StatusInit_01
+    LDA.b #!StatusInit_01                   ;$02A8DD |
 CODE_02A8DF:
-    STA $04
+    STA $04                                 ;$02A8DF |
     DEY                                     ;$02A8E1 |
     STY $03                                 ;$02A8E2 |
     LDY.w SpriteMemorySetting_1692          ;$02A8E4 |
@@ -5472,7 +5472,7 @@ CODE_02A8DF:
     LDA.w sprite_slot_start1_02A7BF,Y       ;$02A8F9 |
     STA $06                                 ;$02A8FC |
 .CODE_02A8FE:
-    LDA $05
+    LDA $05                                 ;$02A8FE |
     CMP.w reserved_sprite2_02A7E4,Y         ;$02A900 |
     BNE .CODE_02A916                        ;$02A903 |
     CMP.b #!Rope_64                         ;$02A905 |
@@ -5481,13 +5481,13 @@ CODE_02A8DF:
     AND.b #$10                              ;$02A90B |
     BEQ .CODE_02A916                        ;$02A90D |
 .CODE_02A90F:
-    LDX.w sprite_slot_max2_02A799,Y
+    LDX.w sprite_slot_max2_02A799,Y         ;$02A90F |
     LDA.b #$FF                              ;$02A912 |
     STA $06                                 ;$02A914 |
 .CODE_02A916:
-    STX $0F
+    STX $0F                                 ;$02A916 |
 .CODE_02A918:
-    LDA.w SpriteStatus_14C8,X
+    LDA.w SpriteStatus_14C8,X               ;$02A918 |
     BEQ .CODE_02A93C                        ;$02A91B |
     DEX                                     ;$02A91D |
     CPX $06                                 ;$02A91E |
@@ -5497,19 +5497,19 @@ CODE_02A8DF:
     BNE .CODE_02A936                        ;$02A926 |
     LDX $0F                                 ;$02A928 |
 .ADDR_02A92A:
-    LDA.w dpmksPiS_167A,X
+    LDA.w dpmksPiS_167A,X                   ;$02A92A |
     AND.b #$02                              ;$02A92D |
     BEQ .CODE_02A93C                        ;$02A92F |
     DEX                                     ;$02A931 |
     CPX $06                                 ;$02A932 |
     BNE .ADDR_02A92A                        ;$02A934 |
 .CODE_02A936:
-    LDX $02
+    LDX $02                                 ;$02A936 |
     STZ.w SpriteLoadStatus_1938,X           ;$02A938 |
     RTS                                     ;$02A93B |
 
 .CODE_02A93C:
-    LDY $03
+    LDY $03                                 ;$02A93C |
     LDA.b ScreenMode_5B                     ;$02A93E |
     LSR                                     ;$02A940 |
     BCC .CODE_02A95B                        ;$02A941 |
@@ -5527,7 +5527,7 @@ CODE_02A8DF:
     BRA .CODE_02A971                        ;$02A959 |
 
 .CODE_02A95B:
-    LDA.b [SpriteDataPtr_CE],Y
+    LDA.b [SpriteDataPtr_CE],Y              ;$02A95B |
     PHA                                     ;$02A95D |
     AND.b #$F0                              ;$02A95E |
     STA.b SpriteYPosLow_D8,X                ;$02A960 |
@@ -5539,7 +5539,7 @@ CODE_02A8DF:
     LDA $01                                 ;$02A96C |
     STA.w SpriteXPosHigh_14E0,X             ;$02A96E |
 .CODE_02A971:
-    INY
+    INY                                     ;$02A971 |
     INY                                     ;$02A972 |
     LDA $04                                 ;$02A973 |
     STA.w SpriteStatus_14C8,X               ;$02A975 |
@@ -5558,11 +5558,11 @@ CODE_02A8DF:
     BNE .CODE_02A990                        ;$02A98C |
     LDA.b #!YellowShell_07                  ;$02A98E |
 .CODE_02A990:
-    CMP.b #!RedShell_05
+    CMP.b #!RedShell_05                     ;$02A990 |
     BNE .CODE_02A996                        ;$02A992 |
     LDA.b #!BlueShell_06                    ;$02A994 |
 .CODE_02A996:
-    STA.b SpriteNumber_9E,X
+    STA.b SpriteNumber_9E,X                 ;$02A996 |
     PLY                                     ;$02A998 |
     LDA $02                                 ;$02A999 |
     STA.w SpriteLoadIndex_161A,X            ;$02A99B |
@@ -5587,9 +5587,9 @@ CODE_02A8DF:
     BRA .init_silver_coin_02A9CD            ;$02A9C7 |/
 
 .dont_turn_into_coin_02A9C9:
-    JSL init_sprite_tables_07F7D2
+    JSL init_sprite_tables_07F7D2           ;$02A9C9 |
 .init_silver_coin_02A9CD:
-    LDA.b #$01
+    LDA.b #$01                              ;$02A9CD |
     STA.w SpriteOffscreenX_15A0,X           ;$02A9CF |
     LDA.b #$04                              ;$02A9D2 |
     STA.w SpriteDisableTimer_1FE2,X         ;$02A9D4 |
@@ -5599,12 +5599,12 @@ CODE_02A8DF:
     JMP load_sprite_loop_strt_02A82E        ;$02A9DB |
 
 find_free_slot_low_pri_02A9DE:
-    LDA.b #$02
+    LDA.b #$02                              ;$02A9DE |
     STA $0E                                 ;$02A9E0 |
     BRA CODE_02A9E6                         ;$02A9E2 |
 
 find_free_spr_slot_02A9E4:
-    STZ $0E
+    STZ $0E                                 ;$02A9E4 |
 CODE_02A9E6:
     PHB
     PHK                                     ;$02A9E7 |
@@ -5615,7 +5615,7 @@ CODE_02A9E6:
     RTL                                     ;$02A9EE |
 
 find_free_slot_rt_02A9EF:
-    LDY.w SpriteMemorySetting_1692
+    LDY.w SpriteMemorySetting_1692          ;$02A9EF |
     LDA.w sprite_slot_start_02A7AC,Y        ;$02A9F2 |
     STA $0F                                 ;$02A9F5 |
     LDA.w sprite_slot_max_02A773,Y          ;$02A9F7 |
@@ -5623,14 +5623,14 @@ find_free_slot_rt_02A9EF:
     SBC $0E                                 ;$02A9FB |
     TAY                                     ;$02A9FD |
 CODE_02A9FE:
-    LDA.w SpriteStatus_14C8,Y
+    LDA.w SpriteStatus_14C8,Y               ;$02A9FE |
     BEQ return_02AA0A                       ;$02AA01 |
     DEY                                     ;$02AA03 |
     CPY $0F                                 ;$02AA04 |
     BNE CODE_02A9FE                         ;$02AA06 |
     LDY.b #$FF                              ;$02AA08 |
 return_02AA0A:
-    RTS
+    RTS                                     ;$02AA0A |
 
 DATA_02AA0B:
     db $31,$71,$A1,$43,$93,$C3,$14,$65
@@ -5644,7 +5644,7 @@ DATA_02AA1F:
 
     LDX.b #$0E                              ;$02AA33 |
 ADDR_02AA35:
-    STZ.w ClusterSprMisc_1E66,X
+    STZ.w ClusterSprMisc_1E66,X             ;$02AA35 |
     STZ.w ClusterSprMisc_0F86,X             ;$02AA38 |
     LDA.b #$08                              ;$02AA3B |
     STA.w ClusterSprNumber_1892,X           ;$02AA3D |
@@ -5672,11 +5672,11 @@ DATA_02AA68:
     db $50,$90,$D0,$10
 
 CODE_02AA6C:
-    LDA.b #!StatusMouth_07
+    LDA.b #!StatusMouth_07                  ;$02AA6C |
     STA.w SpriteStatus_14C8+3               ;$02AA6E | NOTE: hardcoded slot 3
     LDX.b #$03                              ;$02AA71 |
 CODE_02AA73:
-    LDA.b #$05
+    LDA.b #$05                              ;$02AA73 |
     STA.w ClusterSprNumber_1892,X           ;$02AA75 |
     LDA.w DATA_02AA68,X                     ;$02AA78 |
     STA.w ClusterSprXPosLow_1E16,X          ;$02AA7B |
@@ -5691,10 +5691,10 @@ CODE_02AA73:
     RTS                                     ;$02AA8C |
 
 CODE_02AA8D:
-    STZ.w BooCloudTimer_190A
+    STZ.w BooCloudTimer_190A                ;$02AA8D |
     LDX.b #$13                              ;$02AA90 |
 CODE_02AA92:
-    LDA.b #$07
+    LDA.b #$07                              ;$02AA92 |
     STA.w ClusterSprNumber_1892,X           ;$02AA94 |
     LDA.w DATA_02AA0B,X                     ;$02AA97 |
     PHA                                     ;$02AA9A |
@@ -5724,7 +5724,7 @@ DATA_02AABD:
     db $4C,$33,$AA
 
 CODE_02AAC0:
-    LDY.b #$01
+    LDY.b #$01                              ;$02AAC0 |
     STY.w RunClusterSprites_18B8            ;$02AAC2 |
     CMP.b #$E4                              ;$02AAC5 |
     BEQ DATA_02AABD                         ;$02AAC7 |
@@ -5736,7 +5736,7 @@ CODE_02AAC0:
     BCS CODE_02AB11                         ;$02AAD3 |
     LDX.b #$13                              ;$02AAD5 |
 CODE_02AAD7:
-    STZ.w ClusterSprMisc_1E66,X
+    STZ.w ClusterSprMisc_1E66,X             ;$02AAD7 |
     STZ.w ClusterSprMisc_0F86,X             ;$02AADA |
     LDA.b #$03                              ;$02AADD |
     STA.w ClusterSprNumber_1892,X           ;$02AADF |
@@ -5763,7 +5763,7 @@ CODE_02AAD7:
     RTS                                     ;$02AB10 |
 
 CODE_02AB11:
-    LDY.w BooRingIndex_18BA
+    LDY.w BooRingIndex_18BA                 ;$02AB11 |
     CPY.b #$02                              ;$02AB14 |
     BCS return_02AB77                       ;$02AB16 |
     LDY.b #$01                              ;$02AB18 |
@@ -5771,12 +5771,12 @@ CODE_02AB11:
     BEQ CODE_02AB20                         ;$02AB1C |
     LDY.b #$FF                              ;$02AB1E |
 CODE_02AB20:
-    STY $0F
+    STY $0F                                 ;$02AB20 |
     LDA.b #$09                              ;$02AB22 |
     STA $0E                                 ;$02AB24 |
     LDX.b #$13                              ;$02AB26 |
 CODE_02AB28:
-    LDA.w ClusterSprNumber_1892,X
+    LDA.w ClusterSprNumber_1892,X           ;$02AB28 |
     BNE CODE_02AB71                         ;$02AB2B |
     LDA.b #$04                              ;$02AB2D |
     STA.w ClusterSprNumber_1892,X           ;$02AB2F |
@@ -5806,24 +5806,24 @@ CODE_02AB28:
     LDA $02                                 ;$02AB68 |
     STA.w BooRingLoadIndex_0FBC,Y           ;$02AB6A |
 CODE_02AB6D:
-    DEC $0E
+    DEC $0E                                 ;$02AB6D |
     BMI CODE_02AB74                         ;$02AB6F |
 CODE_02AB71:
-    DEX
+    DEX                                     ;$02AB71 |
     BPL CODE_02AB28                         ;$02AB72 |
 CODE_02AB74:
-    INC.w BooRingIndex_18BA
+    INC.w BooRingIndex_18BA                 ;$02AB74 |
 return_02AB77:
-    RTS
+    RTS                                     ;$02AB77 |
 
 load_shooter_02AB78:
-    STX $02
+    STX $02                                 ;$02AB78 |
     DEY                                     ;$02AB7A |
     STY $03                                 ;$02AB7B |
     STA $04                                 ;$02AB7D |
     LDX.b #$07                              ;$02AB7F |
 CODE_02AB81:
-    LDA.w ShooterNumber_1783,X
+    LDA.w ShooterNumber_1783,X              ;$02AB81 |
     BEQ CODE_02AB9E                         ;$02AB84 |
     DEX                                     ;$02AB86 |
     BPL CODE_02AB81                         ;$02AB87 |
@@ -5832,12 +5832,12 @@ CODE_02AB81:
     LDA.b #$07                              ;$02AB8E |
     STA.w ShooterSlotIdx_18FF               ;$02AB90 |
 CODE_02AB93:
-    LDX.w ShooterSlotIdx_18FF
+    LDX.w ShooterSlotIdx_18FF               ;$02AB93 |
     LDY.w ShooterLoadIndex_17B3,X           ;$02AB96 |
     LDA.b #!Respawn_00                      ;$02AB99 |
     STA.w SpriteLoadStatus_1938,Y           ;$02AB9B |
 CODE_02AB9E:
-    LDY $03
+    LDY $03                                 ;$02AB9E |
     LDA $04                                 ;$02ABA0 |
     SEC                                     ;$02ABA2 |
     SBC.b #$C8                              ;$02ABA3 |
@@ -5859,7 +5859,7 @@ CODE_02AB9E:
     BRA CODE_02ABDF                         ;$02ABC5 |
 
 CODE_02ABC7:
-    LDA.b [SpriteDataPtr_CE],Y
+    LDA.b [SpriteDataPtr_CE],Y              ;$02ABC7 |
     PHA                                     ;$02ABC9 |
     AND.b #$F0                              ;$02ABCA |
     STA.w ShooterYPosLow_178B,X             ;$02ABCC |
@@ -5871,7 +5871,7 @@ CODE_02ABC7:
     LDA $01                                 ;$02ABDA |
     STA.w ShooterXPosHigh_17A3,X            ;$02ABDC |
 CODE_02ABDF:
-    LDA $02
+    LDA $02                                 ;$02ABDF |
     STA.w ShooterLoadIndex_17B3,X           ;$02ABE1 |
     LDA.b #$10                              ;$02ABE4 |
     STA.w ShooterTimer_17AB,X               ;$02ABE6 |
@@ -5883,7 +5883,7 @@ CODE_02ABDF:
     JMP load_sprite_loop_strt_02A82E        ;$02ABEF |
 
 carry_sprite_and_erase_data_02ABF2:
-    LDX.b #$3F
+    LDX.b #$3F                              ;$02ABF2 |
 -   STZ.w SpriteLoadStatus_1938,X           ;$02ABF4 |\ set first 96 sprites to reload in a room
     DEX                                     ;$02ABF7 ||
     BPL -                                   ;$02ABF8 |/
@@ -5891,7 +5891,7 @@ carry_sprite_and_erase_data_02ABF2:
     STA $00                                 ;$02ABFC | $00: last carried sprite slot
     LDX.b #$0B                              ;$02ABFE | X: sprite slot
 .loop_02AC00:
-    LDA.b #!NoRespawn_FF
+    LDA.b #!NoRespawn_FF                    ;$02AC00 |
     STA.w SpriteLoadIndex_161A,X            ;$02AC02 |
     LDA.w SpriteStatus_14C8,X               ;$02AC05 |
     CMP.b #!StatusCarried_0B                ;$02AC08 |
@@ -5937,7 +5937,7 @@ carry_sprite_and_erase_data_02ABF2:
     RTS                                     ;$02AC5B |
 
 load_nearby_sprites_02AC5C:
-    LDA.b ScreenMode_5B
+    LDA.b ScreenMode_5B                     ;$02AC5C |
     LSR                                     ;$02AC5E |
     BCC .horizontal_layer1_02ACA1           ;$02AC5F |
     LDA.b Layer1ScrollDir_55                ;$02AC61 |
@@ -5976,7 +5976,7 @@ load_nearby_sprites_02AC5C:
     RTS                                     ;$02ACA0 |
 
 .horizontal_layer1_02ACA1:
-    LDA.b Layer1ScrollDir_55
+    LDA.b Layer1ScrollDir_55                ;$02ACA1 |
     PHA                                     ;$02ACA3 |
     LDA.b #!ScrollLoading_01                ;$02ACA4 |
     STA.b Layer1ScrollDir_55                ;$02ACA6 |
@@ -6019,7 +6019,7 @@ CODE_02ACE1:
 give_points_02ACE5:
     PHX
 CODE_02ACE6:
-    CLC
+    CLC                                     ;$02ACE6 |
     ADC.b #$05                              ;$02ACE7 |
     JSL CODE_02ACEF                         ;$02ACE9 |
     PLX                                     ;$02ACED |
@@ -6051,7 +6051,7 @@ CODE_02ACEF:
     ADC.b #$00                              ;$02AD1D |
     STA.w ScoreSprYPosHigh_16F9,Y           ;$02AD1F |
 CODE_02AD22:
-    LDA.b SpriteXPosLow_E4,X
+    LDA.b SpriteXPosLow_E4,X                ;$02AD22 |
     STA.w ScoreSprXPosLow_16ED,Y            ;$02AD24 |
     LDA.w SpriteXPosHigh_14E0,X             ;$02AD27 |
     STA.w ScoreSprXPosHigh_16F3,Y           ;$02AD2A |
@@ -6061,7 +6061,7 @@ CODE_02AD22:
     RTL                                     ;$02AD33 |
 
 get_score_sprite_slot_02AD34:
-    LDY.b #$05
+    LDY.b #$05                              ;$02AD34 |
 -   LDA.w ScoreSprNumber_16E1,Y             ;$02AD36 |
     BEQ ++                                  ;$02AD39 |
     DEY                                     ;$02AD3B |
@@ -6100,7 +6100,7 @@ DATA_02AD9E:
     db $B0,$B8,$C0,$C8,$D0,$D8
 
 score_sprites_02ADA4:
-    BIT.w IRQNMICommand_0D9B
+    BIT.w IRQNMICommand_0D9B                ;$02ADA4 |
     BVC +                                   ;$02ADA7 |
     LDA.w IRQNMICommand_0D9B                ;$02ADA9 |
     CMP.b #!IRQNMIBowser_C1                 ;$02ADAC |
@@ -6116,10 +6116,10 @@ score_sprites_02ADA4:
 +   DEX                                     ;$02ADC5 ||
     BPL -                                   ;$02ADC6 |/
 .return_02ADC8:
-    RTS
+    RTS                                     ;$02ADC8 |
 
 handle_score_sprite_02ADC9:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02ADC9 |
     BEQ +                                   ;$02ADCA |
     JMP CODE_02AE5B                         ;$02ADCD |
 +   LDA.w ScoreSprTimer_16FF,X              ;$02ADD0 |
@@ -6152,7 +6152,7 @@ CODE_02ADE4:
     BRA CODE_02AE12                         ;$02AE01 |
 
 CODE_02AE03:
-    LDA.w $ADCC,Y
+    LDA.w $ADCC,Y                           ;$02AE03 |
     CLC                                     ;$02AE06 |
     ADC.w GivePlayerLives_18E4              ;$02AE07 |
     STA.w GivePlayerLives_18E4              ;$02AE0A |
@@ -6160,7 +6160,7 @@ CODE_02AE03:
     BRA CODE_02AE35                         ;$02AE10 |
 
 CODE_02AE12:
-    LDA.w CurrentPlayer_0DB3
+    LDA.w CurrentPlayer_0DB3                ;$02AE12 |
     ASL                                     ;$02AE15 |
     ADC.w CurrentPlayer_0DB3                ;$02AE16 |
     TAX                                     ;$02AE19 |
@@ -6175,9 +6175,9 @@ CODE_02AE12:
     ADC.b #$00                              ;$02AE30 |
     STA.w PlayerScore_0F34+2,X              ;$02AE32 |
 CODE_02AE35:
-    LDX.w CurrentSprite_15E9
+    LDX.w CurrentSprite_15E9                ;$02AE35 |
 CODE_02AE38:
-    LDA.w ScoreSprTimer_16FF,X
+    LDA.w ScoreSprTimer_16FF,X              ;$02AE38 |
     LSR                                     ;$02AE3B |
     LSR                                     ;$02AE3C |
     LSR                                     ;$02AE3D |
@@ -6197,7 +6197,7 @@ CODE_02AE38:
     BNE CODE_02AE5B                         ;$02AE56 |
     DEC.w ScoreSprYPosHigh_16F9,X           ;$02AE58 |
 CODE_02AE5B:
-    LDA.w ScoreSprLayer_1705,X
+    LDA.w ScoreSprLayer_1705,X              ;$02AE5B |
     ASL                                     ;$02AE5E |
     ASL                                     ;$02AE5F |
     TAY                                     ;$02AE60 |
@@ -6233,7 +6233,7 @@ CODE_02AE5B:
     BVC CODE_02AEA5                         ;$02AEA1 |
     LDY.b #$04                              ;$02AEA3 |
 CODE_02AEA5:
-    LDA.w ScoreSprYPosLow_16E7,X
+    LDA.w ScoreSprYPosLow_16E7,X            ;$02AEA5 |
     SEC                                     ;$02AEA8 |
     SBC $02                                 ;$02AEA9 |
     STA.w $0201,Y                           ;$02AEAB |
@@ -6275,10 +6275,10 @@ CODE_02AEDF:
     CMP.b #$11                              ;$02AEF7 |
     BCS ADDR_02AEFC                         ;$02AEF9 |
 return_02AEFB:
-    RTS
+    RTS                                     ;$02AEFB |
 
 ADDR_02AEFC:
-    LDY.b #$4C
+    LDY.b #$4C                              ;$02AEFC |
     LDA.w ScoreSprXPosLow_16ED,X            ;$02AEFE |
     SEC                                     ;$02AF01 |
     SBC $04                                 ;$02AF02 |
@@ -6312,7 +6312,7 @@ DATA_02AF30:
     db $00,$00,$01
 
 load3_platforms_02AF33:
-    LDY $03
+    LDY $03                                 ;$02AF33 |
     LDA.b [SpriteDataPtr_CE],Y              ;$02AF35 |
     PHA                                     ;$02AF37 |
     AND.b #$F0                              ;$02AF38 |
@@ -6323,7 +6323,7 @@ load3_platforms_02AF33:
     LDA.b #$02                              ;$02AF41 |
     STA $04                                 ;$02AF43 |
 CODE_02AF45:
-    JSL find_free_spr_slot_02A9E4
+    JSL find_free_spr_slot_02A9E4           ;$02AF45 |
     BMI return_02AF86                       ;$02AF49 |
     TYX                                     ;$02AF4B |
     LDA.b #!StatusInit_01                   ;$02AF4C |
@@ -6349,10 +6349,10 @@ CODE_02AF45:
     LDA $02                                 ;$02AF7D |
     STA.w SpriteLoadIndex_161A,X            ;$02AF7F |
 CODE_02AF82:
-    DEC $04
+    DEC $04                                 ;$02AF82 |
     BPL CODE_02AF45                         ;$02AF84 |
 return_02AF86:
-    RTS
+    RTS                                     ;$02AF86 |
 
 eerie_group_disp_x_lo_02AF87:
     db $E0,$F0,$00,$10,$20
@@ -6370,7 +6370,7 @@ eerie_group_speed_x_02AF9B:
     db $10,$F0
 
 load5_eeries_02AF9D:
-    LDY $03
+    LDY $03                                 ;$02AF9D |
     LDA.b [SpriteDataPtr_CE],Y              ;$02AF9F |
     PHA                                     ;$02AFA1 |
     AND.b #$F0                              ;$02AFA2 |
@@ -6381,7 +6381,7 @@ load5_eeries_02AF9D:
     LDA.b #$04                              ;$02AFAB |
     STA $04                                 ;$02AFAD |
 CODE_02AFAF:
-    JSL find_free_spr_slot_02A9E4
+    JSL find_free_spr_slot_02A9E4           ;$02AFAF |
     BMI return_02AFFD                       ;$02AFB3 |
     TYX                                     ;$02AFB5 |
     LDA.b #!StatusNormal_08                 ;$02AFB6 |
@@ -6410,16 +6410,16 @@ CODE_02AFAF:
     LDA $02                                 ;$02AFEC |
     STA.w SpriteLoadIndex_161A,X            ;$02AFEE |
 CODE_02AFF1:
-    JSR get_player_spr_relative_x_02848D
+    JSR get_player_spr_relative_x_02848D    ;$02AFF1 |
     LDA.w eerie_group_speed_x_02AF9B,Y      ;$02AFF4 |
     STA.b SpriteXSpeed_B6,X                 ;$02AFF7 |
     DEC $04                                 ;$02AFF9 |
     BPL CODE_02AFAF                         ;$02AFFB |
 return_02AFFD:
-    RTS
+    RTS                                     ;$02AFFD |
 
 handle_sprite_generator_02AFFD:
-    LDA.w CurrentGenerator_18B9
+    LDA.w CurrentGenerator_18B9             ;$02AFFE |
     BEQ .return_02B02A                      ;$02B001 |
     LDY.b SpriteLock_9D                     ;$02B003 |
     BNE .return_02B02A                      ;$02B005 |
@@ -6444,19 +6444,19 @@ handle_sprite_generator_02AFFD:
     dw turn_off_generators_02B032           ;$02B028 | E: D9 Turn Off Generators
 
 .return_02B02A:
-    RTS
+    RTS                                     ;$02B02A |
 
 turn_off_gen2_02B02B:
-    INC.w SpriteWillAppear_18BF
+    INC.w SpriteWillAppear_18BF             ;$02B02B |
     STZ.w SpriteRespawnTimer_18C0           ;$02B02E |
     RTS                                     ;$02B031 |
 
 turn_off_generators_02B032:
-    STZ.w CurrentGenerator_18B9
+    STZ.w CurrentGenerator_18B9             ;$02B032 |
     RTS                                     ;$02B035 |
 
 generate_fire_02B036:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02B036 |
     AND.b #$7F                              ;$02B038 |
     BNE return_02B07B                       ;$02B03A |
     JSL find_free_slot_low_pri_02A9DE       ;$02B03C |
@@ -6487,10 +6487,10 @@ generate_fire_02B036:
     STA.w SpriteXPosHigh_14E0,X             ;$02B075 |
     INC.w SpriteDir_157C,X                  ;$02B078 |
 return_02B07B:
-    RTS
+    RTS                                     ;$02B07B |
 
 generate_bullet_02B07C:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02B07C |
     AND.b #$7F                              ;$02B07E |
     BNE return_02B0C8                       ;$02B080 |
     JSL find_free_slot_low_pri_02A9DE       ;$02B082 |
@@ -6521,20 +6521,20 @@ generate_bullet_02B07C:
     ADC.w DATA_02B1B8,Y                     ;$02B0B8 |
     STA.b SpriteXPosLow_E4,X                ;$02B0BB |
 CODE_02B0BD:
-    LDA.b Layer1XPos_1A+1
+    LDA.b Layer1XPos_1A+1                   ;$02B0BD |
 CODE_02B0BF:
-    ADC.w DATA_02B1BA,Y
+    ADC.w DATA_02B1BA,Y                     ;$02B0BF |
     STA.w SpriteXPosHigh_14E0,X             ;$02B0C2 |
     TYA                                     ;$02B0C5 |
     STA.b SpritePhase_C2,X                  ;$02B0C6 |
 return_02B0C8:
-    RTS
+    RTS                                     ;$02B0C8 |
 
 DATA_02B0C9:
     db $04,$08,$04,$03
 
 gen_multi_bullets_02B0CD:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02B0CD |
     LSR                                     ;$02B0CF |
     BCS return_02B0F9                       ;$02B0D0 |
     LDA.w DiagonalBulletTimer_18FE          ;$02B0D2 |
@@ -6556,7 +6556,7 @@ CODE_02B0EF:
     DEX                                     ;$02B0F6 |
     BPL CODE_02B0EF                         ;$02B0F7 |
 return_02B0F9:
-    RTS
+    RTS                                     ;$02B0F9 |
 
 DATA_02B0FA:
     db $00,$00,$40,$C0,$F0,$00,$00,$F0
@@ -6571,7 +6571,7 @@ DATA_02B10C:
     db $06
 
 CODE_02B115:
-    JSL find_free_slot_low_pri_02A9DE
+    JSL find_free_slot_low_pri_02A9DE       ;$02B115 |
     BMI return_02B152                       ;$02B119 |
     LDA.b #!BulletBill_1C                   ;$02B11B |
     STA.w SpriteNumber_9E,Y                 ;$02B11D |
@@ -6597,7 +6597,7 @@ CODE_02B115:
     LDA.w DATA_02B10C,X                     ;$02B14C |
     STA.w SpritePhase_C2,y                  ;$02B14F |
 return_02B152:
-    RTS
+    RTS                                     ;$02B152 |
 
 DATA_02B153:
     db $10,$18,$20,$28
@@ -6606,7 +6606,7 @@ DATA_02B157:
     db $18,$1A,$1C,$1E
 
 generate_fish_02B15B:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02B15B |
     AND.b #$1F                              ;$02B15D |
     BNE return_02B1B7                       ;$02B15F |
     JSL find_free_slot_low_pri_02A9DE       ;$02B161 |
@@ -6635,7 +6635,7 @@ generate_fish_02B15B:
     BPL CODE_02B196                         ;$02B192 |
     EOR.b #$FF                              ;$02B194 |
 CODE_02B196:
-    CLC
+    CLC                                     ;$02B196 |
     ADC.b Layer1XPos_1A                     ;$02B197 |
     STA.b SpriteXPosLow_E4,X                ;$02B199 |
     LDA.b Layer1XPos_1A+1                   ;$02B19B |
@@ -6650,11 +6650,11 @@ CODE_02B196:
     EOR.b #$FF                              ;$02B1AE |
     INC A                                   ;$02B1B0 |
 CODE_02B1B1:
-    STA.b SpriteXSpeed_B6,X
+    STA.b SpriteXSpeed_B6,X                 ;$02B1B1 |
     LDA.b #$B8                              ;$02B1B3 |
     STA.b SpriteYSpeed_AA,X                 ;$02B1B5 |
 return_02B1B7:
-    RTS
+    RTS                                     ;$02B1B7 |
 
 DATA_02B1B8:
     db $E0,$10
@@ -6663,7 +6663,7 @@ DATA_02B1BA:
     db $FF,$01
 
 gen_super_koopa_02B1BC:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02B1BC |
     AND.b #$3F                              ;$02B1BE |
     BNE return_02B206                       ;$02B1C0 |
     JSL find_free_slot_low_pri_02A9DE       ;$02B1C2 |
@@ -6698,10 +6698,10 @@ gen_super_koopa_02B1BC:
     TYA                                     ;$02B202 |
     STA.w SpriteDir_157C,X                  ;$02B203 |
 return_02B206:
-    RTS
+    RTS                                     ;$02B206 |
 
 generate_bubble_02B207:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02B207 |
     AND.b #$7F                              ;$02B209 |
     BNE return_02B259                       ;$02B20B |
     JSL find_free_slot_low_pri_02A9DE       ;$02B20D |
@@ -6739,7 +6739,7 @@ generate_bubble_02B207:
     LDA.w DATA_02B25A,Y                     ;$02B254 |
     STA.b SpritePhase_C2,X                  ;$02B257 |
 return_02B259:
-    RTS
+    RTS                                     ;$02B259 |
 
 DATA_02B25A:
     db $00
@@ -6760,7 +6760,7 @@ DATA_02B265:
     db $E0,$00,$10,$04,$09,$FF,$04
 
 generate_dolphin_02B26C:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02B26C |
     AND.b #$1F                              ;$02B26E |
     BNE return_02B2CF                       ;$02B270 |
     LDY.w CurrentGenerator_18B9             ;$02B272 |
@@ -6768,7 +6768,7 @@ generate_dolphin_02B26C:
     LDA.w DATA_02B265,Y                     ;$02B278 |
     STA $00                                 ;$02B27B |
 CODE_02B27D:
-    LDA.w SpriteStatus_14C8,X
+    LDA.w SpriteStatus_14C8,X               ;$02B27D |
     BEQ CODE_02B288                         ;$02B280 |
     DEX                                     ;$02B282 |
     CPX $00                                 ;$02B283 |
@@ -6776,7 +6776,7 @@ CODE_02B27D:
     RTS                                     ;$02B287 |
 
 CODE_02B288:
-    LDA.b #!StatusNormal_08
+    LDA.b #!StatusNormal_08                 ;$02B288 |
     STA.w SpriteStatus_14C8,X               ;$02B28A |
     LDA.b #!DolphinLong_41                  ;$02B28D |
     STA.b SpriteNumber_9E,X                 ;$02B28F |
@@ -6806,7 +6806,7 @@ CODE_02B288:
     STA.b SpriteXSpeed_B6,X                 ;$02B2CA |
     INC.w Sprite_151C,X                     ;$02B2CC |
 return_02B2CF:
-    RTS
+    RTS                                     ;$02B2CF |
 
 DATA_02B2D0:
     db $F0,$FF
@@ -6818,7 +6818,7 @@ DATA_02B2D4:
     db $10,$F0
 
 generate_eerie_02B2D6:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02B2D6 |
     AND.b #$3F                              ;$02B2D8 |
     BNE return_02B31E                       ;$02B2DA |
     JSL find_free_slot_low_pri_02A9DE       ;$02B2DC |
@@ -6850,7 +6850,7 @@ generate_eerie_02B2D6:
     LDA.w DATA_02B2D4,Y                     ;$02B319 |
     STA.b SpriteXSpeed_B6,X                 ;$02B31C |
 return_02B31E:
-    RTS
+    RTS                                     ;$02B31E |
 
 sprite_ids_02B31F:
     db !ParaGoomba_3F
@@ -6864,7 +6864,7 @@ DATA_02B325:
     db $FA,$FB,$FC,$FD
 
 gen_para_enemy_02B329:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02B329 |
     AND.b #$7F                              ;$02B32B |
     BNE return_02B386                       ;$02B32D |
     JSL find_free_slot_low_pri_02A9DE       ;$02B32F |
@@ -6911,14 +6911,14 @@ gen_para_enemy_02B329:
     ADC.b #$00                              ;$02B381 |
     STA.w SpriteXPosHigh_14E0,X             ;$02B383 |
 return_02B386:
-    RTS
+    RTS                                     ;$02B386 |
 
 shooter_sprites_02B387:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02B387 |
     BNE return_02B3AA                       ;$02B389 |
     LDX.b #$07                              ;$02B38B |
 CODE_02B38D:
-    STX.w CurrentSprite_15E9
+    STX.w CurrentSprite_15E9                ;$02B38D |
     LDA.w ShooterNumber_1783,X              ;$02B390 |
     BEQ CODE_02B3A7                         ;$02B393 |
     LDY.w ShooterTimer_17AB,X               ;$02B395 |
@@ -6931,15 +6931,15 @@ CODE_02B38D:
 CODE_02B3A3:
     PLA
 CODE_02B3A4:
-    JSR CODE_02B3AB
+    JSR CODE_02B3AB                         ;$02B3A4 |
 CODE_02B3A7:
-    DEX
+    DEX                                     ;$02B3A7 |
     BPL CODE_02B38D                         ;$02B3A8 |
 return_02B3AA:
-    RTS
+    RTS                                     ;$02B3AA |
 
 CODE_02B3AB:
-    DEC A
+    DEC A                                   ;$02B3AB |
     JSL execute_pointer_0086DF              ;$02B3AC |
 
 .ShooterPtrs:
@@ -6948,7 +6948,7 @@ CODE_02B3AB:
     dw return_02B3AA                        ;$02B3B4 | 3 (not possible)
 
 launch_torpedo_02B3B6:
-    LDA.w ShooterTimer_17AB,X
+    LDA.w ShooterTimer_17AB,X               ;$02B3B6 |
     BNE return_02B42C                       ;$02B3B9 |
     LDA.b #$50                              ;$02B3BB |
     STA.w ShooterTimer_17AB,X               ;$02B3BD |
@@ -6995,15 +6995,15 @@ launch_torpedo_02B3B6:
     PLX                                     ;$02B421 |
     LDY.b #$07                              ;$02B422 |
 CODE_02B424:
-    LDA.w ExtSprNumber_170B,Y
+    LDA.w ExtSprNumber_170B,Y               ;$02B424 |
     BEQ CODE_02B42D                         ;$02B427 |
     DEY                                     ;$02B429 |
     BPL CODE_02B424                         ;$02B42A |
 return_02B42C:
-    RTS
+    RTS                                     ;$02B42C |
 
 CODE_02B42D:
-    LDA.b #$08
+    LDA.b #$08                              ;$02B42D |
     STA.w ExtSprNumber_170B,Y               ;$02B42F |
     LDA.w ShooterXPosLow_179B,X             ;$02B432 |
     CLC                                     ;$02B435 |
@@ -7032,7 +7032,7 @@ DATA_02B464:
     db $01,$FF
 
 shoot_bullet_02B466:
-    LDA.w ShooterTimer_17AB,X
+    LDA.w ShooterTimer_17AB,X               ;$02B466 |
     BNE return_02B4DD                       ;$02B469 |
     LDA.b #$60                              ;$02B46B |
     STA.w ShooterTimer_17AB,X               ;$02B46D |
@@ -7084,12 +7084,12 @@ shoot_bullet_02B466:
     PLX                                     ;$02B4D9 |
     JSR show_shooter_smoke_02B4DE           ;$02B4DA |
 return_02B4DD:
-    RTS
+    RTS                                     ;$02B4DD |
 
 show_shooter_smoke_02B4DE:
-    LDY.b #$03
+    LDY.b #$03                              ;$02B4DE |
 find_free_smoke_slot_02B4E0:
-    LDA.w SmokeSprNumber_17C0,Y
+    LDA.w SmokeSprNumber_17C0,Y             ;$02B4E0 |
     BEQ set_shooter_smoke_02B4EB            ;$02B4E3 |
     DEY                                     ;$02B4E5 |
     BPL find_free_smoke_slot_02B4E0         ;$02B4E6 |
@@ -7099,7 +7099,7 @@ shooter_smoke_disp_x_02B4E9:
     db $F4,$0C
 
 set_shooter_smoke_02B4EB:
-    LDA.b #$01
+    LDA.b #$01                              ;$02B4EB |
     STA.w SmokeSprNumber_17C0,Y             ;$02B4ED |
     LDA.w ShooterYPosLow_178B,X             ;$02B4F0 |
     STA.w SmokeSprYPos_17C4,Y               ;$02B4F3 |
@@ -7123,7 +7123,7 @@ CODE_02B50E:
     RTS                                     ;$02B519 |
 
 CODE_02B51A:
-    TXA
+    TXA                                     ;$02B51A |
     CLC                                     ;$02B51B |
     ADC.b #$04                              ;$02B51C |
     TAX                                     ;$02B51E |
@@ -7132,7 +7132,7 @@ CODE_02B51A:
     RTS                                     ;$02B525 |
 
 CODE_02B526:
-    LDA.w BounceSprYSpeed_16B1,X
+    LDA.w BounceSprYSpeed_16B1,X            ;$02B526 |
     ASL                                     ;$02B529 |
     ASL                                     ;$02B52A |
     ASL                                     ;$02B52B |
@@ -7161,7 +7161,7 @@ CODE_02B545:
     RTS                                     ;$02B553 |
 
 CODE_02B554:
-    TXA
+    TXA                                     ;$02B554 |
     CLC                                     ;$02B555 |
     ADC.b #$0A                              ;$02B556 |
     TAX                                     ;$02B558 |
@@ -7170,7 +7170,7 @@ CODE_02B554:
     RTS                                     ;$02B55F |
 
 CODE_02B560:
-    LDA.w ExtSprYSpeed_173D,X
+    LDA.w ExtSprYSpeed_173D,X               ;$02B560 |
     ASL                                     ;$02B563 |
     ASL                                     ;$02B564 |
     ASL                                     ;$02B565 |
@@ -7199,7 +7199,7 @@ CODE_02B57F:
     RTS                                     ;$02B58D |
 
 CODE_02B58E:
-    LDA.w CoinSpriteYSpeed_17D8,X
+    LDA.w CoinSpriteYSpeed_17D8,X           ;$02B58E |
     ASL                                     ;$02B591 |
     ASL                                     ;$02B592 |
     ASL                                     ;$02B593 |
@@ -7228,7 +7228,7 @@ CODE_02B5AD:
     RTS                                     ;$02B5BB |
 
 CODE_02B5BC:
-    TXA
+    TXA                                     ;$02B5BC |
     CLC                                     ;$02B5BD |
     ADC.b #$0C                              ;$02B5BE |
     TAX                                     ;$02B5C0 |
@@ -7237,7 +7237,7 @@ CODE_02B5BC:
     RTS                                     ;$02B5C7 |
 
 CODE_02B5C8:
-    LDA.w MinorSprYSpeed_1820,X
+    LDA.w MinorSprYSpeed_1820,X             ;$02B5C8 |
     ASL                                     ;$02B5CB |
     ASL                                     ;$02B5CC |
     ASL                                     ;$02B5CD |
@@ -7284,11 +7284,11 @@ pokey_main_02B636:
     LDX.b #$04                              ;$02B63F |
     LDY.b #$00                              ;$02B641 |
 pokey_loop_start_02B643:
-    LSR
+    LSR                                     ;$02B643 |
     BCC bit_not_set_02B647                  ;$02B644 |
     INY                                     ;$02B646 |
 bit_not_set_02B647:
-    DEX
+    DEX                                     ;$02B647 |
     BPL pokey_loop_start_02B643             ;$02B648 |
     PLX                                     ;$02B64A |
     LDA.w pokey_clip_index_02B630,Y         ;$02B64B |
@@ -7316,7 +7316,7 @@ DATA_02B665:
     db $10,$10,$10,$10,$10
 
 pokey_main_rt_02B672:
-    LDA.w Sprite_1534,X
+    LDA.w Sprite_1534,X                     ;$02B672 |
     BNE CODE_02B681                         ;$02B675 |
     LDA.w SpriteStatus_14C8,X               ;$02B677 |
     CMP.b #!StatusNormal_08                 ;$02B67A |
@@ -7324,7 +7324,7 @@ pokey_main_rt_02B672:
     JMP CODE_02B726                         ;$02B67E |
 
 CODE_02B681:
-    JSL generic_spr_gfx_rt_2_0190B2
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02B681 |
     LDY.w SpriteOAMIndex_15EA,X             ;$02B685 |
     LDA.b SpritePhase_C2,X                  ;$02B688 |
     CMP.b #$01                              ;$02B68A |
@@ -7332,7 +7332,7 @@ CODE_02B681:
     BCC CODE_02B692                         ;$02B68E |
     LDA.b #$E8                              ;$02B690 |
 CODE_02B692:
-    STA.w $0302,Y
+    STA.w $0302,Y                           ;$02B692 |
     LDA.w SpriteStatus_14C8,X               ;$02B695 |
     CMP.b #!StatusNormal_08                 ;$02B698 |
     BNE return_02B6A6                       ;$02B69A |
@@ -7341,17 +7341,17 @@ CODE_02B692:
     INC.b SpriteYSpeed_AA,X                 ;$02B6A1 |
     JSR sub_offscreen0_bnk2_02D025          ;$02B6A3 |
 return_02B6A6:
-    RTS
+    RTS                                     ;$02B6A6 |
 
 CODE_02B6A7:
-    LDA.b SpritePhase_C2,X
+    LDA.b SpritePhase_C2,X                  ;$02B6A7 |
     BNE pokey_alive_02B6AF                  ;$02B6A9 |
 CODE_02B6AB:
-    STZ.w SpriteStatus_14C8,X
+    STZ.w SpriteStatus_14C8,X               ;$02B6AB |
     RTS                                     ;$02B6AE |
 
 pokey_alive_02B6AF:
-    CMP.b #$20
+    CMP.b #$20                              ;$02B6AF |
     BCS CODE_02B6AB                         ;$02B6B1 |
     LDA.b SpriteLock_9D                     ;$02B6B3 |
     BNE CODE_02B726                         ;$02B6B5 |
@@ -7365,7 +7365,7 @@ pokey_alive_02B6AF:
     TYA                                     ;$02B6CB |
     STA.w SpriteDir_157C,X                  ;$02B6CC |
 CODE_02B6CF:
-    LDY.w SpriteDir_157C,X
+    LDY.w SpriteDir_157C,X                  ;$02B6CF |
     LDA.w pokey_speed_02B663,Y              ;$02B6D2 |
     STA.b SpriteXSpeed_B6,X                 ;$02B6D5 |
     JSR update_x_no_gravity_02D288          ;$02B6D7 |
@@ -7377,23 +7377,23 @@ CODE_02B6CF:
     ADC.b #$02                              ;$02B6E4 |
     STA.b SpriteYSpeed_AA,X                 ;$02B6E6 |
 CODE_02B6E8:
-    JSL sprite_layers_interaction_019138
+    JSL sprite_layers_interaction_019138    ;$02B6E8 |
     LDA.w SpriteBlocked_1588,X              ;$02B6EC |
     AND.b #$04                              ;$02B6EF |
     BEQ CODE_02B6F5                         ;$02B6F1 |
     STZ.b SpriteYSpeed_AA,X                 ;$02B6F3 |
 CODE_02B6F5:
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02B6F5 |
     AND.b #$03                              ;$02B6F8 |
     BEQ CODE_02B704                         ;$02B6FA |
     LDA.w SpriteDir_157C,X                  ;$02B6FC |
     EOR.b #$01                              ;$02B6FF |
     STA.w SpriteDir_157C,X                  ;$02B701 |
 CODE_02B704:
-    JSR CODE_02B7AC
+    JSR CODE_02B7AC                         ;$02B704 |
     LDY.b #$00                              ;$02B707 |
 CODE_02B709:
-    LDA.b SpritePhase_C2,X
+    LDA.b SpritePhase_C2,X                  ;$02B709 |
     AND.w DATA_02B653,Y                     ;$02B70B |
     BNE CODE_02B721                         ;$02B70E |
     LDA.b SpritePhase_C2,X                  ;$02B710 |
@@ -7406,11 +7406,11 @@ CODE_02B709:
     ORA $00                                 ;$02B71D |
     STA.b SpritePhase_C2,X                  ;$02B71F |
 CODE_02B721:
-    INY
+    INY                                     ;$02B721 |
     CPY.b #$04                              ;$02B722 |
     BNE CODE_02B709                         ;$02B724 |
 CODE_02B726:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02B726 |
     LDA $01                                 ;$02B729 |
     CLC                                     ;$02B72B |
     ADC.b #$40                              ;$02B72C |
@@ -7428,7 +7428,7 @@ CODE_02B726:
     PHX                                     ;$02B748 |
     LDX.b #$04                              ;$02B749 |
 CODE_02B74B:
-    STX $06
+    STX $06                                 ;$02B74B |
     LDA.b Frame_14                          ;$02B74D |
     LSR                                     ;$02B74F |
     LSR                                     ;$02B750 |
@@ -7442,7 +7442,7 @@ CODE_02B74B:
     BNE CODE_02B760                         ;$02B75C |
     LDX.b #$00                              ;$02B75E |
 CODE_02B760:
-    LDA $00
+    LDA $00                                 ;$02B760 |
     CLC                                     ;$02B762 |
     ADC.w pokey_tile_disp_x_02B65F,X        ;$02B763 |
     STA.w $0300,Y                           ;$02B766 |
@@ -7457,11 +7457,11 @@ CODE_02B760:
     STA $05                                 ;$02B778 |
     PLA                                     ;$02B77A |
 CODE_02B77B:
-    SEC
+    SEC                                     ;$02B77B |
     SBC $05                                 ;$02B77C |
     STA.w $0301,Y                           ;$02B77E |
 CODE_02B781:
-    LDA $01
+    LDA $01                                 ;$02B781 |
     SEC                                     ;$02B783 |
     SBC.b #$10                              ;$02B784 |
     STA $01                                 ;$02B786 |
@@ -7471,7 +7471,7 @@ CODE_02B781:
     BCS CODE_02B791                         ;$02B78D |
     LDA.b #$8A                              ;$02B78F |
 CODE_02B791:
-    STA.w $0302,Y
+    STA.w $0302,Y                           ;$02B791 |
     LDA.b #$05                              ;$02B794 |
     ORA.b SpriteYXPPCCCT_64                 ;$02B796 |
     STA.w $0303,Y                           ;$02B798 |
@@ -7485,13 +7485,13 @@ CODE_02B791:
     LDA.b #$04                              ;$02B7A3 |
     LDY.b #$02                              ;$02B7A5 |
 finish_OAM_02B7A7:
-    JSL finish_OAM_write_01B7B3
+    JSL finish_OAM_write_01B7B3             ;$02B7A7 |
     RTS                                     ;$02B7AB |
 
 CODE_02B7AC:
-    LDY.b #$09
+    LDY.b #$09                              ;$02B7AC |
 CODE_02B7AE:
-    TYA
+    TYA                                     ;$02B7AE |
     EOR.b Frame_13                          ;$02B7AF |
     LSR                                     ;$02B7B1 |
     BCS CODE_02B7D2                         ;$02B7B2 |
@@ -7511,13 +7511,13 @@ CODE_02B7AE:
     PLB                                     ;$02B7CF |
     BCS CODE_02B7D6                         ;$02B7D0 |
 CODE_02B7D2:
-    DEY
+    DEY                                     ;$02B7D2 |
     BPL CODE_02B7AE                         ;$02B7D3 |
 return_02B7D5:
-    RTS
+    RTS                                     ;$02B7D5 |
 
 CODE_02B7D6:
-    LDA.w SpriteLava_1558,X
+    LDA.w SpriteLava_1558,X                 ;$02B7D6 |
     BNE return_02B7D5                       ;$02B7D9 |
     LDA.w SpriteYPosLow_D8,Y                ;$02B7DB |
     SEC                                     ;$02B7DE |
@@ -7530,7 +7530,7 @@ CODE_02B7D6:
     RTS                                     ;$02B7EC |
 
 remove_pokey_sgmnt_rt_02B7ED:
-    LDY.b #$00
+    LDY.b #$00                              ;$02B7ED |
     CMP.b #$09                              ;$02B7EF |
     BMI CODE_02B803                         ;$02B7F1 |
     INY                                     ;$02B7F3 |
@@ -7544,7 +7544,7 @@ remove_pokey_sgmnt_rt_02B7ED:
     BMI CODE_02B803                         ;$02B800 |
     INY                                     ;$02B802 |
 CODE_02B803:
-    LDA.b SpritePhase_C2,X
+    LDA.b SpritePhase_C2,X                  ;$02B803 |
     AND.w pokey_unset_bit_02B824,Y          ;$02B805 |
     STA.b SpritePhase_C2,X                  ;$02B808 |
     STA.w Sprite_151C,X                     ;$02B80A |
@@ -7571,7 +7571,7 @@ DATA_02B829:
     db $E0,$F0,$F8,$FC,$FE
 
 CODE_02B82E:
-    JSL find_free_spr_slot_02A9E4
+    JSL find_free_spr_slot_02A9E4           ;$02B82E |
     BMI return_02B881                       ;$02B832 |
     LDA.b #!StatusFall_02                   ;$02B834 |
     STA.w SpriteStatus_14C8,Y               ;$02B836 |
@@ -7606,7 +7606,7 @@ CODE_02B82E:
     LDA.b #$01                              ;$02B87B |
     JSL CODE_02ACE1                         ;$02B87D |
 return_02B881:
-    RTS
+    RTS                                     ;$02B881 |
 
 torpedo_ted_main_02B882:
     PHB
@@ -7617,14 +7617,14 @@ torpedo_ted_main_02B882:
     RTL                                     ;$02B889 |
 
 CODE_02B88A:
-    LDA.b SpriteYXPPCCCT_64
+    LDA.b SpriteYXPPCCCT_64                 ;$02B88A |
     PHA                                     ;$02B88C |
     LDA.w SpriteStun_1540,X                 ;$02B88D |
     BEQ CODE_02B896                         ;$02B890 |
     LDA.b #!Priority1_10                    ;$02B892 |
     STA.b SpriteYXPPCCCT_64                 ;$02B894 |
 CODE_02B896:
-    JSR torpedo_gfx_rt_02B8F7
+    JSR torpedo_gfx_rt_02B8F7               ;$02B896 |
     PLA                                     ;$02B899 |
     STA.b SpriteYXPPCCCT_64                 ;$02B89A |
     LDA.b SpriteLock_9D                     ;$02B89C |
@@ -7639,7 +7639,7 @@ CODE_02B896:
     LDA.b #$10                              ;$02B8B3 |
     STA.b SpriteYSpeed_AA,X                 ;$02B8B5 |
 return_02B8B7:
-    RTS
+    RTS                                     ;$02B8B7 |
 
 torpedo_max_speed_02B8B8:
     db $20,$F0
@@ -7648,7 +7648,7 @@ torpedo_accel_02B8BA:
     db $01,$FF
 
 CODE_02B8BC:
-    LDA.b Frame_13
+    LDA.b Frame_13                          ;$02B8BC |
     AND.b #$03                              ;$02B8BE |
     BNE CODE_02B8D2                         ;$02B8C0 |
     LDY.w SpriteDir_157C,X                  ;$02B8C2 |
@@ -7659,7 +7659,7 @@ CODE_02B8BC:
     ADC.w torpedo_accel_02B8BA,Y            ;$02B8CD |
     STA.b SpriteXSpeed_B6,X                 ;$02B8D0 |
 CODE_02B8D2:
-    JSR update_x_no_gravity_02D288
+    JSR update_x_no_gravity_02D288          ;$02B8D2 |
     JSR update_y_no_gravity_02D294          ;$02B8D5 |
     LDA.b SpriteYSpeed_AA,X                 ;$02B8D8 |
     BEQ CODE_02B8E4                         ;$02B8DA |
@@ -7668,14 +7668,14 @@ CODE_02B8D2:
     BNE CODE_02B8E4                         ;$02B8E0 |
     DEC.b SpriteYSpeed_AA,X                 ;$02B8E2 |
 CODE_02B8E4:
-    TXA
+    TXA                                     ;$02B8E4 |
     CLC                                     ;$02B8E5 |
     ADC.b Frame_14                          ;$02B8E6 |
     AND.b #$07                              ;$02B8E8 |
     BNE return_02B8EF                       ;$02B8EA |
     JSR CODE_02B952                         ;$02B8EC |
 return_02B8EF:
-    RTS
+    RTS                                     ;$02B8EF |
 
 DATA_02B8F0:
     db $10
@@ -7687,7 +7687,7 @@ DATA_02B8F5:
     db $40,$00
 
 torpedo_gfx_rt_02B8F7:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02B8F7 |
     LDA $01                                 ;$02B8FA |
     STA.w $0301,Y                           ;$02B8FC |
     STA.w $0305,Y                           ;$02B8FF |
@@ -7723,7 +7723,7 @@ torpedo_gfx_rt_02B8F7:
     BCC CODE_02B944                         ;$02B940 |
     LDA.b #$82                              ;$02B942 |
 CODE_02B944:
-    STA.w $0306,Y
+    STA.w $0306,Y                           ;$02B944 |
     LDA.b #$01                              ;$02B947 |
     LDY.b #$02                              ;$02B949 |
     JMP finish_OAM_02B7A7                   ;$02B94B |
@@ -7735,9 +7735,9 @@ DATA_02B950:
     db $FF,$00
 
 CODE_02B952:
-    LDY.b #$03
+    LDY.b #$03                              ;$02B952 |
 CODE_02B954:
-    LDA.w SmokeSprNumber_17C0,Y
+    LDA.w SmokeSprNumber_17C0,Y             ;$02B954 |
     BEQ CODE_02B969                         ;$02B957 |
     DEY                                     ;$02B959 |
     BPL CODE_02B954                         ;$02B95A |
@@ -7746,9 +7746,9 @@ CODE_02B954:
     LDA.b #$03                              ;$02B961 |
     STA.w SmokeSpriteSlotFull_18E9          ;$02B963 |
 CODE_02B966:
-    LDY.w SmokeSpriteSlotFull_18E9
+    LDY.w SmokeSpriteSlotFull_18E9          ;$02B966 |
 CODE_02B969:
-    LDA.b SpriteXPosLow_E4,X
+    LDA.b SpriteXPosLow_E4,X                ;$02B969 |
     STA $00                                 ;$02B96B |
     LDA.w SpriteXPosHigh_14E0,X             ;$02B96D |
     STA $01                                 ;$02B970 |
@@ -7777,10 +7777,10 @@ CODE_02B969:
     LDA.b #$0F                              ;$02B99E |
     STA.w SmokeSprTimer_17CC,Y              ;$02B9A0 |
 return_02B9A3:
-    RTS
+    RTS                                     ;$02B9A3 |
 
 .unused_gen_tile_from_spr0_02B9A4:
-    STA.b TileGenerate_9C
+    STA.b TileGenerate_9C                   ;$02B9A4 |
     LDA.b SpriteXPosLow_E4,X                ;$02B9A6 |
     STA.b InteractionPtXPos_9A              ;$02B9A8 |
     LDA.w SpriteXPosHigh_14E0,X             ;$02B9AA |
@@ -7793,7 +7793,7 @@ return_02B9A3:
     RTL                                     ;$02B9BC |
 
 sprites_into_coins_02B9BD:
-    LDA.b #$02
+    LDA.b #$02                              ;$02B9BD |
     STA.w SilverCoinsCollected_18DD         ;$02B9BF | GLITCH: silver P-switches can't kill sprites in slot #A or #B
     LDY.b #$09                              ;$02B9C2 | Y: sprite slot
 -   LDA.w SpriteStatus_14C8,Y               ;$02B9C4 |\
@@ -7808,7 +7808,7 @@ sprites_into_coins_02B9BD:
     RTL                                     ;$02B9D8 |
 
 sprite_into_coin_02B9D9:
-    LDA.b #!Coin_21
+    LDA.b #!Coin_21                         ;$02B9D9 |
     STA.w SpriteNumber_9E,Y                 ;$02B9DB |
     LDA.b #!StatusNormal_08                 ;$02B9DE |
     STA.w SpriteStatus_14C8,Y               ;$02B9E0 |
@@ -7825,7 +7825,7 @@ sprite_into_coin_02B9D9:
     RTS                                     ;$02B9F9 |
 
 try_lick_berry_02B9FA:
-    STZ $0F
+    STZ $0F                                 ;$02B9FA |
     BRA .horizontal_level_02BA48            ;$02B9FC |
 
 .unreachabled_vertical_level
@@ -7866,10 +7866,10 @@ try_lick_berry_02B9FA:
     BRA .process_berry_map16_02BA92         ;$02BA45 |
 
 .return_02BA47
-    RTL
+    RTL                                     ;$02BA47 |
 
 .horizontal_level_02BA48
-    LDA $01
+    LDA $01                                 ;$02BA48 |
     AND.b #$F0                              ;$02BA4A |
     STA $04                                 ;$02BA4C |
     LDA $09                                 ;$02BA4E |
@@ -7905,7 +7905,7 @@ try_lick_berry_02B9FA:
 +   ADC $0D                                 ;$02BA8E |
     STA $06                                 ;$02BA90 |
 .process_berry_map16_02BA92
-    LDX.w CurrentSprite_15E9
+    LDX.w CurrentSprite_15E9                ;$02BA92 |
     LDA.b #!Bank_7E                         ;$02BA95 |
     STA $07                                 ;$02BA97 |
     LDA [$05]                               ;$02BA99 |
@@ -7929,7 +7929,7 @@ try_lick_berry_02B9FA:
 +   RTL                                     ;$02BABF |/
 
 .berry_spr_from_tile_02BAC0
-    LDA.b #!StatusNormal_08
+    LDA.b #!StatusNormal_08                 ;$02BAC0 |
     STA.w SpriteStatus_14C8,Y               ;$02BAC2 |
     LDA.b #!Mushroom_74                     ;$02BAC5 |
     STA.w SpriteNumber_9E,Y                 ;$02BAC7 |
@@ -7981,7 +7981,7 @@ yoshi_wings_size_02BB1F:
     db $00,$02,$00,$02
 
 draw_yoshi_wings_02BB23:
-    STA $02
+    STA $02                                 ;$02BB23 |
     JSR is_spr_off_screen_bnk2_02D0C9       ;$02BB25 |
     BNE .return_02BB87                      ;$02BB28 |
     LDA.b SpriteXPosLow_E4,X                ;$02BB2A |
@@ -8029,7 +8029,7 @@ draw_yoshi_wings_02BB23:
     STA.w OAMTileSize_0420,Y                ;$02BB83 |
 +   PLX                                     ;$02BB86 |
 .return_02BB87:
-    RTL
+    RTL                                     ;$02BB87 |
 
 DATA_02BB88:
     db $FF,$01,$FF,$01,$00,$00
@@ -8038,7 +8038,7 @@ DATA_02BB8E:
     db $E8,$18,$F8,$08,$00,$00
 
 dolphin_main_02BB94:
-    JSR CODE_02BC14
+    JSR CODE_02BC14                         ;$02BB94 |
     LDA.b SpriteLock_9D                     ;$02BB97 |
     BNE return_02BBFF                       ;$02BB99 |
     JSR sub_offscreen1_bnk2_02D01F          ;$02BB9B |
@@ -8053,15 +8053,15 @@ dolphin_main_02BB94:
     CMP.b #$3F                              ;$02BBB1 |
     BCS CODE_02BBB7                         ;$02BBB3 |
 CODE_02BBB5:
-    INC.b SpriteYSpeed_AA,X
+    INC.b SpriteYSpeed_AA,X                 ;$02BBB5 |
 CODE_02BBB7:
-    TXA
+    TXA                                     ;$02BBB7 |
     EOR.b Frame_13                          ;$02BBB8 |
     LSR                                     ;$02BBBA |
     BCC CODE_02BBC1                         ;$02BBBB |
     JSL sprite_layers_interaction_019138    ;$02BBBD |
 CODE_02BBC1:
-    LDA.b SpriteYSpeed_AA,X
+    LDA.b SpriteYSpeed_AA,X                 ;$02BBC1 |
     BMI CODE_02BBFB                         ;$02BBC3 |
     LDA.w SpriteInLiquid_164A,X             ;$02BBC5 |
     BEQ CODE_02BBFB                         ;$02BBC8 |
@@ -8073,7 +8073,7 @@ CODE_02BBC1:
     BPL CODE_02BBD7                         ;$02BBD3 |
     STZ.b SpriteYSpeed_AA,X                 ;$02BBD5 |
 CODE_02BBD7:
-    LDA.w Sprite_151C,X
+    LDA.w Sprite_151C,X                     ;$02BBD7 |
     BNE CODE_02BBF7                         ;$02BBDA |
     LDA.b SpritePhase_C2,X                  ;$02BBDC |
     LSR                                     ;$02BBDE |
@@ -8092,15 +8092,15 @@ CODE_02BBD7:
     BNE CODE_02BBFB                         ;$02BBF3 |
     INC.b SpritePhase_C2,X                  ;$02BBF5 |
 CODE_02BBF7:
-    LDA.b #$C0
+    LDA.b #$C0                              ;$02BBF7 |
     STA.b SpriteYSpeed_AA,X                 ;$02BBF9 |
 CODE_02BBFB:
-    JSL player_solid_spr_interact_01B44F
+    JSL player_solid_spr_interact_01B44F    ;$02BBFB |
 return_02BBFF:
-    RTL
+    RTL                                     ;$02BBFF |
 
 CODE_02BC00:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02BC00 |
     AND.b #$04                              ;$02BC02 |
     LSR                                     ;$02BC04 |
     LSR                                     ;$02BC05 |
@@ -8118,13 +8118,13 @@ dolphin_tiles3_02BC12:
     db $E8,$A9
 
 CODE_02BC14:
-    LDA.b SpriteNumber_9E,X
+    LDA.b SpriteNumber_9E,X                 ;$02BC14 |
     CMP.b #!DolphinV_43                     ;$02BC16 |
     BNE CODE_02BC1D                         ;$02BC18 |
     JMP CODE_02BC00                         ;$02BC1A |
 
 CODE_02BC1D:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02BC1D |
     LDA.b SpriteXSpeed_B6,X                 ;$02BC20 |
     STA $02                                 ;$02BC22 |
     LDA $00                                 ;$02BC24 |
@@ -8141,7 +8141,7 @@ CODE_02BC1D:
     BRA CODE_02BC4E                         ;$02BC3A |
 
 CODE_02BC3C:
-    CLC
+    CLC                                     ;$02BC3C |
     ADC.b #$18                              ;$02BC3D |
     STA.w $0300,Y                           ;$02BC3F |
     SEC                                     ;$02BC42 |
@@ -8151,7 +8151,7 @@ CODE_02BC3C:
     SBC.b #$08                              ;$02BC49 |
     STA.w $0308,Y                           ;$02BC4B |
 CODE_02BC4E:
-    LDA $01
+    LDA $01                                 ;$02BC4E |
     STA.w $0301,Y                           ;$02BC50 |
     STA.w $0305,Y                           ;$02BC53 |
     STA.w $0309,Y                           ;$02BC56 |
@@ -8175,7 +8175,7 @@ CODE_02BC4E:
     BCS CODE_02BC7F                         ;$02BC7B |
     ORA.b #$40                              ;$02BC7D |
 CODE_02BC7F:
-    STA.w $0303,Y
+    STA.w $0303,Y                           ;$02BC7F |
     STA.w $0307,Y                           ;$02BC82 |
     STA.w $030B,Y                           ;$02BC85 |
     LDA.b #$02                              ;$02BC88 |
@@ -8202,7 +8202,7 @@ DATA_02BCD7:
     db $00,$01,$02,$01
 
 wall_followers_main_02BCDB:
-    JSL sprite_sprite_interact_018032
+    JSL sprite_sprite_interact_018032       ;$02BCDB |
     JSL get_RNG_01ACF7                      ;$02BCDF |
     AND.b #$FF                              ;$02BCE3 |
     ORA.b SpriteLock_9D                     ;$02BCE5 |
@@ -8223,13 +8223,13 @@ wall_followers_main_02BCDB:
     BRA .CODE_02BD0B                        ;$02BD02 |
 
 .CODE_02BD04:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02BD04 |
     LSR                                     ;$02BD06 |
     LSR                                     ;$02BD07 |
     LSR                                     ;$02BD08 |
     AND.b #$01                              ;$02BD09 |
 .CODE_02BD0B:
-    CLC
+    CLC                                     ;$02BD0B |
     ADC.w DATA_02BCB7,Y                     ;$02BD0C |
     STA.w SpriteAnimation_1602,X            ;$02BD0F |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$02BD12 |
@@ -8240,15 +8240,15 @@ wall_followers_main_02BCDB:
     BRA .CODE_02BD2F                        ;$02BD21 |
 
 .CODE_02BD23:
-    CMP.b #!WallSparkyFuzzy_A5
+    CMP.b #!WallSparkyFuzzy_A5              ;$02BD23 |
     BCC .CODE_02BD2C                        ;$02BD25 |
     JSR CODE_02BE4E                         ;$02BD27 |
     BRA .CODE_02BD2F                        ;$02BD2A |
 
 .CODE_02BD2C:
-    JSR CODE_02BF5C
+    JSR CODE_02BF5C                         ;$02BD2C |
 .CODE_02BD2F:
-    LDA.w SpriteStatus_14C8,X
+    LDA.w SpriteStatus_14C8,X               ;$02BD2F |
     CMP.b #!StatusNormal_08                 ;$02BD32 |
     BEQ .CODE_02BD3F                        ;$02BD34 |
     STZ.w Sprite_1528,X                     ;$02BD36 |
@@ -8257,7 +8257,7 @@ wall_followers_main_02BCDB:
     RTL                                     ;$02BD3E |
 
 .CODE_02BD3F:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02BD3F |
     BNE return_02BD74                       ;$02BD41 |
     JSR sub_offscreen3_bnk2_02D017          ;$02BD43 |
     JSL mario_sprite_interact_01A7DC        ;$02BD46 |
@@ -8279,16 +8279,16 @@ wall_followers_main_02BCDB:
     dw urchin_moving_02BD75                 ;$02BD66 | Odd = moving
 
 urchin_waiting_02BD68:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02BD68 |
     BNE return_02BD74                       ;$02BD6B |
     LDA.b #$80                              ;$02BD6D |
     STA.w SpriteStun_1540,X                 ;$02BD6F |
     INC.b SpritePhase_C2,X                  ;$02BD72 |
 return_02BD74:
-    RTL
+    RTL                                     ;$02BD74 |
 
 urchin_moving_02BD75:
-    LDA.b SpriteNumber_9E,X
+    LDA.b SpriteNumber_9E,X                 ;$02BD75 |
     CMP.b #!UrchinBetweenWalls_3B           ;$02BD77 |
     BEQ +                                   ;$02BD79 |
     LDA.w SpriteStun_1540,X                 ;$02BD7B |
@@ -8300,7 +8300,7 @@ urchin_moving_02BD75:
     AND.b #$0F                              ;$02BD8D |
     BEQ .return_02BDA6                      ;$02BD8F |
 .CODE_02BD91:
-    LDA.b SpriteXSpeed_B6,X
+    LDA.b SpriteXSpeed_B6,X                 ;$02BD91 |
     EOR.b #$FF                              ;$02BD93 |
     INC A                                   ;$02BD95 |
     STA.b SpriteXSpeed_B6,X                 ;$02BD96 |
@@ -8312,17 +8312,17 @@ urchin_moving_02BD75:
     STA.w SpriteStun_1540,X                 ;$02BDA1 |
     INC.b SpritePhase_C2,X                  ;$02BDA4 |
 .return_02BDA6:
-    RTL
+    RTL                                     ;$02BDA6 |
 
 spike_top_02BDA7:
-    LDA.b SpriteYPosLow_D8,X
+    LDA.b SpriteYPosLow_D8,X                ;$02BDA7 |
     SEC                                     ;$02BDA9 |
     SBC.b Layer1YPos_1C                     ;$02BDAA |
     CMP.b #$E0                              ;$02BDAC |
     BCC wall_following_sprites_02BDB3       ;$02BDAE |\
     STZ.w SpriteStatus_14C8,X               ;$02BDB0 |/ erase sprite as if killed
 wall_following_sprites_02BDB3:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02BDB3 |
     BNE .CODE_02BDE7                        ;$02BDB6 |
     LDY.b SpritePhase_C2,X                  ;$02BDB8 |
     LDA.w DATA_02BCA7,Y                     ;$02BDBA |
@@ -8346,7 +8346,7 @@ wall_following_sprites_02BDB3:
     NOP                                     ;$02BDE3 |/
 +   STA.w SpriteStun_1540,X                 ;$02BDE4 |
 .CODE_02BDE7:
-    LDA.b #$20
+    LDA.b #$20                              ;$02BDE7 |
     LDY.b SpriteNumber_9E,X                 ;$02BDE9 |
     CPY.b #!UrchinFolloWalls_3C             ;$02BDEB |
     BEQ +                                   ;$02BDED |\
@@ -8367,7 +8367,7 @@ wall_following_sprites_02BDB3:
     LDA.b #$04                              ;$02BE0A |
     STA.b SpritePhase_C2,X                  ;$02BE0C |
 .CODE_02BE0E:
-    LDY.b SpritePhase_C2,X
+    LDY.b SpritePhase_C2,X                  ;$02BE0E |
     LDA.w SpriteBlocked_1588,X              ;$02BE10 |
     AND.w DATA_02BCAF,Y                     ;$02BE13 |
     BEQ .CODE_02BE2F                        ;$02BE16 |
@@ -8380,13 +8380,13 @@ wall_following_sprites_02BDB3:
     BRA .CODE_02BE2D                        ;$02BE25 |
 
 .CODE_02BE27:
-    CMP.b #$03
+    CMP.b #$03                              ;$02BE27 |
     BNE .CODE_02BE2F                        ;$02BE29 |
     LDA.b #$07                              ;$02BE2B |
 .CODE_02BE2D:
-    STA.b SpritePhase_C2,X
+    STA.b SpritePhase_C2,X                  ;$02BE2D |
 .CODE_02BE2F:
-    LDY.b SpritePhase_C2,X
+    LDY.b SpritePhase_C2,X                  ;$02BE2F |
     LDA.w DATA_02BC97,Y                     ;$02BE31 |
     STA.b SpriteYSpeed_AA,X                 ;$02BE34 |
     LDA.w DATA_02BC8F,Y                     ;$02BE36 |
@@ -8404,7 +8404,7 @@ DATA_02BE4C:
     db $05,$45
 
 CODE_02BE4E:
-    LDA.b SpriteNumber_9E,X
+    LDA.b SpriteNumber_9E,X                 ;$02BE4E |
     CMP.b #!WallSparkyFuzzy_A5              ;$02BE50 |
     BNE CODE_02BEB5                         ;$02BE52 |
     JSL generic_spr_gfx_rt_2_0190B2         ;$02BE54 |
@@ -8427,7 +8427,7 @@ CODE_02BE4E:
     RTS                                     ;$02BE78 |
 
 CODE_02BE79:
-    LDA.b #$0A
+    LDA.b #$0A                              ;$02BE79 |
     STA.w $0302,Y                           ;$02BE7B |
     LDA.b Frame_14                          ;$02BE7E |
     AND.b #$0C                              ;$02BE80 |
@@ -8455,7 +8455,7 @@ DATA_02BEAD:
     db $00,$08,$08,$00,$00,$08,$08,$00
 
 CODE_02BEB5:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02BEB5 |
     TYA                                     ;$02BEB8 |
     CLC                                     ;$02BEB9 |
     ADC.b #$04                              ;$02BEBA |
@@ -8467,7 +8467,7 @@ CODE_02BEB5:
     PHX                                     ;$02BEC6 |
     LDX.b #$03                              ;$02BEC7 |
 CODE_02BEC9:
-    LDA $00
+    LDA $00                                 ;$02BEC9 |
     CLC                                     ;$02BECB |
     ADC.w DATA_02BE8D,X                     ;$02BECC |
     STA.w $0300,Y                           ;$02BECF |
@@ -8508,7 +8508,7 @@ CODE_02BEC9:
     BEQ CODE_02BF13                         ;$02BF0F |
     LDA.b #$19                              ;$02BF11 |
 CODE_02BF13:
-    STA $02
+    STA $02                                 ;$02BF13 |
     LDA.w SpriteOAMIndex_15EA,X             ;$02BF15 |
     SEC                                     ;$02BF18 |
     SBC.b #$04                              ;$02BF19 |
@@ -8548,13 +8548,13 @@ urchin_tiles_02BF58:
     db $C4,$C6,$C8,$C6
 
 CODE_02BF5C:
-    LDA.w Sprite_163E,X
+    LDA.w Sprite_163E,X                     ;$02BF5C |
     BNE CODE_02BF69                         ;$02BF5F |
     INC.w Sprite_1528,X                     ;$02BF61 |
     LDA.b #$0C                              ;$02BF64 |
     STA.w Sprite_163E,X                     ;$02BF66 |
 CODE_02BF69:
-    LDA.w Sprite_1528,X
+    LDA.w Sprite_1528,X                     ;$02BF69 |
     AND.b #$03                              ;$02BF6C |
     TAY                                     ;$02BF6E |
     LDA.w DATA_02BCD7,Y                     ;$02BF6F |
@@ -8566,7 +8566,7 @@ CODE_02BF69:
     LDA.w SpriteLava_1558,X                 ;$02BF7F |
     STA $03                                 ;$02BF82 |
 CODE_02BF84:
-    LDX $05
+    LDX $05                                 ;$02BF84 |
     LDA $00                                 ;$02BF86 |
     CLC                                     ;$02BF88 |
     ADC.w DATA_02BF49,X                     ;$02BF89 |
@@ -8584,13 +8584,13 @@ CODE_02BF84:
     BEQ CODE_02BFAA                         ;$02BFA6 |
     LDA.b #$CC                              ;$02BFA8 |
 CODE_02BFAA:
-    BRA CODE_02BFB1
+    BRA CODE_02BFB1                         ;$02BFAA |
 
 CODE_02BFAC:
-    LDX $02
+    LDX $02                                 ;$02BFAC |
     LDA.w urchin_tiles_02BF58,X             ;$02BFAE |
 CODE_02BFB1:
-    STA.w $0302,Y
+    STA.w $0302,Y                           ;$02BFB1 |
     INY                                     ;$02BFB4 |
     INY                                     ;$02BFB5 |
     INY                                     ;$02BFB6 |
@@ -8610,10 +8610,10 @@ DATA_02BFCA:
     db $01,$FF
 
 return_02BFCC:
-    RTL
+    RTL                                     ;$02BFCC |
 
 rip_van_fish_main_02BFCD:
-    JSL generic_spr_gfx_rt_2_0190B2
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02BFCD |
     LDA.b SpriteLock_9D                     ;$02BFD1 |
     BNE return_02BFCC                       ;$02BFD3 |
     JSR sub_offscreen0_bnk2_02D025          ;$02BFD5 |
@@ -8632,7 +8632,7 @@ rip_van_fish_main_02BFCD:
     INC A                                   ;$02BFF0 |
     STA.b SpriteXSpeed_B6,X                 ;$02BFF1 |
 CODE_02BFF3:
-    JSR CODE_02C126
+    JSR CODE_02C126                         ;$02BFF3 |
     JSR update_x_no_gravity_02D288          ;$02BFF6 |
     JSR update_y_no_gravity_02D294          ;$02BFF9 |
     JSL sprite_layers_interaction_019138    ;$02BFFC |
@@ -8646,17 +8646,17 @@ CODE_02BFF3:
     BEQ CODE_02C012                         ;$02C00E |
     STZ.b SpriteXSpeed_B6,X                 ;$02C010 |
 CODE_02C012:
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02C012 |
     AND.b #$0C                              ;$02C015 |
     BEQ CODE_02C01B                         ;$02C017 |
     STZ.b SpriteYSpeed_AA,X                 ;$02C019 |
 CODE_02C01B:
-    LDA.w SpriteInLiquid_164A,X
+    LDA.w SpriteInLiquid_164A,X             ;$02C01B |
     BNE CODE_02C024                         ;$02C01E |
     LDA.b #$10                              ;$02C020 |
     STA.b SpriteYSpeed_AA,X                 ;$02C022 |
 CODE_02C024:
-    LDA.b SpritePhase_C2,X
+    LDA.b SpritePhase_C2,X                  ;$02C024 |
     JSL execute_pointer_0086DF              ;$02C026 |
 
 .RipVanFishPtrs:
@@ -8664,7 +8664,7 @@ CODE_02C024:
     dw CODE_02C08A                          ;$02C02C | 1 swimming
 
 CODE_02C02E:
-    LDA.b #$02
+    LDA.b #$02                              ;$02C02E |
     STA.b SpriteYSpeed_AA,X                 ;$02C030 |
     LDA.b Frame_13                          ;$02C032 |
     AND.b #$03                              ;$02C034 |
@@ -8676,9 +8676,9 @@ CODE_02C02E:
     BRA .CODE_02C044                        ;$02C040 |
 
 .CODE_02C042
-    DEC.b SpriteXSpeed_B6,X
+    DEC.b SpriteXSpeed_B6,X                 ;$02C042 |
 .CODE_02C044
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02C044 |
     AND.b #$04                              ;$02C047 |
     BEQ .CODE_02C053                        ;$02C049 |
     STZ.b SpriteYSpeed_AA,X                 ;$02C04B |
@@ -8686,7 +8686,7 @@ CODE_02C02E:
     AND.b #$F0                              ;$02C04F |
     STA.b SpriteYPosLow_D8,X                ;$02C051 |
 .CODE_02C053
-    JSL spawn_minor_fish_Z_02C0D9
+    JSL spawn_minor_fish_Z_02C0D9           ;$02C053 |
     LDA.w ChuckIsWhistling_18FD             ;$02C057 |
     BNE .CODE_02C072                        ;$02C05A |
     JSR CODE_02D4FA                         ;$02C05C |
@@ -8700,30 +8700,30 @@ CODE_02C02E:
     CMP.b #$60                              ;$02C06E |
     BCS .CODE_02C07B                        ;$02C070 |
 .CODE_02C072
-    INC.b SpritePhase_C2,X
+    INC.b SpritePhase_C2,X                  ;$02C072 |
     LDA.b #$FF                              ;$02C074 |
     STA.w Sprite_151C,X                     ;$02C076 |
     BRA CODE_02C08A                         ;$02C079 |
 
 .CODE_02C07B
-    LDY.b #$02
+    LDY.b #$02                              ;$02C07B |
     LDA.w SpriteAnimationTimer_1570,X       ;$02C07D |
     AND.b #$30                              ;$02C080 |
     BNE .CODE_02C085                        ;$02C082 |
     INY                                     ;$02C084 |
 .CODE_02C085
-    TYA
+    TYA                                     ;$02C085 |
     STA.w SpriteAnimation_1602,X            ;$02C086 |
     RTL                                     ;$02C089 |
 
 CODE_02C08A:
-    LDA.b Frame_13
+    LDA.b Frame_13                          ;$02C08A |
     AND.b #$01                              ;$02C08C |
     BNE .CODE_02C095                        ;$02C08E |
     DEC.w Sprite_151C,X                     ;$02C090 |
     BEQ .CODE_02C0CA                        ;$02C093 |
 .CODE_02C095
-    LDA.b Frame_13
+    LDA.b Frame_13                          ;$02C095 |
     AND.b #$07                              ;$02C097 |
     BNE .CODE_02C0BB                        ;$02C099 |
     JSR CODE_02D4FA                         ;$02C09B |
@@ -8734,7 +8734,7 @@ CODE_02C08A:
     ADC.w DATA_02BFCA,Y                     ;$02C0A6 |
     STA.b SpriteXSpeed_B6,X                 ;$02C0A9 |
 .CODE_02C0AB
-    JSR CODE_02D50C
+    JSR CODE_02D50C                         ;$02C0AB |
     LDA.b SpriteYSpeed_AA,X                 ;$02C0AE |
     CMP.w DATA_02BFC8,Y                     ;$02C0B0 |
     BEQ .CODE_02C0BB                        ;$02C0B3 |
@@ -8742,31 +8742,31 @@ CODE_02C08A:
     ADC.w DATA_02BFCA,Y                     ;$02C0B6 |
     STA.b SpriteYSpeed_AA,X                 ;$02C0B9 |
 .CODE_02C0BB
-    LDY.b #$00
+    LDY.b #$00                              ;$02C0BB |
     LDA.w SpriteAnimationTimer_1570,X       ;$02C0BD |
     AND.b #$04                              ;$02C0C0 |
     BEQ .CODE_02C0C5                        ;$02C0C2 |
     INY                                     ;$02C0C4 |
 .CODE_02C0C5
-    TYA
+    TYA                                     ;$02C0C5 |
     STA.w SpriteAnimation_1602,X            ;$02C0C6 |
     RTL                                     ;$02C0C9 |
 
 .CODE_02C0CA
-    STZ.b SpritePhase_C2,X
+    STZ.b SpritePhase_C2,X                  ;$02C0CA |
     JMP CODE_02C02E                         ;$02C0CC |
 
 unreachable_02C0CF:
-    LDA.b #!MinorRightNote_08
+    LDA.b #!MinorRightNote_08               ;$02C0CF |
     LDY.w SpriteDir_157C,X                  ;$02C0D1 |
     BEQ +                                   ;$02C0D4 |\
     INC A                                   ;$02C0D6 |/
 +   BRA spawn_minor_ext_spr_02C0DB          ;$02C0D7 |
 
 spawn_minor_fish_Z_02C0D9:
-    LDA.b #!MinorFishZ_06
+    LDA.b #!MinorFishZ_06                   ;$02C0D9 |
 spawn_minor_ext_spr_02C0DB:
-    TAY
+    TAY                                     ;$02C0DB |
     LDA.w SpriteOffscreenX_15A0,X           ;$02C0DC |
     ORA.w SpriteOffscreenVert_186C,X        ;$02C0DF |\
     BNE .return_02C125                      ;$02C0E2 |/
@@ -8778,7 +8778,7 @@ spawn_minor_ext_spr_02C0DB:
     STA.w Sprite_1528,X                     ;$02C0ED |
     LDY.b #$0B                              ;$02C0F0 |
 .CODE_02C0F2
-    LDA.w MinorSprNumber_17F0,Y
+    LDA.w MinorSprNumber_17F0,Y             ;$02C0F2 |
     BEQ .CODE_02C107                        ;$02C0F5 |
     DEY                                     ;$02C0F7 |
     BPL .CODE_02C0F2                        ;$02C0F8 |
@@ -8787,7 +8787,7 @@ spawn_minor_ext_spr_02C0DB:
     LDA.b #$0B                              ;$02C0FF |
     STA.w MinorSprSlotIdx_185D              ;$02C101 |
 .CODE_02C104
-    LDY.w MinorSprSlotIdx_185D
+    LDY.w MinorSprSlotIdx_185D              ;$02C104 |
 .CODE_02C107
     PLA
     STA.w MinorSprNumber_17F0,Y             ;$02C108 |
@@ -8804,15 +8804,15 @@ spawn_minor_ext_spr_02C0DB:
     LDA.b #$FA                              ;$02C120 |
     STA.w MinorSprXSpeed_182C,Y             ;$02C122 |
 .return_02C125
-    RTL
+    RTL                                     ;$02C125 |
 
 CODE_02C126:
-    LDY.b #$00
+    LDY.b #$00                              ;$02C126 |
     LDA.b SpriteXSpeed_B6,X                 ;$02C128 |
     BPL CODE_02C12D                         ;$02C12A |
     INY                                     ;$02C12C |
 CODE_02C12D:
-    TYA
+    TYA                                     ;$02C12D |
     STA.w SpriteDir_157C,X                  ;$02C12E |
     RTS                                     ;$02C131 |
 
@@ -8823,7 +8823,7 @@ DATA_02C136:
     db $05,$0E,$0F,$10
 
 CODE_02C13A:
-    LDA.w SpriteLava_1558,X
+    LDA.w SpriteLava_1558,X                 ;$02C13A |
     BEQ CODE_02C156                         ;$02C13D |
     CMP.b #$01                              ;$02C13F |
     BNE CODE_02C150                         ;$02C141 |
@@ -8833,12 +8833,12 @@ CODE_02C13A:
     STA.w Sprite_1534,X                     ;$02C14A |
     STZ.w SpriteAnimationTimer_1570,X       ;$02C14D |
 CODE_02C150:
-    LDA.b #$02
+    LDA.b #$02                              ;$02C150 |
     STA.w Sprite_151C,X                     ;$02C152 |
     RTS                                     ;$02C155 |
 
 CODE_02C156:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02C156 |
     BNE CODE_02C181                         ;$02C159 |
     INC.w Sprite_1534,X                     ;$02C15B |
     LDA.w Sprite_1534,X                     ;$02C15E |
@@ -8857,9 +8857,9 @@ CODE_02C156:
     RTS                                     ;$02C17D |
 
 CODE_02C17E:
-    JSR CODE_02C19A
+    JSR CODE_02C19A                         ;$02C17E |
 CODE_02C181:
-    LDY.w SpriteAnimationTimer_1570,X
+    LDY.w SpriteAnimationTimer_1570,X       ;$02C181 |
     LDA.w DATA_02C136,Y                     ;$02C184 |
     STA.w SpriteAnimation_1602,X            ;$02C187 |
     LDY.w SpriteDir_157C,X                  ;$02C18A |
@@ -8877,7 +8877,7 @@ DATA_02C198:
     db $08,$F8
 
 CODE_02C19A:
-    JSL find_free_spr_slot_02A9E4
+    JSL find_free_spr_slot_02A9E4           ;$02C19A |
     BMI return_02C1F2                       ;$02C19E |
     LDA.b #!StatusNormal_08                 ;$02C1A0 |
     STA.w SpriteStatus_14C8,Y               ;$02C1A2 |
@@ -8915,7 +8915,7 @@ CODE_02C19A:
     LDA.b #$2C                              ;$02C1ED |
     STA.w SpriteStun_1540,Y                 ;$02C1EF |
 return_02C1F2:
-    RTS
+    RTS                                     ;$02C1F2 |
 
 DATA_02C1F3:
     db $01,$03
@@ -8942,7 +8942,7 @@ DATA_02C213:
     db $01,$02,$03,$02
 
 CODE_02C217:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02C217 |
     LSR                                     ;$02C219 |
     LSR                                     ;$02C21A |
     AND.b #$03                              ;$02C21B |
@@ -8959,7 +8959,7 @@ DATA_02C22A:
     db $03,$01
 
 chucks_02C22C:
-    LDA.w SpriteStatus_14C8,X
+    LDA.w SpriteStatus_14C8,X               ;$02C22C |
     CMP.b #!StatusNormal_08                 ;$02C22F |
     BNE CODE_02C217                         ;$02C231 |
     LDA.w SpriteTurnTimer_15AC,X            ;$02C233 |
@@ -8982,7 +8982,7 @@ chucks_02C22C:
     RTS                                     ;$02C25A |
 
 .CODE_02C25B:
-    JSR sub_offscreen0_bnk2_02D025
+    JSR sub_offscreen0_bnk2_02D025          ;$02C25B |
     JSR CODE_02C79D                         ;$02C25E |
     JSL sprite_sprite_interact_018032       ;$02C261 |
     JSL sprite_layers_interaction_019138    ;$02C265 |
@@ -8992,7 +8992,7 @@ chucks_02C22C:
     LDA.b #$10                              ;$02C270 |
     STA.b SpriteYSpeed_AA,X                 ;$02C272 |
 .CODE_02C274:
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02C274 |
     AND.b #$03                              ;$02C277 |
     BEQ .CODE_02C2F4                        ;$02C279 |
     LDA.w SpriteOffscreenX_15A0,X           ;$02C27B |
@@ -9016,7 +9016,7 @@ chucks_02C22C:
     CMP.b #$1E                              ;$02C2A2 |
     BNE .CODE_02C2E4                        ;$02C2A4 |
 .CODE_02C2A6:
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02C2A6 |
     AND.b #$04                              ;$02C2A9 |
     BEQ .CODE_02C2F7                        ;$02C2AB |
     LDA.b InteractionPtXPos_9A+1            ;$02C2AD |
@@ -9049,7 +9049,7 @@ chucks_02C22C:
     BRA .CODE_02C2F4                        ;$02C2E2 |
 
 .CODE_02C2E4:
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02C2E4 |
     AND.b #$04                              ;$02C2E7 |
     BEQ .CODE_02C2F7                        ;$02C2E9 |
     LDA.b #$C0                              ;$02C2EB |
@@ -9058,14 +9058,14 @@ chucks_02C22C:
     BRA .CODE_02C301                        ;$02C2F2 |
 
 .CODE_02C2F4:
-    JSR update_x_no_gravity_02D288
+    JSR update_x_no_gravity_02D288          ;$02C2F4 |
 .CODE_02C2F7:
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02C2F7 |
     AND.b #$04                              ;$02C2FA |
     BEQ .CODE_02C301                        ;$02C2FC |
     JSR CODE_02C579                         ;$02C2FE |
 .CODE_02C301:
-    JSR update_y_no_gravity_02D294
+    JSR update_y_no_gravity_02D294          ;$02C301 |
     LDY.w SpriteInLiquid_164A,X             ;$02C304 |
     CPY.b #$01                              ;$02C307 |
     LDY.b #$00                              ;$02C309 |
@@ -9110,7 +9110,7 @@ chucks_02C22C:
     dw CODE_02C37B                          ;$02C354 | C whistling
 
 CODE_02C356:
-    LDA.b #$03
+    LDA.b #$03                              ;$02C356 |
     STA.w SpriteAnimation_1602,X            ;$02C358 |
     LDA.w SpriteInLiquid_164A,X             ;$02C35B |
     BEQ CODE_02C370                         ;$02C35E |
@@ -9123,25 +9123,25 @@ CODE_02C356:
     LDA.b #$0C                              ;$02C36C |
     STA.b SpritePhase_C2,X                  ;$02C36E |
 CODE_02C370:
-    JMP CODE_02C556
+    JMP CODE_02C556                         ;$02C370 |
 
 DATA_02C373:
     db $05,$05,$05,$02,$02,$06,$06,$06
 
 CODE_02C37B:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02C37B |
     AND.b #$3F                              ;$02C37D |
     BNE CODE_02C386                         ;$02C37F |
     LDA.b #!SFXWhistlinChuckWhistle_1E      ;$02C381 |
     STA.w SPCIO3_1DFC                       ;$02C383 |
 CODE_02C386:
-    LDY.b #$03
+    LDY.b #$03                              ;$02C386 |
     LDA.b Frame_14                          ;$02C388 |
     AND.b #$30                              ;$02C38A |
     BEQ CODE_02C390                         ;$02C38C |
     LDY.b #$06                              ;$02C38E |
 CODE_02C390:
-    TYA
+    TYA                                     ;$02C390 |
     STA.w SpriteAnimation_1602,X            ;$02C391 |
     LDA.b Frame_14                          ;$02C394 |
     LSR                                     ;$02C396 |
@@ -9160,7 +9160,7 @@ CODE_02C390:
     BCC CODE_02C3AF                         ;$02C3AA |
     STA.w CurrentGenerator_18B9             ;$02C3AC |
 CODE_02C3AF:
-    STA.w ChuckIsWhistling_18FD
+    STA.w ChuckIsWhistling_18FD             ;$02C3AF |
     RTS                                     ;$02C3B2 |
 
 DATA_02C3B3:
@@ -9174,7 +9174,7 @@ DATA_02C3BB:
     db $17,$17,$16,$15,$15,$16,$16,$16
 
 CODE_02C3CB:
-    LDA.w Sprite_1534,X
+    LDA.w Sprite_1534,X                     ;$02C3CB |
     BNE CODE_02C43A                         ;$02C3CE |
     JSR CODE_02D50C                         ;$02C3D0 |
     LDA $0E                                 ;$02C3D3 |
@@ -9187,25 +9187,25 @@ CODE_02C3CB:
     STA.w SpriteStun_1540,X                 ;$02C3E1 |
     INC.w Sprite_1534,X                     ;$02C3E4 |
 CODE_02C3E7:
-    LDA.b Frame_13
+    LDA.b Frame_13                          ;$02C3E7 |
     AND.b #$07                              ;$02C3E9 |
     BNE CODE_02C3F5                         ;$02C3EB |
     LDA.w SpriteStun_1540,X                 ;$02C3ED |
     BEQ CODE_02C3F5                         ;$02C3F0 |
     INC.w SpriteStun_1540,X                 ;$02C3F2 |
 CODE_02C3F5:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02C3F5 |
     AND.b #$3F                              ;$02C3F7 |
     BNE CODE_02C3FE                         ;$02C3F9 |
     JSR CODE_02C556                         ;$02C3FB |
 CODE_02C3FE:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02C3FE |
     BNE CODE_02C40C                         ;$02C401 |
     LDY.w SpriteMisc_187B,X                 ;$02C403 |
     LDA.w DATA_02C3B3,Y                     ;$02C406 |
     STA.w SpriteStun_1540,X                 ;$02C409 |
 CODE_02C40C:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02C40C |
     CMP.b #$40                              ;$02C40F |
     BCS CODE_02C419                         ;$02C411 |
     LDA.b #$00                              ;$02C413 |
@@ -9213,7 +9213,7 @@ CODE_02C40C:
     RTS                                     ;$02C418 |
 
 CODE_02C419:
-    SEC
+    SEC                                     ;$02C419 |
     SBC.b #$40                              ;$02C41A |
     LSR                                     ;$02C41C |
     LSR                                     ;$02C41D |
@@ -9230,10 +9230,10 @@ CODE_02C419:
     LDA.b #$08                              ;$02C434 |
     STA.w SpriteLava_1558,X                 ;$02C436 |
 return_02C439:
-    RTS
+    RTS                                     ;$02C439 |
 
 CODE_02C43A:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02C43A |
     BEQ CODE_02C45C                         ;$02C43D |
     PHA                                     ;$02C43F |
     CMP.b #$20                              ;$02C440 |
@@ -9242,7 +9242,7 @@ CODE_02C43A:
     BCS CODE_02C44A                         ;$02C446 |
     STZ.b SpriteYSpeed_AA,X                 ;$02C448 |
 CODE_02C44A:
-    LSR
+    LSR                                     ;$02C44A |
     LSR                                     ;$02C44B |
     TAY                                     ;$02C44C |
     LDA.w DATA_02C3BB,Y                     ;$02C44D |
@@ -9252,10 +9252,10 @@ CODE_02C44A:
     BNE return_02C45B                       ;$02C456 |
     JSR CODE_02C466                         ;$02C458 |
 return_02C45B:
-    RTS
+    RTS                                     ;$02C45B |
 
 CODE_02C45C:
-    STZ.w Sprite_1534,X
+    STZ.w Sprite_1534,X                     ;$02C45C |
     RTS                                     ;$02C45F |
 
 baseball_tile_disp_x_02C460:
@@ -9268,19 +9268,19 @@ baseball_speed_02C464:
     db $18,$E8
 
 CODE_02C466:
-    LDA.w SpriteLava_1558,X
+    LDA.w SpriteLava_1558,X                 ;$02C466 |
     ORA.w SpriteOffscreenVert_186C,X        ;$02C469 |
     BNE return_02C439                       ;$02C46C |
     LDY.b #$07                              ;$02C46E |
 CODE_02C470:
-    LDA.w ExtSprNumber_170B,Y
+    LDA.w ExtSprNumber_170B,Y               ;$02C470 |
     BEQ CODE_02C479                         ;$02C473 |
     DEY                                     ;$02C475 |
     BPL CODE_02C470                         ;$02C476 |
     RTS                                     ;$02C478 |
 
 CODE_02C479:
-    LDA.b #$0D
+    LDA.b #$0D                              ;$02C479 |
     STA.w ExtSprNumber_170B,Y               ;$02C47B |
     LDA.b SpriteXPosLow_E4,X                ;$02C47E |
     STA $00                                 ;$02C480 |
@@ -9312,7 +9312,7 @@ DATA_02C4B5:
     db $00,$00,$11,$11,$11,$11,$00,$00
 
 CODE_02C4BD:
-    STZ.w SpriteAnimation_1602,X
+    STZ.w SpriteAnimation_1602,X            ;$02C4BD |
     TXA                                     ;$02C4C0 |
     ASL                                     ;$02C4C1 |
     ASL                                     ;$02C4C2 |
@@ -9326,7 +9326,7 @@ CODE_02C4BD:
     JSL CODE_03CBB3                         ;$02C4D0 |
     PLA                                     ;$02C4D4 |
 CODE_02C4D5:
-    CMP.b #$20
+    CMP.b #$20                              ;$02C4D5 |
     BCS return_02C4E2                       ;$02C4D7 |
     LSR                                     ;$02C4D9 |
     LSR                                     ;$02C4DA |
@@ -9334,10 +9334,10 @@ CODE_02C4D5:
     LDA.w DATA_02C4B5,Y                     ;$02C4DC |
     STA.w SpriteAnimation_1602,X            ;$02C4DF |
 return_02C4E2:
-    RTS
+    RTS                                     ;$02C4E2 |
 
 CODE_02C4E3:
-    JSR CODE_02C556
+    JSR CODE_02C556                         ;$02C4E3 |
     LDA.b #$06                              ;$02C4E6 |
     LDY.b SpriteYSpeed_AA,X                 ;$02C4E8 |
     CPY.b #$F0                              ;$02C4EA |
@@ -9351,9 +9351,9 @@ CODE_02C4E3:
     LDA.b #$20                              ;$02C4FD |
     STA.w SpriteDisableTimer_1FE2,X         ;$02C4FF |
 CODE_02C502:
-    LDA.b #$07
+    LDA.b #$07                              ;$02C502 |
 CODE_02C504:
-    STA.w SpriteAnimation_1602,X
+    STA.w SpriteAnimation_1602,X            ;$02C504 |
     LDA.w SpriteBlocked_1588,X              ;$02C507 |
     AND.b #$04                              ;$02C50A |
     BEQ return_02C53B                       ;$02C50C |
@@ -9375,13 +9375,13 @@ CODE_02C504:
     STA.b SpriteYSpeed_AA,X                 ;$02C531 |
     INC.w Sprite_160E,X                     ;$02C533 |
 CODE_02C536:
-    LDA.b #!SFXSpringboard_08
+    LDA.b #!SFXSpringboard_08               ;$02C536 |
     STA.w SPCIO3_1DFC                       ;$02C538 |
 return_02C53B:
-    RTS
+    RTS                                     ;$02C53B |
 
 CODE_02C53C:
-    LDA.b #$06
+    LDA.b #$06                              ;$02C53C |
     STA.w SpriteAnimation_1602,X            ;$02C53E |
     LDA.w SpriteBlocked_1588,X              ;$02C541 |
     AND.b #$04                              ;$02C544 |
@@ -9392,10 +9392,10 @@ CODE_02C53C:
     STA.w SpriteStun_1540,X                 ;$02C550 |
     INC.b SpritePhase_C2,X                  ;$02C553 |
 return_02C555:
-    RTS
+    RTS                                     ;$02C555 |
 
 CODE_02C556:
-    JSR CODE_02D4FA
+    JSR CODE_02D4FA                         ;$02C556 |
     TYA                                     ;$02C559 |
     STA.w SpriteDir_157C,X                  ;$02C55A |
     LDA.w DATA_02C639,Y                     ;$02C55D |
@@ -9403,7 +9403,7 @@ CODE_02C556:
     RTS                                     ;$02C563 |
 
 CODE_02C564:
-    LDA.b #$03
+    LDA.b #$03                              ;$02C564 |
     STA.w SpriteAnimation_1602,X            ;$02C566 |
     LDA.w SpriteStun_1540,X                 ;$02C569 |
     BNE CODE_02C579                         ;$02C56C |
@@ -9413,10 +9413,10 @@ CODE_02C564:
     LDA.b #$05                              ;$02C575 |
     STA.b SpritePhase_C2,X                  ;$02C577 |
 CODE_02C579:
-    STZ.b SpriteXSpeed_B6,X
+    STZ.b SpriteXSpeed_B6,X                 ;$02C579 |
     STZ.b SpriteYSpeed_AA,X                 ;$02C57B |
 return_02C57D:
-    RTS
+    RTS                                     ;$02C57D |
 
 DATA_02C57E:
     db $10,$F0
@@ -9425,7 +9425,7 @@ DATA_02C580:
     db $20,$E0
 
 preparing_split_02C582:
-    JSR CODE_02C556
+    JSR CODE_02C556                         ;$02C582 |
     LDA.w SpriteStun_1540,X                 ;$02C585 |
     BEQ .CODE_02C602                        ;$02C588 |
     CMP.b #$01                              ;$02C58A |
@@ -9443,7 +9443,7 @@ preparing_split_02C582:
     JMP CODE_02C536                         ;$02C5A4 |/
 
 .not_bouncing_chuck_02C5A7:
-    STZ.b SpritePhase_C2,X
+    STZ.b SpritePhase_C2,X                  ;$02C5A7 |
     LDA.b #$50                              ;$02C5A9 |
     STA.w SpriteStun_1540,X                 ;$02C5AB |
     LDA.b #!SFXMagikoopaMagic_10            ;$02C5AE |
@@ -9452,7 +9452,7 @@ preparing_split_02C582:
     JSR .generate_chuck_02C5BC              ;$02C5B6 |
     INC.w ChuckSplitFlag_185E               ;$02C5B9 |
 .generate_chuck_02C5BC:
-    JSL find_free_spr_slot_02A9E4
+    JSL find_free_spr_slot_02A9E4           ;$02C5BC |
     BMI .crouch_02C5FC                      ;$02C5C0 |\
     LDA.b #!StatusNormal_08                 ;$02C5C2 ||
     STA.w SpriteStatus_14C8,Y               ;$02C5C4 ||
@@ -9483,7 +9483,7 @@ preparing_split_02C582:
     RTS                                     ;$02C601 |
 
 .CODE_02C602:
-    JSR CODE_02D4FA
+    JSR CODE_02D4FA                         ;$02C602 |
     TYA                                     ;$02C605 |
     STA.w SpriteDir_157C,X                  ;$02C606 |
     LDA $0F                                 ;$02C609 |
@@ -9496,7 +9496,7 @@ preparing_split_02C582:
     RTS                                     ;$02C617 |
 
 .CODE_02C618:
-    LDA.b #$03
+    LDA.b #$03                              ;$02C618 |
     STA.w SpriteAnimation_1602,X            ;$02C61A |
     LDA.b Frame_13                          ;$02C61D |
     AND.b #$3F                              ;$02C61F |
@@ -9506,7 +9506,7 @@ preparing_split_02C582:
 +   RTS                                     ;$02C627 |
 
 CODE_02C628:
-    LDA.b #$08
+    LDA.b #$08                              ;$02C628 |
     STA.w SpriteTurnTimer_15AC,X            ;$02C62A |
     RTS                                     ;$02C62D |
 
@@ -9518,7 +9518,7 @@ DATA_02C639:
     db $00,$04
 
 CODE_02C63B:
-    LDA.b #$03
+    LDA.b #$03                              ;$02C63B |
     STA.w SpriteAnimation_1602,X            ;$02C63D |
     STZ.w SpriteMisc_187B,X                 ;$02C640 |
     LDA.w SpriteStun_1540,X                 ;$02C643 |
@@ -9533,7 +9533,7 @@ CODE_02C63B:
     JSR CODE_02C556                         ;$02C656 |
     INC.w SpriteMisc_187B,X                 ;$02C659 |
 CODE_02C65C:
-    LDA.b #$02
+    LDA.b #$02                              ;$02C65C |
     STA.b SpritePhase_C2,X                  ;$02C65E |
     LDA.b #$18                              ;$02C660 |
     STA.w SpriteStun_1540,X                 ;$02C662 |
@@ -9543,7 +9543,7 @@ DATA_02C666:
     db $01,$FF
 
 CODE_02C668:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02C668 |
     BNE CODE_02C677                         ;$02C66B |
     LDA.w SpriteDir_157C,X                  ;$02C66D |
     EOR.b #$01                              ;$02C670 |
@@ -9551,7 +9551,7 @@ CODE_02C668:
     BRA CODE_02C65C                         ;$02C675 |
 
 CODE_02C677:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02C677 |
     AND.b #$03                              ;$02C679 |
     BNE CODE_02C691                         ;$02C67B |
     LDA.w Sprite_1534,X                     ;$02C67D |
@@ -9564,13 +9564,13 @@ CODE_02C677:
     BCS CODE_02C69B                         ;$02C68C |
     STA.w Sprite_1594,X                     ;$02C68E |
 CODE_02C691:
-    LDY.w Sprite_1594,X
+    LDY.w Sprite_1594,X                     ;$02C691 |
     LDA.w DATA_02C62E,Y                     ;$02C694 |
     STA.w Sprite_151C,X                     ;$02C697 |
     RTS                                     ;$02C69A |
 
 CODE_02C69B:
-    INC.w Sprite_1534,X
+    INC.w Sprite_1534,X                     ;$02C69B |
     RTS                                     ;$02C69E |
 
 DATA_02C69F:
@@ -9580,7 +9580,7 @@ DATA_02C6A3:
     db $12,$13,$12,$13
 
 CODE_02C6A7:
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02C6A7 |
     AND.b #$04                              ;$02C6AA |
     BEQ CODE_02C6BA                         ;$02C6AC |
     LDA.w Sprite_163E,X                     ;$02C6AE |
@@ -9591,7 +9591,7 @@ CODE_02C6A7:
     LDA.b #!SFXSilence_24                   ;$02C6B5 |
     STA.w SPCIO0_1DF9                       ;$02C6B7 |
 CODE_02C6BA:
-    JSR CODE_02D50C
+    JSR CODE_02D50C                         ;$02C6BA |
     LDA $0E                                 ;$02C6BD |
     CLC                                     ;$02C6BF |
     ADC.b #$30                              ;$02C6C0 |
@@ -9605,7 +9605,7 @@ CODE_02C6BA:
     STA.w SpriteStun_1540,X                 ;$02C6D1 |
     STA.w SpriteMisc_187B,X                 ;$02C6D4 |
 CODE_02C6D7:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02C6D7 |
     BNE CODE_02C6EC                         ;$02C6DA |
     STZ.b SpritePhase_C2,X                  ;$02C6DC |
     JSR CODE_02C628                         ;$02C6DE |
@@ -9614,7 +9614,7 @@ CODE_02C6D7:
     ORA.b #$40                              ;$02C6E7 |
     STA.w SpriteStun_1540,X                 ;$02C6E9 |
 CODE_02C6EC:
-    LDY.w SpriteDir_157C,X
+    LDY.w SpriteDir_157C,X                  ;$02C6EC |
     LDA.w DATA_02C639,Y                     ;$02C6EF |
     STA.w Sprite_151C,X                     ;$02C6F2 |
     LDA.w SpriteBlocked_1588,X              ;$02C6F5 |
@@ -9628,18 +9628,18 @@ CODE_02C6EC:
     LDA.b #!SFXHitHead_01                   ;$02C707 |
     STA.w SPCIO0_1DF9                       ;$02C709 |
 CODE_02C70C:
-    INY
+    INY                                     ;$02C70C |
     INY                                     ;$02C70D |
 CODE_02C70E:
-    LDA.w DATA_02C69F,Y
+    LDA.w DATA_02C69F,Y                     ;$02C70E |
     STA.b SpriteXSpeed_B6,X                 ;$02C711 |
 CODE_02C713:
-    LDA.b Frame_13
+    LDA.b Frame_13                          ;$02C713 |
     LDY.w SpriteMisc_187B,X                 ;$02C715 |
     BNE CODE_02C71B                         ;$02C718 |
     LSR                                     ;$02C71A |
 CODE_02C71B:
-    LSR
+    LSR                                     ;$02C71B |
     AND.b #$03                              ;$02C71C |
     TAY                                     ;$02C71E |
     LDA.w DATA_02C6A3,Y                     ;$02C71F |
@@ -9647,7 +9647,7 @@ CODE_02C71B:
     RTS                                     ;$02C725 |
 
 CODE_02C726:
-    LDA.b #$03
+    LDA.b #$03                              ;$02C726 |
     STA.w SpriteAnimation_1602,X            ;$02C728 |
     LDA.w SpriteStun_1540,X                 ;$02C72B |
     BNE return_02C73C                       ;$02C72E |
@@ -9657,7 +9657,7 @@ CODE_02C726:
     LDA.b #$40                              ;$02C737 |
     STA.w SpriteStun_1540,X                 ;$02C739 |
 return_02C73C:
-    RTS
+    RTS                                     ;$02C73C |
 
 DATA_02C73D:
     db $0A,$0B,$0A,$0C,$0D,$0C
@@ -9666,7 +9666,7 @@ DATA_02C743:
     db $0C,$10,$10,$04,$08,$10,$18
 
 CODE_02C74A:
-    LDY.w SpriteAnimationTimer_1570,X
+    LDY.w SpriteAnimationTimer_1570,X       ;$02C74A |
     LDA.w SpriteStun_1540,X                 ;$02C74D |
     BNE CODE_02C760                         ;$02C750 |
     INC.w SpriteAnimationTimer_1570,X       ;$02C752 |
@@ -9676,7 +9676,7 @@ CODE_02C74A:
     LDA.w DATA_02C743,Y                     ;$02C75A |
     STA.w SpriteStun_1540,X                 ;$02C75D |
 CODE_02C760:
-    LDA.w DATA_02C73D,Y
+    LDA.w DATA_02C73D,Y                     ;$02C760 |
     STA.w SpriteAnimation_1602,X            ;$02C763 |
     LDA.b #$02                              ;$02C766 |
     CPY.b #$05                              ;$02C768 |
@@ -9687,11 +9687,11 @@ CODE_02C760:
     AND.b #$02                              ;$02C770 |
     INC A                                   ;$02C772 |
 CODE_02C773:
-    STA.w Sprite_151C,X
+    STA.w Sprite_151C,X                     ;$02C773 |
     RTS                                     ;$02C776 |
 
 CODE_02C777:
-    LDA.b SpriteNumber_9E,X
+    LDA.b SpriteNumber_9E,X                 ;$02C777 |
     CMP.b #!WhistlinChuck_94                ;$02C779 |
     BEQ CODE_02C794                         ;$02C77B |
     CMP.b #!DigginChuck_46                  ;$02C77D |
@@ -9699,7 +9699,7 @@ CODE_02C777:
     LDA.b #!CharginChuck_91                 ;$02C781 |
     STA.b SpriteNumber_9E,X                 ;$02C783 |
 CODE_02C785:
-    LDA.b #$30
+    LDA.b #$30                              ;$02C785 |
     STA.w SpriteStun_1540,X                 ;$02C787 |
     LDA.b #$02                              ;$02C78A |
     STA.b SpritePhase_C2,X                  ;$02C78C |
@@ -9707,7 +9707,7 @@ CODE_02C785:
     JMP CODE_02C556                         ;$02C791 |
 
 CODE_02C794:
-    LDA.b #$0C
+    LDA.b #$0C                              ;$02C794 |
     STA.b SpritePhase_C2,X                  ;$02C796 |
     RTS                                     ;$02C798 |
 
@@ -9718,7 +9718,7 @@ DATA_02C79B:
     db $20,$E0
 
 CODE_02C79D:
-    LDA.w SpriteSprContact_1564,X
+    LDA.w SpriteSprContact_1564,X           ;$02C79D |
     BNE .return_02C80F                      ;$02C7A0 |
     JSL mario_sprite_interact_01A7DC        ;$02C7A2 |
     BCC .return_02C80F                      ;$02C7A6 |
@@ -9727,7 +9727,7 @@ CODE_02C79D:
     LDA.b #$D0                              ;$02C7AD |
     STA.b SpriteYSpeed_AA,X                 ;$02C7AF |
 .CODE_02C7B1:
-    STZ.b SpriteXSpeed_B6,X
+    STZ.b SpriteXSpeed_B6,X                 ;$02C7B1 |
     LDA.b #!StatusFall_02                   ;$02C7B3 |
     STA.w SpriteStatus_14C8,X               ;$02C7B5 |
     LDA.b #!SFXKickShell_03                 ;$02C7B8 |
@@ -9737,7 +9737,7 @@ CODE_02C79D:
     RTS                                     ;$02C7C3 |
 
 .CODE_02C7C4:
-    JSR CODE_02D50C
+    JSR CODE_02D50C                         ;$02C7C4 |
     LDA $0E                                 ;$02C7C7 |
     CMP.b #$EC                              ;$02C7C9 |
     BPL CODE_02C810                         ;$02C7CB |
@@ -9759,7 +9759,7 @@ CODE_02C79D:
     BRA .CODE_02C7B1                        ;$02C7F4 |
 
 .CODE_02C7F6:
-    LDA.b #!SFXEnemyHurt_28
+    LDA.b #!SFXEnemyHurt_28                 ;$02C7F6 |
     STA.w SPCIO3_1DFC                       ;$02C7F8 |
     LDA.b #$03                              ;$02C7FB |
     STA.b SpritePhase_C2,X                  ;$02C7FD |
@@ -9770,24 +9770,24 @@ CODE_02C79D:
     LDA.w DATA_02C79B,Y                     ;$02C80A |
     STA.b PlayerXSpeed_7B                   ;$02C80D |
 .return_02C80F:
-    RTS
+    RTS                                     ;$02C80F |
 
 CODE_02C810:
-    LDA.w RidingYoshi_187A
+    LDA.w RidingYoshi_187A                  ;$02C810 |
     BNE return_02C819                       ;$02C813 |
     JSL hurt_mario_00F5B7                   ;$02C815 |
 return_02C819:
-    RTS
+    RTS                                     ;$02C819 |
 
 CODE_02C81A:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02C81A |
     JSR CODE_02C88C                         ;$02C81D |
     JSR CODE_02CA27                         ;$02C820 |
     JSR CODE_02CA9D                         ;$02C823 |
     JSR CODE_02CBA1                         ;$02C826 |
     LDY.b #$FF                              ;$02C829 |
 CODE_02C82B:
-    LDA.b #$04
+    LDA.b #$04                              ;$02C82B |
     JMP finish_OAM_02B7A7                   ;$02C82D |
 
 DATA_02C830:
@@ -9815,7 +9815,7 @@ DATA_02C885:
     db $40,$40,$00,$00,$00,$00,$40
 
 CODE_02C88C:
-    STZ $07
+    STZ $07                                 ;$02C88C |
     LDY.w SpriteAnimation_1602,X            ;$02C88E |
     STY $04                                 ;$02C891 |
     CPY.b #$09                              ;$02C893 |
@@ -9836,7 +9836,7 @@ CODE_02C88C:
     LSR                                     ;$02C8A9 |
     LSR                                     ;$02C8AA |
 CODE_02C8AB:
-    LDA $00
+    LDA $00                                 ;$02C8AB |
     ADC.b #$00                              ;$02C8AD |
     STA $00                                 ;$02C8AF |
     LDA.w Sprite_151C,X                     ;$02C8B1 |
@@ -9858,7 +9858,7 @@ CODE_02C8AB:
     EOR.b #$FF                              ;$02C8D5 |
     INC A                                   ;$02C8D7 |
 CODE_02C8D8:
-    CLC
+    CLC                                     ;$02C8D8 |
     ADC $00                                 ;$02C8D9 |
     STA.w $0300,Y                           ;$02C8DB |
     LDX $04                                 ;$02C8DE |
@@ -9944,7 +9944,7 @@ DATA_02CA0D:
     db $00,$00
 
 CODE_02CA27:
-    STZ $06
+    STZ $06                                 ;$02CA27 |
     LDA $04                                 ;$02CA29 |
     LDY $03                                 ;$02CA2B |
     BNE CODE_02CA36                         ;$02CA2D |
@@ -9953,7 +9953,7 @@ CODE_02CA27:
     LDX.b #$40                              ;$02CA32 |
     STX $06                                 ;$02CA34 |
 CODE_02CA36:
-    TAX
+    TAX                                     ;$02CA36 |
     LDY $04                                 ;$02CA37 |
     LDA.w DATA_02CA0D,Y                     ;$02CA39 |
     CLC                                     ;$02CA3C |
@@ -10013,13 +10013,13 @@ DATA_02CA9B:
     db $00,$02
 
 CODE_02CA9D:
-    LDA $04
+    LDA $04                                 ;$02CA9D |
     CMP.b #$14                              ;$02CA9F |
     BCC CODE_02CAA6                         ;$02CAA1 |
     JMP CODE_02CB53                         ;$02CAA3 |
 
 CODE_02CAA6:
-    CMP.b #$12
+    CMP.b #$12                              ;$02CAA6 |
     BEQ CODE_02CAFC                         ;$02CAA8 |
     CMP.b #$13                              ;$02CAAA |
     BEQ CODE_02CAFC                         ;$02CAAC |
@@ -10058,13 +10058,13 @@ CODE_02CAA6:
     STA.w OAMTileSize_0420+$41,Y            ;$02CAF3 | $0461,Y
     LDX.w CurrentSprite_15E9                ;$02CAF6 |
 return_02CAF9:
-    RTS
+    RTS                                     ;$02CAF9 |
 
 chuck_gfx_prop_02CAFA:
     db $47,$07
 
 CODE_02CAFC:
-    LDY $05
+    LDY $05                                 ;$02CAFC |
     LDA.w SpriteDir_157C,X                  ;$02CAFE |
     PHX                                     ;$02CB01 |
     TAX                                     ;$02CB02 |
@@ -10091,7 +10091,7 @@ CODE_02CAFC:
     STA.w $0305,Y                           ;$02CB27 |
     LDA.w chuck_gfx_prop_02CAFA,X           ;$02CB2A |
 CODE_02CB2D:
-    ORA.b SpriteYXPPCCCT_64
+    ORA.b SpriteYXPPCCCT_64                 ;$02CB2D |
     STA.w $0303,Y                           ;$02CB2F |
     STA.w $0307,Y                           ;$02CB32 |
     TYA                                     ;$02CB35 |
@@ -10117,7 +10117,7 @@ CODE_02CB53:
     CLC                                     ;$02CB5B |
     ADC.b #$06                              ;$02CB5C |
 CODE_02CB5E:
-    TAX
+    TAX                                     ;$02CB5E |
     LDA $05                                 ;$02CB5F |
     CLC                                     ;$02CB61 |
     ADC.b #$08                              ;$02CB62 |
@@ -10162,7 +10162,7 @@ dig_chuck_tile_size_02CB9E:
     db $00,$02,$02
 
 CODE_02CBA1:
-    LDA.b SpriteNumber_9E,X
+    LDA.b SpriteNumber_9E,X                 ;$02CBA1 |
     CMP.b #!DigginChuck_46                  ;$02CBA3 |
     BNE return_02CBFB                       ;$02CBA5 |
     LDA.w SpriteAnimation_1602,X            ;$02CBA7 |
@@ -10172,12 +10172,12 @@ CODE_02CBA1:
     BRA CODE_02CBB9                         ;$02CBB0 |
 
 CODE_02CBB2:
-    CMP.b #$0E
+    CMP.b #$0E                              ;$02CBB2 |
     BCC return_02CBFB                       ;$02CBB4 |
     SEC                                     ;$02CBB6 |
     SBC.b #$0E                              ;$02CBB7 |
 CODE_02CBB9:
-    STA $02
+    STA $02                                 ;$02CBB9 |
     LDA.w SpriteOAMIndex_15EA,X             ;$02CBBB |
     CLC                                     ;$02CBBE |
     ADC.b #$0C                              ;$02CBBF |
@@ -10212,19 +10212,19 @@ CODE_02CBB9:
     STA.w OAMTileSize_0420+$40,Y            ;$02CBF7 | $0460,Y
     PLX                                     ;$02CBFA |
 return_02CBFB:
-    RTS
+    RTS                                     ;$02CBFB |
 
     RTS                                     ;$02CBFC |
 
 return_02CBFD:
-    RTL
+    RTL                                     ;$02CBFD |
 
 winged_cage_main_02CBFE:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02CBFE |
     BNE ADDR_02CC05                         ;$02CC00 |
     INC.w SpriteAnimationTimer_1570,X       ;$02CC02 |
 ADDR_02CC05:
-    JSR ADDR_02CCB9
+    JSR ADDR_02CCB9                         ;$02CC05 |
     PHX                                     ;$02CC08 |
     JSL ADDR_00FF32                         ;$02CC09 |
     PLX                                     ;$02CC0D |
@@ -10242,12 +10242,12 @@ ADDR_02CC05:
     BEQ ADDR_02CC2D                         ;$02CC27 |
     JSL ADDR_00FF07                         ;$02CC29 |
 ADDR_02CC2D:
-    LDY.b #$00
+    LDY.b #$00                              ;$02CC2D |
     LDA.w Layer1DYPos_17BC                  ;$02CC2F |
     BPL ADDR_02CC35                         ;$02CC32 |
     DEY                                     ;$02CC34 |
 ADDR_02CC35:
-    CLC
+    CLC                                     ;$02CC35 |
     ADC.b SpriteYPosLow_D8,X                ;$02CC36 |
     STA.b SpriteYPosLow_D8,X                ;$02CC38 |
     TYA                                     ;$02CC3A |
@@ -10276,7 +10276,7 @@ ADDR_02CC35:
     BRA ADDR_02CC7F                         ;$02CC6A |
 
 ADDR_02CC6C:
-    CLC
+    CLC                                     ;$02CC6C |
     ADC.w #$0090                            ;$02CC6D |
     CMP.b PlayerXPos_94                     ;$02CC70 |
     BCS ADDR_02CC7F                         ;$02CC72 |
@@ -10286,7 +10286,7 @@ ADDR_02CC6C:
     LDY.b #$00                              ;$02CC7B |
     STY.b PlayerXSpeed_7B                   ;$02CC7D |
 ADDR_02CC7F:
-    LDA $02
+    LDA $02                                 ;$02CC7F |
     LDY.b PlayerYSpeed_7D                   ;$02CC81 |
     BPL ADDR_02CC93                         ;$02CC83 |
     CLC                                     ;$02CC85 |
@@ -10298,7 +10298,7 @@ ADDR_02CC7F:
     BRA ADDR_02CCAE                         ;$02CC91 |
 
 ADDR_02CC93:
-    CLC
+    CLC                                     ;$02CC93 |
     ADC.w #$0060                            ;$02CC94 |
     CMP.b PlayerYPos_96                     ;$02CC97 |
     BCS ADDR_02CCAE                         ;$02CC99 |
@@ -10321,7 +10321,7 @@ cage_wing_tile_disp_y_02CCB5:
     db $F8,$00,$F8,$00
 
 ADDR_02CCB9:
-    LDA.b #$03
+    LDA.b #$03                              ;$02CCB9 |
     STA $08                                 ;$02CCBB |
     LDA.b SpriteXPosLow_E4,X                ;$02CCBD |
     SEC                                     ;$02CCBF |
@@ -10334,7 +10334,7 @@ ADDR_02CCB9:
     LDY.w SpriteOAMIndex_15EA,X             ;$02CCCB |
     STY $02                                 ;$02CCCE |
 ADDR_02CCD0:
-    LDY $02
+    LDY $02                                 ;$02CCD0 |
     LDX $08                                 ;$02CCD2 |
     LDA $00                                 ;$02CCD4 |
     CLC                                     ;$02CCD6 |
@@ -10359,12 +10359,12 @@ ADDR_02CCD0:
     BCC ADDR_02CD01                         ;$02CCFD |
     LDA.b #$81                              ;$02CCFF |
 ADDR_02CD01:
-    STA.w $0302,Y
+    STA.w $0302,Y                           ;$02CD01 |
     LDA.b #$D6                              ;$02CD04 |
     BCC ADDR_02CD0A                         ;$02CD06 |
     LDA.b #$D7                              ;$02CD08 |
 ADDR_02CD0A:
-    STA.w $0306,Y
+    STA.w $0306,Y                           ;$02CD0A |
     LDA.b #$70                              ;$02CD0D |
     STA.w $0303,Y                           ;$02CD0F |
     STA.w $0307,Y                           ;$02CD12 |
@@ -10403,7 +10403,7 @@ DATA_02CD55:
     db $0A,$04,$06,$08
 
 CODE_02CD59:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02CD59 |
     CMP.b #$5E                              ;$02CD5C |
     BNE CODE_02CD7F                         ;$02CD5E |
     LDA.b #!GenFlatSwitch_1B                ;$02CD60 |
@@ -10421,7 +10421,7 @@ CODE_02CD59:
     STA.b InteractionPtYPos_98+1            ;$02CD79 |
     JSL generate_tile_00BEB0                ;$02CD7B |
 CODE_02CD7F:
-    JSL player_solid_spr_interact_01B44F
+    JSL player_solid_spr_interact_01B44F    ;$02CD7F |
     JSR get_draw_info2_02D378               ;$02CD83 |
     PHX                                     ;$02CD86 |
     LDX.w BigSwitchPressTimer_191E          ;$02CD87 |
@@ -10429,7 +10429,7 @@ CODE_02CD7F:
     STA $02                                 ;$02CD8D |
     LDX.b #$07                              ;$02CD8F |
 CODE_02CD91:
-    LDA $00
+    LDA $00                                 ;$02CD91 |
     CLC                                     ;$02CD93 |
     ADC.w DATA_02CD35,X                     ;$02CD94 |
     STA.w $0300,Y                           ;$02CD97 |
@@ -10444,7 +10444,7 @@ CODE_02CD91:
     BCS CODE_02CDB2                         ;$02CDAE |
     ORA $02                                 ;$02CDB0 |
 CODE_02CDB2:
-    STA.w $0303,Y
+    STA.w $0303,Y                           ;$02CDB2 |
     INY                                     ;$02CDB5 |
     INY                                     ;$02CDB6 |
     INY                                     ;$02CDB7 |
@@ -10462,7 +10462,7 @@ DATA_02CDC5:
     db $00,$07,$F9,$00,$01,$FF
 
 pea_bouncer_main_02CDCB:
-    JSR sub_offscreen0_bnk2_02D025
+    JSR sub_offscreen0_bnk2_02D025          ;$02CDCB |
     JSR CODE_02CEE0                         ;$02CDCE |
     LDA.b SpriteLock_9D                     ;$02CDD1 |
     BNE .return_02CDFE                      ;$02CDD3 |
@@ -10486,7 +10486,7 @@ pea_bouncer_main_02CDCB:
     dw wall_springboard_rebounding_02CE3A   ;$02CDFC | 2 spring is rebounding
 
 .return_02CDFE:
-    RTL
+    RTL                                     ;$02CDFE |
 
 .DATA_02CDFF:
     db $B6,$B4,$B0,$A8,$A0,$98,$90,$88
@@ -10494,7 +10494,7 @@ DATA_02CE07:
     db $00,$00,$E8,$E0,$D0,$C8,$C0,$B8
 
 wall_springboard_player_on_02CE0F:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02CE0F |
     BEQ .CODE_02CE20                        ;$02CE12 |
     DEC A                                   ;$02CE14 |
     BNE +                                   ;$02CE15 |\
@@ -10504,7 +10504,7 @@ wall_springboard_player_on_02CE0F:
 +   RTL                                     ;$02CE1F |
 
 .CODE_02CE20:
-    LDA.b SpritePhase_C2,X
+    LDA.b SpritePhase_C2,X                  ;$02CE20 |
     BMI +                                   ;$02CE22 |\
     CMP.w Sprite_151C,X                     ;$02CE24 ||
     BCS .CODE_02CE2F                        ;$02CE27 |/
@@ -10514,14 +10514,14 @@ wall_springboard_player_on_02CE0F:
     RTL                                     ;$02CE2E |
 
 .CODE_02CE2F:
-    LDA.w Sprite_151C,X
+    LDA.w Sprite_151C,X                     ;$02CE2F |
     STA.b SpritePhase_C2,X                  ;$02CE32 |
     LDA.b #$08                              ;$02CE34 |
     STA.w SpriteStun_1540,X                 ;$02CE36 |
     RTL                                     ;$02CE39 |
 
 wall_springboard_rebounding_02CE3A:
-    INC.w SpriteAnimationTimer_1570,X
+    INC.w SpriteAnimationTimer_1570,X       ;$02CE3A |
     LDA.w SpriteAnimationTimer_1570,X       ;$02CE3D |
     AND.b #$03                              ;$02CE40 |
     BNE +                                   ;$02CE42 |\
@@ -10544,13 +10544,13 @@ wall_springboard_rebounding_02CE3A:
 +   RTL                                     ;$02CE66 |
 
 .CODE_02CE67:
-    LDA.w Sprite_151C,X
+    LDA.w Sprite_151C,X                     ;$02CE67 |
     STA.b SpritePhase_C2,X                  ;$02CE6A |
     INC.w SpriteDir_157C,X                  ;$02CE6C |
     RTL                                     ;$02CE6F |
 
 .CODE_02CE70:
-    LDA.b SpritePhase_C2,X
+    LDA.b SpritePhase_C2,X                  ;$02CE70 |
     SEC                                     ;$02CE72 |
     SBC.b #$04                              ;$02CE73 |
     STA.b SpritePhase_C2,X                  ;$02CE75 |
@@ -10560,13 +10560,13 @@ wall_springboard_rebounding_02CE3A:
 +   RTL                                     ;$02CE7D |
 
 .CODE_02CE7E:
-    LDA $00
+    LDA $00                                 ;$02CE7E |
     STA.b SpritePhase_C2,X                  ;$02CE80 |
     INC.w SpriteDir_157C,X                  ;$02CE82 |
     RTL                                     ;$02CE85 |
 
 .CODE_02CE86:
-    STZ.b SpritePhase_C2,X
+    STZ.b SpritePhase_C2,X                  ;$02CE86 |
     STZ.w Sprite_1528,X                     ;$02CE88 |
     RTL                                     ;$02CE8B |
 
@@ -10588,7 +10588,7 @@ DATA_02CEB8:
     db $05,$07,$0C,$00,$02,$05,$09,$0E
 
 CODE_02CEE0:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02CEE0 |
     LDA.b #$04                              ;$02CEE3 |
     STA $02                                 ;$02CEE5 |
     LDA.b SpriteNumber_9E,X                 ;$02CEE7 |
@@ -10601,10 +10601,10 @@ CODE_02CEE0:
     EOR.b #$FF                              ;$02CEF4 |
     INC A                                   ;$02CEF6 |
 CODE_02CEF7:
-    STA $04
+    STA $04                                 ;$02CEF7 |
     LDY.w SpriteOAMIndex_15EA,X             ;$02CEF9 |
 CODE_02CEFC:
-    LDA $04
+    LDA $04                                 ;$02CEFC |
     ASL                                     ;$02CEFE |
     ASL                                     ;$02CEFF |
     ADC $04                                 ;$02CF00 |
@@ -10617,7 +10617,7 @@ CODE_02CEFC:
     EOR.b #$FF                              ;$02CF0D |
     INC A                                   ;$02CF0F |
 CODE_02CF10:
-    STA $08
+    STA $08                                 ;$02CF10 |
     CLC                                     ;$02CF12 |
     ADC $00                                 ;$02CF13 |
     STA.w $0300,Y                           ;$02CF15 |
@@ -10628,7 +10628,7 @@ CODE_02CF10:
     EOR.b #$FF                              ;$02CF20 |
     INC A                                   ;$02CF22 |
 CODE_02CF23:
-    STA $09
+    STA $09                                 ;$02CF23 |
     CLC                                     ;$02CF25 |
     ADC $01                                 ;$02CF26 |
     STA.w $0301,Y                           ;$02CF28 |
@@ -10650,15 +10650,15 @@ CODE_02CF23:
     JMP CODE_02CEFC                         ;$02CF47 |
 
 CODE_02CF4A:
-    LDY.b #$00
+    LDY.b #$00                              ;$02CF4A |
     LDA.b #$04                              ;$02CF4C |
     JMP finish_OAM_02B7A7                   ;$02CF4E |
 
 return_02CF51:
-    RTS
+    RTS                                     ;$02CF51 |
 
 CODE_02CF52:
-    LDA.b PlayerAnimation_71
+    LDA.b PlayerAnimation_71                ;$02CF52 |
     CMP.b #!AniHurt_01                      ;$02CF54 |
     BCS return_02CF51                       ;$02CF56 |
     LDA.b PlayerYPosScrRel_80+1             ;$02CF58 |
@@ -10676,7 +10676,7 @@ CODE_02CF52:
     BCC CODE_02CF76                         ;$02CF72 |
     LDA.b #$20                              ;$02CF74 |
 CODE_02CF76:
-    CLC
+    CLC                                     ;$02CF76 |
     ADC.b PlayerYPosScrRel_80               ;$02CF77 |
     STA $0B                                 ;$02CF79 |
     LDA.w $0300,Y                           ;$02CF7B |
@@ -10692,7 +10692,7 @@ CODE_02CF76:
     BCS CODE_02CF92                         ;$02CF8E |
     LDA.b #$1C                              ;$02CF90 |
 CODE_02CF92:
-    STA $0F
+    STA $0F                                 ;$02CF92 |
     LDA.w $0301,Y                           ;$02CF94 |
     SEC                                     ;$02CF97 |
     SBC $0B                                 ;$02CF98 |
@@ -10708,7 +10708,7 @@ CODE_02CF92:
     BEQ CODE_02CFAF                         ;$02CFAB |
     LDA.b #$2F                              ;$02CFAD |
 CODE_02CFAF:
-    STA $0F
+    STA $0F                                 ;$02CFAF |
     PLX                                     ;$02CFB1 |
     LDA.w $0301,Y                           ;$02CFB2 |
     SEC                                     ;$02CFB5 |
@@ -10738,10 +10738,10 @@ CODE_02CFAF:
     LDA.w DATA_02CE07,Y                     ;$02CFE5 |
     STA.b PlayerYSpeed_7D                   ;$02CFE8 |
 return_02CFEA:
-    RTS
+    RTS                                     ;$02CFEA |
 
 CODE_02CFEB:
-    STZ.b PlayerXSpeed_7B
+    STZ.b PlayerXSpeed_7B                   ;$02CFEB |
     LDY $02                                 ;$02CFED |
     LDA.w pea_bouncer_physics_02CFFE,Y      ;$02CFEF |
     STA.w Sprite_151C,X                     ;$02CFF2 |
@@ -10749,7 +10749,7 @@ CODE_02CFEB:
     STA.w Sprite_1528,X                     ;$02CFF7 |
     STZ.w SpriteAnimationTimer_1570,X       ;$02CFFA |
 return_02CFFD:
-    RTS
+    RTS                                     ;$02CFFD |
 
 pea_bouncer_physics_02CFFE:
     db $01,$01,$03,$05,$07
@@ -10766,23 +10766,23 @@ DATA_02D00F:
     db $01,$FF,$01,$FF,$01,$FF,$01,$FF
 
 sub_offscreen3_bnk2_02D017:
-    LDA.b #$06
+    LDA.b #$06                              ;$02D017 |
     BRA CODE_02D021                         ;$02D019 |
 
 sub_offscreen2_bnk2_02D01B:
-    LDA.b #$04
+    LDA.b #$04                              ;$02D01B |
     BRA CODE_02D021                         ;$02D01D |
 
 sub_offscreen1_bnk2_02D01F:
-    LDA.b #$02
+    LDA.b #$02                              ;$02D01F |
 CODE_02D021:
-    STA $03
+    STA $03                                 ;$02D021 |
     BRA CODE_02D027                         ;$02D023 |
 
 sub_offscreen0_bnk2_02D025:
-    STZ $03
+    STZ $03                                 ;$02D025 |
 CODE_02D027:
-    JSR is_spr_off_screen_bnk2_02D0C9
+    JSR is_spr_off_screen_bnk2_02D0C9       ;$02D027 |
     BEQ return_02D090                       ;$02D02A |
     LDA.b ScreenMode_5B                     ;$02D02C |
     AND.b #!Layer1Vert_01                   ;$02D02E |
@@ -10801,7 +10801,7 @@ CODE_02D027:
     AND.b #$04                              ;$02D049 |
     BNE return_02D090                       ;$02D04B |
 CODE_02D04D:
-    LDA.b Frame_13
+    LDA.b Frame_13                          ;$02D04D |
     AND.b #$01                              ;$02D04F |
     ORA $03                                 ;$02D051 |
     STA $01                                 ;$02D053 |
@@ -10823,10 +10823,10 @@ CODE_02D04D:
     EOR.b #$80                              ;$02D072 |
     STA $00                                 ;$02D074 |
 CODE_02D076:
-    LDA $00
+    LDA $00                                 ;$02D076 |
     BPL return_02D090                       ;$02D078 |
 off_scr_erase_spr_bnk2_02D07A:
-    LDA.w SpriteStatus_14C8,X
+    LDA.w SpriteStatus_14C8,X               ;$02D07A |
     CMP.b #!StatusNormal_08                 ;$02D07D |
     BCC off_scr_kill_spr_bnk2_02D08D        ;$02D07F |
     LDY.w SpriteLoadIndex_161A,X            ;$02D081 |
@@ -10835,12 +10835,12 @@ off_scr_erase_spr_bnk2_02D07A:
     LDA.b #!Respawn_00                      ;$02D088 |
     STA.w SpriteLoadStatus_1938,Y           ;$02D08A |
 off_scr_kill_spr_bnk2_02D08D:
-    STZ.w SpriteStatus_14C8,X
+    STZ.w SpriteStatus_14C8,X               ;$02D08D |
 return_02D090:
-    RTS
+    RTS                                     ;$02D090 |
 
 vertical_level_bnk2_02D091:
-    LDA.w dpmksPiS_167A,X
+    LDA.w dpmksPiS_167A,X                   ;$02D091 |
     AND.b #$04                              ;$02D094 |
     BNE return_02D090                       ;$02D096 |
     LDA.b Frame_13                          ;$02D098 |
@@ -10866,11 +10866,11 @@ vertical_level_bnk2_02D091:
     EOR.b #$80                              ;$02D0BF |
     STA $00                                 ;$02D0C1 |
 CODE_02D0C3:
-    LDA $00
+    LDA $00                                 ;$02D0C3 |
     BPL return_02D090                       ;$02D0C5 |
     BMI off_scr_erase_spr_bnk2_02D07A       ;$02D0C7 |
 is_spr_off_screen_bnk2_02D0C9:
-    LDA.w SpriteOffscreenX_15A0,X
+    LDA.w SpriteOffscreenX_15A0,X           ;$02D0C9 |
     ORA.w SpriteOffscreenVert_186C,X        ;$02D0CC |
     RTS                                     ;$02D0CF |
 
@@ -10881,7 +10881,7 @@ DATA_02D0D2:
     db $00,$FF
 
 try_auto_eat_berry_02D0D4:
-    LDA.w SpriteSprContact_1564,X
+    LDA.w SpriteSprContact_1564,X           ;$02D0D4 |
     BNE +                                   ;$02D0D7 | if Yoshi has a swallowing animation timer
     LDA.w Sprite_160E,X                     ;$02D0D9 | or no sprite / null sprite in tongue, return
     BPL +                                   ;$02D0DC |
@@ -10893,7 +10893,7 @@ try_auto_eat_berry_02D0D4:
 +   RTL                                     ;$02D0E5 |
 
 try_eat_berry_tile_02D0E6:
-    STZ $0F
+    STZ $0F                                 ;$02D0E6 |
     BRA .set_mouth_positions_02D149         ;$02D0E8 |
 
 .unreachable
@@ -10943,10 +10943,10 @@ try_eat_berry_tile_02D0E6:
     BRA .try_eat_berry_tile_02D1AD          ;$02D146 |
 
 .return_02D148:
-    RTS
+    RTS                                     ;$02D148 |
 
 .set_mouth_positions_02D149:
-    LDA.b SpriteYPosLow_D8,X
+    LDA.b SpriteYPosLow_D8,X                ;$02D149 |
     CLC                                     ;$02D14B |
     ADC.b #$08                              ;$02D14C |
     STA.w YoshiYPos_18B2                    ;$02D14E | Mouth Y position, low
@@ -10992,7 +10992,7 @@ try_eat_berry_tile_02D0E6:
 +   ADC $02                                 ;$02D1A9 |
     STA $06                                 ;$02D1AB |
 .try_eat_berry_tile_02D1AD:
-    LDA.b #!Bank_7E
+    LDA.b #!Bank_7E                         ;$02D1AD |
     STA $07                                 ;$02D1AF |
     LDX.w CurrentSprite_15E9                ;$02D1B1 |
     LDA [$05]                               ;$02D1B4 |
@@ -11028,7 +11028,7 @@ DATA_02D1F1:
     db $00,$04
 
 generate_tree_tile_02D1F3:
-    LDA.w YoshiXPos_18B0
+    LDA.w YoshiXPos_18B0                    ;$02D1F3 |
     STA.b InteractionPtXPos_9A              ;$02D1F6 |
     LDA.w YoshiXPos_18B0+1                  ;$02D1F8 |
     STA.b InteractionPtXPos_9A+1            ;$02D1FB |
@@ -11040,7 +11040,7 @@ generate_tree_tile_02D1F3:
     STA.b TileGenerate_9C                   ;$02D209 |
     JSL generate_tile_00BEB0                ;$02D20B |
 return_02D20F:
-    RTL
+    RTL                                     ;$02D20F |
 
 DATA_02D210:
     db $01
@@ -11049,22 +11049,22 @@ DATA_02D211:
     db $FF,$10,$F0
 
 CODE_02D214:
-    LDA.b byetudlrHold_15
+    LDA.b byetudlrHold_15                   ;$02D214 |
     AND.b #!HeldSides_03                    ;$02D216 |
     BNE CODE_02D228                         ;$02D218 |
 CODE_02D21A:
-    LDA.b SpriteXSpeed_B6,X
+    LDA.b SpriteXSpeed_B6,X                 ;$02D21A |
     BEQ CODE_02D226                         ;$02D21C |
     BPL CODE_02D224                         ;$02D21E |
     INC.b SpriteXSpeed_B6,X                 ;$02D220 |
     INC.b SpriteXSpeed_B6,X                 ;$02D222 |
 CODE_02D224:
-    DEC.b SpriteXSpeed_B6,X
+    DEC.b SpriteXSpeed_B6,X                 ;$02D224 |
 CODE_02D226:
-    BRA CODE_02D247
+    BRA CODE_02D247                         ;$02D226 |
 
 CODE_02D228:
-    TAY
+    TAY                                     ;$02D228 |
     CPY.b #$01                              ;$02D229 |
     BNE CODE_02D238                         ;$02D22B |
     LDA.b SpriteXSpeed_B6,X                 ;$02D22D |
@@ -11074,16 +11074,16 @@ CODE_02D228:
     BRA CODE_02D241                         ;$02D236 |
 
 CODE_02D238:
-    LDA.b SpriteXSpeed_B6,X
+    LDA.b SpriteXSpeed_B6,X                 ;$02D238 |
     CMP.w DATA_02D211,Y                     ;$02D23A |
     BEQ CODE_02D247                         ;$02D23D |
     BMI CODE_02D21A                         ;$02D23F |
 CODE_02D241:
-    CLC
+    CLC                                     ;$02D241 |
     ADC.w DATA_02D210-1,Y                   ;$02D242 |
     STA.b SpriteXSpeed_B6,X                 ;$02D245 |
 CODE_02D247:
-    LDY.b #$00
+    LDY.b #$00                              ;$02D247 |
     LDA.b SpriteNumber_9E,X                 ;$02D249 |
     CMP.b #!LakituCloud_87                  ;$02D24B |
     BNE CODE_02D25F                         ;$02D24D |
@@ -11097,7 +11097,7 @@ CODE_02D247:
     BRA CODE_02D26F                         ;$02D25D |
 
 CODE_02D25F:
-    LDY.b #$F8
+    LDY.b #$F8                              ;$02D25F |
     LDA.b byetudlrHold_15                   ;$02D261 |
     AND.b #!HeldUD_0C                       ;$02D263 |
     BEQ CODE_02D26F                         ;$02D265 |
@@ -11106,7 +11106,7 @@ CODE_02D25F:
     BNE CODE_02D26F                         ;$02D26B |
     LDY.b #$08                              ;$02D26D |
 CODE_02D26F:
-    STY $00
+    STY $00                                 ;$02D26F |
     LDA.b SpriteYSpeed_AA,X                 ;$02D271 |
     CMP $00                                 ;$02D273 |
     BEQ CODE_02D27F                         ;$02D275 |
@@ -11114,16 +11114,16 @@ CODE_02D26F:
     INC.b SpriteYSpeed_AA,X                 ;$02D279 |
     INC.b SpriteYSpeed_AA,X                 ;$02D27B |
 CODE_02D27D:
-    DEC.b SpriteYSpeed_AA,X
+    DEC.b SpriteYSpeed_AA,X                 ;$02D27D |
 CODE_02D27F:
-    LDA.b SpriteXSpeed_B6,X
+    LDA.b SpriteXSpeed_B6,X                 ;$02D27F |
     STA.b PlayerXSpeed_7B                   ;$02D281 |
     LDA.b SpriteYSpeed_AA,X                 ;$02D283 |
     STA.b PlayerYSpeed_7D                   ;$02D285 |
     RTL                                     ;$02D287 |
 
 update_x_no_gravity_02D288:
-    TXA
+    TXA                                     ;$02D288 |
     CLC                                     ;$02D289 |
     ADC.b #$0C                              ;$02D28A |
     TAX                                     ;$02D28C |
@@ -11132,7 +11132,7 @@ update_x_no_gravity_02D288:
     RTS                                     ;$02D293 |
 
 update_y_no_gravity_02D294:
-    LDA.b SpriteYSpeed_AA,X
+    LDA.b SpriteYSpeed_AA,X                 ;$02D294 |
     ASL                                     ;$02D296 |
     ASL                                     ;$02D297 |
     ASL                                     ;$02D298 |
@@ -11196,7 +11196,7 @@ CODE_02D2B2:
     RTS                                     ;$02D2FA |
 
 CODE_02D2FB:
-    STA $01
+    STA $01                                 ;$02D2FB |
     PHX                                     ;$02D2FD |
     PHY                                     ;$02D2FE |
     JSR CODE_02D50C                         ;$02D2FF |
@@ -11207,7 +11207,7 @@ CODE_02D2FB:
     CLC                                     ;$02D30A |
     ADC.b #$01                              ;$02D30B |
 CODE_02D30D:
-    STA $0C
+    STA $0C                                 ;$02D30D |
     JSR CODE_02D4FA                         ;$02D30F |
     STY $03                                 ;$02D312 |
     LDA $0F                                 ;$02D314 |
@@ -11216,7 +11216,7 @@ CODE_02D30D:
     CLC                                     ;$02D31A |
     ADC.b #$01                              ;$02D31B |
 CODE_02D31D:
-    STA $0D
+    STA $0D                                 ;$02D31D |
     LDY.b #$00                              ;$02D31F |
     LDA $0D                                 ;$02D321 |
     CMP $0C                                 ;$02D323 |
@@ -11228,12 +11228,12 @@ CODE_02D31D:
     PLA                                     ;$02D32D |
     STA $0C                                 ;$02D32E |
 CODE_02D330:
-    LDA.b #$00
+    LDA.b #$00                              ;$02D330 |
     STA $0B                                 ;$02D332 |
     STA $00                                 ;$02D334 |
     LDX $01                                 ;$02D336 |
 CODE_02D338:
-    LDA $0B
+    LDA $0B                                 ;$02D338 |
     CLC                                     ;$02D33A |
     ADC $0C                                 ;$02D33B |
     CMP $0D                                 ;$02D33D |
@@ -11241,7 +11241,7 @@ CODE_02D338:
     SBC $0D                                 ;$02D341 |
     INC $00                                 ;$02D343 |
 CODE_02D345:
-    STA $0B
+    STA $0B                                 ;$02D345 |
     DEX                                     ;$02D347 |
     BNE CODE_02D338                         ;$02D348 |
     TYA                                     ;$02D34A |
@@ -11253,7 +11253,7 @@ CODE_02D345:
     PLA                                     ;$02D354 |
     STA $01                                 ;$02D355 |
 CODE_02D357:
-    LDA $00
+    LDA $00                                 ;$02D357 |
     LDY $02                                 ;$02D359 |
     BEQ CODE_02D364                         ;$02D35B |
     EOR.b #$FF                              ;$02D35D |
@@ -11261,7 +11261,7 @@ CODE_02D357:
     ADC.b #$01                              ;$02D360 |
     STA $00                                 ;$02D362 |
 CODE_02D364:
-    LDA $01
+    LDA $01                                 ;$02D364 |
     LDY $03                                 ;$02D366 |
     BEQ CODE_02D371                         ;$02D368 |
     EOR.b #$FF                              ;$02D36A |
@@ -11285,7 +11285,7 @@ DATA_02D376:
 ; $01 = Sprite Y position relative to the screen border
 ; Also sets $15A0, $15C4, and $186C
 get_draw_info2_02D378:
-    STZ.w SpriteOffscreenVert_186C,X
+    STZ.w SpriteOffscreenVert_186C,X        ;$02D378 |
     STZ.w SpriteOffscreenX_15A0,X           ;$02D37B |
     LDA.b SpriteXPosLow_E4,X                ;$02D37E |
     CMP.b Layer1XPos_1A                     ;$02D380 |
@@ -11294,7 +11294,7 @@ get_draw_info2_02D378:
     BEQ CODE_02D38C                         ;$02D387 |
     INC.w SpriteOffscreenX_15A0,X           ;$02D389 |
 CODE_02D38C:
-    LDA.w SpriteXPosHigh_14E0,X
+    LDA.w SpriteXPosHigh_14E0,X             ;$02D38C |
     XBA                                     ;$02D38F |
     LDA.b SpriteXPosLow_E4,X                ;$02D390 |
     REP #$20                                ;$02D392 | A->16
@@ -11314,7 +11314,7 @@ CODE_02D38C:
     BEQ CODE_02D3B2                         ;$02D3AF |
     INY                                     ;$02D3B1 |
 CODE_02D3B2:
-    LDA.b SpriteYPosLow_D8,X
+    LDA.b SpriteYPosLow_D8,X                ;$02D3B2 |
     CLC                                     ;$02D3B4 |
     ADC.w DATA_02D374,Y                     ;$02D3B5 |
     PHP                                     ;$02D3B8 |
@@ -11330,7 +11330,7 @@ CODE_02D3B2:
     ORA.w DATA_02D376,Y                     ;$02D3CC |
     STA.w SpriteOffscreenVert_186C,X        ;$02D3CF |
 CODE_02D3D2:
-    DEY
+    DEY                                     ;$02D3D2 |
     BPL CODE_02D3B2                         ;$02D3D3 |
     LDY.w SpriteOAMIndex_15EA,X             ;$02D3D5 |
     LDA.b SpriteXPosLow_E4,X                ;$02D3D8 |
@@ -11349,7 +11349,7 @@ CODE_02D3E7:
     RTS                                     ;$02D3E9 |
 
 layer3_smash_main_02D3EA:
-    JSL set_layer3_pos_from_spr_00FF61
+    JSL set_layer3_pos_from_spr_00FF61      ;$02D3EA |
     LDA.b SpriteLock_9D                     ;$02D3EE |
     BNE return_02D444                       ;$02D3F0 |
     JSR CODE_02D49C                         ;$02D3F2 |
@@ -11374,13 +11374,13 @@ layer3_smash_main_02D3EA:
     dw layer3_smash_rising_02D489           ;$02D417 | 4 rising up
 
 layer3_smash_waiting_up_02D419:
-    LDA.w SpriteWillAppear_18BF
+    LDA.w SpriteWillAppear_18BF             ;$02D419 |
     BEQ .CODE_02D422                        ;$02D41C |
     JSR off_scr_erase_spr_bnk2_02D07A       ;$02D41E |
     RTS                                     ;$02D421 |
 
 .CODE_02D422:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02D422 |
     BNE return_02D444                       ;$02D425 |\
     INC.b SpritePhase_C2,X                  ;$02D427 ||
     LDA.b #$80                              ;$02D429 ||
@@ -11395,10 +11395,10 @@ layer3_smash_waiting_up_02D419:
     STZ.w SpriteYPosHigh_14D4,X             ;$02D43F ||
     STZ.b SpriteYSpeed_AA,X                 ;$02D442 |/
 return_02D444:
-    RTL
+    RTL                                     ;$02D444 |
 
 layer3_smash_descending_02D445:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02D445 |
     BEQ .CODE_02D452                        ;$02D448 |
     LDA.b #$04                              ;$02D44A |
     STA.b SpriteYSpeed_AA,X                 ;$02D44C |
@@ -11406,11 +11406,11 @@ layer3_smash_descending_02D445:
     RTL                                     ;$02D451 |
 
 .CODE_02D452:
-    INC.b SpritePhase_C2,X
+    INC.b SpritePhase_C2,X                  ;$02D452 |
     RTL                                     ;$02D454 |
 
 layer3_smash_smashing_02D455:
-    JSR update_y_no_gravity_02D294
+    JSR update_y_no_gravity_02D294          ;$02D455 |
     LDA.b SpriteYSpeed_AA,X                 ;$02D458 |
     BMI +                                   ;$02D45A |\
     CMP.b #$40                              ;$02D45C ||
@@ -11434,13 +11434,13 @@ layer3_smash_smashing_02D455:
 +   RTL                                     ;$02D480 |
 
 layer3_smash_waiting_down_02D481:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02D481 |
     BNE +                                   ;$02D484 |\
     INC.b SpritePhase_C2,X                  ;$02D486 |/
 +   RTL                                     ;$02D488 |
 
 layer3_smash_rising_02D489:
-    LDA.b #$E0
+    LDA.b #$E0                              ;$02D489 |
     STA.b SpriteYSpeed_AA,X                 ;$02D48B |
     JSR update_y_no_gravity_02D294          ;$02D48D |
     LDA.b SpriteYPosLow_D8,X                ;$02D490 |
@@ -11451,14 +11451,14 @@ layer3_smash_rising_02D489:
 +   RTL                                     ;$02D49B |
 
 CODE_02D49C:
-    LDA.b #$00
+    LDA.b #$00                              ;$02D49C |
     LDY.b Powerup_19                        ;$02D49E |
     BEQ CODE_02D4A8                         ;$02D4A0 |
     LDY.b PlayerIsDucking_73                ;$02D4A2 |
     BNE CODE_02D4A8                         ;$02D4A4 |
     LDA.b #$10                              ;$02D4A6 |
 CODE_02D4A8:
-    CLC
+    CLC                                     ;$02D4A8 |
     ADC.b SpriteYPosLow_D8,X                ;$02D4A9 |
     CMP.b PlayerYPosScrRel_80               ;$02D4AB |
     BCC CODE_02D4EF                         ;$02D4AD |
@@ -11485,12 +11485,12 @@ CODE_02D4A8:
     RTS                                     ;$02D4DB |
 
 CODE_02D4DC:
-    STZ.b PlayerYSpeed_7D
+    STZ.b PlayerYSpeed_7D                   ;$02D4DC |
     LDA.b SpriteYSpeed_AA,X                 ;$02D4DE |
     BMI return_02D4E4                       ;$02D4E0 |
     STA.b PlayerYSpeed_7D                   ;$02D4E2 |
 return_02D4E4:
-    RTS
+    RTS                                     ;$02D4E4 |
 
 CODE_02D4E5:
     PHP
@@ -11499,7 +11499,7 @@ CODE_02D4E5:
     BPL CODE_02D4ED                         ;$02D4E9 |
     LDA.b #$F8                              ;$02D4EB |
 CODE_02D4ED:
-    STA.b PlayerXSpeed_7B
+    STA.b PlayerXSpeed_7B                   ;$02D4ED |
 CODE_02D4EF:
     SEP #$20                                ;$02D4EF | A->8
     RTS                                     ;$02D4F1 |
@@ -11509,7 +11509,7 @@ DATA_02D4F2:
 
 ; TODO:
 CODE_02D4FA:
-    LDY.b #$00
+    LDY.b #$00                              ;$02D4FA |
     LDA.b PlayerXPos_94                     ;$02D4FC |
     SEC                                     ;$02D4FE |
     SBC.b SpriteXPosLow_E4,X                ;$02D4FF |
@@ -11521,7 +11521,7 @@ CODE_02D4FA:
 +   RTS                                     ;$02D50B |
 
 CODE_02D50C:
-    LDY.b #$00
+    LDY.b #$00                              ;$02D50C |
     LDA.b PlayerYPos_96                     ;$02D50E |
     SEC                                     ;$02D510 |
     SBC.b SpriteYPosLow_D8,X                ;$02D511 |
@@ -11531,7 +11531,7 @@ CODE_02D50C:
     BPL return_02D51D                       ;$02D51A |
     INY                                     ;$02D51C |
 return_02D51D:
-    RTS
+    RTS                                     ;$02D51D |
 
 DATA_02D51E:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -11559,7 +11559,7 @@ sfx_list_02D57F:
     db !SFXEnemyStomp7_19
 
 banzai_main_02D587:
-    JSR CODE_02D5E4
+    JSR CODE_02D5E4                         ;$02D587 |
     LDA.w SpriteStatus_14C8,X               ;$02D58A |
     CMP.b #!StatusFall_02                   ;$02D58D |
     BEQ return_02D5A3                       ;$02D58F |
@@ -11571,7 +11571,7 @@ banzai_main_02D587:
     JSR update_x_no_gravity_02D288          ;$02D59C |
     JSL mario_sprite_interact_01A7DC        ;$02D59F |
 return_02D5A3:
-    RTS
+    RTS                                     ;$02D5A3 |
 
 DATA_02D5A4:
     db $00,$10,$20,$30,$00,$10,$20,$30
@@ -11587,11 +11587,11 @@ DATA_02D5D4:
     db $33,$33,$33,$33,$33,$33,$B3,$B3
 
 CODE_02D5E4:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02D5E4 |
     PHX                                     ;$02D5E7 |
     LDX.b #$0F                              ;$02D5E8 |
 CODE_02D5EA:
-    LDA $00
+    LDA $00                                 ;$02D5EA |
     CLC                                     ;$02D5EC |
     ADC.w DATA_02D5A4,X                     ;$02D5ED |
     STA.w $0300,Y                           ;$02D5F0 |
@@ -11625,13 +11625,13 @@ banzai_p_rotating_02D617:
     BRA .return_02D628                      ;$02D623 |
 
 .not_banzai_02D625:
-    JSR ball_chain_and_gray_plat_02D62A
+    JSR ball_chain_and_gray_plat_02D62A     ;$02D625 |
 .return_02D628:
     PLB
     RTL                                     ;$02D629 |
 
 ball_chain_and_gray_plat_02D62A:
-    JSR sub_offscreen3_bnk2_02D017
+    JSR sub_offscreen3_bnk2_02D017          ;$02D62A |
     LDA.b SpriteLock_9D                     ;$02D62D |
     BNE .CODE_02D653                        ;$02D62F |
     LDA.b SpriteXPosLow_E4,X                ;$02D631 |
@@ -11652,7 +11652,7 @@ ball_chain_and_gray_plat_02D62A:
     AND.b #$01                              ;$02D64E |
     STA.w Sprite_151C,X                     ;$02D650 |
 .CODE_02D653:
-    LDA.w Sprite_151C,X
+    LDA.w Sprite_151C,X                     ;$02D653 |
     STA $01                                 ;$02D656 |
     LDA.w SpriteAnimation_1602,X            ;$02D658 |
     STA $00                                 ;$02D65B |
@@ -11761,18 +11761,18 @@ ball_chain_and_gray_plat_02D62A:
     BRA ..draw_platform_02D74B              ;$02D73B |/
 
 ..not_on_top_02D73D:
-    LDA.w Sprite_160E,X
+    LDA.w Sprite_160E,X                     ;$02D73D |
     BEQ ..draw_platform_02D74B              ;$02D740 |\ If Mario just jumped off the platform, make sure to draw Mario's sprite
     STZ.w Sprite_160E,X                     ;$02D742 ||
     PHX                                     ;$02D745 ||
     JSL draw_mario_and_yoshi_00E2BD         ;$02D746 ||
     PLX                                     ;$02D74A |/
 ..draw_platform_02D74B:
-    JSR draw_gray_platform_02D848
+    JSR draw_gray_platform_02D848           ;$02D74B |
     BRA +                                   ;$02D74E |
 
 .ball_chain_02D750:
-    JSL mario_sprite_interact_01A7DC
+    JSL mario_sprite_interact_01A7DC        ;$02D750 |
     JSR draw_chained_ball_02D813            ;$02D754 |
 +   PLA
     STA.w SpriteYPosHigh_14D4,X             ;$02D758 |
@@ -11872,14 +11872,14 @@ ball_chain_and_gray_plat_02D62A:
     JMP finish_OAM_02B7A7                   ;$02D7FD |
 
 nop_wait_02D800:
-    NOP
+    NOP                                     ;$02D800 |
     NOP                                     ;$02D801 | db $EA
     NOP                                     ;$02D802 | also used as the Ball 'n' Chain's tilemap (seriously)
     NOP                                     ;$02D803 |
     NOP                                     ;$02D804 |
     NOP                                     ;$02D805 |
 return_02D806:
-    RTS
+    RTS                                     ;$02D806 |
 
 DATA_02D807:
     db $F8,$08,$F8,$08
@@ -11891,11 +11891,11 @@ DATA_02D80F:
     db $33,$73,$B3,$F3
 
 draw_chained_ball_02D813:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02D813 |
     PHX                                     ;$02D816 |
     LDX.b #$03                              ;$02D817 |
 CODE_02D819:
-    LDA $00
+    LDA $00                                 ;$02D819 |
     CLC                                     ;$02D81B |
     ADC.w DATA_02D807,X                     ;$02D81C |
     STA.w $0300,Y                           ;$02D81F |
@@ -11923,7 +11923,7 @@ wood_platform_tiles_02D844:
     db $A2,$60,$61,$62
 
 draw_gray_platform_02D848:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02D848 |
     PHX                                     ;$02D84B |
     LDX.b #$03                              ;$02D84C | X: loop counter
 -   LDA $00                                 ;$02D84E |\
@@ -11951,7 +11951,7 @@ CODE_02D870:
     EOR.b #$FF                              ;$02D873 |
     INC A                                   ;$02D875 |
 CODE_02D876:
-    STA.w $4205
+    STA.w $4205                             ;$02D876 |
     STZ.w $4204                             ;$02D879 |
     LDA.w SpriteMisc_187B,X                 ;$02D87C |
     LSR                                     ;$02D87F |
@@ -11973,7 +11973,7 @@ CODE_02D876:
     EOR.b #$FF                              ;$02D89D |
     INC A                                   ;$02D89F |
 return_02D8A0:
-    RTS
+    RTS                                     ;$02D8A0 |
 
 bubble_spr_tiles1_02D8A1:
     db $A8,$CA,$67,$24
@@ -12002,7 +12002,7 @@ bubble_spr_gfx_prop4_02D8B9:
     db $0C,$F4
 
 CODE_02D8BB:
-    LDA.w SpriteOAMIndex_15EA,X
+    LDA.w SpriteOAMIndex_15EA,X             ;$02D8BB |
     CLC                                     ;$02D8BE |
     ADC.b #$14                              ;$02D8BF |
     STA.w SpriteOAMIndex_15EA,X             ;$02D8C1 |
@@ -12022,7 +12022,7 @@ CODE_02D8BB:
     BCC CODE_02D8E4                         ;$02D8DF |
     LDA.w bubble_spr_tiles2_02D8A5,X        ;$02D8E1 |
 CODE_02D8E4:
-    STA.w $0302,Y
+    STA.w $0302,Y                           ;$02D8E4 |
     PLX                                     ;$02D8E7 |
     LDA.w Sprite_1534,X                     ;$02D8E8 |
     CMP.b #$60                              ;$02D8EB |
@@ -12030,9 +12030,9 @@ CODE_02D8E4:
     AND.b #$02                              ;$02D8EF |
     BEQ CODE_02D8F6                         ;$02D8F1 |
 CODE_02D8F3:
-    JSR CODE_02D9D6
+    JSR CODE_02D9D6                         ;$02D8F3 |
 CODE_02D8F6:
-    LDA.w SpriteStatus_14C8,X
+    LDA.w SpriteStatus_14C8,X               ;$02D8F6 |
     CMP.b #!StatusFall_02                   ;$02D8F9 |
     BNE CODE_02D904                         ;$02D8FB |
     LDA.b #!StatusNormal_08                 ;$02D8FD |
@@ -12040,7 +12040,7 @@ CODE_02D8F6:
     BRA CODE_02D96B                         ;$02D902 |
 
 CODE_02D904:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02D904 |
     BNE return_02D977                       ;$02D906 |
     LDA.b Frame_13                          ;$02D908 |
     AND.b #$01                              ;$02D90A |
@@ -12052,7 +12052,7 @@ CODE_02D904:
     LDA.b #!SFXChuckClapBubblePop_19        ;$02D918 |
     STA.w SPCIO3_1DFC                       ;$02D91A |
 CODE_02D91D:
-    LDA.w Sprite_1534,X
+    LDA.w Sprite_1534,X                     ;$02D91D |
     DEC A                                   ;$02D920 |
     BEQ CODE_02D978                         ;$02D921 |
     CMP.b #$07                              ;$02D923 |
@@ -12078,7 +12078,7 @@ CODE_02D91D:
     BNE CODE_02D958                         ;$02D953 |
     INC.w Sprite_151C,X                     ;$02D955 |
 CODE_02D958:
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02D958 |
     BNE CODE_02D96B                         ;$02D95B |
     JSL sprite_sprite_interact_018032       ;$02D95D |
     JSL mario_sprite_interact_01A7DC        ;$02D961 |
@@ -12086,16 +12086,16 @@ CODE_02D958:
     STZ.b PlayerYSpeed_7D                   ;$02D967 |
     STZ.b PlayerXSpeed_7B                   ;$02D969 |
 CODE_02D96B:
-    LDA.w Sprite_1534,X
+    LDA.w Sprite_1534,X                     ;$02D96B |
     CMP.b #$07                              ;$02D96E |
     BCC return_02D977                       ;$02D970 |
     LDA.b #$06                              ;$02D972 |
     STA.w Sprite_1534,X                     ;$02D974 |
 return_02D977:
-    RTS
+    RTS                                     ;$02D977 |
 
 CODE_02D978:
-    LDY.b SpritePhase_C2,X
+    LDY.b SpritePhase_C2,X                  ;$02D978 |
     LDA.w bubble_sprites_02D9A1,Y           ;$02D97A |
     STA.b SpriteNumber_9E,X                 ;$02D97D |
     PHA                                     ;$02D97F |
@@ -12114,7 +12114,7 @@ CODE_02D978:
     TYA                                     ;$02D99C |
     STA.w SpriteDir_157C,X                  ;$02D99D |
 return_02D9A0:
-    RTS
+    RTS                                     ;$02D9A0 |
 
 bubble_sprites_02D9A1:
     db !Goomba_0F
@@ -12143,7 +12143,7 @@ DATA_02D9D2:
     db $00,$05,$0A,$05
 
 CODE_02D9D6:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02D9D6 |
     LDA.b Frame_14                          ;$02D9D9 |
     LSR                                     ;$02D9DB |
     LSR                                     ;$02D9DC |
@@ -12192,7 +12192,7 @@ CODE_02D9F8:
     BCS CODE_02DA34                         ;$02DA30 |
     LDA.b #$66                              ;$02DA32 |
 CODE_02DA34:
-    STA.w $0302,Y
+    STA.w $0302,Y                           ;$02DA34 |
 CODE_02DA37:
     PHY
     TYA                                     ;$02DA38 |
@@ -12220,10 +12220,10 @@ hammer_brother_main_02DA52:
     JSR CODE_02DA5A                         ;$02DA55 |
     PLB                                     ;$02DA58 |
 return_02DA59:
-    RTL
+    RTL                                     ;$02DA59 |
 
 CODE_02DA5A:
-    STZ.w SpriteDir_157C,X
+    STZ.w SpriteDir_157C,X                  ;$02DA5A |
     LDA.w SpriteStatus_14C8,X               ;$02DA5D |
     CMP.b #!StatusFall_02                   ;$02DA60 |
     BNE CODE_02DA6E                         ;$02DA62 |
@@ -12233,7 +12233,7 @@ hammer_freq_02DA67:
     db $1F,$0F,$0F,$0F,$0F,$0F,$0F
 
 CODE_02DA6E:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02DA6E |
     BNE return_02DAE8                       ;$02DA70 |
     JSL sprite_vs_sprite_or_mario_01803A    ;$02DA72 |
     JSR sub_offscreen1_bnk2_02D01F          ;$02DA76 |
@@ -12245,13 +12245,13 @@ CODE_02DA6E:
     BEQ CODE_02DA89                         ;$02DA84 |
     INC.w SpriteAnimationTimer_1570,X       ;$02DA86 |
 CODE_02DA89:
-    LDA.w SpriteAnimationTimer_1570,X
+    LDA.w SpriteAnimationTimer_1570,X       ;$02DA89 |
     ASL                                     ;$02DA8C |
     CPY.b #$00                              ;$02DA8D |
     BEQ CODE_02DA92                         ;$02DA8F |
     ASL                                     ;$02DA91 |
 CODE_02DA92:
-    AND.b #$40
+    AND.b #$40                              ;$02DA92 |
     STA.w SpriteDir_157C,X                  ;$02DA94 |
     LDA.w SpriteAnimationTimer_1570,X       ;$02DA97 |
     AND.w hammer_freq_02DA67,Y              ;$02DA9A |
@@ -12266,17 +12266,17 @@ CODE_02DA92:
     BNE CODE_02DAB6                         ;$02DAB2 |
     LDY.b #$F0                              ;$02DAB4 |
 CODE_02DAB6:
-    STY $00
+    STY $00                                 ;$02DAB6 |
     LDY.b #$07                              ;$02DAB8 |
 CODE_02DABA:
-    LDA.w ExtSprNumber_170B,Y
+    LDA.w ExtSprNumber_170B,Y               ;$02DABA |
     BEQ generate_hammer_02DAC3              ;$02DABD |
     DEY                                     ;$02DABF |
     BPL CODE_02DABA                         ;$02DAC0 |
     RTS                                     ;$02DAC2 |
 
 generate_hammer_02DAC3:
-    LDA.b #$04
+    LDA.b #$04                              ;$02DAC3 |
     STA.w ExtSprNumber_170B,Y               ;$02DAC5 |
     LDA.b SpriteXPosLow_E4,X                ;$02DAC8 |
     STA.w ExtSprXPosLow_171F,Y              ;$02DACA |
@@ -12291,7 +12291,7 @@ generate_hammer_02DAC3:
     LDA $00                                 ;$02DAE3 |
     STA.w ExtSprXSpeed_1747,Y               ;$02DAE5 |
 return_02DAE8:
-    RTS
+    RTS                                     ;$02DAE8 |
 
 hammer_bro_disp_x_02DAE9:
     db $08,$10,$00,$10
@@ -12305,13 +12305,13 @@ hammer_bro_tile_size_02DAF9:
     db $00,$00,$02,$02
 
 hammer_bro_gfx_02DAFD:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02DAFD |
     LDA.w SpriteDir_157C,X                  ;$02DB00 |
     STA $02                                 ;$02DB03 |
     PHX                                     ;$02DB05 |
     LDX.b #$03                              ;$02DB06 |
 CODE_02DB08:
-    LDA $00
+    LDA $00                                 ;$02DB08 |
     CLC                                     ;$02DB0A |
     ADC.w hammer_bro_disp_x_02DAE9,X        ;$02DB0B |
     STA.w $0300,Y                           ;$02DB0E |
@@ -12331,7 +12331,7 @@ CODE_02DB08:
     INX                                     ;$02DB28 |
     INX                                     ;$02DB29 |
 CODE_02DB2A:
-    LDA.w hammer_bro_tiles_02DAF1,X
+    LDA.w hammer_bro_tiles_02DAF1,X         ;$02DB2A |
     STA.w $0302,Y                           ;$02DB2D |
     PLX                                     ;$02DB30 |
     PHY                                     ;$02DB31 |
@@ -12375,24 +12375,24 @@ DATA_02DB5A:
     db $20,$E0
 
 CODE_02DB5C:
-    JSR flying_platform_gfx_02DC3F
+    JSR flying_platform_gfx_02DC3F          ;$02DB5C |
     LDA.b #$FF                              ;$02DB5F |
     STA.w Sprite_1594,X                     ;$02DB61 |
     LDY.b #$09                              ;$02DB64 |
 CODE_02DB66:
-    LDA.w SpriteStatus_14C8,Y
+    LDA.w SpriteStatus_14C8,Y               ;$02DB66 |
     CMP.b #!StatusNormal_08                 ;$02DB69 |
     BNE CODE_02DB74                         ;$02DB6B |
     LDA.w SpriteNumber_9E,Y                 ;$02DB6D |
     CMP.b #!HammerBrother_9B                ;$02DB70 |
     BEQ put_hammer_bro_on_plat_02DB79       ;$02DB72 |
 CODE_02DB74:
-    DEY
+    DEY                                     ;$02DB74 |
     BPL CODE_02DB66                         ;$02DB75 |
     BRA CODE_02DB9E                         ;$02DB77 |
 
 put_hammer_bro_on_plat_02DB79:
-    TYA
+    TYA                                     ;$02DB79 |
     STA.w Sprite_1594,X                     ;$02DB7A |
     LDA.b SpriteXPosLow_E4,X                ;$02DB7D |
     STA.w SpriteXPosLow_E4,y                ;$02DB7F |
@@ -12410,7 +12410,7 @@ put_hammer_bro_on_plat_02DB79:
     JSR hammer_bro_gfx_02DAFD               ;$02DB9A |
     PLX                                     ;$02DB9D |
 CODE_02DB9E:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02DB9E |
     BNE return_02DC0E                       ;$02DBA0 |
     JSR sub_offscreen1_bnk2_02D01F          ;$02DBA2 |
     LDA.b Frame_13                          ;$02DBA5 |
@@ -12427,7 +12427,7 @@ CODE_02DB9E:
     BNE CODE_02DBC1                         ;$02DBBC |
     INC.w Sprite_1534,X                     ;$02DBBE |
 CODE_02DBC1:
-    LDA.w Sprite_151C,X
+    LDA.w Sprite_151C,X                     ;$02DBC1 |
     AND.b #$01                              ;$02DBC4 |
     TAY                                     ;$02DBC6 |
     LDA.b SpriteYSpeed_AA,X                 ;$02DBC7 |
@@ -12438,7 +12438,7 @@ CODE_02DBC1:
     BNE CODE_02DBD7                         ;$02DBD2 |
     INC.w Sprite_151C,X                     ;$02DBD4 |
 CODE_02DBD7:
-    JSR update_y_no_gravity_02D294
+    JSR update_y_no_gravity_02D294          ;$02DBD7 |
     JSR update_x_no_gravity_02D288          ;$02DBDA |
     STA.w Sprite_1528,X                     ;$02DBDD |
     JSL player_solid_spr_interact_01B44F    ;$02DBE0 |
@@ -12452,7 +12452,7 @@ CODE_02DBD7:
     BMI CODE_02DBF8                         ;$02DBF4 |
     INC.b SpritePhase_C2,X                  ;$02DBF6 |
 CODE_02DBF8:
-    LDY.w Sprite_1594,X
+    LDY.w Sprite_1594,X                     ;$02DBF8 |
     BMI return_02DC0E                       ;$02DBFB |
     LDA.b #!StatusFall_02                   ;$02DBFD |
     STA.w SpriteStatus_14C8,Y               ;$02DBFF |
@@ -12463,7 +12463,7 @@ CODE_02DBF8:
     JSL kick_sfx_smoke_effect_01AB6F        ;$02DC09 |
     PLX                                     ;$02DC0D |
 return_02DC0E:
-    RTS
+    RTS                                     ;$02DC0E |
 
 DATA_02DC0F:
     db $00,$10,$F2,$1E,$00,$10,$FA,$1E
@@ -12479,7 +12479,7 @@ DATA_02DC37:
     db $00,$04,$06,$08,$08,$06,$04,$00
 
 flying_platform_gfx_02DC3F:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02DC3F |
     LDA.b SpritePhase_C2,X                  ;$02DC42 |
     STA $07                                 ;$02DC44 |
     LDA.w SpriteLava_1558,X                 ;$02DC46 |
@@ -12495,7 +12495,7 @@ flying_platform_gfx_02DC3F:
     STA $02                                 ;$02DC59 |
     LDX.b #$03                              ;$02DC5B |
 CODE_02DC5D:
-    STX $06
+    STX $06                                 ;$02DC5D |
     TXA                                     ;$02DC5F |
     ORA $02                                 ;$02DC60 |
     TAX                                     ;$02DC62 |
@@ -12550,7 +12550,7 @@ sumo_brother_main_02DCAF:
     RTL                                     ;$02DCB6 |
 
 CODE_02DCB7:
-    JSR sumo_bro_gfx_02DE3E
+    JSR sumo_bro_gfx_02DE3E                 ;$02DCB7 |
     LDA.b SpriteLock_9D                     ;$02DCBA |
     BNE .return_02DCE9                      ;$02DCBC |
     LDA.w SpriteStatus_14C8,X               ;$02DCBE |
@@ -12574,22 +12574,22 @@ CODE_02DCB7:
     dw sumobro_stomping_02DD4B              ;$02DC17 | 3 stomping
 
 .return_02DCE9:
-    RTS
+    RTS                                     ;$02DCE9 |
 
 sumobro_waiitng_02DCEA:
-    LDA.b #$01
+    LDA.b #$01                              ;$02DCEA |
     STA.w SpriteAnimation_1602,X            ;$02DCEC |
     LDA.w SpriteStun_1540,X                 ;$02DCEF |
     BNE +                                   ;$02DCF2 |
     STZ.w SpriteAnimation_1602,X            ;$02DCF4 |
     LDA.b #$03                              ;$02DCF7 |
 CODE_02DCF9:
-    STA.w SpriteStun_1540,X
+    STA.w SpriteStun_1540,X                 ;$02DCF9 |
     INC.b SpritePhase_C2,X                  ;$02DCFC |
 +   RTS                                     ;$02DCFE |
 
 sumobro_about_to_step_02DCFF:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02DCFF |
     BNE +                                   ;$02DD02 |\
     INC.w SpriteAnimation_1602,X            ;$02DD04 ||
     LDA.b #$03                              ;$02DD07 ||
@@ -12601,7 +12601,7 @@ DATA_02DD0C:
     db $20,$E0
 
 sumobro_stepping_02DD0E:
-    LDA.w SpriteLava_1558,X
+    LDA.w SpriteLava_1558,X                 ;$02DD0E |
     BNE set_walking_animation_02DD45        ;$02DD11 |
     LDY.w SpriteDir_157C,X                  ;$02DD13 |
     LDA.w DATA_02DD0C,Y                     ;$02DD16 |
@@ -12622,20 +12622,20 @@ sumobro_stepping_02DD0E:
     BRA CODE_02DCF9                         ;$02DD3B |
 
 .CODE_02DD3D:
-    LDA.b #$03
+    LDA.b #$03                              ;$02DD3D |
 CODE_02DD3F:
-    JSR CODE_02DCF9
+    JSR CODE_02DCF9                         ;$02DD3F |
     STZ.b SpritePhase_C2,X                  ;$02DD42 |
 return_02DD44:
-    RTS
+    RTS                                     ;$02DD44 |
 
 set_walking_animation_02DD45:
-    LDA.b #$01
+    LDA.b #$01                              ;$02DD45 |
     STA.w SpriteAnimation_1602,X            ;$02DD47 |
     RTS                                     ;$02DD4A |
 
 sumobro_stomping_02DD4B:
-    LDA.b #$03
+    LDA.b #$03                              ;$02DD4B |
     LDY.w SpriteStun_1540,X                 ;$02DD4D |
     BEQ CODE_02DD81                         ;$02DD50 |
     CPY.b #$2E                              ;$02DD52 |
@@ -12654,7 +12654,7 @@ sumobro_stomping_02DD4B:
 CODE_02DD6E:
     PLA
 CODE_02DD6F:
-    CPY.b #$30
+    CPY.b #$30                              ;$02DD6F |
     BCC CODE_02DD7D                         ;$02DD71 |
     CPY.b #$50                              ;$02DD73 |
     BCS CODE_02DD7D                         ;$02DD75 |
@@ -12663,11 +12663,11 @@ CODE_02DD6F:
     BCS CODE_02DD7D                         ;$02DD7A |
     INC A                                   ;$02DD7C |
 CODE_02DD7D:
-    STA.w SpriteAnimation_1602,X
+    STA.w SpriteAnimation_1602,X            ;$02DD7D |
     RTS                                     ;$02DD80 |
 
 CODE_02DD81:
-    LDA.w SpriteDir_157C,X
+    LDA.w SpriteDir_157C,X                  ;$02DD81 |
     EOR.b #$01                              ;$02DD84 |
     STA.w SpriteDir_157C,X                  ;$02DD86 |
     LDA.b #$40                              ;$02DD89 |
@@ -12675,7 +12675,7 @@ CODE_02DD81:
     RTS                                     ;$02DD8E |
 
 gen_sumo_lightning_02DD8F:
-    JSL find_free_spr_slot_02A9E4
+    JSL find_free_spr_slot_02A9E4           ;$02DD8F |
     BMI return_02DDC5                       ;$02DD93 |
     LDA.b #!SumoLightning_2B                ;$02DD95 |
     STA.w SpriteNumber_9E,Y                 ;$02DD97 |
@@ -12698,7 +12698,7 @@ gen_sumo_lightning_02DD8F:
     STA.w SpriteDisableTimer_1FE2,X         ;$02DDC1 |
     PLX                                     ;$02DDC4 |
 return_02DDC5:
-    RTS
+    RTS                                     ;$02DDC5 |
 
 sumo_bros_disp_x_02DDC6:
     db $FF,$07,$FC,$04,$FF,$07,$FC,$04
@@ -12721,7 +12721,7 @@ sumo_bros_tile_size_02DE26:
     db $02,$02,$02,$02,$02,$02,$02,$02
 
 sumo_bro_gfx_02DE3E:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02DE3E |
     LDA.w SpriteDir_157C,X                  ;$02DE41 |
     LSR                                     ;$02DE44 |
     ROR                                     ;$02DE45 |
@@ -12746,7 +12746,7 @@ CODE_02DE5B:
     ADC.b #$18                              ;$02DE62 |
     TAX                                     ;$02DE64 |
 CODE_02DE65:
-    LDA $00
+    LDA $00                                 ;$02DE65 |
     CLC                                     ;$02DE67 |
     ADC.w sumo_bros_disp_x_02DDC6,X         ;$02DE68 |
     STA.w $0300,Y                           ;$02DE6B |
@@ -12762,7 +12762,7 @@ CODE_02DE65:
     BNE CODE_02DE84                         ;$02DE81 |
     CLC                                     ;$02DE83 |
 CODE_02DE84:
-    LDA.b #$34
+    LDA.b #$34                              ;$02DE84 |
     ADC $02                                 ;$02DE86 |
     STA.w $0303,Y                           ;$02DE88 |
     PHY                                     ;$02DE8B |
@@ -12794,7 +12794,7 @@ sumos_lightning_main_02DEA8:
     RTL                                     ;$02DEAF |
 
 CODE_02DEB0:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02DEB0 |
     BNE CODE_02DEFC                         ;$02DEB3 |
     LDA.b #$30                              ;$02DEB5 |
     STA.b SpriteYSpeed_AA,X                 ;$02DEB7 |
@@ -12818,7 +12818,7 @@ CODE_02DEB0:
     STA.b InteractionPtYPos_98              ;$02DEE4 |
     JSL create_puff_of_smoke_028A44         ;$02DEE6 |
 CODE_02DEEA:
-    LDA.b #$00
+    LDA.b #$00                              ;$02DEEA |
     JSL generic_spr_gfx_rt_0_018042         ;$02DEEC |
     LDY.w SpriteOAMIndex_15EA,X             ;$02DEF0 |
     LDA.w $0307,Y                           ;$02DEF3 |
@@ -12827,12 +12827,12 @@ CODE_02DEEA:
     RTS                                     ;$02DEFB |
 
 CODE_02DEFC:
-    STA $02
+    STA $02                                 ;$02DEFC |
     CMP.b #$01                              ;$02DEFE |
     BNE CODE_02DF05                         ;$02DF00 |
     STZ.w SpriteStatus_14C8,X               ;$02DF02 |
 CODE_02DF05:
-    AND.b #$0F
+    AND.b #$0F                              ;$02DF05 |
     CMP.b #$01                              ;$02DF07 |
     BNE return_02DF21                       ;$02DF09 |
     STA.w RunClusterSprites_18B8            ;$02DF0B |
@@ -12844,7 +12844,7 @@ CODE_02DF05:
     JSR CODE_02DF2C                         ;$02DF1B |
     INC.w SpriteAnimationTimer_1570,X       ;$02DF1E |
 return_02DF21:
-    RTS
+    RTS                                     ;$02DF21 |
 
 DATA_02DF22:
     db $FC,$0C,$EC,$1C,$DC
@@ -12853,13 +12853,13 @@ DATA_02DF27:
     db $FF,$00,$FF,$00,$FF
 
 CODE_02DF2C:
-    LDA.b SpriteXPosLow_E4,X
+    LDA.b SpriteXPosLow_E4,X                ;$02DF2C |
     STA $00                                 ;$02DF2E |
     LDA.w SpriteXPosHigh_14E0,X             ;$02DF30 |
     STA $01                                 ;$02DF33 |
     LDY.b #$09                              ;$02DF35 |
 CODE_02DF37:
-    LDA.w ClusterSprNumber_1892,Y
+    LDA.w ClusterSprNumber_1892,Y           ;$02DF37 |
     BEQ CODE_02DF4C                         ;$02DF3A |
     DEY                                     ;$02DF3C |
     BPL CODE_02DF37                         ;$02DF3D |
@@ -12868,7 +12868,7 @@ CODE_02DF37:
     LDA.b #$09                              ;$02DF44 |
     STA.w SumoClustOverwrite_191D           ;$02DF46 |
 CODE_02DF49:
-    LDY.w SumoClustOverwrite_191D
+    LDY.w SumoClustOverwrite_191D           ;$02DF49 |
 CODE_02DF4C:
     PHX
     LDA.w SpriteAnimationTimer_1570,X       ;$02DF4D |
@@ -12899,7 +12899,7 @@ CODE_02DF4C:
     LDA.b #$06                              ;$02DF85 |
     STA.w ClusterSprNumber_1892,Y           ;$02DF87 |
 return_02DF8A:
-    RTS
+    RTS                                     ;$02DF8A |
 
 volcano_lotus_main_02DF8B:
     PHB
@@ -12910,7 +12910,7 @@ volcano_lotus_main_02DF8B:
     RTL                                     ;$02DF92 |
 
 volcano_lotus_main_02DF93:
-    JSR volcano_lotus_gfx_02E00B
+    JSR volcano_lotus_gfx_02E00B            ;$02DF93 |
     LDA.b SpriteLock_9D                     ;$02DF96 |
     BNE .return_02DFC8                      ;$02DF98 |
     STZ.w Sprite_151C,X                     ;$02DF9A |
@@ -12935,19 +12935,19 @@ volcano_lotus_main_02DF93:
     dw .volcano_firing_02DFEF               ;$02DFC6 | 2 firing
 
 .return_02DFC8:
-    RTS
+    RTS                                     ;$02DFC8 |
 
 .volcano_waiting_02DFC9:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02DFC9 |
     BNE .waiting_time_02DFD6                ;$02DFCC |
     LDA.b #$40                              ;$02DFCE |
 .set_next_phase_02DFD0:
-    STA.w SpriteStun_1540,X
+    STA.w SpriteStun_1540,X                 ;$02DFD0 |
     INC.b SpritePhase_C2,X                  ;$02DFD3 |
     RTS                                     ;$02DFD5 |
 
 .waiting_time_02DFD6:
-    LSR
+    LSR                                     ;$02DFD6 |
     LSR                                     ;$02DFD7 |
     LSR                                     ;$02DFD8 |
     AND.b #$01                              ;$02DFD9 |
@@ -12955,19 +12955,19 @@ volcano_lotus_main_02DF93:
     RTS                                     ;$02DFDE |
 
 .volcano_flashing_02DFDF:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02DFDF |
     BNE ..set_palette_02DFE8                ;$02DFE2 |
     LDA.b #$40                              ;$02DFE4 |
     BRA .set_next_phase_02DFD0              ;$02DFE6 |
 
 ..set_palette_02DFE8:
-    LSR
+    LSR                                     ;$02DFE8 |
     AND.b #$01                              ;$02DFE9 |
     STA.w Sprite_151C,X                     ;$02DFEB |
     RTS                                     ;$02DFEE |
 
 .volcano_firing_02DFEF:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02DFEF |
     BNE +                                   ;$02DFF2 |\
     LDA.b #$80                              ;$02DFF4 ||
     JSR .set_next_phase_02DFD0              ;$02DFF6 ||
@@ -12983,7 +12983,7 @@ volcano_lotus_tiles_02E008:
     db $8E,$9E,$E2
 
 volcano_lotus_gfx_02E00B:
-    JSR mushroom_scale_gfx_02E57E
+    JSR mushroom_scale_gfx_02E57E           ;$02E00B |
     LDY.w SpriteOAMIndex_15EA,X             ;$02E00E |
     LDA.b #$CE                              ;$02E011 |
     STA.w $0302,Y                           ;$02E013 |
@@ -13034,22 +13034,22 @@ DATA_02E075:
     db $EC,$EC,$E8,$E8
 
 CODE_02E079:
-    LDA.w SpriteOffscreenX_15A0,X
+    LDA.w SpriteOffscreenX_15A0,X           ;$02E079 |
     ORA.w SpriteOffscreenVert_186C,X        ;$02E07C |
     BNE return_02E0C4                       ;$02E07F |
     LDA.b #$03                              ;$02E081 |
     STA $00                                 ;$02E083 |
 CODE_02E085:
-    LDY.b #$07
+    LDY.b #$07                              ;$02E085 |
 CODE_02E087:
-    LDA.w ExtSprNumber_170B,Y
+    LDA.w ExtSprNumber_170B,Y               ;$02E087 |
     BEQ CODE_02E090                         ;$02E08A |
     DEY                                     ;$02E08C |
     BPL CODE_02E087                         ;$02E08D |
     RTS                                     ;$02E08F |
 
 CODE_02E090:
-    LDA.b #$0C
+    LDA.b #$0C                              ;$02E090 |
     STA.w ExtSprNumber_170B,Y               ;$02E092 |
     LDA.b SpriteXPosLow_E4,X                ;$02E095 |
     CLC                                     ;$02E097 |
@@ -13072,7 +13072,7 @@ CODE_02E090:
     DEC $00                                 ;$02E0C0 |
     BPL CODE_02E085                         ;$02E0C2 |
 return_02E0C4:
-    RTS
+    RTS                                     ;$02E0C4 |
 
 jumping_piranha_main_02E0C5:
     PHB
@@ -13083,7 +13083,7 @@ jumping_piranha_main_02E0C5:
     RTL                                     ;$02E0CC |
 
 CODE_02E0CD:
-    JSL load_sprite_tables_07F78B
+    JSL load_sprite_tables_07F78B           ;$02E0CD |
     LDA.b SpriteYXPPCCCT_64                 ;$02E0D1 |
     PHA                                     ;$02E0D3 |
     LDA.b #!Priority1_10                    ;$02E0D4 |
@@ -13138,7 +13138,7 @@ CODE_02E0CD:
     dw .piranha_descending_02E177           ;$02E13A | 2 descending (shoot fire)
 
 .piranha_waiting_02E13C:
-    STZ.b SpriteYSpeed_AA,X
+    STZ.b SpriteYSpeed_AA,X                 ;$02E13C |
     LDA.w SpriteStun_1540,X                 ;$02E13E |
     BNE .return_02E158                      ;$02E141 |
     JSR CODE_02D4FA                         ;$02E143 |
@@ -13152,10 +13152,10 @@ CODE_02E0CD:
     INC.b SpritePhase_C2,X                  ;$02E153 |
     STZ.w SpriteAnimation_1602,X            ;$02E155 |
 .return_02E158:
-    RTS
+    RTS                                     ;$02E158 |
 
 .piranha_jumping_02E159:
-    LDA.b SpriteYSpeed_AA,X
+    LDA.b SpriteYSpeed_AA,X                 ;$02E159 |
     BMI +                                   ;$02E15B |\
     CMP.b #$40                              ;$02E15D ||
     BCS ++                                  ;$02E15F |/
@@ -13170,14 +13170,14 @@ CODE_02E0CD:
     STA.w SpriteStun_1540,X                 ;$02E171 |
     INC.b SpritePhase_C2,X                  ;$02E174 |
 .return_02E176:
-    RTS
+    RTS                                     ;$02E176 |
 
 .piranha_descending_02E177:
-    INC.w Sprite_151C,X
+    INC.w Sprite_151C,X                     ;$02E177 |
     LDA.w SpriteStun_1540,X                 ;$02E17A |
     BNE ..CODE_02E1A4                       ;$02E17D |
 ..CODE_02E17F:
-    INC.w SpriteAnimationTimer_1570,X
+    INC.w SpriteAnimationTimer_1570,X       ;$02E17F |
     LDA.b Frame_14                          ;$02E182 |
     AND.b #$03                              ;$02E184 |
     BNE +                                   ;$02E186 |\
@@ -13196,7 +13196,7 @@ CODE_02E0CD:
     RTS                                     ;$02E1A3 |
 
 ..CODE_02E1A4:
-    LDY.b SpriteNumber_9E,X
+    LDY.b SpriteNumber_9E,X                 ;$02E1A4 |
     CPY.b #!PiranhaPlantFireballs_50        ;$02E1A6 |
     BNE ..CODE_02E1F7                       ;$02E1A8 |
     STZ.w SpriteAnimationTimer_1570,X       ;$02E1AA |
@@ -13209,7 +13209,7 @@ CODE_02E0CD:
     JSR ..CODE_02E1C0                       ;$02E1BB |
     LDA.b #$F0                              ;$02E1BE |
 ..CODE_02E1C0:
-    STA $00
+    STA $00                                 ;$02E1C0 |
     LDY.b #$07                              ;$02E1C2 |
 -   LDA.w ExtSprNumber_170B,Y               ;$02E1C4 |\
     BEQ ..CODE_02E1CD                       ;$02E1C7 ||
@@ -13218,7 +13218,7 @@ CODE_02E0CD:
     RTS                                     ;$02E1CC |
 
 ..CODE_02E1CD:
-    LDA.b #!PiranhaPlantFireball_0B
+    LDA.b #!PiranhaPlantFireball_0B         ;$02E1CD |
     STA.w ExtSprNumber_170B,Y               ;$02E1CF |
     LDA.b SpriteXPosLow_E4,X                ;$02E1D2 |
     CLC                                     ;$02E1D4 |
@@ -13236,7 +13236,7 @@ CODE_02E0CD:
     LDA $00                                 ;$02E1F2 |
     STA.w ExtSprXSpeed_1747,Y               ;$02E1F4 |
 ..CODE_02E1F7:
-    BRA ..CODE_02E17F
+    BRA ..CODE_02E17F                       ;$02E1F7 |
 
 DATA_02E1F9:
     db $00,$00,$F0,$10
@@ -13259,7 +13259,7 @@ direction_coins_main_02E215:
     RTL                                     ;$02E21C |
 
 CODE_02E21D:
-    LDA.b SpriteYXPPCCCT_64
+    LDA.b SpriteYXPPCCCT_64                 ;$02E21D |
     PHA                                     ;$02E21F |
     LDA.w SpriteStun_1540,X                 ;$02E220 |
     CMP.b #$30                              ;$02E223 |
@@ -13267,7 +13267,7 @@ CODE_02E21D:
     LDA.b #!Priority1_10                    ;$02E227 |
     STA.b SpriteYXPPCCCT_64                 ;$02E229 |
 CODE_02E22B:
-    LDA.b Layer1YPos_1C
+    LDA.b Layer1YPos_1C                     ;$02E22B |
     PHA                                     ;$02E22D |
     CLC                                     ;$02E22E |
     ADC.b #$01                              ;$02E22F |
@@ -13282,7 +13282,7 @@ CODE_02E22B:
     BRA CODE_02E259                         ;$02E243 |
 
 CODE_02E245:
-    JSL generic_spr_gfx_rt_2_0190B2
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02E245 |
     LDY.w SpriteOAMIndex_15EA,X             ;$02E249 |
     LDA.b #$2E                              ;$02E24C |
     STA.w $0302,Y                           ;$02E24E |
@@ -13304,7 +13304,7 @@ CODE_02E259:
     DEC.w DirectCoinTimer_190C              ;$02E26C |
     BNE CODE_02E288                         ;$02E26F |
 CODE_02E271:
-    STZ.w DirectCoinTimer_190C
+    STZ.w DirectCoinTimer_190C              ;$02E271 |
     STZ.w SpriteStatus_14C8,X               ;$02E274 |
     LDA.w BlueSwitchTimer_14AD              ;$02E277 |
     ORA.w SilverSwitchTimer_14AE            ;$02E27A |
@@ -13313,10 +13313,10 @@ CODE_02E271:
     BMI return_02E287                       ;$02E282 |
     STA.w SPCIO2_1DFB                       ;$02E284 |
 return_02E287:
-    RTS
+    RTS                                     ;$02E287 |
 
 CODE_02E288:
-    LDY.b SpritePhase_C2,X
+    LDY.b SpritePhase_C2,X                  ;$02E288 |
     LDA.w DATA_02E1F9,Y                     ;$02E28A |
     STA.b SpriteXSpeed_B6,X                 ;$02E28D |
     LDA.w DATA_02E1FD,Y                     ;$02E28F |
@@ -13335,7 +13335,7 @@ CODE_02E288:
     TYA                                     ;$02E2AC |
     STA.w Sprite_151C,X                     ;$02E2AD |
 CODE_02E2B0:
-    LDA.b SpriteYPosLow_D8,X
+    LDA.b SpriteYPosLow_D8,X                ;$02E2B0 |
     AND.b #$0F                              ;$02E2B2 |
     STA $00                                 ;$02E2B4 |
     LDA.b SpriteXPosLow_E4,X                ;$02E2B6 |
@@ -13358,7 +13358,7 @@ CODE_02E2B0:
     RTS                                     ;$02E2DD |
 
 CODE_02E2DE:
-    JSL sprite_layers_interaction_019138
+    JSL sprite_layers_interaction_019138    ;$02E2DE |
     LDA.b SpriteXSpeed_B6,X                 ;$02E2E2 |
     BNE CODE_02E2F3                         ;$02E2E4 |
     LDA.w SprMap16TouchVertHigh_18D7        ;$02E2E6 |
@@ -13369,15 +13369,15 @@ CODE_02E2DE:
     RTS                                     ;$02E2F2 |
 
 CODE_02E2F3:
-    LDA.w SprMap16TouchHorizHigh_1862
+    LDA.w SprMap16TouchHorizHigh_1862       ;$02E2F3 |
     BNE CODE_02E2FF                         ;$02E2F6 |
     LDA.w SprMap16TouchHorizLow_1860        ;$02E2F8 |
     CMP.b #$25                              ;$02E2FB |
     BEQ return_02E302                       ;$02E2FD |
 CODE_02E2FF:
-    JSR CODE_02E271
+    JSR CODE_02E271                         ;$02E2FF |
 return_02E302:
-    RTS
+    RTS                                     ;$02E302 |
 
 gas_bubble_main_02E303:
     PHB
@@ -13397,7 +13397,7 @@ DATA_02E30F:
     db $10,$F0
 
 CODE_02E311:
-    JSR gas_bubble_gfx_02E3AA
+    JSR gas_bubble_gfx_02E3AA               ;$02E311 |
     LDA.b SpriteLock_9D                     ;$02E314 |
     BNE return_02E351                       ;$02E316 |
     LDA.w SpriteStatus_14C8,X               ;$02E318 |
@@ -13421,12 +13421,12 @@ CODE_02E311:
     BNE CODE_02E344                         ;$02E340 |
     INC.b SpritePhase_C2,X                  ;$02E342 |
 CODE_02E344:
-    JSR update_y_no_gravity_02D294
+    JSR update_y_no_gravity_02D294          ;$02E344 |
     INC.w SpriteAnimationTimer_1570,X       ;$02E347 |
     JSR sub_offscreen0_bnk2_02D025          ;$02E34A |
     JSL mario_sprite_interact_01A7DC        ;$02E34D |
 return_02E351:
-    RTS
+    RTS                                     ;$02E351 |
 
 DATA_02E352:
     db $00,$10,$20,$30,$00,$10,$20,$30
@@ -13450,7 +13450,7 @@ DATA_02E3A6:
     db $02,$01,$00,$01
 
 gas_bubble_gfx_02E3AA:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02E3AA |
     LDA.w SpriteAnimationTimer_1570,X       ;$02E3AD |
     LSR                                     ;$02E3B0 |
     LSR                                     ;$02E3B1 |
@@ -13465,7 +13465,7 @@ gas_bubble_gfx_02E3AA:
     PHX                                     ;$02E3C3 |
     LDX.b #$0F                              ;$02E3C4 |
 CODE_02E3C6:
-    LDA $00
+    LDA $00                                 ;$02E3C6 |
     CLC                                     ;$02E3C8 |
     ADC.w DATA_02E352,X                     ;$02E3C9 |
     PHA                                     ;$02E3CC |
@@ -13482,7 +13482,7 @@ CODE_02E3DA:
     SEC                                     ;$02E3DB |
     SBC $02                                 ;$02E3DC |
 CODE_02E3DE:
-    STA.w $0300,Y
+    STA.w $0300,Y                           ;$02E3DE |
     LDA $01                                 ;$02E3E1 |
     CLC                                     ;$02E3E3 |
     ADC.w DATA_02E362,X                     ;$02E3E4 |
@@ -13500,7 +13500,7 @@ CODE_02E3F5:
     SEC                                     ;$02E3F6 |
     SBC $03                                 ;$02E3F7 |
 CODE_02E3F9:
-    STA.w $0301,Y
+    STA.w $0301,Y                           ;$02E3F9 |
     LDA.w DATA_02E372,X                     ;$02E3FC |
     STA.w $0302,Y                           ;$02E3FF |
     LDA.w DATA_02E382,X                     ;$02E402 |
@@ -13525,7 +13525,7 @@ exploding_blk_main_02E417:
     RTL                                     ;$02E41E |
 
 subroutine_02E41F:
-    JSL generic_spr_gfx_rt_2_0190B2
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02E41F |
     LDA.b SpriteLock_9D                     ;$02E423 |
     BNE .return_02E462                      ;$02E425 | return if sprites locked
     BRA .skip_unreachable_02E42D            ;$02E427 |\ skip this code
@@ -13559,7 +13559,7 @@ subroutine_02E41F:
     RTS                                     ;$02E462 |
 
 CODE_02E463:
-    LDA.b SpritePhase_C2,X
+    LDA.b SpritePhase_C2,X                  ;$02E463 |
     STA.b SpriteNumber_9E,X                 ;$02E465 |
     JSL init_sprite_tables_07F7D2           ;$02E467 |
     LDA.b #$D0                              ;$02E46B |
@@ -13585,7 +13585,7 @@ CODE_02E463:
     RTL                                     ;$02E494 |
 
 scale_platform_main_02E495:
-    LDA.w SpriteOAMIndex_15EA,X
+    LDA.w SpriteOAMIndex_15EA,X             ;$02E495 |
     PHA                                     ;$02E498 |
     PHB                                     ;$02E499 |
     PHK                                     ;$02E49A |
@@ -13597,7 +13597,7 @@ scale_platform_main_02E495:
     RTL                                     ;$02E4A4 |
 
 .CODE_02E4A5:
-    JSR sub_offscreen2_bnk2_02D01B
+    JSR sub_offscreen2_bnk2_02D01B          ;$02E4A5 |
     STZ.w PlayerOnPlatform_185E             ;$02E4A8 |
     LDA.b SpriteXPosLow_E4,X                ;$02E4AB |
     PHA                                     ;$02E4AD |
@@ -13660,7 +13660,7 @@ scale_platform_main_02E495:
     db !GenEmpty_02
 
 .CODE_02E524:
-    LDA.b SpriteYPosLow_D8,X
+    LDA.b SpriteYPosLow_D8,X                ;$02E524 |
     AND.b #$0F                              ;$02E526 |
     BNE .CODE_02E54E                        ;$02E528 |
     LDA.b SpriteYSpeed_AA,X                 ;$02E52A |
@@ -13680,13 +13680,13 @@ scale_platform_main_02E495:
     STA.b InteractionPtYPos_98+1            ;$02E548 |
     JSL generate_tile_00BEB0                ;$02E54A |
 .CODE_02E54E:
-    JSR mushroom_scale_gfx_02E57E
+    JSR mushroom_scale_gfx_02E57E           ;$02E54E |
     STZ.w Sprite_1528,X                     ;$02E551 |
     JSL player_solid_spr_interact_01B44F    ;$02E554 |
     RTS                                     ;$02E558 |
 
 .CODE_02E559:
-    LDY.b SpriteLock_9D
+    LDY.b SpriteLock_9D                     ;$02E559 |
     BNE .return_02E57D                      ;$02E55B |
     PHA                                     ;$02E55D |
     JSR update_y_no_gravity_02D294          ;$02E55E |
@@ -13705,10 +13705,10 @@ scale_platform_main_02E495:
     ADC.w Sprite_151C,X                     ;$02E577 |
     STA.w Sprite_151C,X                     ;$02E57A |
 .return_02E57D:
-    RTS
+    RTS                                     ;$02E57D |
 
 mushroom_scale_gfx_02E57E:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02E57E |
     LDA $00                                 ;$02E581 |
     SEC                                     ;$02E583 |
     SBC.b #$08                              ;$02E584 |
@@ -13741,7 +13741,7 @@ moving_ledge_main_02E5B4:
     RTL                                     ;$02E5BB |
 
 CODE_02E5BC:
-    JSR sub_offscreen0_bnk2_02D025
+    JSR sub_offscreen0_bnk2_02D025          ;$02E5BC |
     LDA.b SpriteLock_9D                     ;$02E5BF |
     BNE CODE_02E5D7                         ;$02E5C1 |
     INC.w SpriteAnimationTimer_1570,X       ;$02E5C3 |
@@ -13751,11 +13751,11 @@ CODE_02E5BC:
     BNE CODE_02E5D1                         ;$02E5CD |
     LDY.b #$F0                              ;$02E5CF |
 CODE_02E5D1:
-    TYA
+    TYA                                     ;$02E5D1 |
     STA.b SpriteXSpeed_B6,X                 ;$02E5D2 |
     JSR update_x_no_gravity_02D288          ;$02E5D4 |
 CODE_02E5D7:
-    JSR CODE_02E637
+    JSR CODE_02E637                         ;$02E5D7 |
     JSR CODE_02E5F7                         ;$02E5DA |
     LDA.w PlayerDisableObjInt_185C          ;$02E5DD |
     BEQ CODE_02E5E8                         ;$02E5E0 |
@@ -13763,19 +13763,19 @@ CODE_02E5D7:
     CMP.w CurrentSprite_15E9                ;$02E5E3 |
     BNE return_02E5F6                       ;$02E5E6 |
 CODE_02E5E8:
-    JSL mario_sprite_interact_01A7DC
+    JSL mario_sprite_interact_01A7DC        ;$02E5E8 |
     STZ.w PlayerDisableObjInt_185C          ;$02E5EC |
     BCC return_02E5F6                       ;$02E5EF |
     INX                                     ;$02E5F1 |
     STX.w PlayerDisableObjInt_185C          ;$02E5F2 |
     DEX                                     ;$02E5F5 |
 return_02E5F6:
-    RTS
+    RTS                                     ;$02E5F6 |
 
 CODE_02E5F7:
-    LDY.b #$0B
+    LDY.b #$0B                              ;$02E5F7 |
 CODE_02E5F9:
-    CPY.w CurrentSprite_15E9
+    CPY.w CurrentSprite_15E9                ;$02E5F9 |
     BEQ CODE_02E633                         ;$02E5FC |
     TYA                                     ;$02E5FE |
     EOR.b Frame_13                          ;$02E5FF |
@@ -13790,7 +13790,7 @@ CODE_02E5F9:
     CMP.w CurrentSprite_15E9                ;$02E612 |
     BNE CODE_02E633                         ;$02E615 |
 CODE_02E617:
-    TYX
+    TYX                                     ;$02E617 |
     JSL get_2nd_sprite_hitbox_03B6E5        ;$02E618 |
     LDX.w CurrentSprite_15E9                ;$02E61C |
     JSL get_1st_sprite_hitbox_03B69F        ;$02E61F |
@@ -13802,16 +13802,16 @@ CODE_02E617:
     INC A                                   ;$02E62F |
     STA.w SpriteDisableObjInt_15DC,Y        ;$02E630 |
 CODE_02E633:
-    DEY
+    DEY                                     ;$02E633 |
     BPL CODE_02E5F9                         ;$02E634 |
     RTS                                     ;$02E636 |
 
 CODE_02E637:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02E637 |
     PHX                                     ;$02E63A |
     LDX.b #$03                              ;$02E63B |
 CODE_02E63D:
-    LDA $00
+    LDA $00                                 ;$02E63D |
     CLC                                     ;$02E63F |
     ADC.w DATA_02E666,X                     ;$02E640 |
     STA.w $0300,Y                           ;$02E643 |
@@ -13850,7 +13850,7 @@ fishing_lakitu_02E672:
     RTL                                     ;$02E679 |
 
 .subroutine_02E67A
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02E67A |
     TYA                                     ;$02E67D |
     CLC                                     ;$02E67E |
     ADC.b #$08                              ;$02E67F |
@@ -13938,7 +13938,7 @@ swim_jump_fish_main_02E71F:
     RTL                                     ;$02E726 |
 
 CODE_02E727:
-    JSL generic_spr_gfx_rt_2_0190B2
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02E727 |
     LDA.b SpriteLock_9D                     ;$02E72B |
     BNE .return_02E74B                      ;$02E72D |
     JSR sub_offscreen0_bnk2_02D025          ;$02E72F |
@@ -13955,13 +13955,13 @@ CODE_02E727:
     dw .fish_jumping_02E788                 ;$02E749 | odd: jumping
 
 .return_02E74B:
-    RTS
+    RTS                                     ;$02E74B |
 
 .DATA_02E74C:
     db $14,$EC
 
 .fish_swimming_02E74E:
-    LDY.w SpriteDir_157C,X
+    LDY.w SpriteDir_157C,X                  ;$02E74E |
     LDA.w .DATA_02E74C,Y                    ;$02E751 |
     STA.b SpriteXSpeed_B6,X                 ;$02E754 |
     JSR update_x_no_gravity_02D288          ;$02E756 |
@@ -13980,10 +13980,10 @@ CODE_02E727:
     LDA.b #$40                              ;$02E776 |
 +   STA.w SpriteStun_1540,X                 ;$02E778 |
 ..return_02E77B:
-    RTS
+    RTS                                     ;$02E77B |
 
 ..CODE_02E77C:
-    INC.b SpritePhase_C2,X
+    INC.b SpritePhase_C2,X                  ;$02E77C |
     LDA.b #$80                              ;$02E77E |
     STA.w SpriteStun_1540,X                 ;$02E780 |
     LDA.b #$A0                              ;$02E783 |
@@ -13991,7 +13991,7 @@ CODE_02E727:
     RTS                                     ;$02E787 |
 
 .fish_jumping_02E788:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02E788 |
     BEQ ..CODE_02E7A4                       ;$02E78B |
     CMP.b #$70                              ;$02E78D |
     BCS +                                   ;$02E78F |\
@@ -14008,7 +14008,7 @@ CODE_02E727:
 +   RTS                                     ;$02E7A3 |
 
 ..CODE_02E7A4:
-    LDA.b SpriteYPosLow_D8,X
+    LDA.b SpriteYPosLow_D8,X                ;$02E7A4 |
     AND.b #$F0                              ;$02E7A6 |
     STA.b SpriteYPosLow_D8,X                ;$02E7A8 |
     INC.b SpritePhase_C2,X                  ;$02E7AA |
@@ -14026,14 +14026,14 @@ chucks_rock_main_02E7B5:
     RTL                                     ;$02E7BC |
 
 CODE_02E7BD:
-    LDA.b SpriteYXPPCCCT_64
+    LDA.b SpriteYXPPCCCT_64                 ;$02E7BD |
     PHA                                     ;$02E7BF |
     LDA.w SpriteStun_1540,X                 ;$02E7C0 |
     BEQ CODE_02E7C9                         ;$02E7C3 |
     LDA.b #!Priority1_10                    ;$02E7C5 |
     STA.b SpriteYXPPCCCT_64                 ;$02E7C7 |
 CODE_02E7C9:
-    JSL generic_spr_gfx_rt_2_0190B2
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02E7C9 |
     PLA                                     ;$02E7CD |
     STA.b SpriteYXPPCCCT_64                 ;$02E7CE |
     LDA.b SpriteLock_9D                     ;$02E7D0 |
@@ -14057,13 +14057,13 @@ CODE_02E7C9:
     INC A                                   ;$02E7FA |
     STA.b SpriteXSpeed_B6,X                 ;$02E7FB |
 CODE_02E7FD:
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02E7FD |
     AND.b #$08                              ;$02E800 |
     BEQ CODE_02E808                         ;$02E802 |
     LDA.b #$10                              ;$02E804 |
     STA.b SpriteYSpeed_AA,X                 ;$02E806 |
 CODE_02E808:
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02E808 |
     AND.b #$04                              ;$02E80B |
     BEQ CODE_02E828                         ;$02E80D |
     LDA.b SpriteYSpeed_AA,X                 ;$02E80F |
@@ -14072,18 +14072,18 @@ CODE_02E808:
     BCC CODE_02E819                         ;$02E815 |
     LDA.b #$D0                              ;$02E817 |
 CODE_02E819:
-    STA.b SpriteYSpeed_AA,X
+    STA.b SpriteYSpeed_AA,X                 ;$02E819 |
     LDA.b #$08                              ;$02E81B |
     LDY.w SpriteSlope_15B8,X                ;$02E81D |
     BEQ CODE_02E828                         ;$02E820 |
     BPL CODE_02E826                         ;$02E822 |
     LDA.b #$F8                              ;$02E824 |
 CODE_02E826:
-    STA.b SpriteXSpeed_B6,X
+    STA.b SpriteXSpeed_B6,X                 ;$02E826 |
 CODE_02E828:
-    JSL sprite_vs_sprite_or_mario_01803A
+    JSL sprite_vs_sprite_or_mario_01803A    ;$02E828 |
 return_02E82C:
-    RTS
+    RTS                                     ;$02E82C |
 
 growing_pipe_main_02E82D:
     PHB
@@ -14106,7 +14106,7 @@ growing_pipe_tiles2_02E841:
     db $00,$15,$00,$02
 
 CODE_02E845:
-    LDA.w Sprite_1534,X
+    LDA.w Sprite_1534,X                     ;$02E845 |
     BMI CODE_02E872                         ;$02E848 |
     LDA.b SpriteYPosLow_D8,X                ;$02E84A |
     PHA                                     ;$02E84C |
@@ -14130,7 +14130,7 @@ CODE_02E845:
     RTS                                     ;$02E871 |
 
 CODE_02E872:
-    JSR CODE_02E902
+    JSR CODE_02E902                         ;$02E872 |
     JSR sub_offscreen0_bnk2_02D025          ;$02E875 |
     LDA.b SpriteLock_9D                     ;$02E878 |
     ORA.w SpriteOffscreenX_15A0,X           ;$02E87A |
@@ -14153,7 +14153,7 @@ CODE_02E872:
     BRA CODE_02E8B5                         ;$02E8A0 |
 
 CODE_02E8A2:
-    LDA.w DATA_02E835,Y
+    LDA.w DATA_02E835,Y                     ;$02E8A2 |
     STA.b SpriteYSpeed_AA,X                 ;$02E8A5 |
     BEQ CODE_02E8B2                         ;$02E8A7 |
     LDA.b SpriteYPosLow_D8,X                ;$02E8A9 |
@@ -14161,13 +14161,13 @@ CODE_02E8A2:
     BNE CODE_02E8B2                         ;$02E8AD |
     JSR growing_pipe_gfx_02E8BA             ;$02E8AF |
 CODE_02E8B2:
-    JSR update_y_no_gravity_02D294
+    JSR update_y_no_gravity_02D294          ;$02E8B2 |
 CODE_02E8B5:
-    JSL player_solid_spr_interact_01B44F
+    JSL player_solid_spr_interact_01B44F    ;$02E8B5 |
     RTS                                     ;$02E8B9 |
 
 growing_pipe_gfx_02E8BA:
-    LDA.w growing_pipe_tiles1_02E83D,Y
+    LDA.w growing_pipe_tiles1_02E83D,Y      ;$02E8BA |
     STA.w GrowingPipeTile_185E              ;$02E8BD |
     LDA.w growing_pipe_tiles2_02E841,Y      ;$02E8C0 |
     STA.w TileGenerateTrackB_18B6           ;$02E8C3 |
@@ -14199,7 +14199,7 @@ growing_pipe_gfx_02E8BA:
     RTS                                     ;$02E901 |
 
 CODE_02E902:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02E902 |
     LDA $00                                 ;$02E905 |
     STA.w $0300,Y                           ;$02E907 |
     CLC                                     ;$02E90A |
@@ -14218,7 +14218,7 @@ CODE_02E902:
     STA.w $0303,Y                           ;$02E928 |
     STA.w $0307,Y                           ;$02E92B |
 CODE_02E92E:
-    LDA.b #$01
+    LDA.b #$01                              ;$02E92E |
     LDY.b #$02                              ;$02E930 |
     JMP finish_OAM_02B7A7                   ;$02E932 |
 
@@ -14231,7 +14231,7 @@ pipe_lakitu_main_02E935:
     RTL                                     ;$02E93C |
 
 CODE_02E93D:
-    LDA.w SpriteStatus_14C8,X
+    LDA.w SpriteStatus_14C8,X               ;$02E93D |
     CMP.b #!StatusFall_02                   ;$02E940 |
     BNE CODE_02E94C                         ;$02E942 |
     LDA.b #$02                              ;$02E944 |
@@ -14239,7 +14239,7 @@ CODE_02E93D:
     JMP CODE_02E9EC                         ;$02E949 |
 
 CODE_02E94C:
-    JSR CODE_02E9EC
+    JSR CODE_02E9EC                         ;$02E94C |
     LDA.b SpriteLock_9D                     ;$02E94F |
     BNE .return_02E985                      ;$02E951 |
     STZ.w SpriteAnimation_1602,X            ;$02E953 |
@@ -14256,7 +14256,7 @@ CODE_02E94C:
     dw .pipe_lakitu_descending_02E9D5       ;$02E96B | 4 descending
 
 .pipe_lakitu_hiding_02E96D:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02E96D |
     BNE .return_02E985                      ;$02E970 |
     JSR CODE_02D4FA                         ;$02E972 |
     LDA $0F                                 ;$02E975 |
@@ -14266,13 +14266,13 @@ CODE_02E94C:
     BCC .return_02E985                      ;$02E97C |
     LDA.b #$90                              ;$02E97E |
 .next_phase_02E980:
-    STA.w SpriteStun_1540,X
+    STA.w SpriteStun_1540,X                 ;$02E980 |
     INC.b SpritePhase_C2,X                  ;$02E983 |
 .return_02E985:
-    RTS
+    RTS                                     ;$02E985 |
 
 .pipe_lakitu_peeking_02E986:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02E986 |
     BNE .CODE_02E996                        ;$02E989 |
     JSR CODE_02D4FA                         ;$02E98B |
     TYA                                     ;$02E98E |
@@ -14281,17 +14281,17 @@ CODE_02E94C:
     BRA .next_phase_02E980                  ;$02E994 |
 
 .CODE_02E996:
-    CMP.b #$7C
+    CMP.b #$7C                              ;$02E996 |
     BCC .CODE_02E9A2                        ;$02E998 |
 .CODE_02E99A:
-    LDA.b #$F8
+    LDA.b #$F8                              ;$02E99A |
 .CODE_02E99C:
-    STA.b SpriteYSpeed_AA,X
+    STA.b SpriteYSpeed_AA,X                 ;$02E99C |
     JSR update_y_no_gravity_02D294          ;$02E99E |
     RTS                                     ;$02E9A1 |
 
 .CODE_02E9A2:
-    CMP.b #$50
+    CMP.b #$50                              ;$02E9A2 |
     BCS ..return_02E9B3                     ;$02E9A4 |
     LDY.b #$00                              ;$02E9A6 |
     LDA.b Frame_13                          ;$02E9A8 |
@@ -14301,22 +14301,22 @@ CODE_02E94C:
 +   TYA                                     ;$02E9AF |
     STA.w SpriteDir_157C,X                  ;$02E9B0 |
 ..return_02E9B3:
-    RTS
+    RTS                                     ;$02E9B3 |
 
 .pipe_lakitu_rising_02E9B4:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02E9B4 |
     BNE .CODE_02E99A                        ;$02E9B7 |
     LDA.b #$80                              ;$02E9B9 |
     BRA .next_phase_02E980                  ;$02E9BB |
 
 .pipe_lakitu_throwing_02E9BD:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02E9BD |
     BNE ..CODE_02E9C6                       ;$02E9C0 |
     LDA.b #$20                              ;$02E9C2 |
     BRA .next_phase_02E980                  ;$02E9C4 |
 
 ..CODE_02E9C6:
-    CMP.b #$40
+    CMP.b #$40                              ;$02E9C6 |
     BNE ..CODE_02E9CF                       ;$02E9C8 |
     JSL try_throw_spiny_01EA19              ;$02E9CA |
     RTS                                     ;$02E9CE |
@@ -14327,7 +14327,7 @@ CODE_02E94C:
 +   RTS                                     ;$02E9D4 |
 
 .pipe_lakitu_descending_02E9D5:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$02E9D5 |
     BNE ..CODE_02E9E2                       ;$02E9D8 |
     LDA.b #$50                              ;$02E9DA |
     JSR .next_phase_02E980                  ;$02E9DC |
@@ -14335,7 +14335,7 @@ CODE_02E94C:
     RTS                                     ;$02E9E1 |
 
 ..CODE_02E9E2:
-    LDA.b #$08
+    LDA.b #$08                              ;$02E9E2 |
     BRA .CODE_02E99C                        ;$02E9E4 |
 
 pipe_lakitu1_02E9E6:
@@ -14345,7 +14345,7 @@ pipe_lakitu2_02E9E9:
     db $EE,$EE,$EE
 
 CODE_02E9EC:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02E9EC |
     LDA $00                                 ;$02E9EF |
     STA.w $0300,Y                           ;$02E9F1 |
     STA.w $0304,Y                           ;$02E9F4 |
@@ -14372,7 +14372,7 @@ CODE_02E9EC:
     JMP CODE_02E92E                         ;$02EA22 |
 
 CODE_02EA25:
-    LDY.w SpriteOAMIndex_15EA,X
+    LDY.w SpriteOAMIndex_15EA,X             ;$02EA25 |
     LDA.w $0302,Y                           ;$02EA28 |
     STA $00                                 ;$02EA2B |
     STZ $01                                 ;$02EA2D |
@@ -14395,7 +14395,7 @@ CODE_02EA25:
     RTL                                     ;$02EA4D |
 
 baby_yoshi_try_eat_sprites_02EA4E:
-    LDY.b #$0B
+    LDY.b #$0B                              ;$02EA4E |
 .loop_02EA50:
     TYA                                     ;$02EA50 | ignore sprite if:
     CMP.w Sprite_160E,X                     ;$02EA51 | - already being eaten
@@ -14422,7 +14422,7 @@ baby_yoshi_try_eat_sprites_02EA4E:
     BNE .continue_02EA86                    ;$02EA81 |
 +   JSR .try_eat_sprite_02EA8A              ;$02EA83 |
 .continue_02EA86:
-    DEY
+    DEY                                     ;$02EA86 |
     BPL .loop_02EA50                        ;$02EA87 |
     RTL                                     ;$02EA89 |
 
@@ -14440,7 +14440,7 @@ baby_yoshi_try_eat_sprites_02EA4E:
     LDA.w YoshiGrowingTimer_18E8            ;$02EAA4 |
     BNE ADDR_02EACE                         ;$02EAA7 |
 CODE_02EAA9:
-    LDA.b #$37
+    LDA.b #$37                              ;$02EAA9 |
     STA.w Sprite_163E,X                     ;$02EAAB |
     LDY.w SpriteInterIndex_1695             ;$02EAAE |
     STA.w SpriteBehindScene_1632,Y          ;$02EAB1 |
@@ -14454,10 +14454,10 @@ CODE_02EAA9:
     BCC return_02EACD                       ;$02EAC8 |
     INC.w SpriteDir_157C,X                  ;$02EACA |
 return_02EACD:
-    RTS
+    RTS                                     ;$02EACD |
 
 ADDR_02EACE:
-    STZ.w Sprite_163E,X
+    STZ.w Sprite_163E,X                     ;$02EACE |
     RTS                                     ;$02EAD1 |
 
 warp_blocks_main_02EAD2:
@@ -14469,7 +14469,7 @@ warp_blocks_main_02EAD2:
     RTL                                     ;$02EAD9 |
 
 CODE_02EADA:
-    JSL mario_sprite_interact_01A7DC
+    JSL mario_sprite_interact_01A7DC        ;$02EADA |
     BCC return_02EAF0                       ;$02EADE |
     STZ.b PlayerXSpeed_7B                   ;$02EAE0 |
     LDA.b SpriteXPosLow_E4,X                ;$02EAE2 |
@@ -14480,12 +14480,12 @@ CODE_02EADA:
     ADC.b #$00                              ;$02EAEC |
     STA.b PlayerXPos_94+1                   ;$02EAEE |
 return_02EAF0:
-    RTS
+    RTS                                     ;$02EAF0 |
 
     RTS                                     ;$02EAF1 |
 
 CODE_02EAF2:
-    JSL find_free_spr_slot_02A9E4
+    JSL find_free_spr_slot_02A9E4           ;$02EAF2 |
     BMI return_02EB26                       ;$02EAF6 |
     LDA.b #!StatusNormal_08                 ;$02EAF8 |
     STA.w SpriteStatus_14C8,Y               ;$02EAFA |
@@ -14506,7 +14506,7 @@ CODE_02EAF2:
     LDA.b #$D0                              ;$02EB22 |
     STA.b SpriteYSpeed_AA,X                 ;$02EB24 |
 return_02EB26:
-    RTL
+    RTL                                     ;$02EB26 |
 
 super_koopa_main_02EB27:
     PHB
@@ -14520,23 +14520,23 @@ DATA_02EB2F:
     db $18,$E8
 
 CODE_02EB31:
-    JSR CODE_02ECDE
+    JSR CODE_02ECDE                         ;$02EB31 |
     LDA.w SpriteStatus_14C8,X               ;$02EB34 |
     CMP.b #!StatusFall_02                   ;$02EB37 |
     BNE CODE_02EB49                         ;$02EB39 |
     LDY.b #$04                              ;$02EB3B |
 CODE_02EB3D:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02EB3D |
     AND.b #$04                              ;$02EB3F |
     BEQ CODE_02EB44                         ;$02EB41 |
     INY                                     ;$02EB43 |
 CODE_02EB44:
-    TYA
+    TYA                                     ;$02EB44 |
     STA.w SpriteAnimation_1602,X            ;$02EB45 |
     RTS                                     ;$02EB48 |
 
 CODE_02EB49:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02EB49 |
     BNE return_02EB7C                       ;$02EB4B |
     JSR sub_offscreen0_bnk2_02D025          ;$02EB4D |
     JSL sprite_vs_sprite_or_mario_01803A    ;$02EB50 |
@@ -14559,10 +14559,10 @@ CODE_02EB49:
     ADC.b #$FF                              ;$02EB78 |
     STA.b SpriteYSpeed_AA,X                 ;$02EB7A |
 return_02EB7C:
-    RTS
+    RTS                                     ;$02EB7C |
 
 CODE_02EB7D:
-    LDA.b SpritePhase_C2,X
+    LDA.b SpritePhase_C2,X                  ;$02EB7D |
     JSL execute_pointer_0086DF              ;$02EB7F |
 
 .super_koopa_ptrs:
@@ -14577,7 +14577,7 @@ CODE_02EB7D:
     db $01,$FF
 
 .super_koopa_running_02EB8D:
-    LDA.b Frame_13
+    LDA.b Frame_13                          ;$02EB8D |
     AND.b #$00                              ;$02EB8F |
     STA $01                                 ;$02EB91 |
     STZ $00                                 ;$02EB93 |
@@ -14592,12 +14592,12 @@ CODE_02EB7D:
     STA.b SpriteXSpeed_B6,X                 ;$02EBA7 |/
 +   INC $00                                 ;$02EBA9 |
 ..CODE_02EBAB:
-    INC.w Sprite_151C,X
+    INC.w Sprite_151C,X                     ;$02EBAB |
     LDA.w Sprite_151C,X                     ;$02EBAE |
     CMP.b #$30                              ;$02EBB1 |
     BEQ .CODE_02EBCA                        ;$02EBB3 |
 .CODE_02EBB5:
-    LDY.b #$00
+    LDY.b #$00                              ;$02EBB5 |
     LDA.b Frame_13                          ;$02EBB7 |
     AND.b #$04                              ;$02EBB9 |
     BEQ +                                   ;$02EBBB |\
@@ -14611,13 +14611,13 @@ CODE_02EB7D:
     RTS                                     ;$02EBC9 |
 
 .CODE_02EBCA:
-    INC.b SpritePhase_C2,X
+    INC.b SpritePhase_C2,X                  ;$02EBCA |
     LDA.b #$D0                              ;$02EBCC |
     STA.b SpriteYSpeed_AA,X                 ;$02EBCE |
     RTS                                     ;$02EBD0 |
 
 .super_koopa_jumping_02EBD1:
-    LDA.b SpriteYSpeed_AA,X
+    LDA.b SpriteYSpeed_AA,X                 ;$02EBD1 |
     CLC                                     ;$02EBD3 |
     ADC.b #$02                              ;$02EBD4 |
     STA.b SpriteYSpeed_AA,X                 ;$02EBD6 |
@@ -14630,7 +14630,7 @@ CODE_02EB7D:
     RTS                                     ;$02EBE6 |
 
 .super_koopa_flying_02EBE7:
-    LDY.w SpriteDir_157C,X
+    LDY.w SpriteDir_157C,X                  ;$02EBE7 |
     LDA.w .DATA_02EB89,Y                    ;$02EBEA |
     STA.b SpriteXSpeed_B6,X                 ;$02EBED |
     LDA.b SpriteYSpeed_AA,X                 ;$02EBEF |
@@ -14639,7 +14639,7 @@ CODE_02EB7D:
     ADC.b #$FF                              ;$02EBF4 |
     STA.b SpriteYSpeed_AA,X                 ;$02EBF6 |
 CODE_02EBF8:
-    LDY.b #$02
+    LDY.b #$02                              ;$02EBF8 |
     LDA.b Frame_13                          ;$02EBFA |
     AND.b #$04                              ;$02EBFC |
     BEQ +                                   ;$02EBFE |\
@@ -14687,7 +14687,7 @@ DATA_02ECBA:
     db $00,$00,$02,$00
 
 CODE_02ECDE:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02ECDE |
     LDA.w SpriteDir_157C,X                  ;$02ECE1 |
     STA $02                                 ;$02ECE4 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$02ECE6 |
@@ -14700,7 +14700,7 @@ CODE_02ECDE:
     PHX                                     ;$02ECF4 |
     STZ $04                                 ;$02ECF5 |
 CODE_02ECF7:
-    LDA $03
+    LDA $03                                 ;$02ECF7 |
     CLC                                     ;$02ECF9 |
     ADC $04                                 ;$02ECFA |
     TAX                                     ;$02ECFC |
@@ -14741,7 +14741,7 @@ DATA_02ED39:
     db $10,$0A
 
 CODE_02ED3B:
-    LDA.b SpriteNumber_9E,X
+    LDA.b SpriteNumber_9E,X                 ;$02ED3B |
     CMP.b #!SuperKoopaYellow_72             ;$02ED3D |
     LDA.b #$08                              ;$02ED3F |
     BCC CODE_02ED44                         ;$02ED41 |
@@ -14754,10 +14754,10 @@ CODE_02ED44:
     BRA CODE_02ED52                         ;$02ED4B |
 
 CODE_02ED4D:
-    LDA.w DATA_02EC96,X
+    LDA.w DATA_02EC96,X                     ;$02ED4D |
     ORA $05                                 ;$02ED50 |
 CODE_02ED52:
-    ORA.b SpriteYXPPCCCT_64
+    ORA.b SpriteYXPPCCCT_64                 ;$02ED52 |
     BCS CODE_02ED5F                         ;$02ED54 |
     PHA                                     ;$02ED56 |
     TXA                                     ;$02ED57 |
@@ -14767,7 +14767,7 @@ CODE_02ED52:
     PLA                                     ;$02ED5C |
     ORA.b #$40                              ;$02ED5D |
 CODE_02ED5F:
-    STA.w $0303,Y
+    STA.w $0303,Y                           ;$02ED5F |
     LDA $00                                 ;$02ED62 |
     CLC                                     ;$02ED64 |
     ADC.w DATA_02EC06,X                     ;$02ED65 |
@@ -14797,12 +14797,12 @@ floating_skull_init_02ED82:
     RTL                                     ;$02ED89 |
 
 CODE_02ED8A:
-    STZ.w SkullRaftSpeed_18BC
+    STZ.w SkullRaftSpeed_18BC               ;$02ED8A |
     INC.b SpritePhase_C2,X                  ;$02ED8D |
     LDA.b #$02                              ;$02ED8F |
     STA $00                                 ;$02ED91 |
 CODE_02ED93:
-    JSL find_free_spr_slot_02A9E4
+    JSL find_free_spr_slot_02A9E4           ;$02ED93 |
     BMI CODE_02EDCB                         ;$02ED97 |
     LDA.b #!StatusNormal_08                 ;$02ED99 |
     STA.w SpriteStatus_14C8,Y               ;$02ED9B |
@@ -14826,7 +14826,7 @@ CODE_02ED93:
     JSL init_sprite_tables_07F7D2           ;$02EDC6 |
     PLX                                     ;$02EDCA |
 CODE_02EDCB:
-    DEC $00
+    DEC $00                                 ;$02EDCB |
     BPL CODE_02ED93                         ;$02EDCD |
     RTS                                     ;$02EDCF |
 
@@ -14839,26 +14839,26 @@ floating_skull_main_02EDD0:
     RTL                                     ;$02EDD7 |
 
 CODE_02EDD8:
-    LDA.b SpritePhase_C2,X
+    LDA.b SpritePhase_C2,X                  ;$02EDD8 |
     BEQ CODE_02EDF6                         ;$02EDDA |
     JSR sub_offscreen0_bnk2_02D025          ;$02EDDC |
     LDA.w SpriteStatus_14C8,X               ;$02EDDF |
     BNE CODE_02EDF6                         ;$02EDE2 |
     LDY.b #$09                              ;$02EDE4 |
 CODE_02EDE6:
-    LDA.w SpriteNumber_9E,Y
+    LDA.w SpriteNumber_9E,Y                 ;$02EDE6 |
     CMP.b #!SkullRaft_61                    ;$02EDE9 |
     BNE CODE_02EDF2                         ;$02EDEB |
     LDA.b #!StatusEmpty_00                  ;$02EDED |
     STA.w SpriteStatus_14C8,Y               ;$02EDEF |
 CODE_02EDF2:
-    DEY
+    DEY                                     ;$02EDF2 |
     BPL CODE_02EDE6                         ;$02EDF3 |
 return_02EDF5:
-    RTS
+    RTS                                     ;$02EDF5 |
 
 CODE_02EDF6:
-    JSL generic_spr_gfx_rt_2_0190B2
+    JSL generic_spr_gfx_rt_2_0190B2         ;$02EDF6 |
     LDY.w SpriteOAMIndex_15EA,X             ;$02EDFA |
     LDA.b Frame_14                          ;$02EDFD |
     LSR                                     ;$02EDFF |
@@ -14869,7 +14869,7 @@ CODE_02EDF6:
     BCC CODE_02EE09                         ;$02EE05 |
     LDA.b #$E2                              ;$02EE07 |
 CODE_02EE09:
-    STA.w $0302,Y
+    STA.w $0302,Y                           ;$02EE09 |
     LDA.w $0301,Y                           ;$02EE0C |
     CMP.b #$F0                              ;$02EE0F |
     BCS CODE_02EE19                         ;$02EE11 |
@@ -14877,12 +14877,12 @@ CODE_02EE09:
     ADC.b #$03                              ;$02EE14 |
     STA.w $0301,Y                           ;$02EE16 |
 CODE_02EE19:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02EE19 |
     BNE return_02EDF5                       ;$02EE1B |
     STZ $00                                 ;$02EE1D |
     LDY.b #$09                              ;$02EE1F |
 CODE_02EE21:
-    LDA.w SpriteStatus_14C8,Y
+    LDA.w SpriteStatus_14C8,Y               ;$02EE21 |
     BEQ CODE_02EE36                         ;$02EE24 |
     LDA.w SpriteNumber_9E,Y                 ;$02EE26 |
     CMP.b #!SkullRaft_61                    ;$02EE29 |
@@ -14892,7 +14892,7 @@ CODE_02EE21:
     BEQ CODE_02EE36                         ;$02EE32 |
     STA $00                                 ;$02EE34 |
 CODE_02EE36:
-    DEY
+    DEY                                     ;$02EE36 |
     BPL CODE_02EE21                         ;$02EE37 |
     LDA.w SkullRaftSpeed_18BC               ;$02EE39 |
     STA.b SpriteXSpeed_B6,X                 ;$02EE3C |
@@ -14902,14 +14902,14 @@ CODE_02EE36:
     LDA.b #$20                              ;$02EE44 |
     STA.b SpriteYSpeed_AA,X                 ;$02EE46 |
 CODE_02EE48:
-    JSL update_sprite_pos_01802A
+    JSL update_sprite_pos_01802A            ;$02EE48 |
     LDA.w SpriteBlocked_1588,X              ;$02EE4C |
     AND.b #$04                              ;$02EE4F |
     BEQ CODE_02EE57                         ;$02EE51 |
     LDA.b #$10                              ;$02EE53 |
     STA.b SpriteYSpeed_AA,X                 ;$02EE55 |
 CODE_02EE57:
-    JSL mario_sprite_interact_01A7DC
+    JSL mario_sprite_interact_01A7DC        ;$02EE57 |
     BCC return_02EEA8                       ;$02EE5B |
     LDA.b PlayerYSpeed_7D                   ;$02EE5D |
     BMI return_02EEA8                       ;$02EE5F |
@@ -14927,7 +14927,7 @@ CODE_02EE57:
     BEQ CODE_02EE80                         ;$02EE7C |
     LDA.b #$2C                              ;$02EE7E |
 CODE_02EE80:
-    STA $01
+    STA $01                                 ;$02EE80 |
     LDA.b SpriteYPosLow_D8,X                ;$02EE82 |
     SEC                                     ;$02EE84 |
     SBC $01                                 ;$02EE85 |
@@ -14943,14 +14943,14 @@ CODE_02EE80:
     BPL CODE_02EE9E                         ;$02EE9B |
     DEY                                     ;$02EE9D |
 CODE_02EE9E:
-    CLC
+    CLC                                     ;$02EE9E |
     ADC.b PlayerXPos_94                     ;$02EE9F |
     STA.b PlayerXPos_94                     ;$02EEA1 |
     TYA                                     ;$02EEA3 |
     ADC.b PlayerXPos_94+1                   ;$02EEA4 |
     STA.b PlayerXPos_94+1                   ;$02EEA6 |
 return_02EEA8:
-    RTS
+    RTS                                     ;$02EEA8 |
 
 coin_cloud_main_02EEA9:
     PHB
@@ -14967,12 +14967,12 @@ DATA_02EEB3:
     db $10,$F0
 
 ADDR_02EEB5:
-    LDA.b SpritePhase_C2,X
+    LDA.b SpritePhase_C2,X                  ;$02EEB5 |
     BNE ADDR_02EEBE                         ;$02EEB7 |
     INC.b SpritePhase_C2,X                  ;$02EEB9 |
     STZ.w GameCloudCoinCount_18E3           ;$02EEBB |
 ADDR_02EEBE:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02EEBE |
     BNE ADDR_02EF1C                         ;$02EEC0 |
     LDA.b Frame_14                          ;$02EEC2 |
     AND.b #$7F                              ;$02EEC4 |
@@ -14983,7 +14983,7 @@ ADDR_02EEBE:
     INC.w SpriteAnimationTimer_1570,X       ;$02EECF |
     JSR ADDR_02EF67                         ;$02EED2 |
 ADDR_02EED5:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02EED5 |
     AND.b #$01                              ;$02EED7 |
     BNE ADDR_02EF12                         ;$02EED9 |
     LDA.b SpriteYPosLow_D8,X                ;$02EEDB |
@@ -15002,25 +15002,25 @@ ADDR_02EED5:
     BCC ADDR_02EEF9                         ;$02EEF6 |
     INY                                     ;$02EEF8 |
 ADDR_02EEF9:
-    LDA.w SpriteAnimationTimer_1570,X
+    LDA.w SpriteAnimationTimer_1570,X       ;$02EEF9 |
     CMP.b #$0B                              ;$02EEFC |
     BCC ADDR_02EF05                         ;$02EEFE |
     JSR sub_offscreen0_bnk2_02D025          ;$02EF00 |
     LDY.b #$01                              ;$02EF03 |
 ADDR_02EF05:
-    LDA.b SpriteYSpeed_AA,X
+    LDA.b SpriteYSpeed_AA,X                 ;$02EF05 |
     CMP.w DATA_02EEB3,Y                     ;$02EF07 |
     BEQ ADDR_02EF12                         ;$02EF0A |
     CLC                                     ;$02EF0C |
     ADC.w DATA_02EEB1,Y                     ;$02EF0D |
     STA.b SpriteYSpeed_AA,X                 ;$02EF10 |
 ADDR_02EF12:
-    JSR update_y_no_gravity_02D294
+    JSR update_y_no_gravity_02D294          ;$02EF12 |
     LDA.b #$08                              ;$02EF15 |
     STA.b SpriteXSpeed_B6,X                 ;$02EF17 |
     JSR update_x_no_gravity_02D288          ;$02EF19 |
 ADDR_02EF1C:
-    LDA.w SpriteOAMIndex_15EA,X
+    LDA.w SpriteOAMIndex_15EA,X             ;$02EF1C |
     PHA                                     ;$02EF1F |
     CLC                                     ;$02EF20 |
     ADC.b #$04                              ;$02EF21 |
@@ -15057,12 +15057,12 @@ ADDR_02EF1C:
     RTS                                     ;$02EF66 |
 
 ADDR_02EF67:
-    LDA.w GameCloudCoinCount_18E3
+    LDA.w GameCloudCoinCount_18E3           ;$02EF67 |
     CMP.b #$0A                              ;$02EF6A |
     BCC ADDR_02EFAA                         ;$02EF6C |
     LDY.b #$0B                              ;$02EF6E |
 ADDR_02EF70:
-    LDA.w SpriteStatus_14C8,Y
+    LDA.w SpriteStatus_14C8,Y               ;$02EF70 |
     BEQ ADDR_02EF7B                         ;$02EF73 |
     DEY                                     ;$02EF75 |
     CPY.b #$09                              ;$02EF76 |
@@ -15070,7 +15070,7 @@ ADDR_02EF70:
     RTS                                     ;$02EF7A |
 
 ADDR_02EF7B:
-    LDA.b #!StatusNormal_08
+    LDA.b #!StatusNormal_08                 ;$02EF7B |
     STA.w SpriteStatus_14C8,Y               ;$02EF7D |
     LDA.b #!1Up_78                          ;$02EF80 |
     STA.w SpriteNumber_9E,Y                 ;$02EF82 |
@@ -15092,20 +15092,20 @@ ADDR_02EF7B:
     RTS                                     ;$02EFA9 |
 
 ADDR_02EFAA:
-    LDA.w SpriteAnimationTimer_1570,X
+    LDA.w SpriteAnimationTimer_1570,X       ;$02EFAA |
     CMP.b #$0B                              ;$02EFAD |
     BCS return_02EFBB                       ;$02EFAF |
     LDY.b #$07                              ;$02EFB1 |
 ADDR_02EFB3:
-    LDA.w ExtSprNumber_170B,Y
+    LDA.w ExtSprNumber_170B,Y               ;$02EFB3 |
     BEQ ADDR_02EFBC                         ;$02EFB6 |
     DEY                                     ;$02EFB8 |
     BPL ADDR_02EFB3                         ;$02EFB9 |
 return_02EFBB:
-    RTS
+    RTS                                     ;$02EFBB |
 
 ADDR_02EFBC:
-    LDA.b #$0A
+    LDA.b #$0A                              ;$02EFBC |
     STA.w ExtSprNumber_170B,Y               ;$02EFBE |
     LDA.b SpriteXPosLow_E4,X                ;$02EFC1 |
     CLC                                     ;$02EFC3 |
@@ -15153,7 +15153,7 @@ wiggler_init_02EFF2:
     RTL                                     ;$02F010 |
 
 CODE_02F011:
-    TXA
+    TXA                                     ;$02F011 |
     AND.b #$03                              ;$02F012 |
     TAY                                     ;$02F014 |
     LDA.b #!Addr_9A7B_Low                   ;$02F015 |
@@ -15179,13 +15179,13 @@ wiggler_speed_02F031:
     db $08,$F8,$10,$F0
 
 wiggler_main_rt_02F035:
-    JSR CODE_02F011
+    JSR CODE_02F011                         ;$02F035 |
     LDA.b SpriteLock_9D                     ;$02F038 |
     BEQ CODE_02F03F                         ;$02F03A |
     JMP CODE_02F0D8                         ;$02F03C |
 
 CODE_02F03F:
-    JSL sprite_sprite_interact_018032
+    JSL sprite_sprite_interact_018032       ;$02F03F |
     LDA.w SpriteStun_1540,X                 ;$02F043 |
     BEQ CODE_02F061                         ;$02F046 |
     CMP.b #$01                              ;$02F048 |
@@ -15194,9 +15194,9 @@ CODE_02F03F:
     BRA CODE_02F052                         ;$02F04E |
 
 CODE_02F050:
-    AND.b #$0E
+    AND.b #$0E                              ;$02F050 |
 CODE_02F052:
-    STA $00
+    STA $00                                 ;$02F052 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$02F054 |
     AND.b #$F1                              ;$02F057 |
     ORA $00                                 ;$02F059 |
@@ -15204,7 +15204,7 @@ CODE_02F052:
     JMP CODE_02F0D8                         ;$02F05E |
 
 CODE_02F061:
-    JSR update_x_no_gravity_02D288
+    JSR update_x_no_gravity_02D288          ;$02F061 |
     JSR update_y_no_gravity_02D294          ;$02F064 |
     JSR sub_offscreen0_bnk2_02D025          ;$02F067 |
     INC.w SpriteAnimationTimer_1570,X       ;$02F06A |
@@ -15219,13 +15219,13 @@ CODE_02F061:
     TYA                                     ;$02F082 |
     STA.w SpriteDir_157C,X                  ;$02F083 |
 CODE_02F086:
-    LDY.w SpriteDir_157C,X
+    LDY.w SpriteDir_157C,X                  ;$02F086 |
     LDA.w Sprite_151C,X                     ;$02F089 |
     BEQ CODE_02F090                         ;$02F08C |
     INY                                     ;$02F08E |
     INY                                     ;$02F08F |
 CODE_02F090:
-    LDA.w wiggler_speed_02F031,Y
+    LDA.w wiggler_speed_02F031,Y            ;$02F090 |
     STA.b SpriteXSpeed_B6,X                 ;$02F093 |
     INC.b SpriteYSpeed_AA,X                 ;$02F095 |
     JSL sprite_layers_interaction_019138    ;$02F097 |
@@ -15239,7 +15239,7 @@ CODE_02F090:
     BRA CODE_02F0C3                         ;$02F0AC |
 
 CODE_02F0AE:
-    LDA.w SpriteTurnTimer_15AC,X
+    LDA.w SpriteTurnTimer_15AC,X            ;$02F0AE |
     BNE CODE_02F0C3                         ;$02F0B1 |
     LDA.w SpriteDir_157C,X                  ;$02F0B3 |
     EOR.b #$01                              ;$02F0B6 |
@@ -15248,7 +15248,7 @@ CODE_02F0AE:
     LDA.b #$08                              ;$02F0BE |
     STA.w SpriteTurnTimer_15AC,X            ;$02F0C0 |
 CODE_02F0C3:
-    JSR CODE_02F0DB
+    JSR CODE_02F0DB                         ;$02F0C3 |
     LDA.w SpriteAnimation_1602,X            ;$02F0C6 |
     INC.w SpriteAnimation_1602,X            ;$02F0C9 |
     AND.b #$07                              ;$02F0CC |
@@ -15258,7 +15258,7 @@ CODE_02F0C3:
     ORA.w SpriteDir_157C,X                  ;$02F0D3 |
     STA.b SpritePhase_C2,X                  ;$02F0D6 |
 CODE_02F0D8:
-    JMP CODE_02F110
+    JMP CODE_02F110                         ;$02F0D8 |
 
 CODE_02F0DB:
     PHX
@@ -15295,7 +15295,7 @@ wiggler_tiles_02F10C:
     db $C4,$C6,$C8,$C6
 
 CODE_02F110:
-    JSR get_draw_info2_02D378
+    JSR get_draw_info2_02D378               ;$02F110 |
     LDA.w SpriteAnimationTimer_1570,X       ;$02F113 |
     STA $03                                 ;$02F116 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$02F118 |
@@ -15333,7 +15333,7 @@ CODE_02F12D:
     AND.b #$FE                              ;$02F14A |
     TAY                                     ;$02F14C |
 CODE_02F14D:
-    STY $09
+    STY $09                                 ;$02F14D |
     LDA.b [WigglerSegmentPtr_D5],Y          ;$02F14F |
     PLY                                     ;$02F151 |
     SEC                                     ;$02F152 |
@@ -15358,7 +15358,7 @@ CODE_02F14D:
     LDX $06                                 ;$02F173 |
     LDA.w wiggler_tiles_02F10C,X            ;$02F175 |
 CODE_02F178:
-    STA.w $0302,Y
+    STA.w $0302,Y                           ;$02F178 |
     PLX                                     ;$02F17B |
     LDA $07                                 ;$02F17C |
     ORA.b SpriteYXPPCCCT_64                 ;$02F17E |
@@ -15366,7 +15366,7 @@ CODE_02F178:
     BCS CODE_02F186                         ;$02F182 |
     ORA.b #$40                              ;$02F184 |
 CODE_02F186:
-    STA.w $0303,Y
+    STA.w $0303,Y                           ;$02F186 |
     PHY                                     ;$02F189 |
     TYA                                     ;$02F18A |
     LSR                                     ;$02F18B |
@@ -15421,7 +15421,7 @@ CODE_02F1C7:
     AND.b #$F1                              ;$02F1EB |
     ORA.b #$0A                              ;$02F1ED |
 CODE_02F1EF:
-    STA.w $0303,Y
+    STA.w $0303,Y                           ;$02F1EF |
     TYA                                     ;$02F1F2 |
     LSR                                     ;$02F1F3 |
     LSR                                     ;$02F1F4 |
@@ -15451,7 +15451,7 @@ CODE_02F1EF:
     STA $00                                 ;$02F226 |
     LDY.w SpriteOAMIndex_15EA,X             ;$02F228 |
 CODE_02F22B:
-    LDA.w $0304,Y
+    LDA.w $0304,Y                           ;$02F22B |
     SEC                                     ;$02F22E |
     SBC.b PlayerXPosScrRel_7E               ;$02F22F |
     ADC.b #$0C                              ;$02F231 |
@@ -15484,7 +15484,7 @@ CODE_02F247:
     CMP.b #$08                              ;$02F267 |
     BMI CODE_02F296                         ;$02F269 |
 CODE_02F26B:
-    LDA.b #!SFXKickShell_03
+    LDA.b #!SFXKickShell_03                 ;$02F26B |
     STA.w SPCIO0_1DF9                       ;$02F26D |
     JSL boost_mario_speed_01AA33            ;$02F270 |
     LDA.w Sprite_151C,X                     ;$02F274 |
@@ -15499,17 +15499,17 @@ CODE_02F26B:
     INC.w Sprite_151C,X                     ;$02F28F |
     JSR CODE_02F2D7                         ;$02F292 |
 return_02F295:
-    RTS
+    RTS                                     ;$02F295 |
 
 CODE_02F296:
-    JSL hurt_mario_00F5B7
+    JSL hurt_mario_00F5B7                   ;$02F296 |
     RTS                                     ;$02F29A |
 
 CODE_02F29B:
-    BRA CODE_02F2C7
+    BRA CODE_02F2C7                         ;$02F29B |
 
 ADDR_02F29D:
-    LDA.b #!StatusFall_02
+    LDA.b #!StatusFall_02                   ;$02F29D |
     STA.w SpriteStatus_14C8,X               ;$02F29F |
     LDA.b #$D0                              ;$02F2A2 |
     STA.b SpriteYSpeed_AA,X                 ;$02F2A4 |
@@ -15520,17 +15520,17 @@ ADDR_02F29D:
     LDA.b #$09                              ;$02F2B0 |
     STA.w StarKillCounter_18D2              ;$02F2B2 |
 ADDR_02F2B5:
-    JSL give_points_02ACE5
+    JSL give_points_02ACE5                  ;$02F2B5 |
     LDY.w StarKillCounter_18D2              ;$02F2B9 |
     CPY.b #$08                              ;$02F2BC |
     BCS return_02F2C6                       ;$02F2BE |
     LDA.w sfx_list_02D57F,Y                 ;$02F2C0 |
     STA.w SPCIO0_1DF9                       ;$02F2C3 |
 return_02F2C6:
-    RTS
+    RTS                                     ;$02F2C6 |
 
 CODE_02F2C7:
-    INY
+    INY                                     ;$02F2C7 |
     INY                                     ;$02F2C8 |
     INY                                     ;$02F2C9 |
     INY                                     ;$02F2CA |
@@ -15539,7 +15539,7 @@ CODE_02F2C7:
     JMP CODE_02F22B                         ;$02F2CF |
 
 return_02F2D2:
-    RTS
+    RTS                                     ;$02F2D2 |
 
 DATA_02F2D3:
     db $00,$08
@@ -15548,16 +15548,16 @@ wiggler_eyes_x_02F2D5:
     db $04,$04
 
 CODE_02F2D7:
-    LDY.b #$07
+    LDY.b #$07                              ;$02F2D7 |
 CODE_02F2D9:
-    LDA.w ExtSprNumber_170B,Y
+    LDA.w ExtSprNumber_170B,Y               ;$02F2D9 |
     BEQ CODE_02F2E2                         ;$02F2DC |
     DEY                                     ;$02F2DE |
     BPL CODE_02F2D9                         ;$02F2DF |
     RTS                                     ;$02F2E1 |
 
 CODE_02F2E2:
-    LDA.b #$0E
+    LDA.b #$0E                              ;$02F2E2 |
     STA.w ExtSprNumber_170B,Y               ;$02F2E4 |
     LDA.b #$01                              ;$02F2E7 |
     STA.w ExtSprMisc_1765,Y                 ;$02F2E9 |
@@ -15586,7 +15586,7 @@ birds_main_02F30F:
     RTL                                     ;$02F316 |
 
 CODE_02F317:
-    LDA.w SpriteTurnTimer_15AC,X
+    LDA.w SpriteTurnTimer_15AC,X            ;$02F317 |
     BEQ +                                   ;$02F31A |\
     LDA.b #$04                              ;$02F31C ||
     STA.w SpriteAnimation_1602,X            ;$02F31E |/
@@ -15613,7 +15613,7 @@ CODE_02F317:
     db $08,$F8
 
 .birds_hopping_02F342:
-    LDY.w SpriteDir_157C,X
+    LDY.w SpriteDir_157C,X                  ;$02F342 |
     LDA.w .DATA_02F340,Y                    ;$02F345 |
     STA.b SpriteXSpeed_B6,X                 ;$02F348 |
     STZ.w SpriteAnimation_1602,X            ;$02F34A |
@@ -15637,7 +15637,7 @@ CODE_02F317:
 +   RTS                                     ;$02F370 |
 
 ..CODE_02F371:
-    INC.b SpritePhase_C2,X
+    INC.b SpritePhase_C2,X                  ;$02F371 |
     JSL get_RNG_01ACF7                      ;$02F373 |
     AND.b #$03                              ;$02F377 |
     TAY                                     ;$02F379 |
@@ -15646,7 +15646,7 @@ CODE_02F317:
     RTS                                     ;$02F380 |
 
 ..CODE_02F381:
-    LDA.w SpritePlayerContact_154C,X
+    LDA.w SpritePlayerContact_154C,X        ;$02F381 |
     BNE +                                   ;$02F384 |\
     JSR .CODE_02F3C1                        ;$02F386 ||
     LDA.b #$10                              ;$02F389 ||
@@ -15654,7 +15654,7 @@ CODE_02F317:
 +   RTS                                     ;$02F38E |
 
 .birds_pecking_02F38F:
-    STZ.b SpriteYSpeed_AA,X
+    STZ.b SpriteYSpeed_AA,X                 ;$02F38F |
     STZ.b SpriteXSpeed_B6,X                 ;$02F391 |
     STZ.w SpriteAnimation_1602,X            ;$02F393 |
     LDA.w SpriteStun_1540,X                 ;$02F396 |
@@ -15665,7 +15665,7 @@ CODE_02F317:
 +   RTS                                     ;$02F3A2 |
 
 ..CODE_02F3A3:
-    LDA.w SpriteAnimationTimer_1570,X
+    LDA.w SpriteAnimationTimer_1570,X       ;$02F3A3 |
     BEQ ..CODE_02F3B7                       ;$02F3A6 |
     DEC.w SpriteAnimationTimer_1570,X       ;$02F3A8 |
     JSL get_RNG_01ACF7                      ;$02F3AB |
@@ -15675,18 +15675,18 @@ CODE_02F317:
     RTS                                     ;$02F3B6 |
 
 ..CODE_02F3B7:
-    STZ.b SpritePhase_C2,X
+    STZ.b SpritePhase_C2,X                  ;$02F3B7 |
     JSL get_RNG_01ACF7                      ;$02F3B9 |
     AND.b #$01                              ;$02F3BD |
     BNE .CODE_02F3CE                        ;$02F3BF |
 .CODE_02F3C1:
-    LDA.w SpriteDir_157C,X
+    LDA.w SpriteDir_157C,X                  ;$02F3C1 |
     EOR.b #$01                              ;$02F3C4 |
     STA.w SpriteDir_157C,X                  ;$02F3C6 |
     LDA.b #$0A                              ;$02F3C9 |
     STA.w SpriteTurnTimer_15AC,X            ;$02F3CB |
 .CODE_02F3CE:
-    JSL get_RNG_01ACF7
+    JSL get_RNG_01ACF7                      ;$02F3CE |
     AND.b #$03                              ;$02F3D2 |
     CLC                                     ;$02F3D4 |
     ADC.b #$02                              ;$02F3D5 |
@@ -15706,7 +15706,7 @@ fireplace_tilemap_02F3E6:
     db $30,$34,$48,$3C
 
 CODE_02F3EA:
-    TXA
+    TXA                                     ;$02F3EA |
     AND.b #$03                              ;$02F3EB |
     TAY                                     ;$02F3ED |
     LDA.w birds_pal_02F3E2,Y                ;$02F3EE |
@@ -15751,14 +15751,14 @@ smoke_main_02F42C:
     RTL                                     ;$02F433 |
 
 CODE_02F434:
-    INC.w SpriteAnimationTimer_1570,X
+    INC.w SpriteAnimationTimer_1570,X       ;$02F434 |
     LDY.b #$04                              ;$02F437 |
     LDA.w SpriteAnimationTimer_1570,X       ;$02F439 |
     AND.b #$40                              ;$02F43C |
     BEQ CODE_02F442                         ;$02F43E |
     LDY.b #$FE                              ;$02F440 |
 CODE_02F442:
-    STY.b SpriteXSpeed_B6,X
+    STY.b SpriteXSpeed_B6,X                 ;$02F442 |
     LDA.b #$FC                              ;$02F444 |
     STA.b SpriteYSpeed_AA,X                 ;$02F446 |
     JSR update_y_no_gravity_02D294          ;$02F448 |
@@ -15766,7 +15766,7 @@ CODE_02F442:
     BNE CODE_02F453                         ;$02F44E |
     JSR update_x_no_gravity_02D288          ;$02F450 |
 CODE_02F453:
-    JSR CODE_02F47C
+    JSR CODE_02F47C                         ;$02F453 |
     LDA.b SpriteYPosLow_D8,X                ;$02F456 |
     SEC                                     ;$02F458 |
     SBC.b Layer1YPos_1C                     ;$02F459 |
@@ -15774,7 +15774,7 @@ CODE_02F453:
     BNE return_02F462                       ;$02F45D |
     STZ.w SpriteStatus_14C8,X               ;$02F45F |
 return_02F462:
-    RTS
+    RTS                                     ;$02F462 |
 
 DATA_02F463:
     db $03,$04,$05,$04,$05,$06,$05,$06
@@ -15783,12 +15783,12 @@ DATA_02F463:
     db $07
 
 CODE_02F47C:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02F47C |
     AND.b #$0F                              ;$02F47E |
     BNE CODE_02F485                         ;$02F480 |
     INC.w Sprite_151C,X                     ;$02F482 |
 CODE_02F485:
-    LDY.w Sprite_151C,X
+    LDY.w Sprite_151C,X                     ;$02F485 |
     LDA.w DATA_02F463,Y                     ;$02F488 |
     STA $00                                 ;$02F48B |
     LDY.w SpriteOAMIndex_15EA,X             ;$02F48D |
@@ -15833,7 +15833,7 @@ side_exit_main_02F4CD:
     RTL                                     ;$02F4D4 |
 
 CODE_02F4D5:
-    LDA.b #$01
+    LDA.b #$01                              ;$02F4D5 |
     STA.w SideExitEnabled_1B96              ;$02F4D7 |
     LDA.b SpriteXPosLow_E4,X                ;$02F4DA |
     AND.b #$10                              ;$02F4DC |
@@ -15841,7 +15841,7 @@ CODE_02F4D5:
     JSR CODE_02F4EB                         ;$02F4E0 |
     JSR CODE_02F53E                         ;$02F4E3 |
 return_02F4E6:
-    RTS
+    RTS                                     ;$02F4E6 |
 
 DATA_02F4E7:
     db $D4,$AB
@@ -15850,7 +15850,7 @@ DATA_02F4E9:
     db $BB,$9A
 
 CODE_02F4EB:
-    LDA.w SpriteOAMIndex_15EA,X
+    LDA.w SpriteOAMIndex_15EA,X             ;$02F4EB |
     CLC                                     ;$02F4EE |
     ADC.b #$08                              ;$02F4EF |
     TAY                                     ;$02F4F1 |
@@ -15893,24 +15893,24 @@ CODE_02F516:
     RTS                                     ;$02F53D |
 
 CODE_02F53E:
-    LDA.b Frame_14
+    LDA.b Frame_14                          ;$02F53E |
     AND.b #$3F                              ;$02F540 |
     BNE return_02F547                       ;$02F542 |
     JSR CODE_02F548                         ;$02F544 |
 return_02F547:
-    RTS
+    RTS                                     ;$02F547 |
 
 CODE_02F548:
-    LDY.b #$09
+    LDY.b #$09                              ;$02F548 |
 CODE_02F54A:
-    LDA.w SpriteStatus_14C8,Y
+    LDA.w SpriteStatus_14C8,Y               ;$02F54A |
     BEQ CODE_02F553                         ;$02F54D |
     DEY                                     ;$02F54F |
     BPL CODE_02F54A                         ;$02F550 |
     RTS                                     ;$02F552 |
 
 CODE_02F553:
-    LDA.b #!YoshiHouseSmoke_8B
+    LDA.b #!YoshiHouseSmoke_8B              ;$02F553 |
     STA.w SpriteNumber_9E,Y                 ;$02F555 |
     LDA.b #!StatusNormal_08                 ;$02F558 |
     STA.w SpriteStatus_14C8,Y               ;$02F55A |
@@ -15985,13 +15985,13 @@ DATA_02F5C6:
     db $ED,$ED
 
 CODE_02F5D0:
-    LDA.b Layer1XPos_1A
+    LDA.b Layer1XPos_1A                     ;$02F5D0 |
     CMP.b #$46                              ;$02F5D2 |
     BCS return_02F618                       ;$02F5D4 |
     LDX.b #$09                              ;$02F5D6 |
     LDY.b #$A0                              ;$02F5D8 |
 CODE_02F5DA:
-    STZ $02
+    STZ $02                                 ;$02F5DA |
     LDA.w DATA_02F59E,X                     ;$02F5DC |
     SEC                                     ;$02F5DF |
     SBC.b Layer1XPos_1A                     ;$02F5E0 |
@@ -16001,7 +16001,7 @@ CODE_02F5DA:
     BEQ CODE_02F5ED                         ;$02F5E9 |
     INC $02                                 ;$02F5EB |
 CODE_02F5ED:
-    LDA $00
+    LDA $00                                 ;$02F5ED |
     STA.w $0300,Y                           ;$02F5EF |
     LDA.w DATA_02F5B2,X                     ;$02F5F2 |
     STA.w $0301,Y                           ;$02F5F5 |
@@ -16025,7 +16025,7 @@ CODE_02F5ED:
     DEX                                     ;$02F615 |
     BPL CODE_02F5DA                         ;$02F616 |
 return_02F618:
-    RTS
+    RTS                                     ;$02F618 |
 
 no_yoshi_sign_x_offsets_02F619:
     db $F8,$08,$F8,$08,$00,$00,$00,$00
@@ -16229,7 +16229,7 @@ ghost_house_entrance_02F759:
     BRA .continue_02F801                    ;$02F7CE |/
 
 .CODE_02F7D0
-    LDA $00
+    LDA $00                                 ;$02F7D0 |
     CLC                                     ;$02F7D2 |
     ADC.w gh_entrance_x_offsets_02F6F1,X    ;$02F7D3 |
     STA.w OAMMirror_0200,Y                  ;$02F7D6 | set X position
@@ -16253,12 +16253,12 @@ ghost_house_entrance_02F759:
     LDA.b #$02                              ;$02F7FC |
     STA.w OAMTileSize_0420,Y                ;$02F7FE |
 .continue_02F801
-    DEX
+    DEX                                     ;$02F801 |
     BMI .return_02F807                      ;$02F802 |\ return if X is negative
     JMP .loop_02F78C                        ;$02F804 |/ or loop back
 
 .return_02F807
-    RTS
+    RTS                                     ;$02F807 |
 
 cluster_sprites_02F808:
     PHB
@@ -16269,7 +16269,7 @@ cluster_sprites_02F808:
     RTL                                     ;$02F80F |
 
 .cluster_sprites_loop_02F810:
-    LDX.b #$13
+    LDX.b #$13                              ;$02F810 |
 -   STX.w CurrentSprite_15E9                ;$02F812 |
     LDA.w ClusterSprNumber_1892,X           ;$02F815 |
     BEQ +                                   ;$02F818 |
@@ -16277,10 +16277,10 @@ cluster_sprites_02F808:
 +   DEX                                     ;$02F81D |
     BPL -                                   ;$02F81E |
 return_02F820:
-    RTS
+    RTS                                     ;$02F820 |
 
 run_cluster_sprite_02F821:
-    JSL execute_pointer_0086DF
+    JSL execute_pointer_0086DF              ;$02F821 |
 
 .Ptrs02F825:
     dw return_02F820                        ;$02F825 | 0: empty slot
@@ -16300,7 +16300,7 @@ DATA_02F839:
     db $00,$FF,$02,$0E
 
 reappearing_boo_02F83D:
-    LDA.w BooCloudTimer_190A
+    LDA.w BooCloudTimer_190A                ;$02F83D |
     STA.w BooCloudTimerMirror_185E          ;$02F840 |
     TXY                                     ;$02F843 |
     BNE +                                   ;$02F844 |
@@ -16319,7 +16319,7 @@ reappearing_boo_02F83D:
     RTS                                     ;$02F864 |
 
 .CODE_02F865:
-    LDA.w ClusterSprMisc_1E66,X
+    LDA.w ClusterSprMisc_1E66,X             ;$02F865 |
     STA $00                                 ;$02F868 |
     LDA.w ClusterSprMisc_1E52,X             ;$02F86A |
     STA $01                                 ;$02F86D |
@@ -16331,7 +16331,7 @@ reappearing_boo_02F83D:
     LDA.w ClusterSprMisc_1E7A,X             ;$02F87B |
     STA $01                                 ;$02F87E |
 .CODE_02F880:
-    LDA $00
+    LDA $00                                 ;$02F880 |
     CLC                                     ;$02F882 |
     ADC.b Layer1XPos_1A                     ;$02F883 |
     STA.w ClusterSprXPosLow_1E16,X          ;$02F885 |
@@ -16346,7 +16346,7 @@ reappearing_boo_02F83D:
     ADC.b #$00                              ;$02F899 |
     STA.w ClusterSprYPosHigh_1E2A,X         ;$02F89B |
 .CODE_02F89E:
-    TXA
+    TXA                                     ;$02F89E |
     ASL                                     ;$02F89F |
     ASL                                     ;$02F8A0 |
     ADC.b Frame_14                          ;$02F8A1 |
@@ -16370,7 +16370,7 @@ reappearing_boo_02F83D:
     ADC.w DATA_02F839,Y                     ;$02F8C2 |
     STA.w ClusterSprYPosHigh_1E2A,X         ;$02F8C5 |
 .CODE_02F8C8:
-    LDY.w BooCloudTimerMirror_185E
+    LDY.w BooCloudTimerMirror_185E          ;$02F8C8 |
     CPY.b #$20                              ;$02F8CB |
     BCC .return_02F8FB                      ;$02F8CD |
     CPY.b #$40                              ;$02F8CF |
@@ -16380,30 +16380,30 @@ reappearing_boo_02F83D:
     BRA .CODE_02F8E2                        ;$02F8D6 |
 
 .CODE_02F8D8:
-    CPY.b #$E0
+    CPY.b #$E0                              ;$02F8D8 |
     BCC .CODE_02F8E6                        ;$02F8DA |
     TYA                                     ;$02F8DC |
     SBC.b #$E0                              ;$02F8DD |
     EOR.b #$1F                              ;$02F8DF |
     INC A                                   ;$02F8E1 |
 .CODE_02F8E2:
-    LSR
+    LSR                                     ;$02F8E2 |
     LSR                                     ;$02F8E3 |
     BRA .CODE_02F8EB                        ;$02F8E4 |
 
 .CODE_02F8E6:
-    JSR CODE_02FBB0
+    JSR CODE_02FBB0                         ;$02F8E6 |
     LDA.b #$08                              ;$02F8E9 |
 .CODE_02F8EB:
-    STA.w BooTransparency_190B
+    STA.w BooTransparency_190B              ;$02F8EB |
     CPX.b #$00                              ;$02F8EE |
     BNE .CODE_02F8F6                        ;$02F8F0 |
     JSL draw_boo_038239                     ;$02F8F2 |
 .CODE_02F8F6:
-    LDA.b #$0F
+    LDA.b #$0F                              ;$02F8F6 |
     JSR CODE_02FD48                         ;$02F8F8 |
 .return_02F8FB:
-    RTS
+    RTS                                     ;$02F8FB |
 
 DATA_02F8FC:
     db $00,$10,$00,$10,$08,$10,$FF,$10
@@ -16415,7 +16415,7 @@ flame_animation_frames_02F90C:              ;$02F90C | Animation frames for the 
     db $00,$00,$00,$00,$01,$02,$03,$03      ;$02F914 | 03 = smallest flame
 
 sumo_bro_flame_pillar_02F91C:
-    LDA.w ClusterSprMisc_0F4A,X
+    LDA.w ClusterSprMisc_0F4A,X             ;$02F91C |
     BEQ .erase_flame_02F93C                 ;$02F91F |
     LDY.b SpriteLock_9D                     ;$02F921 |
     BNE +                                   ;$02F923 |
@@ -16434,11 +16434,11 @@ sumo_bro_flame_pillar_02F91C:
     RTS                                     ;$02F93B |
 
 .erase_flame_02F93C:
-    STZ.w ClusterSprNumber_1892,X
+    STZ.w ClusterSprNumber_1892,X           ;$02F93C |
     RTS                                     ;$02F93F |
 
 .draw_flame_02F940:
-    TXA
+    TXA                                     ;$02F940 |
     ASL                                     ;$02F941 |
     TAY                                     ;$02F942 | Write the flame's position information into sprite slot 0's data,
     LDA.w DATA_02FF50,Y                     ;$02F943 |  to run GetDrawInfo for it.
@@ -16493,14 +16493,14 @@ sumo_bro_flame_pillar_02F91C:
     RTS                                     ;$02F9A5 |
 
 .erase_flame_02F9A6:
-    STZ.w ClusterSprNumber_1892,X
+    STZ.w ClusterSprNumber_1892,X           ;$02F9A6 |
     RTS                                     ;$02F9A9 |
 
 .DATA_02F9AA:                               ;        | Y displacements for the flame's hitbox for each frame of animation
     db $02,$0A,$12,$1A
 
 .mario_flame_interact_02F9AE:
-    TXA
+    TXA                                     ;$02F9AE |
     EOR.b Frame_13                          ;$02F9AF |
     AND.b #$03                              ;$02F9B1 |
     BNE return_02F9FE                       ;$02F9B3 |
@@ -16539,7 +16539,7 @@ return_02F9FE:                              ;        |||/
     RTS                                     ;$02F9FE ||/
 
 hurt_yoshi_02F9FF:
-    JMP hurt_yoshi_02A473
+    JMP hurt_yoshi_02A473                   ;$02F9FF |
 
 DATA_02FA02:
     db $03,$07,$07,$07,$0F,$07,$07,$0F
@@ -16553,7 +16553,7 @@ castle_flame_gfx_prop_02FA12:
     db $09,$09,$49,$49
 
 CODE_02FA16:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02FA16 |
     BNE CODE_02FA2B                         ;$02FA18 |
     JSL get_RNG_01ACF7                      ;$02FA1A |
     AND.b #$07                              ;$02FA1E |
@@ -16563,7 +16563,7 @@ CODE_02FA16:
     BNE CODE_02FA2B                         ;$02FA26 |
     INC.w ClusterSprMisc_0F4A,X             ;$02FA28 |
 CODE_02FA2B:
-    LDY.w DATA_02FA0A,X
+    LDY.w DATA_02FA0A,X                     ;$02FA2B |
     LDA.w ClusterSprXPosLow_1E16,X          ;$02FA2E |
     SEC                                     ;$02FA31 |
     SBC.b Layer2XPos_1E                     ;$02FA32 |
@@ -16603,7 +16603,7 @@ CODE_02FA2B:
     LDA.b #$03                              ;$02FA7E |
     STA.w OAMTileSize_0420+$7B              ;$02FA80 | $049B
 return_02FA83:
-    RTS
+    RTS                                     ;$02FA83 |
 
 DATA_02FA84:
     db $00
@@ -16614,14 +16614,14 @@ DATA_02FA85:
     db $01,$68,$01
 
 CODE_02FA98:
-    LDY.w ClusterSprMisc_0F86,X
+    LDY.w ClusterSprMisc_0F86,X             ;$02FA98 |
     LDA.w BooRingOffscreen_0FBA,Y           ;$02FA9B |
     BEQ CODE_02FAA4                         ;$02FA9E |
     STZ.w ClusterSprNumber_1892,X           ;$02FAA0 |
     RTS                                     ;$02FAA3 |
 
 CODE_02FAA4:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02FAA4 |
     BNE CODE_02FAF0                         ;$02FAA6 |
     LDA.w ClusterSprMisc_0F4A,X             ;$02FAA8 |
     BEQ CODE_02FAF0                         ;$02FAAB |
@@ -16629,7 +16629,7 @@ CODE_02FAA4:
     BPL CODE_02FAB3                         ;$02FAAF |
     DEC $00                                 ;$02FAB1 |
 CODE_02FAB3:
-    CLC
+    CLC                                     ;$02FAB3 |
     ADC.w BooRingAngleLow_0FAE,Y            ;$02FAB4 |
     STA.w BooRingAngleLow_0FAE,Y            ;$02FAB7 |
     LDA.w BooRingAngleHigh_0FB0,Y           ;$02FABA |
@@ -16703,12 +16703,12 @@ CODE_02FAF0:
     LDA.w $4217                             ;$02FB48 |
     ADC.b #$00                              ;$02FB4B |
 CODE_02FB4D:
-    LSR $01
+    LSR $01                                 ;$02FB4D |
     BCC CODE_02FB54                         ;$02FB4F |
     EOR.b #$FF                              ;$02FB51 |
     INC A                                   ;$02FB53 |
 CODE_02FB54:
-    STA $04
+    STA $04                                 ;$02FB54 |
     LDA $06                                 ;$02FB56 |
     STA.w $4202                             ;$02FB58 |
     LDA.b #$50                              ;$02FB5B |
@@ -16723,12 +16723,12 @@ CODE_02FB54:
     LDA.w $4217                             ;$02FB6B |
     ADC.b #$00                              ;$02FB6E |
 CODE_02FB70:
-    LSR $03
+    LSR $03                                 ;$02FB70 |
     BCC CODE_02FB77                         ;$02FB72 |
     EOR.b #$FF                              ;$02FB74 |
     INC A                                   ;$02FB76 |
 CODE_02FB77:
-    STA $06
+    STA $06                                 ;$02FB77 |
     LDX.w CurrentSprite_15E9                ;$02FB79 |
     LDY.w ClusterSprMisc_0F86,X             ;$02FB7C |
     STZ $00                                 ;$02FB7F |
@@ -16736,7 +16736,7 @@ CODE_02FB77:
     BPL CODE_02FB87                         ;$02FB83 |
     DEC $00                                 ;$02FB85 |
 CODE_02FB87:
-    CLC
+    CLC                                     ;$02FB87 |
     ADC.w BooRingXPosLow_0FB2,Y             ;$02FB88 |
     STA.w ClusterSprXPosLow_1E16,X          ;$02FB8B |
     LDA.w BooRingXPosHigh_0FB4,Y            ;$02FB8E |
@@ -16747,7 +16747,7 @@ CODE_02FB87:
     BPL CODE_02FB9E                         ;$02FB9A |
     DEC $01                                 ;$02FB9C |
 CODE_02FB9E:
-    CLC
+    CLC                                     ;$02FB9E |
     ADC.w BooRingYPosLow_0FB6,Y             ;$02FB9F |
     STA.w ClusterSprYPosLow_1E02,X          ;$02FBA2 |
     LDA.w BooRingYPosHigh_0FB8,Y            ;$02FBA5 |
@@ -16755,13 +16755,13 @@ CODE_02FB9E:
     STA.w ClusterSprYPosHigh_1E2A,X         ;$02FBAA |
     JSR CODE_02FC8D                         ;$02FBAD |
 CODE_02FBB0:
-    TXA
+    TXA                                     ;$02FBB0 |
     EOR.b Frame_13                          ;$02FBB1 |
     AND.b #$03                              ;$02FBB3 |
     BNE return_02FBBA                       ;$02FBB5 |
     JSR CODE_02FE71                         ;$02FBB7 |
 return_02FBBA:
-    RTS
+    RTS                                     ;$02FBBA |
 
 DATA_02FBBB:
     db $01,$FF
@@ -16773,12 +16773,12 @@ boo_ring_tiles_02FBBF:
     db $88,$8C,$A8,$8E,$AA,$AE,$88,$8C
 
 CODE_02FBC7:
-    CPX.b #$00
+    CPX.b #$00                              ;$02FBC7 |
     BEQ CODE_02FBCE                         ;$02FBC9 |
     JMP CODE_02FC41                         ;$02FBCB |
 
 CODE_02FBCE:
-    LDA.b Frame_13
+    LDA.b Frame_13                          ;$02FBCE |
     AND.b #$07                              ;$02FBD0 |
     ORA.b SpriteLock_9D                     ;$02FBD2 |
     BNE CODE_02FC3E                         ;$02FBD4 |
@@ -16788,7 +16788,7 @@ CODE_02FBCE:
     BCC CODE_02FBE2                         ;$02FBDE |
     SBC.b #$14                              ;$02FBE0 |
 CODE_02FBE2:
-    TAX
+    TAX                                     ;$02FBE2 |
     LDA.w ClusterSprMisc_0F86,X             ;$02FBE3 |
     BNE CODE_02FC3E                         ;$02FBE6 |
     INC.w ClusterSprMisc_0F86,X             ;$02FBE8 |
@@ -16830,20 +16830,20 @@ CODE_02FBE2:
     LDA $01                                 ;$02FC39 |
     STA.w ClusterSprMisc_1E66,X             ;$02FC3B |
 CODE_02FC3E:
-    LDX.w CurrentSprite_15E9
+    LDX.w CurrentSprite_15E9                ;$02FC3E |
 CODE_02FC41:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02FC41 |
     BNE CODE_02FC4D                         ;$02FC43 |
     LDA.w ClusterSprMisc_0F9A,X             ;$02FC45 |
     BEQ CODE_02FC4D                         ;$02FC48 |
     DEC.w ClusterSprMisc_0F9A,X             ;$02FC4A |
 CODE_02FC4D:
-    LDA.w ClusterSprMisc_0F86,X
+    LDA.w ClusterSprMisc_0F86,X             ;$02FC4D |
     BNE CODE_02FC55                         ;$02FC50 |
     JMP CODE_02FCE2                         ;$02FC52 |
 
 CODE_02FC55:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02FC55 |
     BNE CODE_02FC8D                         ;$02FC57 |
     LDA.w ClusterSprMisc_0F9A,X             ;$02FC59 |
     BNE CODE_02FC78                         ;$02FC5C |
@@ -16859,7 +16859,7 @@ CODE_02FC55:
     BMI CODE_02FC78                         ;$02FC73 |
     DEC.w ClusterSprMisc_1E52,X             ;$02FC75 |
 CODE_02FC78:
-    LDA.w ClusterSprYPosLow_1E02,X
+    LDA.w ClusterSprYPosLow_1E02,X          ;$02FC78 |
     AND.b #$FC                              ;$02FC7B |
     CMP.w ClusterSprMisc_0F72,X             ;$02FC7D |
     BNE CODE_02FC8D                         ;$02FC80 |
@@ -16868,7 +16868,7 @@ CODE_02FC78:
     STZ.w ClusterSprMisc_0F86,X             ;$02FC87 |
     STZ.w ClusterSprMisc_1E66,X             ;$02FC8A |
 CODE_02FC8D:
-    LDA.w ClusterSprXPosLow_1E16,X
+    LDA.w ClusterSprXPosLow_1E16,X          ;$02FC8D |
     STA $00                                 ;$02FC90 |
     LDA.w ClusterSprXPosHigh_1E3E,X         ;$02FC92 |
     STA $01                                 ;$02FC95 |
@@ -16905,16 +16905,16 @@ CODE_02FC8D:
     LDA.b #$03                              ;$02FCD3 |
     STA.w OAMTileSize_0420+$40,Y            ;$02FCD5 | $0460,Y
 return_02FCD8:
-    RTS
+    RTS                                     ;$02FCD8 |
 
 CODE_02FCD9:
-    LDY.w DATA_02FF50,X
+    LDY.w DATA_02FF50,X                     ;$02FCD9 |
     LDA.b #$F0                              ;$02FCDC |
     STA.w $0301,Y                           ;$02FCDE |
     RTS                                     ;$02FCE1 |
 
 CODE_02FCE2:
-    LDA.b SpriteLock_9D
+    LDA.b SpriteLock_9D                     ;$02FCE2 |
     BNE CODE_02FD46                         ;$02FCE4 |
     LDA.w ClusterSprNumber_1892,X           ;$02FCE6 |
     CMP.b #$08                              ;$02FCE9 |
@@ -16939,7 +16939,7 @@ CODE_02FCE2:
     ORA.b #$3F                              ;$02FD15 |
     STA.w ClusterSprMisc_0F9A,X             ;$02FD17 |
 CODE_02FD1A:
-    JSR CODE_02FF98
+    JSR CODE_02FF98                         ;$02FD1A |
     TXA                                     ;$02FD1D |
     EOR.b Frame_13                          ;$02FD1E |
     AND.b #$03                              ;$02FD20 |
@@ -16956,7 +16956,7 @@ CODE_02FD1A:
     LDY.b #$FF                              ;$02FD32 |
     DEC $00                                 ;$02FD34 |
 CODE_02FD36:
-    TYA
+    TYA                                     ;$02FD36 |
     CLC                                     ;$02FD37 |
     ADC.w ClusterSprYPosLow_1E02,X          ;$02FD38 |
     STA.w ClusterSprYPosLow_1E02,X          ;$02FD3B |
@@ -16964,9 +16964,9 @@ CODE_02FD36:
     ADC.w ClusterSprYPosHigh_1E2A,X         ;$02FD40 |
     STA.w ClusterSprYPosHigh_1E2A,X         ;$02FD43 |
 CODE_02FD46:
-    LDA.b #$0E
+    LDA.b #$0E                              ;$02FD46 |
 CODE_02FD48:
-    STA $02
+    STA $02                                 ;$02FD48 |
     LDY.w DATA_02FF50,X                     ;$02FD4A |
     LDA.w ClusterSprXPosLow_1E16,X          ;$02FD4D |
     SEC                                     ;$02FD50 |
@@ -16997,7 +16997,7 @@ CODE_02FD48:
     BCS CODE_02FD81                         ;$02FD7D |
     LDA.b #$40                              ;$02FD7F |
 CODE_02FD81:
-    ORA.b #$31
+    ORA.b #$31                              ;$02FD81 |
     ORA $02                                 ;$02FD83 |
     STA.w $0303,Y                           ;$02FD85 |
     TYA                                     ;$02FD88 |
@@ -17026,13 +17026,13 @@ CODE_02FD81:
     STA.w $0303,Y                           ;$02FDB3 |
     PLX                                     ;$02FDB6 |
 return_02FDB7:
-    RTS
+    RTS                                     ;$02FDB7 |
 
 bat_ceiling_tiles_02FDB8:
     db $AE,$AE,$C0,$EB
 
 CODE_02FDBC:
-    JSR CODE_02FFA3
+    JSR CODE_02FFA3                         ;$02FDBC |
     LDA.w ClusterSprMisc_1E52,X             ;$02FDBF |
     CMP.b #$40                              ;$02FDC2 |
     BPL CODE_02FDCC                         ;$02FDC4 |
@@ -17040,7 +17040,7 @@ CODE_02FDBC:
     ADC.b #$03                              ;$02FDC7 |
     STA.w ClusterSprMisc_1E52,X             ;$02FDC9 |
 CODE_02FDCC:
-    LDA.w ClusterSprYPosHigh_1E2A,X
+    LDA.w ClusterSprYPosHigh_1E2A,X         ;$02FDCC |
     BEQ CODE_02FDE0                         ;$02FDCF |
     LDA.w ClusterSprYPosLow_1E02,X          ;$02FDD1 |
     CMP.b #$80                              ;$02FDD4 |
@@ -17049,7 +17049,7 @@ CODE_02FDCC:
     STA.w ClusterSprYPosLow_1E02,X          ;$02FDDA |
     STZ.w ClusterSprMisc_1E52,X             ;$02FDDD |
 CODE_02FDE0:
-    TXA
+    TXA                                     ;$02FDE0 |
     EOR.b Frame_13                          ;$02FDE1 |
     LSR                                     ;$02FDE3 |
     BCC CODE_02FE48                         ;$02FDE4 |
@@ -17072,7 +17072,7 @@ CODE_02FDE0:
     INC A                                   ;$02FE0C |
     STA.w ClusterSprMisc_1E66,X             ;$02FE0D |
 CODE_02FE10:
-    LDA.b PlayerXPos_94
+    LDA.b PlayerXPos_94                     ;$02FE10 |
     SEC                                     ;$02FE12 |
     SBC.w ClusterSprXPosLow_1E16,X          ;$02FE13 |
     CLC                                     ;$02FE16 |
@@ -17086,7 +17086,7 @@ CODE_02FE10:
     BEQ CODE_02FE29                         ;$02FE25 |
     LDA.b #$30                              ;$02FE27 |
 CODE_02FE29:
-    STA $00
+    STA $00                                 ;$02FE29 |
     LDA.b PlayerYPos_96                     ;$02FE2B |
     SEC                                     ;$02FE2D |
     SBC.w ClusterSprYPosLow_1E02,X          ;$02FE2E |
@@ -17101,7 +17101,7 @@ CODE_02FE29:
     LDA.b #$58                              ;$02FE43 |
     STA.w BonusTimer_14AB                   ;$02FE45 |
 CODE_02FE48:
-    LDY.w DATA_02FF64,X
+    LDY.w DATA_02FF64,X                     ;$02FE48 |
     LDA.w ClusterSprXPosLow_1E16,X          ;$02FE4B |
     SEC                                     ;$02FE4E |
     SBC.b Layer1XPos_1A                     ;$02FE4F |
@@ -17123,12 +17123,12 @@ CODE_02FE48:
     RTS                                     ;$02FE70 |
 
 CODE_02FE71:
-    LDA.b #$14
+    LDA.b #$14                              ;$02FE71 |
     BRA CODE_02FE77                         ;$02FE73 |
 
     LDA.b #$0C                              ;$02FE75 |
 CODE_02FE77:
-    STA $02
+    STA $02                                 ;$02FE77 |
     STZ $03                                 ;$02FE79 |
     LDA.w ClusterSprXPosLow_1E16,X          ;$02FE7B |
     STA $00                                 ;$02FE7E |
@@ -17155,7 +17155,7 @@ CODE_02FE77:
     BEQ CODE_02FEB0                         ;$02FEAB |
     LDA.w #$0020                            ;$02FEAD |
 CODE_02FEB0:
-    STA $04
+    STA $04                                 ;$02FEB0 |
     LDA.b PlayerYPos_96                     ;$02FEB2 |
     SEC                                     ;$02FEB4 |
     SBC $02                                 ;$02FEB5 |
@@ -17166,7 +17166,7 @@ CODE_02FEB0:
     BCS return_02FEC4                       ;$02FEBF |
     JSR hurt_mario_or_yoshi_02F9F5          ;$02FEC1 |
 return_02FEC4:
-    RTS
+    RTS                                     ;$02FEC4 |
 
 DATA_02FEC5:
     db $40,$B0
@@ -17211,21 +17211,21 @@ DATA_02FECB:
     EOR.b #$80                              ;$02FF06 |
     STA $00                                 ;$02FF08 |
 ADDR_02FF0A:
-    LDA $00
+    LDA $00                                 ;$02FF0A |
     BPL return_02FF1D                       ;$02FF0C |
 ADDR_02FF0E:
-    LDY.w ClusterSprMisc_0F86,X
+    LDY.w ClusterSprMisc_0F86,X             ;$02FF0E |
     CPY.b #$FF                              ;$02FF11 |
     BEQ ADDR_02FF1A                         ;$02FF13 |
     LDA.b #!Respawn_00                      ;$02FF15 |
     STA.w SpriteLoadStatus_1938,Y           ;$02FF17 |
 ADDR_02FF1A:
-    STZ.w ClusterSprNumber_1892,X
+    STZ.w ClusterSprNumber_1892,X           ;$02FF1A |
 return_02FF1D:
-    RTS
+    RTS                                     ;$02FF1D |
 
 ADDR_02FF1E:
-    LDA.b Frame_13
+    LDA.b Frame_13                          ;$02FF1E |
     LSR                                     ;$02FF20 |
     BCS return_02FF1D                       ;$02FF21 |
     AND.b #$01                              ;$02FF23 |
@@ -17248,7 +17248,7 @@ ADDR_02FF1E:
     EOR.b #$80                              ;$02FF46 |
     STA $00                                 ;$02FF48 |
 ADDR_02FF4A:
-    LDA $00
+    LDA $00                                 ;$02FF4A |
     BPL return_02FF1D                       ;$02FF4C |
     BMI ADDR_02FF0E                         ;$02FF4E |
 
@@ -17261,7 +17261,7 @@ DATA_02FF64:
     db $90,$94,$98,$9C,$A0,$A4,$A8,$AC
 
 CODE_02FF6C:
-    JSL get_score_sprite_slot_02AD34
+    JSL get_score_sprite_slot_02AD34        ;$02FF6C |
     LDA.b #$0D                              ;$02FF70 |
     STA.w ScoreSprNumber_16E1,Y             ;$02FF72 |
     LDA.w ClusterSprYPosLow_1E02,X          ;$02FF75 |
@@ -17290,7 +17290,7 @@ CODE_02FF98:
     RTS                                     ;$02FFA2 |
 
 CODE_02FFA3:
-    LDA.w ClusterSprMisc_1E52,X
+    LDA.w ClusterSprMisc_1E52,X             ;$02FFA3 |
     ASL                                     ;$02FFA6 |
     ASL                                     ;$02FFA7 |
     ASL                                     ;$02FFA8 |
@@ -17319,15 +17319,15 @@ CODE_02FFC2:
     RTS                                     ;$02FFD0 |
 
 CODE_02FFD1:
-    LDA.w SpriteBlocked_1588,X
+    LDA.w SpriteBlocked_1588,X              ;$02FFD1 |
     BMI ADDR_02FFDD                         ;$02FFD4 |
     LDA.b #$00                              ;$02FFD6 |
     LDY.w SpriteSlope_15B8,X                ;$02FFD8 |
     BEQ CODE_02FFDF                         ;$02FFDB |
 ADDR_02FFDD:
-    LDA.b #$18
+    LDA.b #$18                              ;$02FFDD |
 CODE_02FFDF:
-    STA.b SpriteYSpeed_AA,X
+    STA.b SpriteYSpeed_AA,X                 ;$02FFDF |
     RTS                                     ;$02FFE1 |
 
 DATA_02FFE2:

@@ -4266,7 +4266,7 @@ DATA_07F1AA:
     db $25,$26,$27,$28,$29,$30,$40,$50
 
 CODE_07F1CA:
-    LDA.w SpriteStun_1540,X
+    LDA.w SpriteStun_1540,X                 ;$07F1CA |
     STA $04                                 ;$07F1CD |
     STZ $02                                 ;$07F1CF |
     LDA.w Sprite_1594,X                     ;$07F1D1 |
@@ -4298,7 +4298,7 @@ CODE_07F1ED:
     RTL                                     ;$07F1FF |
 
 CODE_07F200:
-    LDA.l DATA_07F0C8,X
+    LDA.l DATA_07F0C8,X                     ;$07F200 |
     BMI CODE_07F24A                         ;$07F204 |
     CLC                                     ;$07F206 |
     ADC.b #$64                              ;$07F207 |
@@ -4320,7 +4320,7 @@ CODE_07F200:
     TAX                                     ;$07F225 |
     LDA.l DATA_07F24E,X                     ;$07F226 |
 CODE_07F22A:
-    STA.w $0202,Y
+    STA.w $0202,Y                           ;$07F22A |
     PLX                                     ;$07F22D |
     LDA.b Frame_13                          ;$07F22E |
     LSR                                     ;$07F230 |
@@ -4343,7 +4343,7 @@ CODE_07F22A:
     BRA CODE_07F200                         ;$07F248 |
 
 CODE_07F24A:
-    LDX.w CurrentSprite_15E9
+    LDX.w CurrentSprite_15E9                ;$07F24A |
     RTS                                     ;$07F24D |
 
 DATA_07F24E:
@@ -4533,7 +4533,7 @@ sprite_190f_vals_07F659:
     db $40
 
 zero_sprite_tables_07F722:
-    STZ.w SpriteInLiquid_164A,X
+    STZ.w SpriteInLiquid_164A,X             ;$07F722 |
     STZ.w SpriteBehindScene_1632,X          ;$07F725 |
     STZ.b SpritePhase_C2,X                  ;$07F728 |
     STZ.w Sprite_151C,X                     ;$07F72A |
@@ -4608,7 +4608,7 @@ load_tweaker_bytes_07F7A0:
 ; GLITCH: the following sprite tables are not reset upon initialization:
 ; Sprite_1510, SpriteTurnTimer_15AC, SpriteSlope_15B8, SpriteOffscreenVert_186C
 init_sprite_tables_07F7D2:
-    JSL zero_sprite_tables_07F722
+    JSL zero_sprite_tables_07F722           ;$07F7D2 |
     JSL load_sprite_tables_07F78B           ;$07F7D6 |
     RTL                                     ;$07F7DA |
 
@@ -4773,7 +4773,7 @@ create_4_spinjump_stars_07FC3B:
     RTL                                     ;$07FC46 |
 
 .create_spinjump_star_07FC47:
-    LDY.b #$07
+    LDY.b #$07                              ;$07FC47 |
 -   LDA.w ExtSprNumber_170B,Y               ;$07FC49 |\
     BEQ .found_slot_07FC52                  ;$07FC4C ||
     DEY                                     ;$07FC4E ||
@@ -4781,7 +4781,7 @@ create_4_spinjump_stars_07FC3B:
     RTL                                     ;$07FC51 |
 
 .found_slot_07FC52:
-    LDA.b #!SpinjumpStars_10
+    LDA.b #!SpinjumpStars_10                ;$07FC52 |
     STA.w ExtSprNumber_170B,Y               ;$07FC54 |
     PHX                                     ;$07FC57 |
     LDX.w CurrentSprite_15E9                ;$07FC58 |
