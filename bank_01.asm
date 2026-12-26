@@ -3669,44 +3669,41 @@ handle_lava_killed_sprite_019A7B:
     ASL.w wcdj5sDp_190F,X                   ;$019A84 |
     LSR.w wcdj5sDp_190F,X                   ;$019A87 |
     LDA.b SpriteXSpeed_B6,X                 ;$019A8A |
-    BEQ .CODE_019A9D                        ;$019A8C |
-    BPL .CODE_019A94                        ;$019A8E |
-    INC.b SpriteXSpeed_B6,X                 ;$019A90 |
-    BRA .CODE_019A9D                        ;$019A92 |
+    BEQ .put_behind_scene_019A9D            ;$019A8C |\ branch if zero X speed
+    BPL .moving_right_019A94                ;$019A8E || branch if moving right
+    INC.b SpriteXSpeed_B6,X                 ;$019A90 || moving left: decrement X speed
+    BRA .put_behind_scene_019A9D            ;$019A92 |/
 
-.CODE_019A94:
+.moving_right_019A94
     DEC.b SpriteXSpeed_B6,X                 ;$019A94 |
     JSR is_touching_obj_side_018008         ;$019A96 |
-    BEQ .CODE_019A9D                        ;$019A99 |
-    STZ.b SpriteXSpeed_B6,X                 ;$019A9B |
-.CODE_019A9D:
+    BEQ .put_behind_scene_019A9D            ;$019A99 |\ if moving right and touching the sides of a block
+    STZ.b SpriteXSpeed_B6,X                 ;$019A9B |/ zero X speed
+.put_behind_scene_019A9D
     LDA.b #$01                              ;$019A9D |
     STA.w SpriteBehindScene_1632,X          ;$019A9F |
 handle_killed_sprite_falling_019AA2:
     LDA.b SpriteNumber_9E,X                 ;$019AA2 |
     CMP.b #!Wiggler_86                      ;$019AA4 |
-    BNE .CODE_019AAB                        ;$019AA6 |
-    JMP call_sprite_main_0185C3             ;$019AA8 |
+    BNE .skip_wiggler_019AAB                ;$019AA6 |\ branch if not Wiggler
+    JMP call_sprite_main_0185C3             ;$019AA8 |/
 
-.CODE_019AAB:
+.skip_wiggler_019AAB
     CMP.b #!Lakitu_1E                       ;$019AAB |
-    BNE .CODE_019AB4                        ;$019AAD |
-    LDY.b #$FF                              ;$019AAF |
-    STY.w LakituCloudTimer_18E0             ;$019AB1 |
-.CODE_019AB4:
-    CMP.b #!Throwblock_53                   ;$019AB4 |
-    BNE .CODE_019ABC                        ;$019AB6 |
-    JSR break_throw_block_0199DC            ;$019AB8 |
-    RTS                                     ;$019ABB |
+    BNE +                                   ;$019AAD |\ skip if not Lakitu
+    LDY.b #$FF                              ;$019AAF ||
+    STY.w LakituCloudTimer_18E0             ;$019AB1 |/
++   CMP.b #!Throwblock_53                   ;$019AB4 |
+    BNE +                                   ;$019AB6 |\ branch if not Throw Block
+    JSR break_throw_block_0199DC            ;$019AB8 ||
+    RTS                                     ;$019ABB |/
 
-.CODE_019ABC:
-    CMP.b #!ExplodingBlock_4C               ;$019ABC |
-    BNE .CODE_019AC4                        ;$019ABE |
-    JSL CODE_02E463                         ;$019AC0 |
-.CODE_019AC4:
-    LDA.w sSjJcccc_1656,X                   ;$019AC4 |
-    AND.b #$80                              ;$019AC7 |
-    BEQ CODE_019AD6                         ;$019AC9 |
++   CMP.b #!ExplodingBlock_4C               ;$019ABC |
+    BNE +                                   ;$019ABE |\ skip if not Exploding Block
+    JSL explode_block_into_sprite_02E463    ;$019AC0 |/
++   LDA.w sSjJcccc_1656,X                   ;$019AC4 |
+    AND.b #$80                              ;$019AC7 |\ get Disappear in cloud of smoke tweaker
+    BEQ doesnt_disappear_in_smoke_019AD6    ;$019AC9 |/ branch if tweaker is clear
 spin_kill_sprite_019ACB:
     LDA.b #!StatusSpinkill_04               ;$019ACB |
     STA.w SpriteStatus_14C8,X               ;$019ACD |
@@ -3714,12 +3711,11 @@ spin_kill_sprite_019ACB:
     STA.w SpriteStun_1540,X                 ;$019AD2 |
     RTS                                     ;$019AD5 |
 
-CODE_019AD6:
+doesnt_disappear_in_smoke_019AD6:
     LDA.b SpriteLock_9D                     ;$019AD6 |
-    BNE CODE_019ADD                         ;$019AD8 |
-    JSR update_sprite_pos_019032            ;$019ADA |
-CODE_019ADD:
-    JSR handle_sprite_offscreen_01AC31      ;$019ADD |
+    BNE +                                   ;$019AD8 |\ skip if sprites locked
+    JSR update_sprite_pos_019032            ;$019ADA |/
++   JSR handle_sprite_offscreen_01AC31      ;$019ADD |
     JSR handle_sprite_death_019B13          ;$019AE0 |
     RTS                                     ;$019AE3 |
 

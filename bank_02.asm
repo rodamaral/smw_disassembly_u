@@ -13556,11 +13556,11 @@ subroutine_02E41F:
     BCS .return_02E462                      ;$02E457 |\
     LDY.w SpriteOffscreenX_15A0,X           ;$02E459 ||
     BNE .return_02E462                      ;$02E45C ||
-    JSL CODE_02E463                         ;$02E45E |/
+    JSL explode_block_into_sprite_02E463    ;$02E45E |/
 .return_02E462
     RTS                                     ;$02E462 |
 
-CODE_02E463:
+explode_block_into_sprite_02E463:
     LDA.b SpritePhase_C2,X                  ;$02E463 |
     STA.b SpriteNumber_9E,X                 ;$02E465 |
     JSL init_sprite_tables_07F7D2           ;$02E467 |
