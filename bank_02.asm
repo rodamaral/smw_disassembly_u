@@ -14319,7 +14319,7 @@ CODE_02E94C:
 ..CODE_02E9C6:
     CMP.b #$40
     BNE ..CODE_02E9CF                       ;$02E9C8 |
-    JSL CODE_01EA19                         ;$02E9CA |
+    JSL try_throw_spiny_01EA19              ;$02E9CA |
     RTS                                     ;$02E9CE |
 
 ..CODE_02E9CF:

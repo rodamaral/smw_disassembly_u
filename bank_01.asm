@@ -14529,31 +14529,31 @@ CODE_01E98D:
     BNE +                                   ;$01EA0C |\
     LDA.b #$20                              ;$01EA0E ||
     STA.w SpriteLava_1558,Y                 ;$01EA10 ||
-    JSR CODE_01EA21                         ;$01EA13 ||
+    JSR try_throw_spiny_01EA21              ;$01EA13 ||
 +   RTS                                     ;$01EA16 |/
 
-DATA_01EA17:
+thrown_spiny_x_speeds_01EA17:
     db $10,$F0
 
-CODE_01EA19:
+try_throw_spiny_01EA19:
     PHB
     PHK                                     ;$01EA1A |
     PLB                                     ;$01EA1B |
-    JSR CODE_01EA21                         ;$01EA1C |
+    JSR try_throw_spiny_01EA21              ;$01EA1C |
     PLB                                     ;$01EA1F |
     RTL                                     ;$01EA20 |
 
-CODE_01EA21:
-    JSL find_free_spr_slot_02A9E4
-    BMI return_01EA6F                       ;$01EA25 |
+try_throw_spiny_01EA21:
+    JSL find_free_spr_slot_02A9E4           ;$01EA21 |\
+    BMI .return_01EA6F                      ;$01EA25 |/ return if no slot is available
     LDA.b #!StatusNormal_08                 ;$01EA27 |
     STA.w SpriteStatus_14C8,Y               ;$01EA29 |
     LDA.w SilverSwitchTimer_14AE            ;$01EA2C |
     CMP.b #$01                              ;$01EA2F |
     LDA.b #!SpinyFalling_14                 ;$01EA31 |
-    BCC +                                   ;$01EA33 |\
+    BCC +                                   ;$01EA33 |\ spawn a coin if silver switch timer is set
     LDA.b #!Coin_21                         ;$01EA35 |/
-+   STA.w SpriteNumber_9E,Y                 ;$01EA37 |
++   STA.w SpriteNumber_9E,Y                 ;$01EA37 | initialize sprite:
     LDA.b SpriteXPosLow_E4,X                ;$01EA3A |
     STA.w SpriteXPosLow_E4,Y                ;$01EA3C |
     LDA.w SpriteXPosHigh_14E0,X             ;$01EA3F |
@@ -14568,17 +14568,16 @@ CODE_01EA21:
     LDA.b #$D8                              ;$01EA56 |
     STA.b SpriteYSpeed_AA,X                 ;$01EA58 |
     JSR get_player_spr_relative_x_01AD30    ;$01EA5A |
-    LDA.w DATA_01EA17,Y                     ;$01EA5D |
+    LDA.w thrown_spiny_x_speeds_01EA17,Y    ;$01EA5D |
     STA.b SpriteXSpeed_B6,X                 ;$01EA60 |
     LDA.b SpriteNumber_9E,X                 ;$01EA62 |
     CMP.b #!Coin_21                         ;$01EA64 |
-    BNE CODE_01EA6D                         ;$01EA66 |
-    LDA.b #$02                              ;$01EA68 |
-    STA.w SpriteYXPPCCCT_15F6,X             ;$01EA6A |
-CODE_01EA6D:
-    TXY
+    BNE +                                   ;$01EA66 |\ skip if not a Coin
+    LDA.b #$02                              ;$01EA68 || otherwise set its YXPPCCCT
+    STA.w SpriteYXPPCCCT_15F6,X             ;$01EA6A |/
++   TXY                                     ;$01EA6D |
     PLX                                     ;$01EA6E |
-return_01EA6F:
+.return_01EA6F
     RTS
 
 draw_yoshi_01EA70:
