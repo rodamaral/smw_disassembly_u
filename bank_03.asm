@@ -2141,19 +2141,19 @@ CODE_03900B:
 
 CODE_039020:
     LDY.b #$0B
-CODE_039022:
+.CODE_039022
     LDA.w MinorSprNumber_17F0,Y
-    BEQ CODE_039037                         ;$039025 |
+    BEQ .CODE_039037                        ;$039025 |
     DEY                                     ;$039027 |
-    BPL CODE_039022                         ;$039028 |
+    BPL .CODE_039022                        ;$039028 |
     DEC.w MinorSprSlotIdx_185D              ;$03902A |
-    BPL ADDR_039034                         ;$03902D |
+    BPL .ADDR_039034                        ;$03902D |
     LDA.b #$0B                              ;$03902F |
     STA.w MinorSprSlotIdx_185D              ;$039031 |
-ADDR_039034:
+.ADDR_039034
     LDY.w MinorSprSlotIdx_185D
-CODE_039037:
-    LDA.b #$0A
+.CODE_039037
+    LDA.b #!MinorBooStream_0A
     STA.w MinorSprNumber_17F0,Y             ;$039039 |
     LDA.b SpriteXPosLow_E4,X                ;$03903C |
     STA.w MinorSprXPosLow_1808,Y            ;$03903E |
@@ -6005,7 +6005,7 @@ return_03AD73:
     RTS
 
 CODE_03AD74:
-    LDA.b #$05
+    LDA.b #!MinorSparkle_05
     STA.w MinorSprNumber_17F0,Y             ;$03AD76 |
     JSL get_RNG_01ACF7                      ;$03AD79 |
     STZ $00                                 ;$03AD7D |

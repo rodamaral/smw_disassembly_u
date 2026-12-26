@@ -16357,7 +16357,7 @@ egg_shards_01F7C8:
 .CODE_01F7F1:
     LDX.w MinorSprSlotIdx_185D
 .CODE_01F7F4:
-    LDA.b #$03
+    LDA.b #!MinorEggFragment_03
     STA.w MinorSprNumber_17F0,X             ;$01F7F6 |
     LDA $00                                 ;$01F7F9 |
     CLC                                     ;$01F7FB |
