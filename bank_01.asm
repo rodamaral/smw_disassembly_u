@@ -4272,7 +4272,7 @@ handle_carryable_sprite_019F9B:
     LDA.b #$02                              ;$019FCB |
     PHA                                     ;$019FCD |
     PLB                                     ;$019FCE |
-    JSL CODE_02D214                         ;$019FCF |
+    JSL rideable_flight_controller_02D214   ;$019FCF |
     PLB                                     ;$019FD3 |
     JSR CODE_01A0B1                         ;$019FD4 |
     LDY.w SpriteOAMIndex_15EA,X             ;$019FD7 |
@@ -14289,7 +14289,7 @@ main_lakitu_cloud_01E7A4:
     LDA.b #$02                              ;$01E844 |
     PHA                                     ;$01E846 |
     PLB                                     ;$01E847 |
-    JSL CODE_02D214                         ;$01E848 |
+    JSL rideable_flight_controller_02D214   ;$01E848 |
     PLB                                     ;$01E84C |
     LDA.b SpriteYSpeed_AA,X                 ;$01E84D |
     CLC                                     ;$01E84F |

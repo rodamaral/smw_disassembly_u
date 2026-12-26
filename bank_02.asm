@@ -11044,84 +11044,82 @@ generate_tree_tile_02D1F3:
 return_02D20F:
     RTL                                     ;$02D20F |
 
-DATA_02D210:
-    db $01
+x_accelerations_02D210:
+    db $01,$FF
 
-DATA_02D211:
-    db $FF,$10,$F0
+x_speed_limits_02D212:
+    db $10,$F0
 
-CODE_02D214:
+; steers the player while riding a P-balloon or Lakitu cloud
+rideable_flight_controller_02D214:
     LDA.b byetudlrHold_15                   ;$02D214 |
     AND.b #!HeldSides_03                    ;$02D216 |
-    BNE CODE_02D228                         ;$02D218 |
-CODE_02D21A:
+    BNE .holding_side_02D228                ;$02D218 | branch if holding Left or Right
+.CODE_02D21A
     LDA.b SpriteXSpeed_B6,X                 ;$02D21A |
-    BEQ CODE_02D226                         ;$02D21C |
-    BPL CODE_02D224                         ;$02D21E |
-    INC.b SpriteXSpeed_B6,X                 ;$02D220 |
-    INC.b SpriteXSpeed_B6,X                 ;$02D222 |
-CODE_02D224:
-    DEC.b SpriteXSpeed_B6,X                 ;$02D224 |
-CODE_02D226:
-    BRA CODE_02D247                         ;$02D226 |
+    BEQ ++                                  ;$02D21C |\ skip braking when horizontal speed is zero
+    BPL +                                   ;$02D21E || positive speed needs one decrement to approach zero
+    INC.b SpriteXSpeed_B6,X                 ;$02D220 ||
+    INC.b SpriteXSpeed_B6,X                 ;$02D222 ||
++   DEC.b SpriteXSpeed_B6,X                 ;$02D224 |/ net change moves negative speed one toward zero
+++  BRA .CODE_02D247                        ;$02D226 |
 
-CODE_02D228:
+.holding_side_02D228
     TAY                                     ;$02D228 |
-    CPY.b #$01                              ;$02D229 |
-    BNE CODE_02D238                         ;$02D22B |
-    LDA.b SpriteXSpeed_B6,X                 ;$02D22D |
-    CMP.w DATA_02D211,Y                     ;$02D22F |
-    BEQ CODE_02D247                         ;$02D232 |
-    BPL CODE_02D21A                         ;$02D234 |
-    BRA CODE_02D241                         ;$02D236 |
+    CPY.b #!HeldRight_01                    ;$02D229 |\
+    BNE .move_left_02D238                   ;$02D22B |/ branch if Left is held and Right is released
+    LDA.b SpriteXSpeed_B6,X                 ;$02D22D | NOTE: this happens if both buttons are held, causing the high speed glitch
+    CMP.w x_speed_limits_02D212-1,Y         ;$02D22F |
+    BEQ .CODE_02D247                        ;$02D232 |\ stop accelerating at the rightward speed limit
+    BPL .CODE_02D21A                        ;$02D234 || brake if speed has reached or passed the limit
+    BRA .CODE_02D241                        ;$02D236 |/ otherwise accelerate right
 
-CODE_02D238:
+.move_left_02D238
     LDA.b SpriteXSpeed_B6,X                 ;$02D238 |
-    CMP.w DATA_02D211,Y                     ;$02D23A |
-    BEQ CODE_02D247                         ;$02D23D |
-    BMI CODE_02D21A                         ;$02D23F |
-CODE_02D241:
+    CMP.w x_speed_limits_02D212-1,Y         ;$02D23A |
+    BEQ .CODE_02D247                        ;$02D23D |\ stop accelerating at the leftward speed limit
+    BMI .CODE_02D21A                        ;$02D23F |/ brake if speed has reached or passed the limit
+.CODE_02D241
     CLC                                     ;$02D241 |
-    ADC.w DATA_02D210-1,Y                   ;$02D242 |
-    STA.b SpriteXSpeed_B6,X                 ;$02D245 |
-CODE_02D247:
+    ADC.w x_accelerations_02D210-1,Y        ;$02D242 |
+    STA.b SpriteXSpeed_B6,X                 ;$02D245 | add one horizontal acceleration step
+.CODE_02D247
     LDY.b #$00                              ;$02D247 |
     LDA.b SpriteNumber_9E,X                 ;$02D249 |
-    CMP.b #!LakituCloud_87                  ;$02D24B |
-    BNE CODE_02D25F                         ;$02D24D |
+    CMP.b #!LakituCloud_87                  ;$02D24B |\
+    BNE .pballoon_vertical_input_02D25F     ;$02D24D |/ branch if P-balloon
+; Lakitu vertical input                     ;        |
     LDA.b byetudlrHold_15                   ;$02D24F |
     AND.b #!HeldUD_0C                       ;$02D251 |
-    BEQ CODE_02D26F                         ;$02D253 |
-    LDY.b #$10                              ;$02D255 |
-    AND.b #$08                              ;$02D257 |
-    BEQ CODE_02D26F                         ;$02D259 |
-    LDY.b #$F0                              ;$02D25B |
-    BRA CODE_02D26F                         ;$02D25D |
+    BEQ .set_speeds_02D26F                  ;$02D253 |\ branch if no vertical input: target zero vertical speed
+    LDY.b #$10                              ;$02D255 || Y: maximum Y speed
+    AND.b #$08                              ;$02D257 ||
+    BEQ .set_speeds_02D26F                  ;$02D259 || branch if down is held: keep target speed at $10
+    LDY.b #$F0                              ;$02D25B || otherwise target speed at -$10
+    BRA .set_speeds_02D26F                  ;$02D25D |/
 
-CODE_02D25F:
+.pballoon_vertical_input_02D25F
     LDY.b #$F8                              ;$02D25F |
     LDA.b byetudlrHold_15                   ;$02D261 |
     AND.b #!HeldUD_0C                       ;$02D263 |
-    BEQ CODE_02D26F                         ;$02D265 |
-    LDY.b #$F0                              ;$02D267 |
-    AND.b #$08                              ;$02D269 |
-    BNE CODE_02D26F                         ;$02D26B |
-    LDY.b #$08                              ;$02D26D |
-CODE_02D26F:
-    STY $00                                 ;$02D26F |
+    BEQ .set_speeds_02D26F                  ;$02D265 |\ no vertical input: keep the P-balloon's upward drift
+    LDY.b #$F0                              ;$02D267 ||
+    AND.b #$08                              ;$02D269 ||
+    BNE .set_speeds_02D26F                  ;$02D26B || up is held: keep target speed at $F0
+    LDY.b #$08                              ;$02D26D |/
+.set_speeds_02D26F
+    STY $00                                 ;$02D26F | $00: target Y speed
     LDA.b SpriteYSpeed_AA,X                 ;$02D271 |
-    CMP $00                                 ;$02D273 |
-    BEQ CODE_02D27F                         ;$02D275 |
-    BPL CODE_02D27D                         ;$02D277 |
-    INC.b SpriteYSpeed_AA,X                 ;$02D279 |
-    INC.b SpriteYSpeed_AA,X                 ;$02D27B |
-CODE_02D27D:
-    DEC.b SpriteYSpeed_AA,X                 ;$02D27D |
-CODE_02D27F:
-    LDA.b SpriteXSpeed_B6,X                 ;$02D27F |
-    STA.b PlayerXSpeed_7B                   ;$02D281 |
+    CMP $00                                 ;$02D273 | compare current vertical speed with target
+    BEQ ++                                  ;$02D275 |\ already at target: leave vertical speed unchanged
+    BPL +                                   ;$02D277 || current speed is above target: decrement toward it
+    INC.b SpriteYSpeed_AA,X                 ;$02D279 ||
+    INC.b SpriteYSpeed_AA,X                 ;$02D27B ||
++   DEC.b SpriteYSpeed_AA,X                 ;$02D27D |/ net change moves speed one step toward target
+++  LDA.b SpriteXSpeed_B6,X                 ;$02D27F |
+    STA.b PlayerXSpeed_7B                   ;$02D281 | pass rideable sprite's horizontal speed to the player
     LDA.b SpriteYSpeed_AA,X                 ;$02D283 |
-    STA.b PlayerYSpeed_7D                   ;$02D285 |
+    STA.b PlayerYSpeed_7D                   ;$02D285 | pass rideable sprite's vertical speed to the player
     RTL                                     ;$02D287 |
 
 update_x_no_gravity_02D288:
