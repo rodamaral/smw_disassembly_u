@@ -6376,7 +6376,7 @@ return_01AE90:
     RTS                                     ;$01AE90 |
 
 main_palace_switch_01AE91:
-    JSL CODE_02CD2D                         ;$01AE91 |
+    JSL palace_switch_02CD2D                ;$01AE91 |
     RTS                                     ;$01AE95 |
 
 init_thwomp_01AE96:

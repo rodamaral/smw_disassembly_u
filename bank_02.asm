@@ -10389,79 +10389,77 @@ ADDR_02CD0A:
     BPL ADDR_02CCD0                         ;$02CD2A |
     RTS                                     ;$02CD2C |
 
-CODE_02CD2D:
+palace_switch_02CD2D:
     PHB
     PHK                                     ;$02CD2E |
     PLB                                     ;$02CD2F |
-    JSR CODE_02CD59                         ;$02CD30 |
+    JSR .subroutine_02CD59                  ;$02CD30 |
     PLB                                     ;$02CD33 |
     RTL                                     ;$02CD34 |
 
-DATA_02CD35:
+.x_offsets_02CD35:
     db $00,$08,$10,$18,$00,$08,$10,$18
-DATA_02CD3D:
+.y_offsets_02CD3D:
     db $00,$00,$00,$00,$08,$08,$08,$08
-DATA_02CD45:
+.tile_numbers_02CD45:
     db $00,$01,$01,$00,$10,$11,$11,$10
-DATA_02CD4D:
+.YXPPCCCT_02CD4D:
     db $31,$31,$71,$71,$31,$31,$71,$71
-DATA_02CD55:
+.palettes_02CD55:
     db $0A,$04,$06,$08
 
-CODE_02CD59:
+.subroutine_02CD59
     LDA.w SpriteStun_1540,X                 ;$02CD59 |
     CMP.b #$5E                              ;$02CD5C |
-    BNE CODE_02CD7F                         ;$02CD5E |
-    LDA.b #!GenFlatSwitch_1B                ;$02CD60 |
-    STA.b TileGenerate_9C                   ;$02CD62 |
-    LDA.b SpriteXPosLow_E4,X                ;$02CD64 |
-    STA.b InteractionPtXPos_9A              ;$02CD66 |
-    LDA.w SpriteXPosHigh_14E0,X             ;$02CD68 |
-    STA.b InteractionPtXPos_9A+1            ;$02CD6B |
-    LDA.b SpriteYPosLow_D8,X                ;$02CD6D |
-    SEC                                     ;$02CD6F |
-    SBC.b #$10                              ;$02CD70 |
-    STA.b InteractionPtYPos_98              ;$02CD72 |
-    LDA.w SpriteYPosHigh_14D4,X             ;$02CD74 |
-    SBC.b #$00                              ;$02CD77 |
-    STA.b InteractionPtYPos_98+1            ;$02CD79 |
-    JSL generate_tile_00BEB0                ;$02CD7B |
-CODE_02CD7F:
-    JSL player_solid_spr_interact_01B44F    ;$02CD7F |
+    BNE +                                   ;$02CD5E |\ skip if stun timer is not $5E
+    LDA.b #!GenFlatSwitch_1B                ;$02CD60 || Create a block of four blank tiles at the switch, erasing the switch object.
+    STA.b TileGenerate_9C                   ;$02CD62 ||
+    LDA.b SpriteXPosLow_E4,X                ;$02CD64 ||
+    STA.b InteractionPtXPos_9A              ;$02CD66 ||
+    LDA.w SpriteXPosHigh_14E0,X             ;$02CD68 ||
+    STA.b InteractionPtXPos_9A+1            ;$02CD6B ||
+    LDA.b SpriteYPosLow_D8,X                ;$02CD6D ||
+    SEC                                     ;$02CD6F ||
+    SBC.b #$10                              ;$02CD70 ||
+    STA.b InteractionPtYPos_98              ;$02CD72 ||
+    LDA.w SpriteYPosHigh_14D4,X             ;$02CD74 ||
+    SBC.b #$00                              ;$02CD77 ||
+    STA.b InteractionPtYPos_98+1            ;$02CD79 ||
+    JSL generate_tile_00BEB0                ;$02CD7B |/
++   JSL player_solid_spr_interact_01B44F    ;$02CD7F |
     JSR get_draw_info2_02D378               ;$02CD83 |
     PHX                                     ;$02CD86 |
     LDX.w BigSwitchPressTimer_191E          ;$02CD87 |
-    LDA.w DATA_02CD55,X                     ;$02CD8A |
+    LDA.w .palettes_02CD55,X                ;$02CD8A |
     STA $02                                 ;$02CD8D |
-    LDX.b #$07                              ;$02CD8F |
-CODE_02CD91:
-    LDA $00                                 ;$02CD91 |
-    CLC                                     ;$02CD93 |
-    ADC.w DATA_02CD35,X                     ;$02CD94 |
-    STA.w $0300,Y                           ;$02CD97 |
-    LDA $01                                 ;$02CD9A |
-    CLC                                     ;$02CD9C |
-    ADC.w DATA_02CD3D,X                     ;$02CD9D |
-    STA.w $0301,Y                           ;$02CDA0 |
-    LDA.w DATA_02CD45,X                     ;$02CDA3 |
-    STA.w $0302,Y                           ;$02CDA6 |
-    LDA.w DATA_02CD4D,X                     ;$02CDA9 |
-    CPX.b #$04                              ;$02CDAC |
-    BCS CODE_02CDB2                         ;$02CDAE |
-    ORA $02                                 ;$02CDB0 |
-CODE_02CDB2:
-    STA.w $0303,Y                           ;$02CDB2 |
-    INY                                     ;$02CDB5 |
-    INY                                     ;$02CDB6 |
-    INY                                     ;$02CDB7 |
-    INY                                     ;$02CDB8 |
-    DEX                                     ;$02CDB9 |
-    BPL CODE_02CD91                         ;$02CDBA |
+    LDX.b #$07                              ;$02CD8F | X: loop counter
+-   LDA $00                                 ;$02CD91 |\
+    CLC                                     ;$02CD93 ||
+    ADC.w .x_offsets_02CD35,X               ;$02CD94 ||
+    STA.w $0300,Y                           ;$02CD97 || set X pos
+    LDA $01                                 ;$02CD9A ||
+    CLC                                     ;$02CD9C ||
+    ADC.w .y_offsets_02CD3D,X               ;$02CD9D ||
+    STA.w $0301,Y                           ;$02CDA0 || set Y pos
+    LDA.w .tile_numbers_02CD45,X            ;$02CDA3 ||
+    STA.w $0302,Y                           ;$02CDA6 || set tile number
+    LDA.w .YXPPCCCT_02CD4D,X                ;$02CDA9 ||
+    CPX.b #$04                              ;$02CDAC ||
+    BCS +                                   ;$02CDAE ||\
+    ORA $02                                 ;$02CDB0 ||/
++   STA.w $0303,Y                           ;$02CDB2 || set 
+    INY                                     ;$02CDB5 ||
+    INY                                     ;$02CDB6 ||
+    INY                                     ;$02CDB7 ||
+    INY                                     ;$02CDB8 ||
+    DEX                                     ;$02CDB9 ||
+    BPL -                                   ;$02CDBA |/
     PLX                                     ;$02CDBC |
     LDY.b #$00                              ;$02CDBD |
     LDA.b #$07                              ;$02CDBF |
-    JMP finish_OAM_02B7A7                   ;$02CDC1 |
+    JMP finish_OAM_02B7A7                   ;$02CDC1 | draw 8 8x8 tiles
 
+.unreachable
     RTS                                     ;$02CDC4 |
 
 DATA_02CDC5:
