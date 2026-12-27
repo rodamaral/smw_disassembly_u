@@ -714,19 +714,17 @@ create_sparkle_if_free_0285BA:
     STA.w MinorSprTimer_1850,Y              ;$0285DB |
     RTL                                     ;$0285DE |
 
-CODE_0285DF:
+try_create_minor_flame_0285DF:
     JSR is_spr_offscreen_02849F             ;$0285DF |
-    BNE return_0285EE                       ;$0285E2 |
-    LDY.b #$0B                              ;$0285E4 |
-CODE_0285E6:
-    LDA.w MinorSprNumber_17F0,Y             ;$0285E6 |
-    BEQ CODE_0285EF                         ;$0285E9 |
-    DEY                                     ;$0285EB |
-    BPL CODE_0285E6                         ;$0285EC |
-return_0285EE:
-    RTL                                     ;$0285EE |
+    BNE +                                   ;$0285E2 |\
+    LDY.b #$0B                              ;$0285E4 || Y: minor ext. sprite slot
+-   LDA.w MinorSprNumber_17F0,Y             ;$0285E6 ||\
+    BEQ .create_minor_flame_0285EF          ;$0285E9 |||
+    DEY                                     ;$0285EB |||
+    BPL -                                   ;$0285EC |//
++   RTL                                     ;$0285EE |
 
-CODE_0285EF:
+.create_minor_flame_0285EF
     JSL get_RNG_01ACF7                      ;$0285EF |
     LDA.b #!MinorPodobooFlame_04            ;$0285F3 |
     STA.w MinorSprNumber_17F0,Y             ;$0285F5 |

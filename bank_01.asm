@@ -949,7 +949,7 @@ call_sprite_main_0185C3:
     dw main_dry_bones_and_beetle_01E42B     ;$01862C | 30 Dry Bones that throws bones
     dw main_dry_bones_and_beetle_01E42B     ;$01862E | 31 Bony Beetle
     dw main_dry_bones_and_beetle_01E42B     ;$018630 | 32 Dry Bones that stays on ledges
-    dw main_podoboo_01E091                  ;$018632 | 33 Podoboo/vertical fireball
+    dw main_podoboo_01E093                  ;$018632 | 33 Podoboo/vertical fireball
     dw main_boss_fireball_01D44E            ;$018634 | 34 Boss fireball
     dw main_yoshi_01EBCA                    ;$018636 | 35 Yoshi
     dw DATA_01E41F                          ;$018638 | 36 Unused / data
@@ -1079,7 +1079,7 @@ call_sprite_main_0185C3:
     dw bank3_spr_handler_01878E             ;$018730 | B2 Falling spike
     dw bank3_spr_handler_01878E             ;$018732 | B3 Bowser statue fireball
     dw main_grinder_01DB5C                  ;$018734 | B4 Grinder that moves on the ground
-    dw main_podoboo_01E091                  ;$018736 | B5 Unused
+    dw main_podoboo_01E093                  ;$018736 | B5 Unused
     dw bank3_spr_handler_01878E             ;$018738 | B6 Reflecting fireball
     dw bank3_spr_handler_01878E             ;$01873A | B7 Carrot Top Lift, upper right
     dw bank3_spr_handler_01878E             ;$01873C | B8 Carrot Top Lift, upper left
@@ -13251,46 +13251,46 @@ podoboo_y_speeds_01E07B:
     db $A6,$A0,$9A,$96,$92,$8C,$88,$84
     db $80,$04,$08,$0C,$10,$14
 
-DATA_01E091:
+; maximum falling speed for Podoboo and Bowser fire, indexed by SpritePhase_C2
+y_speed_caps_01E091:
     db $70,$20
 
-main_podoboo_01E091:
+; runs the Podoboo and vertical fireball sprite behavior
+main_podoboo_01E093:
     STZ.w SpriteOnTongue_15D0,X             ;$01E093 |
-    LDA.w SpriteStun_1540,X                 ;$01E096 |
-    BEQ CODE_01E0A7                         ;$01E099 |
-    STA.w SpriteOnTongue_15D0,X             ;$01E09B |
-    DEC A                                   ;$01E09E |
-    BNE return_01E0A6                       ;$01E09F |
-    LDA.b #!SFXPodoboo_27                   ;$01E0A1 |
-    STA.w SPCIO3_1DFC                       ;$01E0A3 |
-return_01E0A6:
-    RTS                                     ;$01E0A6 |
+    LDA.w SpriteStun_1540,X                 ;$01E096 | timer for waiting to jump out of the lava
+    BEQ .outside_lava_01E0A7                ;$01E099 |\ branch if timer zeroed
+    STA.w SpriteOnTongue_15D0,X             ;$01E09B ||
+    DEC A                                   ;$01E09E ||
+    BNE +                                   ;$01E09F ||\ skip if timer is not 01
+    LDA.b #!SFXPodoboo_27                   ;$01E0A1 ||| SFX for the podoboo leaping out of the lava
+    STA.w SPCIO3_1DFC                       ;$01E0A3 ||/
++   RTS                                     ;$01E0A6 |/
 
-CODE_01E0A7:
+.outside_lava_01E0A7
     LDA.b SpriteLock_9D                     ;$01E0A7 |
-    BEQ .CODE_01E0AE                        ;$01E0A9 |
-    JMP CODE_01E12D                         ;$01E0AB |
+    BEQ .not_locked_01E0AE                  ;$01E0A9 |
+    JMP handle_podoboo_bowser_fire_01E12D   ;$01E0AB |
 
-.CODE_01E0AE:
+.not_locked_01E0AE:
     JSR mario_sprite_interact_01A7E4        ;$01E0AE |
     JSR set_animation_frame_018E5F          ;$01E0B1 |
     JSR set_animation_frame_018E5F          ;$01E0B4 |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01E0B7 |
     AND.b #$7F                              ;$01E0BA |
     LDY.b SpriteYSpeed_AA,X                 ;$01E0BC |
-    BMI .CODE_01E0C8                        ;$01E0BE |
-    INC.w SpriteAnimation_1602,X            ;$01E0C0 |
-    INC.w SpriteAnimation_1602,X            ;$01E0C3 |
-    ORA.b #$80                              ;$01E0C6 |
-.CODE_01E0C8:
-    STA.w SpriteYXPPCCCT_15F6,X             ;$01E0C8 |
+    BMI +                                   ;$01E0BE |\
+    INC.w SpriteAnimation_1602,X            ;$01E0C0 ||
+    INC.w SpriteAnimation_1602,X            ;$01E0C3 ||
+    ORA.b #$80                              ;$01E0C6 |/
++   STA.w SpriteYXPPCCCT_15F6,X             ;$01E0C8 |
     JSR sprite_layers_interaction_019140    ;$01E0CB |
-    LDA.w SpriteInLiquid_164A,X             ;$01E0CE |
-    BEQ CODE_01E106                         ;$01E0D1 |
-    LDA.b SpriteYSpeed_AA,X                 ;$01E0D3 |
-    BMI CODE_01E106                         ;$01E0D5 |
-    JSL get_RNG_01ACF7                      ;$01E0D7 |
-    AND.b #$3F                              ;$01E0DB |
+    LDA.w SpriteInLiquid_164A,X             ;$01E0CE |\
+    BEQ update_podoboo_fire_motion_01E106   ;$01E0D1 || branch if sprite is not in liquid
+    LDA.b SpriteYSpeed_AA,X                 ;$01E0D3 || or going upward
+    BMI update_podoboo_fire_motion_01E106   ;$01E0D5 |/ or moving upward
+    JSL get_RNG_01ACF7                      ;$01E0D7 | Podoboo fell into the lava:
+    AND.b #$3F                              ;$01E0DB | use RNG to set the new timer to jump
     ADC.b #$60                              ;$01E0DD |
     STA.w SpriteStun_1540,X                 ;$01E0DF |
 podoboo_calculate_jump_speed_01E0E2:
@@ -13308,55 +13308,55 @@ podoboo_calculate_jump_speed_01E0E2:
     LSR                                     ;$01E0F7 |
     TAY                                     ;$01E0F8 |
     LDA.w podoboo_y_speeds_01E07B,Y         ;$01E0F9 |
-    BMI +                                   ;$01E0FC |
-    STA.w SpriteSprContact_1564,X           ;$01E0FE |
-    LDA.b #$80                              ;$01E101 |
+    BMI +                                   ;$01E0FC |\ skip if new Y speed is negative
+    STA.w SpriteSprContact_1564,X           ;$01E0FE ||
+    LDA.b #$80                              ;$01E101 |/
 +   STA.b SpriteYSpeed_AA,X                 ;$01E103 |
     RTS                                     ;$01E105 |
 
-CODE_01E106:
+update_podoboo_fire_motion_01E106:
     JSR sub_spr_y_pos_no_grvty_01ABD8       ;$01E106 |
     LDA.b Frame_14                          ;$01E109 |
     AND.b #$07                              ;$01E10B |
     ORA.b SpritePhase_C2,X                  ;$01E10D |
-    BNE .CODE_01E115                        ;$01E10F |
-    JSL CODE_0285DF                         ;$01E111 |
-.CODE_01E115:
-    LDA.w SpriteSprContact_1564,X           ;$01E115 |
-    BNE .CODE_01E12A                        ;$01E118 |
+    BNE +                                   ;$01E10F |\ skip if sprite is a Bowser fireball
+    JSL try_create_minor_flame_0285DF       ;$01E111 |/ create minor Podoboo flame every 8 frames
++   LDA.w SpriteSprContact_1564,X           ;$01E115 |
+    BNE .CODE_01E12A                        ;$01E118 | skip speed adjustment while the timer is active
     LDA.b SpriteYSpeed_AA,X                 ;$01E11A |
-    BMI .CODE_01E125                        ;$01E11C |
-    LDY.b SpritePhase_C2,X                  ;$01E11E |
-    CMP.w DATA_01E091,Y                     ;$01E120 |
-    BCS .CODE_01E12A                        ;$01E123 |
-.CODE_01E125:
-    CLC                                     ;$01E125 |
+    BMI +                                   ;$01E11C |\ skip the downward speed cap check while moving upward
+    LDY.b SpritePhase_C2,X                  ;$01E11E ||
+    CMP.w y_speed_caps_01E091,Y             ;$01E120 || compare with this mode's maximum downward speed
+    BCS .CODE_01E12A                        ;$01E123 |/ skip acceleration at or above the downward speed cap
++   CLC                                     ;$01E125 |
     ADC.b #$02                              ;$01E126 |
     STA.b SpriteYSpeed_AA,X                 ;$01E128 |
 .CODE_01E12A:
     JSR handle_sprite_offscreen_01AC31      ;$01E12A |
-CODE_01E12D:
-    LDA.b SpritePhase_C2,X                  ;$01E12D |
-    BEQ CODE_01E198                         ;$01E12F |
-    LDY.b SpriteLock_9D                     ;$01E131 |
-    BNE CODE_01E164                         ;$01E133 |
+; shared continuation for Podoboo and Bowser fire, including while sprites are locked
+handle_podoboo_bowser_fire_01E12D:
+    LDA.b SpritePhase_C2,X                  ;$01E12D |\
+    BEQ .draw_podoboo_01E198                ;$01E12F |/ branch if sprite is a Podoboo
+; Bowser Fire                               ;        |
+    LDY.b SpriteLock_9D                     ;$01E131 |\
+    BNE .draw_and_erase_offscreen_01E164    ;$01E133 |/ branch if sprites are frozen
     LDA.w SpriteBlocked_1588,X              ;$01E135 |
-    AND.b #$04                              ;$01E138 |
-    BEQ CODE_01E151                         ;$01E13A |
+    AND.b #!Block_Bottom_04                 ;$01E138 |\
+    BEQ .bowser_fire_in_air_01E151          ;$01E13A |/ branch if not on the ground
     STZ.b SpriteYSpeed_AA,X                 ;$01E13C |
-    LDA.w SpriteLava_1558,X                 ;$01E13E |
-    BEQ CODE_01E14A                         ;$01E141 |
+    LDA.w SpriteLava_1558,X                 ;$01E13E |\ timer for making the Bowser fire disappear
+    BEQ .set_timer_to_despawn_01E14A        ;$01E141 |/ branch if timer is zero
     CMP.b #$01                              ;$01E143 |
-    BNE CODE_01E14F                         ;$01E145 |
-    JMP spin_kill_sprite_019ACB             ;$01E147 |
+    BNE .draw_bowser_fire_01E14F            ;$01E145 |\ branch if timer > 1
+    JMP spin_kill_sprite_019ACB             ;$01E147 |/ kill it if timer = 1
 
-CODE_01E14A:
+.set_timer_to_despawn_01E14A
     LDA.b #$80                              ;$01E14A |
-    STA.w SpriteLava_1558,X                 ;$01E14C |
-CODE_01E14F:
-    BRA CODE_01E164                         ;$01E14F |
+    STA.w SpriteLava_1558,X                 ;$01E14C | set timer for making the Bowser fire disappear
+.draw_bowser_fire_01E14F
+    BRA .draw_and_erase_offscreen_01E164    ;$01E14F |
 
-CODE_01E151:
+.bowser_fire_in_air_01E151
     TXA                                     ;$01E151 |
     ASL                                     ;$01E152 |
     ASL                                     ;$01E153 |
@@ -13364,18 +13364,16 @@ CODE_01E151:
     ADC.b Frame_13                          ;$01E155 |
     LDY.b #$F0                              ;$01E157 |
     AND.b #$04                              ;$01E159 |
-    BEQ CODE_01E15F                         ;$01E15B |
-    LDY.b #$10                              ;$01E15D |
-CODE_01E15F:
-    STY.b SpriteXSpeed_B6,X                 ;$01E15F |
+    BEQ +                                   ;$01E15B |\ keep the default negative X speed when bit 2 is clear
+    LDY.b #$10                              ;$01E15D |/
++   STY.b SpriteXSpeed_B6,X                 ;$01E15F |
     JSR sub_spr_x_pos_no_grvty_01ABCC       ;$01E161 |
-CODE_01E164:
+.draw_and_erase_offscreen_01E164
     LDA.b SpriteYPosLow_D8,X                ;$01E164 |
     CMP.b #$F0                              ;$01E166 |
-    BCC CODE_01E16D                         ;$01E168 |
-    STZ.w SpriteStatus_14C8,X               ;$01E16A |
-CODE_01E16D:
-    JSR draw_16x16_sprite_019F0D            ;$01E16D |
+    BCC +                                   ;$01E168 |\ kill off if it manages to fall offscreen
+    STZ.w SpriteStatus_14C8,X               ;$01E16A |/
++   JSR draw_16x16_sprite_019F0D            ;$01E16D |
     LDY.w SpriteOAMIndex_15EA,X             ;$01E170 |
     PHX                                     ;$01E173 |
     LDA.b Frame_14                          ;$01E174 |
@@ -13385,21 +13383,21 @@ CODE_01E16D:
     LSR                                     ;$01E17C |
     AND.b #$03                              ;$01E17D |
     TAX                                     ;$01E17F |
-    LDA.w bowser_flame_tiles_01E190,X       ;$01E180 |
+    LDA.w .bowser_flame_tiles_01E190,X      ;$01E180 |
     STA.w $0302,Y                           ;$01E183 |
-    LDA.w DATA_01E194,X                     ;$01E186 |
+    LDA.w .DATA_01E194,X                    ;$01E186 |
     ORA.b SpriteYXPPCCCT_64                 ;$01E189 |
     STA.w $0303,Y                           ;$01E18B |
     PLX                                     ;$01E18E |
     RTS                                     ;$01E18F |
 
-bowser_flame_tiles_01E190:
+.bowser_flame_tiles_01E190
     db $2A,$2C,$2A,$2C
 
-DATA_01E194:
+.DATA_01E194
     db $05,$05,$45,$45
 
-CODE_01E198:
+.draw_podoboo_01E198
     LDA.b #$01                              ;$01E198 |
     JSR draw_4_8x8_sprite_019CF3            ;$01E19A |
     REP #$20                                ;$01E19D | A->16
