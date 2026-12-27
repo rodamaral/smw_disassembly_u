@@ -6013,25 +6013,29 @@ load_nearby_sprites_02AC5C:
     STA.b Layer1ScrollDir_55                ;$02ACDE |
     RTS                                     ;$02ACE0 |
 
-CODE_02ACE1:
+; creates a score sprite using the coordinates of the sprite slot in Y
+; input: A = score tier; Y = source sprite slot
+give_points_param_02ACE1:
     PHX
     TYX                                     ;$02ACE2 |
-    BRA CODE_02ACE6                         ;$02ACE3 |
+    BRA +                                   ;$02ACE3 |
 
+; creates a score sprite using the coordinates of the sprite slot in X
+; Input: A = score tier (0 gives 100 points, 1 gives 200, and so on; 8 starts 1-Ups)
+; X = source sprite slot
 give_points_02ACE5:
-    PHX
-CODE_02ACE6:
-    CLC                                     ;$02ACE6 |
+    PHX                                     ;$02ACE5 |
++   CLC                                     ;$02ACE6 |
     ADC.b #$05                              ;$02ACE7 |
-    JSL CODE_02ACEF                         ;$02ACE9 |
+    JSL spawn_score_sprite_02ACEF           ;$02ACE9 |
     PLX                                     ;$02ACED |
     RTL                                     ;$02ACEE |
 
-CODE_02ACEF:
+spawn_score_sprite_02ACEF:
     PHY
-    PHA                                     ;$02ACF0 |
-    JSL get_score_sprite_slot_02AD34        ;$02ACF1 |
-    PLA                                     ;$02ACF5 |
+    PHA                                     ;$02ACF0 | save score sprite number
+    JSL get_score_sprite_slot_02AD34        ;$02ACF1 | set new slot in Y
+    PLA                                     ;$02ACF5 | restore score sprite number
     STA.w ScoreSprNumber_16E1,Y             ;$02ACF6 |
     LDA.b SpriteYPosLow_D8,X                ;$02ACF9 |
     SEC                                     ;$02ACFB |
@@ -6040,28 +6044,28 @@ CODE_02ACEF:
     PHA                                     ;$02AD01 |
     LDA.w SpriteYPosHigh_14D4,X             ;$02AD02 |
     SBC.b #$00                              ;$02AD05 |
-    STA.w ScoreSprYPosHigh_16F9,Y           ;$02AD07 |
+    STA.w ScoreSprYPosHigh_16F9,Y           ;$02AD07 | set score Y position
     PLA                                     ;$02AD0A |
     SEC                                     ;$02AD0B |
     SBC.b Layer1YPos_1C                     ;$02AD0C |
-    CMP.b #$F0                              ;$02AD0E |
-    BCC CODE_02AD22                         ;$02AD10 |
-    LDA.w ScoreSprYPosLow_16E7,Y            ;$02AD12 |
-    ADC.b #$10                              ;$02AD15 |
-    STA.w ScoreSprYPosLow_16E7,Y            ;$02AD17 |
-    LDA.w ScoreSprYPosHigh_16F9,Y           ;$02AD1A |
-    ADC.b #$00                              ;$02AD1D |
-    STA.w ScoreSprYPosHigh_16F9,Y           ;$02AD1F |
-CODE_02AD22:
-    LDA.b SpriteXPosLow_E4,X                ;$02AD22 |
+    CMP.b #$F0                              ;$02AD0E | test if sprite is above the screen
+    BCC +                                   ;$02AD10 |\ skip Y wrap adjustment when screen-relative low byte is below $F0
+    LDA.w ScoreSprYPosLow_16E7,Y            ;$02AD12 ||
+    ADC.b #$10                              ;$02AD15 || add $11 pixels, including carry from CMP, to wrap Y to $01-$10
+    STA.w ScoreSprYPosLow_16E7,Y            ;$02AD17 ||
+    LDA.w ScoreSprYPosHigh_16F9,Y           ;$02AD1A ||
+    ADC.b #$00                              ;$02AD1D ||
+    STA.w ScoreSprYPosHigh_16F9,Y           ;$02AD1F |/
++   LDA.b SpriteXPosLow_E4,X                ;$02AD22 |
     STA.w ScoreSprXPosLow_16ED,Y            ;$02AD24 |
     LDA.w SpriteXPosHigh_14E0,X             ;$02AD27 |
-    STA.w ScoreSprXPosHigh_16F3,Y           ;$02AD2A |
+    STA.w ScoreSprXPosHigh_16F3,Y           ;$02AD2A | set score X position
     LDA.b #$30                              ;$02AD2D |
-    STA.w ScoreSprTimer_16FF,Y              ;$02AD2F |
+    STA.w ScoreSprTimer_16FF,Y              ;$02AD2F | number of frames the score sprite lasts for
     PLY                                     ;$02AD32 |
     RTL                                     ;$02AD33 |
 
+; Output: Y / ScoreSprIndex_18F7 with slot to overwrite
 get_score_sprite_slot_02AD34:
     LDY.b #$05                              ;$02AD34 |
 -   LDA.w ScoreSprNumber_16E1,Y             ;$02AD36 |
@@ -7573,8 +7577,8 @@ DATA_02B829:
     db $E0,$F0,$F8,$FC,$FE
 
 CODE_02B82E:
-    JSL find_free_spr_slot_02A9E4           ;$02B82E |
-    BMI return_02B881                       ;$02B832 |
+    JSL find_free_spr_slot_02A9E4           ;$02B82E |\
+    BMI return_02B881                       ;$02B832 |/ return if there is no free slot
     LDA.b #!StatusFall_02                   ;$02B834 |
     STA.w SpriteStatus_14C8,Y               ;$02B836 |
     LDA.b #!Pokey_70                        ;$02B839 |
@@ -7606,7 +7610,7 @@ CODE_02B82E:
     LDA.b #$01                              ;$02B876 |
     STA.w Sprite_1534,Y                     ;$02B878 |
     LDA.b #$01                              ;$02B87B |
-    JSL CODE_02ACE1                         ;$02B87D |
+    JSL give_points_param_02ACE1            ;$02B87D |
 return_02B881:
     RTS                                     ;$02B881 |
 

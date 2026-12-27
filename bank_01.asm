@@ -5165,7 +5165,7 @@ CODE_01A5DA:
     LDA.b #$08                              ;$01A616 |
 .CODE_01A618
     PLY
-    JSL CODE_02ACE1                         ;$01A619 |
+    JSL give_points_param_02ACE1            ;$01A619 |
     RTS                                     ;$01A61D |
 
 kill_count_sfx_01A61E:
