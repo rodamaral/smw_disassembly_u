@@ -5597,7 +5597,7 @@ spin_kill_sprite_effects_01A924:
     JSL boost_mario_speed_01AA33            ;$01A931 |/
 +   JSR spin_kill_sprite_019ACB             ;$01A935 |
     JSL create_4_spinjump_stars_07FC3B      ;$01A938 |
-    JSR CODE_01AB46                         ;$01A93C |
+    JSR handle_new_spr_stomp_counter_01AB46 ;$01A93C |
     LDA.b #!SFXSpinJumpKill_08              ;$01A93F |
     STA.w SPCIO0_1DF9                       ;$01A941 | play Kill enemy with a spin jump SFX
     JMP kill_lakitu_cloud_01A9F2            ;$01A944 |
@@ -5605,7 +5605,7 @@ spin_kill_sprite_effects_01A924:
 normal_jump_on_sprite_01A947:
     JSR bounce_off_enemy_01A8D8             ;$01A947 |
     LDA.w SpriteMisc_187B,X                 ;$01A94A | get stomp immunity flag
-    BEQ .vulnerable_sprite_01A95D           ;$01A94D |\ branch if does not act like a Disco Shell
+    BEQ .stomp_vulnerable_spr_01A95D        ;$01A94D |\ branch if does not act like a Disco Shell
     JSR get_player_spr_relative_x_01AD30    ;$01A94F || act like a Disco Shell:
     LDA.b #$18                              ;$01A952 ||
     CPY.b #$00                              ;$01A954 ||
@@ -5614,43 +5614,43 @@ normal_jump_on_sprite_01A947:
 +   STA.b PlayerXSpeed_7B                   ;$01A95A || give speed -32 or 32
     RTS                                     ;$01A95C |/
 
-.vulnerable_sprite_01A95D
-    JSR CODE_01AB46                         ;$01A95D |
+.stomp_vulnerable_spr_01A95D
+    JSR handle_new_spr_stomp_counter_01AB46 ;$01A95D |
     LDY.b SpriteNumber_9E,X                 ;$01A960 |
     LDA.w dnctswye_1686,X                   ;$01A962 |
-    AND.b #$40                              ;$01A965 |
-    BEQ .CODE_01A9BE                        ;$01A967 |\ branch if not Spawns a new sprite
+    AND.b #$40                              ;$01A965 | get Spawns a new sprite tweaker
+    BEQ .no_new_sprite_01A9BE               ;$01A967 |\ branch if not Spawns a new sprite
     CPY.b #!SuperKoopaYellow_72             ;$01A969 ||
-    BCC .CODE_01A979                        ;$01A96B ||
-    PHX                                     ;$01A96D || if ID >= 0x72, turn into a Blue Koopa and spawn a Feather
-    PHY                                     ;$01A96E ||
-    JSL CODE_02EAF2                         ;$01A96F ||
-    PLY                                     ;$01A973 ||
-    PLX                                     ;$01A974 ||
-    LDA.b #!BlueKoopa_02                    ;$01A975 ||
-    BRA .CODE_01A99B                        ;$01A977 |/
+    BCC .test_dino_01A979                   ;$01A96B ||\ branch if ID < 0x72
+    PHX                                     ;$01A96D ||| if ID >= 0x72, turn into a Blue Koopa and spawn a Feather
+    PHY                                     ;$01A96E |||
+    JSL spawn_feather_from_spr_02EAF2       ;$01A96F |||
+    PLY                                     ;$01A973 |||
+    PLX                                     ;$01A974 |||
+    LDA.b #!BlueKoopa_02                    ;$01A975 |||
+    BRA .become_new_sprite_01A99B           ;$01A977 ||/
 
-.CODE_01A979:
+.test_dino_01A979
     CPY.b #!DinoRhino_6E                    ;$01A979 |
-    BNE .CODE_01A98A                        ;$01A97B |
-    LDA.b #$02                              ;$01A97D | if ID = 6E (Dino Rhino)
-    STA.b SpritePhase_C2,X                  ;$01A97F | then spawn a Dino Torch
-    LDA.b #$FF                              ;$01A981 |
-    STA.w SpriteStun_1540,X                 ;$01A983 |
-    LDA.b #!DinoTorch_6F                    ;$01A986 |
-    BRA .CODE_01A99B                        ;$01A988 |
+    BNE .test_paragoomba_01A98A             ;$01A97B |\
+    LDA.b #$02                              ;$01A97D || if ID = 6E (Dino Rhino)
+    STA.b SpritePhase_C2,X                  ;$01A97F || then spawn a Dino Torch
+    LDA.b #$FF                              ;$01A981 ||
+    STA.w SpriteStun_1540,X                 ;$01A983 ||
+    LDA.b #!DinoTorch_6F                    ;$01A986 ||
+    BRA .become_new_sprite_01A99B           ;$01A988 |/
 
-.CODE_01A98A:
+.test_paragoomba_01A98A
     CPY.b #!ParaGoomba_3F                   ;$01A98A |
-    BCC .CODE_01A998                        ;$01A98C |
-    LDA.b #$80                              ;$01A98E | if 3F < ID < 72 and ID != 6E
-    STA.w SpriteStun_1540,X                 ;$01A990 | then turn into a strange object
-    LDA.w $A79B,Y                           ;$01A993 | this was only meant to occur for the Para-Bomb (40)
-    BRA .CODE_01A99B                        ;$01A996 |
+    BCC .query_sprite_number_01A998         ;$01A98C |\ branch if sprite < 3F
+    LDA.b #$80                              ;$01A98E || if 3F <= ID < 72 and ID != 6E
+    STA.w SpriteStun_1540,X                 ;$01A990 || then turn into a strange object
+    LDA.w sprite_to_spawn_01A7C9-$2E,Y      ;$01A993 || this was only meant to occur for the Parachute sprites
+    BRA .become_new_sprite_01A99B           ;$01A996 |/
 
-.CODE_01A998:
+.query_sprite_number_01A998
     LDA.w sprite_to_spawn_01A7C9,Y          ;$01A998 |
-.CODE_01A99B:
+.become_new_sprite_01A99B
     STA.b SpriteNumber_9E,X                 ;$01A99B |
     LDA.w SpriteYXPPCCCT_15F6,X             ;$01A99D |
     AND.b #$0E                              ;$01A9A0 |
@@ -5667,7 +5667,7 @@ normal_jump_on_sprite_01A947:
     INC.w Sprite_151C,X                     ;$01A9BA |
 +   RTS                                     ;$01A9BD |
 
-.CODE_01A9BE:
+.no_new_sprite_01A9BE:
     LDA.b SpriteNumber_9E,X                 ;$01A9BE |
     SEC                                     ;$01A9C0 |\
     SBC.b #!GreenShell_04                   ;$01A9C1 || for IDs between 4 and $10
@@ -5789,7 +5789,7 @@ player_vs_carryable_01AA42:
     BRA .kick_sprite_01AA97                 ;$01AA92 |/
 
 .other_sprites_01AA94:
-    JSR CODE_01AB46                         ;$01AA94 |
+    JSR handle_new_spr_stomp_counter_01AB46 ;$01AA94 |
 .kick_sprite_01AA97:
     JSR play_kick_sfx_01A728                ;$01AA97 |
     LDA.w SpriteStun_1540,X                 ;$01AA9A |
@@ -5882,25 +5882,24 @@ touch_side_key_pow_spring_01AB31:
     SEP #$20                                ;$01AB43 | A->8
     RTS                                     ;$01AB45 |
 
-CODE_01AB46:
+; Handle points/SFX for bouncing off enemies or when bump-kicking shells
+handle_new_spr_stomp_counter_01AB46:
     PHY
     LDA.w SpriteStompCounter_1697           ;$01AB47 |
     CLC                                     ;$01AB4A |
     ADC.w SpriteKill_1626,X                 ;$01AB4B |
     INC.w SpriteStompCounter_1697           ;$01AB4E |
     TAY                                     ;$01AB51 |
-    INY                                     ;$01AB52 |
+    INY                                     ;$01AB52 | increase player's bounce counter
     CPY.b #$08                              ;$01AB53 |
-    BCS CODE_01AB5D                         ;$01AB55 |
-    LDA.w kill_count_sfx_01A61E-1,Y         ;$01AB57 |
-    STA.w SPCIO0_1DF9                       ;$01AB5A |
-CODE_01AB5D:
-    TYA                                     ;$01AB5D |
+    BCS +                                   ;$01AB55 |\
+    LDA.w kill_count_sfx_01A61E-1,Y         ;$01AB57 || and play bounce SFX
+    STA.w SPCIO0_1DF9                       ;$01AB5A |/
++   TYA                                     ;$01AB5D |
     CMP.b #$08                              ;$01AB5E |
-    BCC CODE_01AB64                         ;$01AB60 |
-    LDA.b #$08                              ;$01AB62 |
-CODE_01AB64:
-    JSL give_points_02ACE5                  ;$01AB64 |
+    BCC +                                   ;$01AB60 |\
+    LDA.b #$08                              ;$01AB62 |/
++   JSL give_points_02ACE5                  ;$01AB64 |
     PLY                                     ;$01AB68 |
     RTS                                     ;$01AB69 |
 
@@ -13987,7 +13986,7 @@ CODE_01E5DB:
     CMP.b #$60                              ;$01E5E7 |
     BCC CODE_01E604                         ;$01E5E9 |
 CODE_01E5EB:
-    JSR CODE_01AB46                         ;$01E5EB |
+    JSR handle_new_spr_stomp_counter_01AB46 ;$01E5EB |
     JSL display_contact_gfx_01AB99          ;$01E5EE |
     LDA.b #!SFXDryBonesCollapse_07          ;$01E5F2 |
     STA.w SPCIO0_1DF9                       ;$01E5F4 |

@@ -14488,9 +14488,9 @@ return_02EAF0:
 
     RTS                                     ;$02EAF1 |
 
-CODE_02EAF2:
-    JSL find_free_spr_slot_02A9E4           ;$02EAF2 |
-    BMI return_02EB26                       ;$02EAF6 |
+spawn_feather_from_spr_02EAF2:
+    JSL find_free_spr_slot_02A9E4           ;$02EAF2 |\
+    BMI +                                   ;$02EAF6 |/ return if there is no free slot
     LDA.b #!StatusNormal_08                 ;$02EAF8 |
     STA.w SpriteStatus_14C8,Y               ;$02EAFA |
     LDA.b #!Feather_77                      ;$02EAFD |
@@ -14509,8 +14509,7 @@ CODE_02EAF2:
     STA.w SpritePlayerContact_154C,X        ;$02EB1F |
     LDA.b #$D0                              ;$02EB22 |
     STA.b SpriteYSpeed_AA,X                 ;$02EB24 |
-return_02EB26:
-    RTL                                     ;$02EB26 |
++   RTL                                     ;$02EB26 |
 
 super_koopa_main_02EB27:
     PHB
