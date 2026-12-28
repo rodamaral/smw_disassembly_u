@@ -3,8 +3,8 @@ arch spc700
 ORG $0E8000
 
 SPC_engine:
-    dw .end-.start                          ;               | Length of SPC engine
-    dw $0500                                ;               | Location of SPC engine in ARAM
+    dw .end-.start                          ;      | Length of SPC engine
+    dw $0500                                ;      | Location of SPC engine in ARAM
 
 base $0500
 
@@ -37,7 +37,7 @@ base $0500
     mov a, initial_DSP_registers+x          ;$0529 ||
     mov y, a                                ;$052C || Y gets the register to write to
     mov a, initial_DSP_data+x               ;$052D || A gets the value to write
-    call write_DSP                          ;$0530 ||
+    call write_DSP_0697                     ;$0530 ||
     dec x                                   ;$0533 ||
     bpl .initialize_DSP                     ;$0534 |/
     mov a, #$F0                             ;$0536 |\ Clear the I/O ports
@@ -49,7 +49,7 @@ base $0500
     mov a, #$01                             ;$0544 | Enable timer 0 ($FA)
     mov $00F1, a                            ;$0546 /
 
-main_loop:                                  ;               \
+main_loop:                                  ;      \
     mov y, $00FD                            ;$0549 |\ Wait for counter 0 to increment
     beq main_loop                           ;$054C |/
     push y                                  ;$054E |
@@ -58,54 +58,49 @@ main_loop:                                  ;               \
     clrc                                    ;$0552 ||
     adc a, $44                              ;$0553 ||
     mov $44, a                              ;$0555 |/
-    bcc CODE_0573                           ;$0557 | Check if didn't reach $100 sub-ticks
-    inc $45                                 ;$0559 | Otherwise, increase the tick counter
-    call CODE_06AE                          ;$055B |
-    mov x, #$00                             ;$055E |\ Read/write APU 0
-    call read_write_IO                      ;$0560 |/
-    call CODE_09E5                          ;$0563 |
-    mov x, #$01                             ;$0566 |\ Read/write APU 1
-    call read_write_IO                      ;$0568 |/
-    call CODE_0816                          ;$056B |
-    mov x, #$03                             ;$056E |\ Read/write APU 3
+    bcc +                                   ;$0557 |\ Check if didn't reach $100 sub-ticks
+    inc $45                                 ;$0559 || Otherwise, increase the tick counter
+    call CODE_06AE                          ;$055B ||
+    mov x, #$00                             ;$055E ||\ Read/write APU 0
+    call read_write_IO                      ;$0560 ||/
+    call CODE_09E5                          ;$0563 ||
+    mov x, #$01                             ;$0566 ||\ Read/write APU 1
+    call read_write_IO                      ;$0568 ||/
+    call CODE_0816                          ;$056B ||
+    mov x, #$03                             ;$056E ||\ Read/write APU 3
     call read_write_IO                      ;$0570 |/
-CODE_0573:
-    mov a, $51
++   mov a, $51                              ;$0573 |
     pop y                                   ;$0575 |
     mul ya                                  ;$0576 |
     clrc                                    ;$0577 |
     adc a, $49                              ;$0578 |
     mov $49, a                              ;$057A |
-    bcc CODE_058D                           ;$057C |
-    mov a, $0388                            ;$057E |
-    bne CODE_0586                           ;$0581 |
-    call CODE_0BC0                          ;$0583 |
-CODE_0586:
-    mov x, #$02
-    call read_write_IO                      ;$0588 |
-    bra main_loop                           ;$058B |
-CODE_058D:
-    mov a, $06
+    bcc ++                                  ;$057C |\
+    mov a, $0388                            ;$057E ||
+    bne +                                   ;$0581 ||\
+    call CODE_0BC0                          ;$0583 ||/
++   mov x, #$02                             ;$0586 ||
+    call read_write_IO                      ;$0588 ||
+    bra main_loop                           ;$058B |/
+++  mov a, $06                              ;$058D |
     beq main_loop                           ;$058F |
     mov x, #$0E                             ;$0591 |
     mov $48, #$80                           ;$0593 |
-CODE_0596:
-    mov a, $31+x
-    beq CODE_059D                           ;$0598 |
-    call CODE_1198                          ;$059A |
-CODE_059D:
-    lsr $48
-    dec x                                   ;$059F |
-    dec x                                   ;$05A0 |
-    bpl CODE_0596                           ;$05A1 |
+-   mov a, $31+x                            ;$0596 |\
+    beq +                                   ;$0598 ||\
+    call CODE_1198                          ;$059A ||/
++   lsr $48                                 ;$059D ||
+    dec x                                   ;$059F ||
+    dec x                                   ;$05A0 ||
+    bpl -                                   ;$05A1 |/
     bra main_loop                           ;$05A3 |
 
-read_write_IO:                              ;               \ 
+read_write_IO:                              ;      \ 
     mov a, x                                ;$05A5 |\ X contains the port number to process
     mov y, a                                ;$05A6 |/ which is copied into A and Y for no reason
     mov a, $04+x                            ;$05A7 |\ Send output
     mov $00F4+x, a                          ;$05A9 |/
-.read                                       ;        |
+.read                                       ;      |
     mov a, $00F4+x                          ;$05AC |\ Read input
     cmp a, $00F4+x                          ;$05AF || Keep reading, until it's stable
     bne .read                               ;$05B2 |/
@@ -117,7 +112,7 @@ read_write_IO:                              ;               \
     mov $00+x, y                            ;$05BE |/
     ret                                     ;$05C0 /
     
-.new_input                                  ;               \
+.new_input                                  ;      \
     mov $00+x, y                            ;$05C1 | Update the input to be processed for the port
     mov a, y                                ;$05C3 | And copy it to A
     ret                                     ;$05C4 /
@@ -239,12 +234,11 @@ write_DSP_safe:
     mov a, $48                              ;$0690 |\ If a sound effect is playing in the current channel
     and a, $1D                              ;$0692 || Don't write to the DSP
     pop a                                   ;$0694 ||
-    bne write_DSP_return                    ;$0695 |/
-write_DSP:                                  ;        |
+    bne +                                   ;$0695 |/
+write_DSP_0697:                             ;      |
     mov $00F2, y                            ;$0697 |\ Write A to DSP register Y
     mov $00F3, a                            ;$069A |/
-.return                                     ;      |
-    ret                                     ;      /
++   ret                                     ;$069D /
 
 CODE_069E:
     mov a, #$0A
@@ -257,58 +251,56 @@ CODE_069E:
 
 CODE_06AE:
     cmp $00, #$12
-    beq CODE_06C2                           ;$06B1 |
-    cmp $00, #$11                           ;$06B3 |
-    beq CODE_06C2                           ;$06B6 |
-    cmp $04, #$11                           ;$06B8 |
-    beq CODE_06C8                           ;$06BB |
-    cmp $04, #$1D                           ;$06BD |
-    beq CODE_06C8                           ;$06C0 |
-CODE_06C2:
-    mov a, $00
+    beq +                                   ;$06B1 |\
+    cmp $00, #$11                           ;$06B3 ||
+    beq +                                   ;$06B6 ||
+    cmp $04, #$11                           ;$06B8 ||
+    beq .CODE_06C8                          ;$06BB ||
+    cmp $04, #$1D                           ;$06BD ||
+    beq .CODE_06C8                          ;$06C0 |/
++   mov a, $00                              ;$06C2 |
     bmi CODE_069E                           ;$06C4 |
     bne CODE_06D2                           ;$06C6 |
-CODE_06C8:
+.CODE_06C8
     mov a, $0382
     bne CODE_071A                           ;$06CB |
     mov a, $04                              ;$06CD |
     bne CODE_074D                           ;$06CF |
-CODE_06D1:
+return_06D1:
     ret
 
 CODE_06D2:
     mov $04, a
     mov a, $0388                            ;$06D4 |
-    beq CODE_06F7                           ;$06D7 |
+    beq .CODE_06F7                          ;$06D7 |
     mov a, #$00                             ;$06D9 |
     mov $0388, a                            ;$06DB |
     mov a, $0389                            ;$06DE |
-    bne CODE_06E7                           ;$06E1 |
+    bne .CODE_06E7                          ;$06E1 |
     mov a, #$20                             ;$06E3 |
-    bra CODE_06F2                           ;$06E5 |
+    bra .CODE_06F2                          ;$06E5 |
 
-CODE_06E7:
+.CODE_06E7
     mov a, #$16
     mov $62, a                              ;$06E9 |
     mov $64, a                              ;$06EB |
     call CODE_0EEB                          ;$06ED |
     mov a, #$00                             ;$06F0 |
-CODE_06F2:
+.CODE_06F2
     mov y, #$6C
-    call write_DSP                          ;$06F4 |
-CODE_06F7:
+    call write_DSP_0697                     ;$06F4 |
+.CODE_06F7
     mov a, #$02
     mov $0382, a                            ;$06F9 |
     cmp $04, #$11                           ;$06FC |
-    bne CODE_070B                           ;$06FF |
-    mov a, $0389                            ;$0701 |
-    beq CODE_070B                           ;$0704 |
-    mov a, #$00                             ;$0706 |
-    call CODE_0F22                          ;$0708 |
-CODE_070B:
-    mov a, #$10
+    bne +                                   ;$06FF |\
+    mov a, $0389                            ;$0701 ||
+    beq +                                   ;$0704 ||
+    mov a, #$00                             ;$0706 ||
+    call CODE_0F22                          ;$0708 |/
++   mov a, #$10                             ;$070B |
     mov y, #$5C                             ;$070D |
-    call write_DSP                          ;$070F |
+    call write_DSP_0697                     ;$070F |
     set $1D.4                               ;$0712 |
     mov a, #$00                             ;$0714 |
     mov $0308, a                            ;$0716 |
@@ -316,7 +308,7 @@ CODE_070B:
 
 CODE_071A:
     dec $0382
-    bne CODE_06D1                           ;$071D |
+    bne return_06D1                         ;$071D |
 CODE_071F:
     mov a, $04
     asl a                                   ;$0721 |
@@ -329,13 +321,12 @@ CODE_071F:
 
 CODE_072F:
     cmp $04, #$11
-    bne CODE_073E                           ;$0732 |
-    mov a, #$60                             ;$0734 |
-    mov $0388, a                            ;$0736 |
-    mov y, #$6C                             ;$0739 |
-    call write_DSP                          ;$073B |
-CODE_073E:
-    mov $04, #$00
+    bne +                                   ;$0732 |\
+    mov a, #$60                             ;$0734 ||
+    mov $0388, a                            ;$0736 ||
+    mov y, #$6C                             ;$0739 ||
+    call write_DSP_0697                     ;$073B |/
++   mov $04, #$00                           ;$073E |
     clr $1D.4                               ;$0741 |
     mov x, #$08                             ;$0743 |
     mov a, $C9                              ;$0745 |
@@ -353,30 +344,30 @@ CODE_0754:
     mov x, #$00
     mov a, ($18+x)                          ;$0756 |
     beq CODE_072F                           ;$0758 |
-    bmi CODE_0786                           ;$075A |
+    bmi .CODE_0786                          ;$075A |
     mov $0381, a                            ;$075C |
     incw $18                                ;$075F |
     mov a, ($18+x)                          ;$0761 |
     mov $10, a                              ;$0763 |
-    bmi CODE_0786                           ;$0765 |
+    bmi .CODE_0786                          ;$0765 |
     mov y, #$40                             ;$0767 |
-    call write_DSP                          ;$0769 |
+    call write_DSP_0697                     ;$0769 |
     incw $18                                ;$076C |
     mov a, ($18+x)                          ;$076E |
-    bpl CODE_077D                           ;$0770 |
+    bpl .CODE_077D                          ;$0770 |
     mov x, a                                ;$0772 |
     mov a, $10                              ;$0773 |
     mov y, #$41                             ;$0775 |
-    call write_DSP                          ;$0777 |
+    call write_DSP_0697                     ;$0777 |
     mov a, x                                ;$077A |
-    bra CODE_0786                           ;$077B |
+    bra .CODE_0786                          ;$077B |
 
-CODE_077D:
+.CODE_077D
     mov y, #$41
-    call write_DSP                          ;$077F |
+    call write_DSP_0697                     ;$077F |
     incw $18                                ;$0782 |
     mov a, ($18+x)                          ;$0784 |
-CODE_0786:
+.CODE_0786
     cmp a, #$DA
     beq CODE_07F3                           ;$0788 |
     cmp a, #$DD                             ;$078A |
@@ -396,18 +387,18 @@ CODE_07A6:
     clr $13.7
     mov x, #$08                             ;$07A8 |
     mov a, $90+x                            ;$07AA |
-    beq CODE_07B3                           ;$07AC |
+    beq .CODE_07B3                          ;$07AC |
     call CODE_09CD                          ;$07AE |
-    bra CODE_07C1                           ;$07B1 |
+    bra .return_07C1                        ;$07B1 |
 
-CODE_07B3:
+.CODE_07B3
     mov a, #$02
     cmp a, $0380                            ;$07B5 |
-    bne CODE_07C1                           ;$07B8 |
+    bne .return_07C1                        ;$07B8 |
     mov a, #$10                             ;$07BA |
     mov y, #$5C                             ;$07BC |
-    call write_DSP                          ;$07BE |
-CODE_07C1:
+    call write_DSP_0697                     ;$07BE |
+.return_07C1
     ret
 
 CODE_07C2:
@@ -447,7 +438,7 @@ CODE_07F3:
     mov $12, #$08                           ;$07FF |
 CODE_0802:
     mov a, $5570+x
-    call write_DSP                          ;$0805 |
+    call write_DSP_0697                     ;$0805 |
     inc x                                   ;$0808 |
     inc y                                   ;$0809 |
     dbnz $12, CODE_0802                     ;$080A |
@@ -480,7 +471,7 @@ CODE_0837:
     mov $0D, #$02                           ;$0839 |
     mov a, #$40                             ;$083C |
     mov y, #$5C                             ;$083E |
-    call write_DSP                          ;$0840 |
+    call write_DSP_0697                     ;$0840 |
     set $1D.6                               ;$0843 |
     mov a, #$00                             ;$0845 |
     mov $030C, a                            ;$0847 |
@@ -503,7 +494,7 @@ CODE_085E:
     mov a, #$00                             ;$0863 |
     mov $2F, a                              ;$0865 |
     mov y, #$3D                             ;$0867 |
-    call write_DSP                          ;$0869 |
+    call write_DSP_0697                     ;$0869 |
     mov x, #$0C                             ;$086C |
     mov a, $CD                              ;$086E |
     beq CODE_0875                           ;$0870 |
@@ -527,20 +518,20 @@ CODE_087D:
     mov $10, a                              ;$088C |
     bmi CODE_08AF                           ;$088E |
     mov y, #$60                             ;$0890 |
-    call write_DSP                          ;$0892 |
+    call write_DSP_0697                     ;$0892 |
     incw $1A                                ;$0895 |
     mov a, ($1A+x)                          ;$0897 |
     bpl CODE_08A6                           ;$0899 |
     mov x, a                                ;$089B |
     mov a, $10                              ;$089C |
     mov y, #$61                             ;$089E |
-    call write_DSP                          ;$08A0 |
+    call write_DSP_0697                     ;$08A0 |
     mov a, x                                ;$08A3 |
     bra CODE_08AF                           ;$08A4 |
 
 CODE_08A6:
     mov y, #$61
-    call write_DSP                          ;$08A8 |
+    call write_DSP_0697                     ;$08A8 |
     incw $1A                                ;$08AB |
     mov a, ($1A+x)                          ;$08AD |
 CODE_08AF:
@@ -577,7 +568,7 @@ CODE_08E0:
     bne CODE_08EE                           ;$08E5 |
     mov a, #$40                             ;$08E7 |
     mov y, #$5C                             ;$08E9 |
-    call write_DSP                          ;$08EB |
+    call write_DSP_0697                     ;$08EB |
 CODE_08EE:
     ret
 
@@ -611,7 +602,7 @@ CODE_0920:
     mov a, #$00
     mov $2F, a                              ;$0922 |
     mov y, #$3D                             ;$0924 |
-    call write_DSP                          ;$0926 |
+    call write_DSP_0697                     ;$0926 |
 CODE_0929:
     mov x, #$00
     incw $1A                                ;$092B |
@@ -624,7 +615,7 @@ CODE_0929:
     mov $12, #$08                           ;$0937 |
 CODE_093A:
     mov a, $5570+x
-    call write_DSP                          ;$093D |
+    call write_DSP_0697                     ;$093D |
     inc x                                   ;$0940 |
     inc y                                   ;$0941 |
     dbnz $12, CODE_093A                     ;$0942 |
@@ -635,11 +626,11 @@ CODE_094E:
     and a, #$1F
     mov $2E, a                              ;$0950 |
     mov y, #$6C                             ;$0952 |
-    call write_DSP                          ;$0954 |
+    call write_DSP_0697                     ;$0954 |
     mov a, #$40                             ;$0957 |
     mov $2F, a                              ;$0959 |
     mov y, #$3D                             ;$095B |
-    call write_DSP                          ;$095D |
+    call write_DSP_0697                     ;$095D |
     bra CODE_0929                           ;$0960 |
 
 CODE_0962:
@@ -650,7 +641,7 @@ CODE_0962:
     mov $12, #$08                           ;$0968 |
 CODE_096B:
     mov a, $5570+x
-    call write_DSP                          ;$096E |
+    call write_DSP_0697                     ;$096E |
     inc x                                   ;$0971 |
     inc y                                   ;$0972 |
     dbnz $12, CODE_096B                     ;$0973 |
@@ -681,11 +672,11 @@ CODE_099A:
 CODE_099C:
     mov a, #$60
     mov y, #$6C                             ;$099E |
-    call write_DSP                          ;$09A0 |
+    call write_DSP_0697                     ;$09A0 |
     mov a, #$FF                             ;$09A3 |
     mov y, #$5C                             ;$09A5 |
-    call write_DSP                          ;$09A7 |
-    call CODE_12F2                          ;$09AA |
+    call write_DSP_0697                     ;$09A7 |
+    call spc_boot_handshake_12F2            ;$09AA |
     mov a, #$00                             ;$09AD |
     mov $04, a                              ;$09AF |
     mov $05, a                              ;$09B1 |
@@ -698,7 +689,7 @@ CODE_099C:
     mov $0389, a                            ;$09C2 |
     mov a, #$20                             ;$09C5 |
     mov y, #$6C                             ;$09C7 |
-    call write_DSP                          ;$09C9 |
+    call write_DSP_0697                     ;$09C9 |
     ret                                     ;$09CC |
 
 CODE_09CD:
@@ -725,17 +716,17 @@ CODE_09E5:
     beq CODE_0A14                           ;$09F5 |
     mov a, $05                              ;$09F7 |
     cmp a, #$01                             ;$09F9 |
-    beq CODE_0A03                           ;$09FB |
-    mov a, $01                              ;$09FD |
-    cmp a, #$04                             ;$09FF |
-    beq CODE_0A0E                           ;$0A01 |
+    beq CODE_0A03                           ;$09FB |\
+    mov a, $01                              ;$09FD ||
+    cmp a, #$04                             ;$09FF ||
+    beq CODE_0A0E                           ;$0A01 |/
 CODE_0A03:
     mov a, $05
     cmp a, #$01                             ;$0A05 |
     beq CODE_0A51                           ;$0A07 |
     cmp a, #$04                             ;$0A09 |
     beq CODE_0A11                           ;$0A0B |
-CODE_0A0D:
+return_0A0D:
     ret
 
 CODE_0A0E:
@@ -750,18 +741,18 @@ CODE_0A14:
     mov $0383, a                            ;$0A18 |
     mov a, #$80                             ;$0A1B |
     mov y, #$5C                             ;$0A1D |
-    call write_DSP                          ;$0A1F |
+    call write_DSP_0697                     ;$0A1F |
     set $1D.7                               ;$0A22 |
     mov a, #$00                             ;$0A24 |
     mov y, #$20                             ;$0A26 |
-CODE_0A28:
+.CODE_0A28
     mov $02FF+y, a
-    dbnz y, CODE_0A28                       ;$0A2B |
+    dbnz y, .CODE_0A28                      ;$0A2B |
     ret                                     ;$0A2D |
 
 CODE_0A2E:
     dec $0383
-    bne CODE_0A0D                           ;$0A31 |
+    bne return_0A0D                         ;$0A31 |
     mov $1C, #$30                           ;$0A33 |
     bra CODE_0A68                           ;$0A36 |
 CODE_0A38:
@@ -785,9 +776,9 @@ CODE_0A51:
     clr $1D.7                               ;$0A5C |
     mov x, #$0E                             ;$0A5E |
     mov a, $CF                              ;$0A60 |
-    beq CODE_0A67                           ;$0A62 |
+    beq .CODE_0A67                          ;$0A62 |
     jmp CODE_0D4B                           ;$0A64 |
-CODE_0A67:
+.CODE_0A67
     ret
 
 CODE_0A68:
@@ -805,26 +796,26 @@ CODE_0A68:
     mov a, #$38                             ;$0A82 |
     mov $10, a                              ;$0A84 |
     mov y, #$70                             ;$0A86 |
-    call write_DSP                          ;$0A88 |
+    call write_DSP_0697                     ;$0A88 |
     mov a, #$38                             ;$0A8B |
     mov $10, a                              ;$0A8D |
     mov y, #$71                             ;$0A8F |
-    call write_DSP                          ;$0A91 |
+    call write_DSP_0697                     ;$0A91 |
     mov a, #$80                             ;$0A94 |
     call CODE_0D32                          ;$0A96 |
 CODE_0A99:
     mov a, #$02
-    cbne $1C, CODE_0AA5                     ;$0A9B |
+    cbne $1C, .CODE_0AA5                    ;$0A9B |
     mov a, #$80                             ;$0A9E |
     mov y, #$5C                             ;$0AA0 |
-    call write_DSP                          ;$0AA2 |
-CODE_0AA5:
+    call write_DSP_0697                     ;$0AA2 |
+.CODE_0AA5
     clr $13.7
     mov a, $9E                              ;$0AA7 |
-    beq CODE_0AB0                           ;$0AA9 |
+    beq .CODE_0AB0                          ;$0AA9 |
     mov x, #$0E                             ;$0AAB |
     call CODE_09CD                          ;$0AAD |
-CODE_0AB0:
+.CODE_0AB0
     ret
 
 CODE_0AB1:
@@ -835,12 +826,12 @@ CODE_0AB3:
     mov x, a                                ;$0AB6 |
     mov y, #$70                             ;$0AB7 |
     mov $12, #$08                           ;$0AB9 |
-CODE_0ABC:
+.CODE_0ABC
     mov a, $5570+x
-    call write_DSP                          ;$0ABF |
+    call write_DSP_0697                     ;$0ABF |
     inc x                                   ;$0AC2 |
     inc y                                   ;$0AC3 |
-    dbnz $12, CODE_0ABC                     ;$0AC4 |
+    dbnz $12, .CODE_0ABC                    ;$0AC4 |
     mov a, $5570+x                          ;$0AC7 |
     mov $021E, a                            ;$0ACA |
     ret                                     ;$0ACD |
@@ -851,7 +842,7 @@ CODE_0ACE:
     mov $0383, a                            ;$0AD2 |
     mov a, #$80                             ;$0AD5 |
     mov y, #$5C                             ;$0AD7 |
-    call write_DSP                          ;$0AD9 |
+    call write_DSP_0697                     ;$0AD9 |
     set $1D.7                               ;$0ADC |
     mov a, #$00                             ;$0ADE |
     mov y, #$20                             ;$0AE0 |
@@ -892,11 +883,11 @@ CODE_0B1C:
     mov a, #$28
     mov $10, a                              ;$0B1E |
     mov y, #$70                             ;$0B20 |
-    call write_DSP                          ;$0B22 |
+    call write_DSP_0697                     ;$0B22 |
     mov a, #$28                             ;$0B25 |
     mov $10, a                              ;$0B27 |
     mov y, #$71                             ;$0B29 |
-    call write_DSP                          ;$0B2B |
+    call write_DSP_0697                     ;$0B2B |
     mov a, #$80                             ;$0B2E |
     call CODE_0D32                          ;$0B30 |
 CODE_0B33:
@@ -904,7 +895,7 @@ CODE_0B33:
     cbne $1C, CODE_0B3F                     ;$0B35 |
     mov a, #$80                             ;$0B38 |
     mov y, #$5C                             ;$0B3A |
-    call write_DSP                          ;$0B3C |
+    call write_DSP_0697                     ;$0B3C |
 CODE_0B3F:
     ret
 
@@ -967,7 +958,7 @@ CODE_0BA5:
     mov a, $1D
     eor a, #$FF                             ;$0BA7 |
     mov y, #$5C                             ;$0BA9 |
-    jmp write_DSP                           ;$0BAB |
+    jmp write_DSP_0697                      ;$0BAB |
 
 CODE_0BAE:
     mov x, #$F0
@@ -992,7 +983,7 @@ CODE_0BCC:
     bne CODE_0BDC                           ;$0BCF |
     mov a, #$20                             ;$0BD1 |
     mov y, #$5C                             ;$0BD3 |
-    call write_DSP                          ;$0BD5 |
+    call write_DSP_0697                     ;$0BD5 |
     set $1D.5                               ;$0BD8 |
     bra CODE_0BDE                           ;$0BDA |
 
@@ -1214,10 +1205,10 @@ CODE_0D32:
     push a
     mov y, #$5C                             ;$0D33 |
     mov a, #$00                             ;$0D35 |
-    call write_DSP                          ;$0D37 |
+    call write_DSP_0697                     ;$0D37 |
     pop a                                   ;$0D3A |
     mov y, #$4C                             ;$0D3B |
-    jmp write_DSP                           ;$0D3D |
+    jmp write_DSP_0697                      ;$0D3D |
 
 CODE_0D40:
     asl a
@@ -1255,7 +1246,7 @@ CODE_0D56:
     and a, $2F                              ;$0D6C |
     mov $2F, a                              ;$0D6E |
     mov y, #$3D                             ;$0D70 |
-    call write_DSP                          ;$0D72 |
+    call write_DSP_0697                     ;$0D72 |
     mov y, #$00                             ;$0D75 |
 CODE_0D77:
     mov a, ($14)+y
@@ -1456,7 +1447,7 @@ enable_echo:
     call CODE_125C
     mov $0389, a                            ;$0ECC |
     mov y, #$4D                             ;$0ECF |
-    call write_DSP                          ;$0ED1 |
+    call write_DSP_0697                     ;$0ED1 |
     call CODE_125E                          ;$0ED4 |
     mov a, #$00                             ;$0ED7 |
     movw $61, ya                            ;$0ED9 |
@@ -1466,15 +1457,15 @@ enable_echo:
     mov $2E, a                              ;$0EE2 |
     and a, #$1F                             ;$0EE4 |
     mov y, #$6C                             ;$0EE6 |
-    call write_DSP                          ;$0EE8 |
+    call write_DSP_0697                     ;$0EE8 |
 
 CODE_0EEB:
     mov a, $62
     mov y, #$2C                             ;$0EED |
-    call write_DSP                          ;$0EEF |
+    call write_DSP_0697                     ;$0EEF |
     mov a, $64                              ;$0EF2 |
     mov y, #$3C                             ;$0EF4 |
-    jmp write_DSP                           ;$0EF6 |
+    jmp write_DSP_0697                      ;$0EF6 |
 
 fade_echo_volume:
     call CODE_125C
@@ -1506,15 +1497,15 @@ CODE_0F22:
     mov $2E, a                              ;$0F2A |
     or a, #$20                              ;$0F2C |
     mov y, #$6C                             ;$0F2E |
-    jmp write_DSP                           ;$0F30 |
+    jmp write_DSP_0697                      ;$0F30 |
 
 set_echo_parameters:
     call CODE_125C
     mov y, #$7D                             ;$0F36 |
-    call write_DSP                          ;$0F38 |
+    call write_DSP_0697                     ;$0F38 |
     call CODE_125E                          ;$0F3B |
     mov y, #$0D                             ;$0F3E |
-    call write_DSP                          ;$0F40 |
+    call write_DSP_0697                     ;$0F40 |
     call CODE_125E                          ;$0F43 |
     mov y, #$08                             ;$0F46 |
     mul ya                                  ;$0F48 |
@@ -1522,7 +1513,7 @@ set_echo_parameters:
     mov y, #$0F                             ;$0F4A |
 CODE_0F4C:
     mov a, DATA_12AD+x
-    call write_DSP                          ;$0F4F |
+    call write_DSP_0697                     ;$0F4F |
     inc x                                   ;$0F52 |
     mov a, y                                ;$0F53 |
     clrc                                    ;$0F54 |
@@ -2057,42 +2048,39 @@ DATA_12D9:
     dw $1A94,$1C28,$1DD5,$1F9B
     db $00
 
-CODE_12F2:
+spc_boot_handshake_12F2:
     mov a, #$AA
-    mov $00F4, a                            ;$12F4 |
+    mov $00F4, a                            ;$12F4 | SPC -> SNES: $2140 = $AA
     mov a, #$BB                             ;$12F7 |
-    mov $00F5, a                            ;$12F9 |
-CODE_12FC:
-    mov a, $00F4
-    cmp a, #$CC                             ;$12FF |
-    bne CODE_12FC                           ;$1301 |
-    bra CODE_1325                           ;$1303 |
+    mov $00F5, a                            ;$12F9 | SPC -> SNES: $2141 = $BB
+-   mov a, $00F4                            ;$12FC |\
+    cmp a, #$CC                             ;$12FF ||
+    bne -                                   ;$1301 |/
+    bra .receive_upload_block_header_1325   ;$1303 |
 
-CODE_1305:
+.wait_for_upload_data_1305
     mov y, $00F4
-    bne CODE_1305                           ;$1308 |
-CODE_130A:
-    cmp y, $00F4
-    bne CODE_131E                           ;$130D |
-    mov a, $00F5                            ;$130F |
-    mov $00F4, y                            ;$1312 |
-    mov ($14)+y, a                          ;$1315 |
-    inc y                                   ;$1317 |
-    bne CODE_130A                           ;$1318 |
-    inc $15                                 ;$131A |
-    bra CODE_130A                           ;$131C |
-CODE_131E:
-    bpl CODE_130A
-    cmp y, $00F4                            ;$1320 |
-    bpl CODE_130A                           ;$1323 |
-CODE_1325:
+    bne .wait_for_upload_data_1305          ;$1308 |
+-   cmp y, $00F4                            ;$130A |\
+    bne +                                   ;$130D ||\
+    mov a, $00F5                            ;$130F |||
+    mov $00F4, y                            ;$1312 |||
+    mov ($14)+y, a                          ;$1315 |||
+    inc y                                   ;$1317 |||
+    bne -                                   ;$1318 |||
+    inc $15                                 ;$131A |||
+    bra -                                   ;$131C ||/
++   bpl -                                   ;$131E ||
+    cmp y, $00F4                            ;$1320 ||
+    bpl -                                   ;$1323 |/
+.receive_upload_block_header_1325
     mov a, $00F6
     mov y, $00F7                            ;$1328 |
     movw $14, ya                            ;$132B |
     mov y, $00F4                            ;$132D |
     mov a, $00F5                            ;$1330 |
     mov $00F4, y                            ;$1333 |
-    bne CODE_1305                           ;$1336 |
+    bne .wait_for_upload_data_1305          ;$1336 |
     mov x, #$31                             ;$1338 |
     mov $00F1, x                            ;$133A |
     ret                                     ;$133D |
@@ -2102,8 +2090,8 @@ SPC_engine_end:
 base off
 
 sound_effects:
-    dw .end-.start                          ;               | Length of sound effect data
-    dw $5570                                ;               | Location of sound effect data in ARAM
+    dw .end-.start                          ;      | Length of sound effect data
+    dw $5570                                ;      | Location of sound effect data in ARAM
 
 .start
     db $70,$70,$00,$10,$06,$DF,$E0,$B8
@@ -2443,8 +2431,8 @@ sound_effects:
 .end
 
 music_bank_1:
-    dw .end-.start                          ;               | Length of music bank 1
-    dw $1360                                ;               | Location of music in ARAM
+    dw .end-.start                          ;      | Length of music bank 1
+    dw $1360                                ;      | Location of music in ARAM
 
 .start
     db $AA,$14,$18,$14,$42,$14,$6C,$14
@@ -3157,12 +3145,12 @@ music_bank_1:
     db $C7,$48,$6E,$8E,$00
 .end
     
-    dw $0000                                ;               | Stop uploading data
-    dw $0500                                ;               |
+    dw $0000                                ;      | Stop uploading data
+    dw $0500                                ;      |
     
 music_bank_2:
-    dw .end-.start                          ;               | Length of music bank 2
-    dw $1360                                ;               | Location of music in ARAM
+    dw .end-.start                          ;      | Length of music bank 2
+    dw $1360                                ;      | Location of music in ARAM
     
 .start
     db $18,$16,$AA,$18,$C6,$16,$62,$1A
@@ -5279,8 +5267,8 @@ music_bank_2:
     db $B5,$48,$B9,$B7,$00
 .end
     
-    dw $0000                                ;               | Stop uploading data
-    dw $0500                                ;               |
+    dw $0000                                ;      | Stop uploading data
+    dw $0500                                ;      |
 
 unused_0EF0DB:
     db $E0,$00,$00,$00,$00,$00,$00,$00
