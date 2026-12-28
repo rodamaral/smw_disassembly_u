@@ -100,10 +100,9 @@ read_write_IO:                              ;      \
     mov y, a                                ;$05A6 |/ which is copied into A and Y for no reason
     mov a, $04+x                            ;$05A7 |\ Send output
     mov $00F4+x, a                          ;$05A9 |/
-.read                                       ;      |
-    mov a, $00F4+x                          ;$05AC |\ Read input
+-   mov a, $00F4+x                          ;$05AC |\ Read input
     cmp a, $00F4+x                          ;$05AF || Keep reading, until it's stable
-    bne .read                               ;$05B2 |/
+    bne -                                   ;$05B2 |/
     mov y, a                                ;$05B4 |\ Update the last value read from the port
     mov a, $08+x                            ;$05B5 || and check if it's not the same as the previous read
     mov $08+x, y                            ;$05B7 ||
@@ -119,13 +118,13 @@ read_write_IO:                              ;      \
 
 CODE_05C5:
     cmp a, #$D0
-    bcs CODE_05CE                           ;$05C7 |
+    bcs .CODE_05CE                          ;$05C7 |
     cmp a, #$C6                             ;$05C9 |
-    bcc CODE_05E3                           ;$05CB |
-CODE_05CD:
+    bcc .CODE_05E3                          ;$05CB |
+.return_05CD
     ret
 
-CODE_05CE:
+.CODE_05CE
     mov $C1+x, a
     setc                                    ;$05D0 |
     sbc a, #$D0                             ;$05D1 |
@@ -133,10 +132,10 @@ CODE_05CE:
     mov $14, #$A5                           ;$05D5 |
     mov $15, #$5F                           ;$05D8 |
     call CODE_0D56                          ;$05DB |
-    bne CODE_05CD                           ;$05DE |
+    bne .return_05CD                        ;$05DE |
     inc y                                   ;$05E0 |
     mov a, ($14)+y                          ;$05E1 |
-CODE_05E3:
+.CODE_05E3
     and a, #$7F
     clrc                                    ;$05E5 |
     adc a, $43                              ;$05E6 |
@@ -153,21 +152,21 @@ CODE_05E3:
     or ($47), ($48)                         ;$0603 |
     mov a, $0300+x                          ;$0606 |
     mov $90+x, a                            ;$0609 |
-    beq CODE_062B                           ;$060B |
+    beq .CODE_062B                          ;$060B |
     mov a, $0301+x                          ;$060D |
     mov $91+x, a                            ;$0610 |
     mov a, $0320+x                          ;$0612 |
-    bne CODE_0621                           ;$0615 |
+    bne .CODE_0621                          ;$0615 |
     mov a, $02B1+x                          ;$0617 |
     setc                                    ;$061A |
     sbc a, $0321+x                          ;$061B |
     mov $02B1+x, a                          ;$061E |
-CODE_0621:
+.CODE_0621
     mov a, $0321+x
     clrc                                    ;$0624 |
     adc a, $02B1+x                          ;$0625 |
     call CODE_0F5D                          ;$0628 |
-CODE_062B:
+.CODE_062B
     mov a, $02B1+x
     mov y, a                                ;$062E |
     mov a, $02B0+x                          ;$062F |
@@ -178,18 +177,16 @@ CODE_0634:
     mov a, $11                              ;$0636 |
     setc                                    ;$0638 |
     sbc a, #$34                             ;$0639 |
-    bcs CODE_0646                           ;$063B |
-    mov a, $11                              ;$063D |
-    setc                                    ;$063F |
-    sbc a, #$13                             ;$0640 |
-    bcs CODE_064A                           ;$0642 |
-    dec y                                   ;$0644 |
-    asl a                                   ;$0645 |
-CODE_0646:
-    addw ya, $10
+    bcs +                                   ;$063B |\
+    mov a, $11                              ;$063D ||
+    setc                                    ;$063F ||
+    sbc a, #$13                             ;$0640 ||
+    bcs ++                                  ;$0642 ||
+    dec y                                   ;$0644 ||
+    asl a                                   ;$0645 |/
++   addw ya, $10                            ;$0646 |
     movw $10, ya                            ;$0648 |
-CODE_064A:
-    push x
+++  push x                                  ;$064A |
     mov a, $11                              ;$064B |
     call CODE_12BD                          ;$064D |
     movw $14, ya                            ;$0650 |
@@ -448,25 +445,25 @@ CODE_0802:
 
 CODE_0816:
     cmp $07, #$24
-    beq CODE_082E                           ;$0819 |
+    beq .CODE_082E                          ;$0819 |
     cmp $03, #$24                           ;$081B |
-    beq CODE_082A                           ;$081E |
+    beq .CODE_082A                          ;$081E |
     cmp $07, #$1D                           ;$0820 |
-    beq CODE_082E                           ;$0823 |
+    beq .CODE_082E                          ;$0823 |
     cmp $07, #$05                           ;$0825 |
-    beq CODE_082E                           ;$0828 |
-CODE_082A:
+    beq .CODE_082E                          ;$0828 |
+.CODE_082A
     mov a, $03
-    bne CODE_0837                           ;$082C |
-CODE_082E:
+    bne .CODE_0837                          ;$082C |
+.CODE_082E
     mov a, $0D
-    bne CODE_084B                           ;$0830 |
+    bne .CODE_084B                          ;$0830 |
     mov a, $07                              ;$0832 |
     bne CODE_0876                           ;$0834 |
-CODE_0836:
+.CODE_0836
     ret
 
-CODE_0837:
+.CODE_0837
     mov $07, a
     mov $0D, #$02                           ;$0839 |
     mov a, #$40                             ;$083C |
@@ -477,8 +474,8 @@ CODE_0837:
     mov $030C, a                            ;$0847 |
     ret                                     ;$084A |
 
-CODE_084B:
-    dbnz $0D, CODE_0836
+.CODE_084B
+    dbnz $0D, .CODE_0836
     mov a, $07                              ;$084E |
     asl a                                   ;$0850 |
     mov y, a                                ;$0851 |
@@ -497,16 +494,16 @@ CODE_085E:
     call write_DSP_0697                     ;$0869 |
     mov x, #$0C                             ;$086C |
     mov a, $CD                              ;$086E |
-    beq CODE_0875                           ;$0870 |
+    beq .CODE_0875                          ;$0870 |
     jmp CODE_0D4B                           ;$0872 |
-CODE_0875:
+.CODE_0875
     ret
 
 CODE_0876:
     dec $0384
     bne CODE_08D3                           ;$0879 |
 CODE_087B:
-    incw.b Layer1XPos_1A
+    incw.b $1A
 CODE_087D:
     mov x, #$00
     mov a, ($1A+x)                          ;$087F |
@@ -521,7 +518,7 @@ CODE_087D:
     call write_DSP_0697                     ;$0892 |
     incw $1A                                ;$0895 |
     mov a, ($1A+x)                          ;$0897 |
-    bpl CODE_08A6                           ;$0899 |
+    bpl .CODE_08A6                          ;$0899 |
     mov x, a                                ;$089B |
     mov a, $10                              ;$089C |
     mov y, #$61                             ;$089E |
@@ -529,7 +526,7 @@ CODE_087D:
     mov a, x                                ;$08A3 |
     bra CODE_08AF                           ;$08A4 |
 
-CODE_08A6:
+.CODE_08A6
     mov y, #$61
     call write_DSP_0697                     ;$08A8 |
     incw $1A                                ;$08AB |
@@ -846,9 +843,9 @@ CODE_0ACE:
     set $1D.7                               ;$0ADC |
     mov a, #$00                             ;$0ADE |
     mov y, #$20                             ;$0AE0 |
-CODE_0AE2:
+.CODE_0AE2
     mov $02FF+y, a
-    dbnz y, CODE_0AE2                       ;$0AE5 |
+    dbnz y, .CODE_0AE2                      ;$0AE5 |
 CODE_0AE7:
     ret
 
@@ -892,11 +889,11 @@ CODE_0B1C:
     call CODE_0D32                          ;$0B30 |
 CODE_0B33:
     mov a, #$02
-    cbne $1C, CODE_0B3F                     ;$0B35 |
+    cbne $1C, .CODE_0B3F                    ;$0B35 |
     mov a, #$80                             ;$0B38 |
     mov y, #$5C                             ;$0B3A |
     call write_DSP_0697                     ;$0B3C |
-CODE_0B3F:
+.CODE_0B3F
     ret
 
 CODE_0B40:

@@ -3934,11 +3934,11 @@ GM0C_overworld_load_00A087:
     LDA.b #!IRQNMIOverworld_02              ;$00A179 |
     STA.w IRQNMICommand_0D9B                ;$00A17B |
     REP #$10                                ;$00A17E | XY->16
-    LDX.w #$01BE                            ;$00A180 |
+    LDX.w #$01BE                            ;$00A180 | X: loop counter
     LDA.b #$FF                              ;$00A183 |
 -   STZ.w WindowTable_04A0,X                ;$00A185 |\
-    STA.w WindowTable_04A0+1,X              ;$00A188 ||
-    DEX                                     ;$00A18B ||
+    STA.w WindowTable_04A0+1,X              ;$00A188 || $04A1
+    DEX                                     ;$00A18B || writes $04A0–$065E
     DEX                                     ;$00A18C ||
     BPL -                                   ;$00A18D |/
     JSR window_HDMA_enable_0092A0           ;$00A18F |
