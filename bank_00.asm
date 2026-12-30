@@ -149,7 +149,7 @@ upload_music_bank_1_00810E:
     LDA.b #music_bank_1>>16                 ;$008118 |
     STA.w $0002                             ;$00811A /
 start_SPC_upload_00811D:                    ;        \
-    LDA.b #$FF                              ;$00811D |\ Tell the SPC to enable the upload routine
+    LDA.b #!SFXSpecialSPC_FF                ;$00811D |\ Tell the SPC to enable the upload routine
     STA.w $2141                             ;$00811F |/
     JSR upload_data_to_SPC_0080F7           ;$008122 | Enter the SNES side SPC upload
     LDX.b #$03                              ;$008125 |\ 
@@ -7834,8 +7834,8 @@ beat_level_00C9FE:
     STA.w LevelExitMode_0DD5                ;$00C9FE |
     LDA.w CutsceneID_13C6                   ;$00CA01 |
     BEQ .not_a_cutscene_00CA25              ;$00CA04 |
-    LDX.b #!SceneCastle_08                  ;$00CA06 | X: current cutscene
-    LDA.w Translevel_13BF                   ;$00CA08 |
+    LDX.b #!SceneCastle_08                  ;$00CA06 | X: cutscene to use
+    LDA.w Translevel_13BF                   ;$00CA08 | NOTE: it does not retain the value set by the boss
     CMP.b #$13                              ;$00CA0B | test if in Donut Secret House
     BNE +                                   ;$00CA0D |\ and set the secret exit for Big Boo Boss
     INC.w LevelExitMode_0DD5                ;$00CA0F |/

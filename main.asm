@@ -3,6 +3,7 @@ LOROM
 incsrc constants.asm
 incsrc hardware.asm
 incsrc wram.asm
+incsrc apuram.asm
 
 incsrc bank_00.asm
 incsrc bank_01.asm
