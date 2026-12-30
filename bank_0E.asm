@@ -37,7 +37,7 @@ base $0500
     mov a, initial_DSP_registers+x          ;$0529 ||
     mov y, a                                ;$052C || Y gets the register to write to
     mov a, initial_DSP_data+x               ;$052D || A gets the value to write
-    call write_DSP_0697                     ;$0530 ||
+    call write_DSP_0697                     ;$0530 || DSP register Y <- initial_DSP_data+x
     dec x                                   ;$0533 ||
     bpl .initialize_DSP                     ;$0534 |/
     mov a, #$F0                             ;$0536 |\ Clear the I/O ports
@@ -289,7 +289,7 @@ CODE_06D2:
     mov a, #$00                             ;$06F0 |
 .CODE_06F2
     mov y, #$6C
-    call write_DSP_0697                     ;$06F4 |
+    call write_DSP_0697                     ;$06F4 | FLG ($6C) <- $00
 .CODE_06F7
     mov a, #$02
     mov $0382, a                            ;$06F9 |
@@ -301,7 +301,7 @@ CODE_06D2:
     call rout_0F22                          ;$0708 |/
 +   mov a, #$10                             ;$070B |
     mov y, #$5C                             ;$070D |
-    call write_DSP_0697                     ;$070F |
+    call write_DSP_0697                     ;$070F | KOFF ($5C) <- $10
     set.b ChannelsMuted_1D.4                ;$0712 |
     mov a, #$00                             ;$0714 |
     mov $0308, a                            ;$0716 |
@@ -326,7 +326,7 @@ CODE_072F:
     mov a, #$60                             ;$0734 ||
     mov SpcPauseState_0388, a               ;$0736 ||
     mov y, #$6C                             ;$0739 ||
-    call write_DSP_0697                     ;$073B |/
+    call write_DSP_0697                     ;$073B |/ FLG ($6C) <- $60
 +   mov.b SpcOutBuf0_04, #$00               ;$073E |
     clr.b ChannelsMuted_1D.4                ;$0741 |
     mov x, #$08                             ;$0743 |
@@ -351,20 +351,20 @@ CODE_0754:
     mov $10, a                              ;$0763 |
     bmi .CODE_0786                          ;$0765 |
     mov y, #$40                             ;$0767 |
-    call write_DSP_0697                     ;$0769 |
+    call write_DSP_0697                     ;$0769 | voice 4 left volume ($40) <- $10
     incw $18                                ;$076C |
     mov a, ($18+x)                          ;$076E |
     bpl .CODE_077D                          ;$0770 |
     mov x, a                                ;$0772 |
     mov a, $10                              ;$0773 |
     mov y, #$41                             ;$0775 |
-    call write_DSP_0697                     ;$0777 |
+    call write_DSP_0697                     ;$0777 | voice 4 right volume ($41) <- $10
     mov a, x                                ;$077A |
     bra .CODE_0786                          ;$077B |
 
 .CODE_077D
     mov y, #$41
-    call write_DSP_0697                     ;$077F |
+    call write_DSP_0697                     ;$077F | voice 4 right volume ($41) <- ($18+x)
     incw $18                                ;$0782 |
     mov a, ($18+x)                          ;$0784 |
 .CODE_0786
@@ -397,7 +397,7 @@ CODE_07A6:
     bne .return_07C1                        ;$07B8 |
     mov a, #$10                             ;$07BA |
     mov y, #$5C                             ;$07BC |
-    call write_DSP_0697                     ;$07BE |
+    call write_DSP_0697                     ;$07BE | KOFF ($5C) <- $10
 .return_07C1
     ret
 
@@ -436,34 +436,31 @@ CODE_07F3:
     mov x, a                                ;$07FC |
     mov y, #$40                             ;$07FD |
     mov $12, #$08                           ;$07FF |
-CODE_0802:
-    mov a, $5570+x
-    call write_DSP_0697                     ;$0805 |
-    inc x                                   ;$0808 |
-    inc y                                   ;$0809 |
-    dbnz $12, CODE_0802                     ;$080A |
+-   mov a, $5570+x                          ;$0802 |\
+    call write_DSP_0697                     ;$0805 || voice DSP registers $40-$47 <- $5570+x
+    inc x                                   ;$0808 ||
+    inc y                                   ;$0809 ||
+    dbnz $12, -                             ;$080A |/
     mov a, $5570+x                          ;$080D |
     mov $0218, a                            ;$0810 |
     jmp CODE_0752                           ;$0813 |
 
 process_pending_port3_cmd_0816:
     cmp.b SpcOutBuf3_07, #!SFXPowRunningOut_24
-    beq .CODE_082E                          ;$0819 |
-    cmp.b SpcInEdge3_03, #!SFXPowRunningOut_24 ;$081B |
-    beq .CODE_082A                          ;$081E |
-    cmp.b SpcOutBuf3_07, #!SFXRunningOutOfTime_1D ;$0820 |
-    beq .CODE_082E                          ;$0823 |
-    cmp.b SpcOutBuf3_07, #!SFX1Up_05        ;$0825 |
-    beq .CODE_082E                          ;$0828 |
-.CODE_082A
-    mov.b a, SpcInEdge3_03
-    bne .CODE_0837                          ;$082C |
-.CODE_082E
-    mov a, $0D
+    beq +                                   ;$0819 |\
+    cmp.b SpcInEdge3_03, #!SFXPowRunningOut_24 ;$081B ||
+    beq ++                                  ;$081E ||
+    cmp.b SpcOutBuf3_07, #!SFXRunningOutOfTime_1D ;$0820 ||
+    beq +                                   ;$0823 ||
+    cmp.b SpcOutBuf3_07, #!SFX1Up_05        ;$0825 ||
+    beq +                                   ;$0828 ||
+++  mov.b a, SpcInEdge3_03                  ;$082A ||
+    bne .CODE_0837                          ;$082C |/
++   mov a, $0D                              ;$082E |
     bne .CODE_084B                          ;$0830 |
     mov.b a, SpcOutBuf3_07                  ;$0832 |
     bne CODE_0876                           ;$0834 |
-.CODE_0836
+.return_0836
     ret
 
 .CODE_0837
@@ -471,14 +468,14 @@ process_pending_port3_cmd_0816:
     mov $0D, #$02                           ;$0839 |
     mov a, #$40                             ;$083C |
     mov y, #$5C                             ;$083E |
-    call write_DSP_0697                     ;$0840 |
+    call write_DSP_0697                     ;$0840 | KOFF ($5C) <- $40
     set.b ChannelsMuted_1D.6                ;$0843 |
     mov a, #$00                             ;$0845 |
     mov $030C, a                            ;$0847 |
     ret                                     ;$084A |
 
 .CODE_084B
-    dbnz $0D, .CODE_0836
+    dbnz $0D, .return_0836
     mov.b a, SpcOutBuf3_07                  ;$084E |
     asl a                                   ;$0850 |
     mov y, a                                ;$0851 |
@@ -494,7 +491,7 @@ CODE_085E:
     mov a, #$00                             ;$0863 |
     mov $2F, a                              ;$0865 |
     mov y, #$3D                             ;$0867 |
-    call write_DSP_0697                     ;$0869 |
+    call write_DSP_0697                     ;$0869 | NON ($3D) <- $00
     mov x, #$0C                             ;$086C |
     mov a, $CD                              ;$086E |
     beq .CODE_0875                          ;$0870 |
@@ -518,20 +515,20 @@ CODE_087D:
     mov $10, a                              ;$088C |
     bmi CODE_08AF                           ;$088E |
     mov y, #$60                             ;$0890 |
-    call write_DSP_0697                     ;$0892 |
+    call write_DSP_0697                     ;$0892 | voice 6 left volume ($60) <- ($1A+x)
     incw $1A                                ;$0895 |
     mov a, ($1A+x)                          ;$0897 |
     bpl .CODE_08A6                          ;$0899 |
     mov x, a                                ;$089B |
     mov a, $10                              ;$089C |
     mov y, #$61                             ;$089E |
-    call write_DSP_0697                     ;$08A0 |
+    call write_DSP_0697                     ;$08A0 | voice 6 right volume ($61) <- $10
     mov a, x                                ;$08A3 |
     bra CODE_08AF                           ;$08A4 |
 
 .CODE_08A6
     mov y, #$61
-    call write_DSP_0697                     ;$08A8 |
+    call write_DSP_0697                     ;$08A8 | voice 6 right volume ($61) <- ($1A+x)
     incw $1A                                ;$08AB |
     mov a, ($1A+x)                          ;$08AD |
 CODE_08AF:
@@ -568,7 +565,7 @@ CODE_08E0:
     bne CODE_08EE                           ;$08E5 |
     mov a, #$40                             ;$08E7 |
     mov y, #$5C                             ;$08E9 |
-    call write_DSP_0697                     ;$08EB |
+    call write_DSP_0697                     ;$08EB | KOFF ($5C) <- $40
 CODE_08EE:
     ret
 
@@ -602,7 +599,7 @@ CODE_0920:
     mov a, #$00
     mov $2F, a                              ;$0922 |
     mov y, #$3D                             ;$0924 |
-    call write_DSP_0697                     ;$0926 |
+    call write_DSP_0697                     ;$0926 | NON ($3D) <- $00
 CODE_0929:
     mov x, #$00
     incw $1A                                ;$092B |
@@ -615,7 +612,7 @@ CODE_0929:
     mov $12, #$08                           ;$0937 |
 CODE_093A:
     mov a, $5570+x
-    call write_DSP_0697                     ;$093D |
+    call write_DSP_0697                     ;$093D | voice DSP registers $60-$67 <- $5570+x
     inc x                                   ;$0940 |
     inc y                                   ;$0941 |
     dbnz $12, CODE_093A                     ;$0942 |
@@ -626,11 +623,11 @@ CODE_094E:
     and a, #$1F
     mov $2E, a                              ;$0950 |
     mov y, #$6C                             ;$0952 |
-    call write_DSP_0697                     ;$0954 |
+    call write_DSP_0697                     ;$0954 | FLG ($6C) <- A & $1F
     mov a, #$40                             ;$0957 |
     mov $2F, a                              ;$0959 |
     mov y, #$3D                             ;$095B |
-    call write_DSP_0697                     ;$095D |
+    call write_DSP_0697                     ;$095D | NON ($3D) <- $40
     bra CODE_0929                           ;$0960 |
 
 rout_0962:
@@ -641,7 +638,7 @@ rout_0962:
     mov $12, #$08                           ;$0968 |
 CODE_096B:
     mov a, $5570+x
-    call write_DSP_0697                     ;$096E |
+    call write_DSP_0697                     ;$096E | voice DSP registers $50-$57 <- $5570+x
     inc x                                   ;$0971 |
     inc y                                   ;$0972 |
     dbnz $12, CODE_096B                     ;$0973 |
@@ -671,24 +668,24 @@ CODE_099A:
 get_ready_to_receive_data_099C:
     mov a, #$60
     mov y, #$6C                             ;$099E |
-    call write_DSP_0697                     ;$09A0 |
+    call write_DSP_0697                     ;$09A0 | FLG ($6C) <- $60
     mov a, #$FF                             ;$09A3 |
     mov y, #$5C                             ;$09A5 |
-    call write_DSP_0697                     ;$09A7 |
+    call write_DSP_0697                     ;$09A7 | KOFF ($5C) <- $FF
     call spc_boot_handshake_12F2            ;$09AA |
-    mov a, #$00                             ;$09AD |
-    mov.b SpcOutBuf0_04, a                  ;$09AF |
-    mov.b SpcOutBuf1_05, a                  ;$09B1 |
-    mov.b SpcOutBuf2_06, a                  ;$09B3 |
-    mov.b SpcOutBuf3_07, a                  ;$09B5 |
-    mov.b ChannelsMuted_1D, a               ;$09B7 |
+    mov a, #$00                             ;$09AD |\
+    mov.b SpcOutBuf0_04, a                  ;$09AF || zero Output values sent to SPC I/O ports $F4-$F7
+    mov.b SpcOutBuf1_05, a                  ;$09B1 || zero channels muted $1D
+    mov.b SpcOutBuf2_06, a                  ;$09B3 ||
+    mov.b SpcOutBuf3_07, a                  ;$09B5 ||
+    mov.b ChannelsMuted_1D, a               ;$09B7 |/
     mov $0387, a                            ;$09B9 |
     mov SpcPauseState_0388, a               ;$09BC |
     mov $0386, a                            ;$09BF |
     mov $0389, a                            ;$09C2 |
     mov a, #$20                             ;$09C5 |
     mov y, #$6C                             ;$09C7 |
-    call write_DSP_0697                     ;$09C9 |
+    call write_DSP_0697                     ;$09C9 | FLG ($6C) <- $20
     ret                                     ;$09CC |
 
 rout_09CD:
@@ -740,7 +737,7 @@ process_normal_jump_0A14:
     mov $0383, a                            ;$0A18 |
     mov a, #$80                             ;$0A1B |
     mov y, #$5C                             ;$0A1D |
-    call write_DSP_0697                     ;$0A1F |
+    call write_DSP_0697                     ;$0A1F | KOFF ($5C) <- $80
     set.b ChannelsMuted_1D.7                ;$0A22 |
     mov a, #$00                             ;$0A24 |
     mov y, #$20                             ;$0A26 |
@@ -794,11 +791,11 @@ CODE_0A68:
     mov a, #$38                             ;$0A82 |
     mov $10, a                              ;$0A84 |
     mov y, #$70                             ;$0A86 |
-    call write_DSP_0697                     ;$0A88 |
+    call write_DSP_0697                     ;$0A88 | voice 7 left volume ($70) <- $38
     mov a, #$38                             ;$0A8B |
     mov $10, a                              ;$0A8D |
     mov y, #$71                             ;$0A8F |
-    call write_DSP_0697                     ;$0A91 |
+    call write_DSP_0697                     ;$0A91 | voice 7 right volume ($71) <- $38
     mov a, #$80                             ;$0A94 |
     call rout_0D32                          ;$0A96 |
 CODE_0A99:
@@ -806,7 +803,7 @@ CODE_0A99:
     cbne $1C, .CODE_0AA5                    ;$0A9B |
     mov a, #$80                             ;$0A9E |
     mov y, #$5C                             ;$0AA0 |
-    call write_DSP_0697                     ;$0AA2 |
+    call write_DSP_0697                     ;$0AA2 | KOFF ($5C) <- $80
 .CODE_0AA5
     clr $13.7
     mov a, $9E                              ;$0AA7 |
@@ -826,7 +823,7 @@ rout_0AB3:
     mov $12, #$08                           ;$0AB9 |
 .CODE_0ABC
     mov a, $5570+x
-    call write_DSP_0697                     ;$0ABF |
+    call write_DSP_0697                     ;$0ABF | voice DSP registers $70-$77 <- $5570+x
     inc x                                   ;$0AC2 |
     inc y                                   ;$0AC3 |
     dbnz $12, .CODE_0ABC                    ;$0AC4 |
@@ -840,7 +837,7 @@ CODE_0ACE:
     mov $0383, a                            ;$0AD2 |
     mov a, #$80                             ;$0AD5 |
     mov y, #$5C                             ;$0AD7 |
-    call write_DSP_0697                     ;$0AD9 |
+    call write_DSP_0697                     ;$0AD9 | KOFF ($5C) <- $80
     set.b ChannelsMuted_1D.7                ;$0ADC |
     mov a, #$00                             ;$0ADE |
     mov y, #$20                             ;$0AE0 |
@@ -881,11 +878,11 @@ CODE_0B1C:
     mov a, #$28
     mov $10, a                              ;$0B1E |
     mov y, #$70                             ;$0B20 |
-    call write_DSP_0697                     ;$0B22 |
+    call write_DSP_0697                     ;$0B22 | voice 7 left volume ($70) <- $28
     mov a, #$28                             ;$0B25 |
     mov $10, a                              ;$0B27 |
     mov y, #$71                             ;$0B29 |
-    call write_DSP_0697                     ;$0B2B |
+    call write_DSP_0697                     ;$0B2B | voice 7 right volume ($71) <- $28
     mov a, #$80                             ;$0B2E |
     call rout_0D32                          ;$0B30 |
 CODE_0B33:
@@ -893,7 +890,7 @@ CODE_0B33:
     cbne $1C, .CODE_0B3F                    ;$0B35 |
     mov a, #$80                             ;$0B38 |
     mov y, #$5C                             ;$0B3A |
-    call write_DSP_0697                     ;$0B3C |
+    call write_DSP_0697                     ;$0B3C | KOFF ($5C) <- $80
 .CODE_0B3F
     ret
 
@@ -980,7 +977,7 @@ process_pending_port2_cmd_0BC0:
     bne .CODE_0BDC                          ;$0BCF |\
     mov a, #$20                             ;$0BD1 ||
     mov y, #$5C                             ;$0BD3 ||
-    call write_DSP_0697                     ;$0BD5 ||
+    call write_DSP_0697                     ;$0BD5 || KOFF ($5C) <- $20
     set.b ChannelsMuted_1D.5                ;$0BD8 ||
     bra .CODE_0BDE                          ;$0BDA |/
 
@@ -1201,7 +1198,7 @@ rout_0D32:
     push a
     mov y, #$5C                             ;$0D33 |
     mov a, #$00                             ;$0D35 |
-    call write_DSP_0697                     ;$0D37 |
+    call write_DSP_0697                     ;$0D37 | KOFF ($5C) <- $00
     pop a                                   ;$0D3A |
     mov y, #$4C                             ;$0D3B |
     jmp write_DSP_0697                      ;$0D3D |
@@ -1242,7 +1239,7 @@ rout_0D56:
     and a, $2F                              ;$0D6C ||
     mov $2F, a                              ;$0D6E ||
     mov y, #$3D                             ;$0D70 ||
-    call write_DSP_0697                     ;$0D72 ||
+    call write_DSP_0697                     ;$0D72 || NON ($3D) <- $2F & ~CurrentChannel_48
     mov y, #$00                             ;$0D75 ||
 -    mov a, ($14)+y                         ;$0D77 ||\
     mov.w HwDspAddress_00F2, x              ;$0D79 |||
@@ -1441,7 +1438,7 @@ enable_echo:
     call rout_125C
     mov $0389, a                            ;$0ECC |
     mov y, #$4D                             ;$0ECF |
-    call write_DSP_0697                     ;$0ED1 |
+    call write_DSP_0697                     ;$0ED1 | DIR ($4D) <- A
     call rout_125E                          ;$0ED4 |
     mov a, #$00                             ;$0ED7 |
     movw $61, ya                            ;$0ED9 |
@@ -1451,12 +1448,12 @@ enable_echo:
     mov $2E, a                              ;$0EE2 |
     and a, #$1F                             ;$0EE4 |
     mov y, #$6C                             ;$0EE6 |
-    call write_DSP_0697                     ;$0EE8 |
+    call write_DSP_0697                     ;$0EE8 | FLG ($6C) <- A & $1F
 
 rout_0EEB:
     mov a, $62
     mov y, #$2C                             ;$0EED |
-    call write_DSP_0697                     ;$0EEF |
+    call write_DSP_0697                     ;$0EEF | echo volume left ($2C) <- $62
     mov a, $64                              ;$0EF2 |
     mov y, #$3C                             ;$0EF4 |
     jmp write_DSP_0697                      ;$0EF6 |
@@ -1496,10 +1493,10 @@ rout_0F22:
 set_echo_parameters:
     call rout_125C
     mov y, #$7D                             ;$0F36 |
-    call write_DSP_0697                     ;$0F38 |
+    call write_DSP_0697                     ;$0F38 | echo feedback ($7D) <- A
     call rout_125E                          ;$0F3B |
     mov y, #$0D                             ;$0F3E |
-    call write_DSP_0697                     ;$0F40 |
+    call write_DSP_0697                     ;$0F40 | echo enable ($0D) <- A
     call rout_125E                          ;$0F43 |
     mov y, #$08                             ;$0F46 |
     mul ya                                  ;$0F48 |
@@ -1507,7 +1504,7 @@ set_echo_parameters:
     mov y, #$0F                             ;$0F4A |
 CODE_0F4C:
     mov a, DATA_12AD+x
-    call write_DSP_0697                     ;$0F4F |
+    call write_DSP_0697                     ;$0F4F | FIR coefficients ($0F-$7F) <- DATA_12AD+x
     inc x                                   ;$0F52 |
     mov a, y                                ;$0F53 |
     clrc                                    ;$0F54 |
