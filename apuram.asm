@@ -86,7 +86,9 @@ HwTimerCounter1_00FE: skip 1
 HwTimerCounter2_00FF: skip 1
 
 NoteLength_0100: skip 16
-skip 632
+skip 626
+PauseTimer_0382: skip 1 ; TODO
+skip 5
 SpcPauseState_0388: skip 1
 skip 373
 HotResetA5_04FE: skip 1

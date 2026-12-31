@@ -53,21 +53,21 @@ main_loop:                                  ;      \
     mov.w y, HwTimerCounter0_00FD           ;$0549 |\ read and clear timer 0's counter
     beq main_loop                           ;$054C |/  wait again when no timer ticks have elapsed
     push y                                  ;$054E | preserve the elapsed timer count for the tempo step
-    mov a, #$38                             ;$054F |\ scale elapsed timer ticks into fractional audio sub-ticks
-    mul ya                                  ;$0551 ||
-    clrc                                    ;$0552 ||
-    adc.b a, SpcTimer_44                    ;$0553 || add the saved fractional remainder
-    mov.b SpcTimer_44, a                    ;$0555 |/ keep the low byte of the sub-tick accumulator
-    bcc +                                   ;$0557 |\ skip this work until the sub-tick accumulator overflows
+    mov a, #$38                             ;$054F | scale elapsed timer ticks into fractional audio sub-ticks
+    mul ya                                  ;$0551 |
+    clrc                                    ;$0552 |
+    adc.b a, SpcTimer_44                    ;$0553 | add the saved fractional remainder
+    mov.b SpcTimer_44, a                    ;$0555 | keep the low byte of the sub-tick accumulator
+    bcc +                                   ;$0557 |\ skip this work until the sub-tick accumulator overflows (enter 21,875% of time)
     inc.b SpcTimer_44+1                     ;$0559 || advance the high byte of the tick counter
     call process_pending_port0_cmd_06AE     ;$055B || process pending port 0 command state
-    mov x, #$00                             ;$055E ||\ select SPC I/O port 0
-    call read_write_IO                      ;$0560 ||/
+    mov x, #$00                             ;$055E || select SPC I/O port 0
+    call read_write_IO                      ;$0560 ||
     call process_pending_port1_cmd_09E5     ;$0563 || advance command/control state
-    mov x, #$01                             ;$0566 ||\ select SPC I/O port 1
-    call read_write_IO                      ;$0568 ||/
+    mov x, #$01                             ;$0566 || select SPC I/O port 1
+    call read_write_IO                      ;$0568 ||
     call process_pending_port3_cmd_0816     ;$056B || advance port 3 command state
-    mov x, #$03                             ;$056E ||\ select SPC I/O port 3
+    mov x, #$03                             ;$056E || select SPC I/O port 3
     call read_write_IO                      ;$0570 |/
 +   mov.b a, MasterTempo_50+1               ;$0573 | load the tempo scale for the second scheduler
     pop y                                   ;$0575 | restore the elapsed timer count
@@ -75,7 +75,7 @@ main_loop:                                  ;      \
     clrc                                    ;$0577 |
     adc.b a, TemporalFraction_49            ;$0578 | add the saved tempo fraction
     mov.b TemporalFraction_49, a            ;$057A | keep the new fractional remainder
-    bcc ++                                  ;$057C |\ branch to channel updates when this accumulator does not wrap
+    bcc ++                                  ;$057C |\ branch to channel updates when this accumulator does not wrap (enter 21,09375% of time)
     mov a, SpcPauseState_0388               ;$057E || check whether port 2 service is gated
     bne +                                   ;$0581 ||\ skip the extra port 2 state update when gated
     call process_pending_port2_cmd_0BC0     ;$0583 ||/
@@ -241,14 +241,14 @@ write_DSP_0697:                             ;      |
     mov.w HwDspData_00F3, a                 ;$069A |/
 +   ret                                     ;$069D /
 
-CODE_069E:
+port0_running_out_069E:
     mov a, #$0A
     mov $0387, a                            ;$06A0 |
     mov a, $51                              ;$06A3 |
     call rout_0E14                          ;$06A5 |
     mov a, #$1D                             ;$06A8 |
     mov.b SpcInEdge3_03, a                  ;$06AA |
-    bra CODE_06D2                           ;$06AC |
+    bra port0_incoming_06D2                 ;$06AC |
 
 process_pending_port0_cmd_06AE:
     cmp.b SpcInEdge0_00, #!SFXUnpause_12
@@ -256,24 +256,24 @@ process_pending_port0_cmd_06AE:
     cmp.b SpcInEdge0_00, #!SFXPause_11      ;$06B3 ||
     beq +                                   ;$06B6 ||
     cmp.b SpcOutBuf0_04, #!SFXPause_11      ;$06B8 ||
-    beq .CODE_06C8                          ;$06BB ||
+    beq .not_incoming_06C8                  ;$06BB ||
     cmp.b SpcOutBuf0_04, #!SFXRunOutTime_1D ;$06BD ||
-    beq .CODE_06C8                          ;$06C0 |/
+    beq .not_incoming_06C8                  ;$06C0 |/
 +   mov.b a, SpcInEdge0_00                  ;$06C2 |
-    bmi CODE_069E                           ;$06C4 |
-    bne CODE_06D2                           ;$06C6 |
-.CODE_06C8
-    mov a, $0382                            ;$06C8 |
-    bne CODE_071A                           ;$06CB |
+    bmi port0_running_out_069E              ;$06C4 |\ branch if Time is running out is incoming
+    bne port0_incoming_06D2                 ;$06C6 |/ branch if some SFX is incoming
+.not_incoming_06C8                          ;      |
+    mov a, PauseTimer_0382                  ;$06C8 |
+    bne decrement_pause_timer_071A          ;$06CB |
     mov.b a, SpcOutBuf0_04                  ;$06CD |
-    bne CODE_074D                           ;$06CF |
+    bne port0_handle_buf_sfx_074D           ;$06CF |
 return_06D1:
     ret
 
-CODE_06D2:
+port0_incoming_06D2:
     mov.b SpcOutBuf0_04, a
     mov a, SpcPauseState_0388               ;$06D4 |
-    beq .CODE_06F7                          ;$06D7 |
+    beq .spc_not_paused_06F7                ;$06D7 |
     mov a, #$00                             ;$06D9 |
     mov SpcPauseState_0388, a               ;$06DB |
     mov a, $0389                            ;$06DE |
@@ -290,11 +290,11 @@ CODE_06D2:
 .CODE_06F2
     mov y, #$6C
     call write_DSP_0697                     ;$06F4 | FLG ($6C) <- $00
-.CODE_06F7
+.spc_not_paused_06F7
     mov a, #$02
-    mov $0382, a                            ;$06F9 |
-    cmp.b SpcOutBuf0_04, #$11               ;$06FC |
-    bne +                                   ;$06FF |\
+    mov PauseTimer_0382, a                  ;$06F9 |
+    cmp.b SpcOutBuf0_04, #!SFXPause_11      ;$06FC |
+    bne +                                   ;$06FF |\ skip if not pausing
     mov a, $0389                            ;$0701 ||
     beq +                                   ;$0704 ||
     mov a, #$00                             ;$0706 ||
@@ -307,8 +307,8 @@ CODE_06D2:
     mov $0308, a                            ;$0716 |
     ret                                     ;$0719 |
 
-CODE_071A:
-    dec $0382
+decrement_pause_timer_071A:
+    dec PauseTimer_0382
     bne return_06D1                         ;$071D |
 CODE_071F:
     mov.b a, SpcOutBuf0_04
@@ -321,13 +321,13 @@ CODE_071F:
     bra CODE_0754                           ;$072D |
 
 CODE_072F:
-    cmp.b SpcOutBuf0_04, #$11
+    cmp.b SpcOutBuf0_04, #!SFXPause_11
     bne +                                   ;$0732 |\
     mov a, #$60                             ;$0734 ||
     mov SpcPauseState_0388, a               ;$0736 ||
     mov y, #$6C                             ;$0739 ||
     call write_DSP_0697                     ;$073B |/ FLG ($6C) <- $60
-+   mov.b SpcOutBuf0_04, #$00               ;$073E |
++   mov.b SpcOutBuf0_04, #!SFXNothing_00    ;$073E |
     clr.b ChannelsMuted_1D.4                ;$0741 |
     mov x, #$08                             ;$0743 |
     mov a, $C9                              ;$0745 |
@@ -335,7 +335,7 @@ CODE_072F:
     jmp CODE_0D4B                           ;$0749 |/
 +   ret                                     ;$074C |
 
-CODE_074D:
+port0_handle_buf_sfx_074D:
     dec $0380
     bne CODE_07A6                           ;$0750 |
 CODE_0752:
@@ -715,21 +715,21 @@ process_pending_port1_cmd_09E5:
     beq CODE_0A03                           ;$09FB |\ skip if a Normal Jump was playing
     mov.b a, SpcInEdge1_01                  ;$09FD ||
     cmp a, #!SFXGrinder_04                  ;$09FF ||
-    beq process_special_grinder_sfx_0A0E    ;$0A01 |/
+    beq port1_incoming_grinder_sfx_0A0E     ;$0A01 |/
 CODE_0A03:
     mov.b a, SpcOutBuf1_05
     cmp a, #!SFXJump_01                     ;$0A05 |
-    beq CODE_0A51                           ;$0A07 |
+    beq port1_process_normal_jump_0A51      ;$0A07 |
     cmp a, #!SFXGrinder_04                  ;$0A09 |
-    beq CODE_0A11                           ;$0A0B |
+    beq port1_handle_grinder_sfx_0A11       ;$0A0B |
 return_0A0D:
     ret
 
-process_special_grinder_sfx_0A0E:
-    jmp CODE_0ACE
+port1_incoming_grinder_sfx_0A0E:
+    jmp port1_incoming_grinder_sfx_0ACE
 
-CODE_0A11:
-    jmp CODE_0B08
+port1_handle_grinder_sfx_0A11:
+    jmp port1_handle_grinder_sfx_0B08
 
 process_normal_jump_0A14:
     mov.b SpcOutBuf1_05, a
@@ -763,7 +763,7 @@ CODE_0A38:
     call rout_0F5D                          ;$0A4C |
     bra CODE_0A99                           ;$0A4F |
 
-CODE_0A51:
+port1_process_normal_jump_0A51:
     mov a, $0383
     bne CODE_0A2E                           ;$0A54 |
     dbnz $1C, CODE_0A38                     ;$0A56 |
@@ -831,7 +831,7 @@ rout_0AB3:
     mov $021E, a                            ;$0ACA |
     ret                                     ;$0ACD |
 
-CODE_0ACE:
+port1_incoming_grinder_sfx_0ACE:
     mov.b SpcOutBuf1_05, a
     mov a, #$04                             ;$0AD0 |
     mov $0383, a                            ;$0AD2 |
@@ -841,15 +841,14 @@ CODE_0ACE:
     set.b ChannelsMuted_1D.7                ;$0ADC |
     mov a, #$00                             ;$0ADE |
     mov y, #$20                             ;$0AE0 |
-.CODE_0AE2
-    mov $02FF+y, a
-    dbnz y, .CODE_0AE2                      ;$0AE5 |
-CODE_0AE7:
+-   mov $02FF+y, a                          ;$0AE1 |\
+    dbnz y, -                               ;$0AE5 |/
+return_0AE7:
     ret
 
 CODE_0AE8:
     dec $0383
-    bne CODE_0AE7                           ;$0AEB |
+    bne return_0AE7                         ;$0AEB |
     mov $1C, #$18                           ;$0AED |
     bra CODE_0AF7                           ;$0AF0 |
 
@@ -865,7 +864,7 @@ CODE_0AF7:
     call rout_05C5                          ;$0B03 |
     bra CODE_0B1C                           ;$0B06 |
 
-CODE_0B08:
+port1_handle_grinder_sfx_0B08:
     mov a, $0383
     bne CODE_0AE8                           ;$0B0B |
     dbnz $1C, CODE_0AF2                     ;$0B0D |
@@ -887,12 +886,11 @@ CODE_0B1C:
     call rout_0D32                          ;$0B30 |
 CODE_0B33:
     mov a, #$02
-    cbne $1C, .CODE_0B3F                    ;$0B35 |
-    mov a, #$80                             ;$0B38 |
-    mov y, #$5C                             ;$0B3A |
-    call write_DSP_0697                     ;$0B3C | KOFF ($5C) <- $80
-.CODE_0B3F
-    ret
+    cbne $1C, +                             ;$0B35 |\
+    mov a, #$80                             ;$0B38 ||
+    mov y, #$5C                             ;$0B3A ||
+    call write_DSP_0697                     ;$0B3C |/ KOFF ($5C) <- $80
++   ret                                     ;$0B3F |
 
 incoming_music_0B40:
     setc
@@ -1101,9 +1099,9 @@ CODE_0C46:
     or ($5C), ($48)                         ;$0C99 ||
     call rout_125E                          ;$0C9C |/
 +   cmp a, #$DA                             ;$0C9F |
-    bcc .CODE_0CA8                          ;$0CA1 |
-    call dispatch_stream_command_0D40       ;$0CA3 |
-    bra .CODE_0C57                          ;$0CA6 |
+    bcc .CODE_0CA8                          ;$0CA1 |\
+    call dispatch_stream_command_0D40       ;$0CA3 ||
+    bra .CODE_0C57                          ;$0CA6 |/
 
 .CODE_0CA8
     push a
@@ -1131,64 +1129,62 @@ CODE_0C46:
     inc x
     inc x                                   ;$0CCA |
     asl.b CurrentChannel_48                 ;$0CCB |
-    bcs CODE_0CD2                           ;$0CCD |
+    bcs .CODE_0CD2                          ;$0CCD |
     jmp .CODE_0C4D                          ;$0CCF |
-CODE_0CD2:
+.CODE_0CD2
     mov a, $52
-    beq CODE_0CE3                           ;$0CD4 |
-    dbnz $52, CODE_0CDD                     ;$0CD6 |
+    beq .CODE_0CE3                          ;$0CD4 |
+    dbnz $52, .CODE_0CDD                    ;$0CD6 |
     movw ya, $52                            ;$0CD9 |
-    bra CODE_0CE1                           ;$0CDB |
+    bra .CODE_0CE1                          ;$0CDB |
 
-CODE_0CDD:
+.CODE_0CDD
     movw ya, $54
     addw ya, $50                            ;$0CDF |
-CODE_0CE1:
+.CODE_0CE1
     movw $50, ya
-CODE_0CE3:
+.CODE_0CE3
     mov a, $60
-    beq CODE_0D03                           ;$0CE5 |
-    dbnz $60, CODE_0CF4                     ;$0CE7 |
+    beq .CODE_0D03                          ;$0CE5 |
+    dbnz $60, .CODE_0CF4                    ;$0CE7 |
     mov a, #$00                             ;$0CEA |
     mov y, $62                              ;$0CEC |
     movw $61, ya                            ;$0CEE |
     mov y, $64                              ;$0CF0 |
-    bra CODE_0CFE                           ;$0CF2 |
+    bra .CODE_0CFE                          ;$0CF2 |
 
-CODE_0CF4:
+.CODE_0CF4
     movw ya, $65
     addw ya, $61                            ;$0CF6 |
     movw $61, ya                            ;$0CF8 |
     movw ya, $67                            ;$0CFA |
     addw ya, $63                            ;$0CFC |
-CODE_0CFE:
+.CODE_0CFE
     movw $63, ya
     call rout_0EEB                          ;$0D00 |
-CODE_0D03:
+.CODE_0D03
     mov a, $58
-    beq CODE_0D17                           ;$0D05 |
-    dbnz $58, CODE_0D0E                     ;$0D07 |
+    beq .CODE_0D17                          ;$0D05 |
+    dbnz $58, .CODE_0D0E                    ;$0D07 |
     movw ya, $58                            ;$0D0A |
-    bra CODE_0D12                           ;$0D0C |
+    bra .CODE_0D12                          ;$0D0C |
 
-CODE_0D0E:
+.CODE_0D0E
     movw ya, $5A
     addw ya, $56                            ;$0D10 |
-CODE_0D12:
+.CODE_0D12
     movw $56, ya
     mov $5C, #$FF                           ;$0D14 |
-CODE_0D17:
+.CODE_0D17
     mov x, #$0E
     mov.b CurrentChannel_48, #$80           ;$0D19 |
-CODE_0D1C:
-    mov a, $31+x
-    beq CODE_0D23                           ;$0D1E |
-    call rout_0FDB                          ;$0D20 |
-CODE_0D23:
-    lsr $48
-    dec x                                   ;$0D25 |
-    dec x                                   ;$0D26 |
-    bpl CODE_0D1C                           ;$0D27 |
+-   mov a, $31+x                            ;$0D1C |\
+    beq +                                   ;$0D1E ||\
+    call rout_0FDB                          ;$0D20 ||/
++   lsr $48                                 ;$0D23 ||
+    dec x                                   ;$0D25 ||
+    dec x                                   ;$0D26 ||
+    bpl -                                   ;$0D27 |/
     mov $5C, #$00                           ;$0D29 |
     mov.b a, ChannelsMuted_1D               ;$0D2C |
     eor a, #$FF                             ;$0D2E |
@@ -1488,7 +1484,7 @@ rout_0F22:
     mov $2E, a                              ;$0F2A |
     or a, #$20                              ;$0F2C |
     mov y, #$6C                             ;$0F2E |
-    jmp write_DSP_0697                      ;$0F30 |
+    jmp write_DSP_0697                      ;$0F30 | FLG ($6C) <- $20
 
 set_echo_parameters:
     call rout_125C

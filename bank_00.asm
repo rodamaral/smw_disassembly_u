@@ -4034,7 +4034,7 @@ GM14_main_level_00A1DA:
     EOR.b #$01                              ;$00A236 |
     STA.w PauseFlag_13D4                    ;$00A238 |
     BEQ +                                   ;$00A23B |
-    LDY.b #$11                              ;$00A23D |
+    LDY.b #!SFXPause_11                     ;$00A23D |
 +   STY.w SPCIO0_1DF9                       ;$00A23F | play the (un)pause sound effect
 .handle_paused_status_00A242:
     LDA.w PauseFlag_13D4                    ;$00A242 |
