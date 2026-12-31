@@ -60,7 +60,7 @@ main_loop:                                  ;      \
     mov.b SpcTimer_44, a                    ;$0555 | keep the low byte of the sub-tick accumulator
     bcc +                                   ;$0557 |\ skip this work until the sub-tick accumulator overflows (enter 21,875% of time)
     inc.b SpcTimer_44+1                     ;$0559 || advance the high byte of the tick counter
-    call process_pending_port0_cmd_06AE     ;$055B || process pending port 0 command state
+    call process_port0_cmd_06AE             ;$055B || process pending port 0 command state
     mov x, #$00                             ;$055E || select SPC I/O port 0
     call read_write_IO                      ;$0560 ||
     call process_pending_port1_cmd_09E5     ;$0563 || advance command/control state
@@ -241,16 +241,19 @@ write_DSP_0697:                             ;      |
     mov.w HwDspData_00F3, a                 ;$069A |/
 +   ret                                     ;$069D /
 
-port0_running_out_069E:
+
+process_port0:                              ;      | port 0 namespace
+
+.running_out_069E
     mov a, #$0A
     mov $0387, a                            ;$06A0 |
     mov a, $51                              ;$06A3 |
     call rout_0E14                          ;$06A5 |
     mov a, #$1D                             ;$06A8 |
     mov.b SpcInEdge3_03, a                  ;$06AA |
-    bra port0_incoming_06D2                 ;$06AC |
+    bra .port0_incoming_06D2                ;$06AC |
 
-process_pending_port0_cmd_06AE:
+.cmd_06AE:
     cmp.b SpcInEdge0_00, #!SFXUnpause_12
     beq +                                   ;$06B1 |\
     cmp.b SpcInEdge0_00, #!SFXPause_11      ;$06B3 ||
@@ -260,37 +263,37 @@ process_pending_port0_cmd_06AE:
     cmp.b SpcOutBuf0_04, #!SFXRunOutTime_1D ;$06BD ||
     beq .not_incoming_06C8                  ;$06C0 |/
 +   mov.b a, SpcInEdge0_00                  ;$06C2 |
-    bmi port0_running_out_069E              ;$06C4 |\ branch if Time is running out is incoming
-    bne port0_incoming_06D2                 ;$06C6 |/ branch if some SFX is incoming
+    bmi .running_out_069E                   ;$06C4 |\ branch if Time is running out is incoming
+    bne .port0_incoming_06D2                ;$06C6 |/ branch if some SFX is incoming
 .not_incoming_06C8                          ;      |
     mov a, PauseTimer_0382                  ;$06C8 |
-    bne decrement_pause_timer_071A          ;$06CB |
+    bne .port0_set_sfx_pointer_071A         ;$06CB |
     mov.b a, SpcOutBuf0_04                  ;$06CD |
-    bne port0_handle_buf_sfx_074D           ;$06CF |
-return_06D1:
+    bne .port0_handle_buf_sfx_074D          ;$06CF |
+.return_06D1
     ret
 
-port0_incoming_06D2:
+.port0_incoming_06D2
     mov.b SpcOutBuf0_04, a
     mov a, SpcPauseState_0388               ;$06D4 |
-    beq .spc_not_paused_06F7                ;$06D7 |
-    mov a, #$00                             ;$06D9 |
-    mov SpcPauseState_0388, a               ;$06DB |
-    mov a, $0389                            ;$06DE |
-    bne .CODE_06E7                          ;$06E1 |
-    mov a, #$20                             ;$06E3 |
-    bra .CODE_06F2                          ;$06E5 |
+    beq ..spc_not_paused_06F7               ;$06D7 |\
+    mov a, #$00                             ;$06D9 ||
+    mov SpcPauseState_0388, a               ;$06DB ||
+    mov a, $0389                            ;$06DE ||
+    bne ..CODE_06E7                         ;$06E1 ||\
+    mov a, #$20                             ;$06E3 |||
+    bra ..CODE_06F2                         ;$06E5 ||/
 
-.CODE_06E7
+..CODE_06E7
     mov a, #$16
     mov $62, a                              ;$06E9 |
     mov $64, a                              ;$06EB |
     call rout_0EEB                          ;$06ED |
     mov a, #$00                             ;$06F0 |
-.CODE_06F2
+..CODE_06F2
     mov y, #$6C
     call write_DSP_0697                     ;$06F4 | FLG ($6C) <- $00
-.spc_not_paused_06F7
+..spc_not_paused_06F7
     mov a, #$02
     mov PauseTimer_0382, a                  ;$06F9 |
     cmp.b SpcOutBuf0_04, #!SFXPause_11      ;$06FC |
@@ -307,20 +310,20 @@ port0_incoming_06D2:
     mov $0308, a                            ;$0716 |
     ret                                     ;$0719 |
 
-decrement_pause_timer_071A:
+.port0_set_sfx_pointer_071A:
     dec PauseTimer_0382
-    bne return_06D1                         ;$071D |
-CODE_071F:
+    bne .return_06D1                        ;$071D |
+.handle_port0_FF_data_071F
     mov.b a, SpcOutBuf0_04
     asl a                                   ;$0721 |
     mov y, a                                ;$0722 |
     mov a, $5681+y                          ;$0723 |
-    mov $18, a                              ;$0726 |
+    mov.b Port0Ptr_18, a                    ;$0726 |
     mov a, $5682+y                          ;$0728 |
     mov $19, a                              ;$072B |
-    bra CODE_0754                           ;$072D |
+    bra .CODE_0754                          ;$072D |
 
-CODE_072F:
+.CODE_072F
     cmp.b SpcOutBuf0_04, #!SFXPause_11
     bne +                                   ;$0732 |\
     mov a, #$60                             ;$0734 ||
@@ -335,102 +338,102 @@ CODE_072F:
     jmp CODE_0D4B                           ;$0749 |/
 +   ret                                     ;$074C |
 
-port0_handle_buf_sfx_074D:
+.port0_handle_buf_sfx_074D
     dec $0380
-    bne CODE_07A6                           ;$0750 |
-CODE_0752:
-    incw $18
-CODE_0754:
+    bne .port0_paused_07A6                  ;$0750 |
+.advance_pointer_0752
+    incw.b Port0Ptr_18
+.CODE_0754
     mov x, #$00
-    mov a, ($18+x)                          ;$0756 |
-    beq CODE_072F                           ;$0758 |
-    bmi .CODE_0786                          ;$075A |
+    mov.b a, (Port0Ptr_18+x)                ;$0756 |
+    beq .CODE_072F                          ;$0758 |
+    bmi .handle_port0_data_0786             ;$075A |
     mov $0381, a                            ;$075C |
-    incw $18                                ;$075F |
-    mov a, ($18+x)                          ;$0761 |
+    incw.b Port0Ptr_18                      ;$075F |
+    mov.b a, (Port0Ptr_18+x)                ;$0761 |
     mov $10, a                              ;$0763 |
-    bmi .CODE_0786                          ;$0765 |
+    bmi .handle_port0_data_0786             ;$0765 |
     mov y, #$40                             ;$0767 |
     call write_DSP_0697                     ;$0769 | voice 4 left volume ($40) <- $10
-    incw $18                                ;$076C |
-    mov a, ($18+x)                          ;$076E |
-    bpl .CODE_077D                          ;$0770 |
+    incw.b Port0Ptr_18                      ;$076C |
+    mov.b a, (Port0Ptr_18+x)                ;$076E |
+    bpl .next_byte_077D                     ;$0770 |
     mov x, a                                ;$0772 |
     mov a, $10                              ;$0773 |
     mov y, #$41                             ;$0775 |
     call write_DSP_0697                     ;$0777 | voice 4 right volume ($41) <- $10
     mov a, x                                ;$077A |
-    bra .CODE_0786                          ;$077B |
+    bra .handle_port0_data_0786             ;$077B |
 
-.CODE_077D
+.next_byte_077D
     mov y, #$41
     call write_DSP_0697                     ;$077F | voice 4 right volume ($41) <- ($18+x)
-    incw $18                                ;$0782 |
-    mov a, ($18+x)                          ;$0784 |
-.CODE_0786
+    incw.b Port0Ptr_18                      ;$0782 |
+    mov.b a, (Port0Ptr_18+x)                ;$0784 |
+.handle_port0_data_0786
     cmp a, #$DA
-    beq CODE_07F3                           ;$0788 |
-    cmp a, #$DD                             ;$078A |
-    beq CODE_07C2                           ;$078C |
-    cmp a, #$EB                             ;$078E |
-    beq CODE_07D5                           ;$0790 |
-    cmp a, #$FF                             ;$0792 |
-    beq CODE_071F                           ;$0794 |
-    mov x, #$08                             ;$0796 |
+    beq .handle_port0_DA_data_07F3          ;$0788 |\
+    cmp a, #$DD                             ;$078A ||
+    beq .handle_port0_DD_data_07C2          ;$078C ||
+    cmp a, #$EB                             ;$078E ||
+    beq .handle_port0_EB_data_07D5          ;$0790 ||
+    cmp a, #$FF                             ;$0792 ||
+    beq .handle_port0_FF_data_071F          ;$0794 |/
+    mov x, #$08                             ;$0796 | handle most data:
     call rout_05C5                          ;$0798 |
     mov a, #$10                             ;$079B |
     call rout_0D32                          ;$079D |
-CODE_07A0:
+.continue_EB_DD_data_07A0
     mov a, $0381
     mov $0380, a                            ;$07A3 |
-CODE_07A6:
+.port0_paused_07A6
     clr $13.7
     mov x, #$08                             ;$07A8 |
     mov a, $90+x                            ;$07AA |
-    beq .CODE_07B3                          ;$07AC |
-    call rout_09CD                          ;$07AE |
-    bra .return_07C1                        ;$07B1 |
+    beq .no_vo_pitch_slide_07B3             ;$07AC |\
+    call rout_09CD                          ;$07AE ||
+    bra .return_07C1                        ;$07B1 |/
 
-.CODE_07B3
+.no_vo_pitch_slide_07B3
     mov a, #$02
     cmp a, $0380                            ;$07B5 |
-    bne .return_07C1                        ;$07B8 |
-    mov a, #$10                             ;$07BA |
-    mov y, #$5C                             ;$07BC |
-    call write_DSP_0697                     ;$07BE | KOFF ($5C) <- $10
+    bne .return_07C1                        ;$07B8 |\
+    mov a, #$10                             ;$07BA ||
+    mov y, #$5C                             ;$07BC ||
+    call write_DSP_0697                     ;$07BE |/ KOFF ($5C) <- $10
 .return_07C1
     ret
 
-CODE_07C2:
+.handle_port0_DD_data_07C2
     mov x, #$00
-    incw $18                                ;$07C4 |
-    mov a, ($18+x)                          ;$07C6 |
+    incw.b Port0Ptr_18                      ;$07C4 |
+    mov.b a, (Port0Ptr_18+x)                ;$07C6 |
     mov $46, #$08                           ;$07C8 |
     mov x, #$08                             ;$07CB |
     call rout_05C5                          ;$07CD |
     mov a, #$10                             ;$07D0 |
     call rout_0D32                          ;$07D2 |
-CODE_07D5:
+.handle_port0_EB_data_07D5
     mov x, #$00
-    incw $18                                ;$07D7 |
-    mov a, ($18+x)                          ;$07D9 |
+    incw.b Port0Ptr_18                      ;$07D7 |
+    mov.b a, (Port0Ptr_18+x)                ;$07D9 |
     mov $99, a                              ;$07DB |
-    incw $18                                ;$07DD |
-    mov a, ($18+x)                          ;$07DF |
+    incw.b Port0Ptr_18                      ;$07DD |
+    mov.b a, (Port0Ptr_18+x)                ;$07DF |
     mov $98, a                              ;$07E1 |
     push a                                  ;$07E3 |
-    incw $18                                ;$07E4 |
-    mov a, ($18+x)                          ;$07E6 |
+    incw.b Port0Ptr_18                      ;$07E4 |
+    mov.b a, (Port0Ptr_18+x)                ;$07E6 |
     pop y                                   ;$07E8 |
     mov $46, #$08                           ;$07E9 |
     mov x, #$08                             ;$07EC |
     call rout_0F5D                          ;$07EE |
-    bra CODE_07A0                           ;$07F1 |
+    bra .continue_EB_DD_data_07A0           ;$07F1 |
 
-CODE_07F3:
+.handle_port0_DA_data_07F3
     mov x, #$00
-    incw $18                                ;$07F5 |
-    mov a, ($18+x)                          ;$07F7 |
+    incw.b Port0Ptr_18                      ;$07F5 |
+    mov.b a, (Port0Ptr_18+x)                ;$07F7 |
     mov y, #$09                             ;$07F9 |
     mul ya                                  ;$07FB |
     mov x, a                                ;$07FC |
@@ -443,7 +446,7 @@ CODE_07F3:
     dbnz $12, -                             ;$080A |/
     mov a, $5570+x                          ;$080D |
     mov $0218, a                            ;$0810 |
-    jmp CODE_0752                           ;$0813 |
+    jmp .advance_pointer_0752               ;$0813 |
 
 process_pending_port3_cmd_0816:
     cmp.b SpcOutBuf3_07, #!SFXPowRunOut_24

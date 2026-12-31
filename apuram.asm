@@ -25,7 +25,7 @@ Port3Delay_0D: skip 1
 
 skip 8
 PitchValue_16: skip 2
-Sfx1DF9Ptr_18: skip 2
+Port0Ptr_18: skip 2
 Port3Ptr_1A: skip 2
 skip 1
 ChannelsMuted_1D: skip 1
