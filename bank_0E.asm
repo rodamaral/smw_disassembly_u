@@ -459,7 +459,7 @@ process_pending_port3_cmd_0816:
 +   mov a, $0D                              ;$082E |
     bne .CODE_084B                          ;$0830 |
     mov.b a, SpcOutBuf3_07                  ;$0832 |
-    bne CODE_0876                           ;$0834 |
+    bne port3_handle_buf_sfx_0876           ;$0834 |
 .return_0836
     ret
 
@@ -499,7 +499,7 @@ CODE_085E:
 .CODE_0875
     ret
 
-CODE_0876:
+port3_handle_buf_sfx_0876:
     dec $0384
     bne CODE_08D3                           ;$0879 |
 CODE_087B:
@@ -508,12 +508,12 @@ CODE_087D:
     mov x, #$00
     mov a, ($1A+x)                          ;$087F |
     beq CODE_085E                           ;$0881 |
-    bmi CODE_08AF                           ;$0883 |
+    bmi .CODE_08AF                          ;$0883 |
     mov $0385, a                            ;$0885 |
     incw $1A                                ;$0888 |
     mov a, ($1A+x)                          ;$088A |
     mov $10, a                              ;$088C |
-    bmi CODE_08AF                           ;$088E |
+    bmi .CODE_08AF                          ;$088E |
     mov y, #$60                             ;$0890 |
     call write_DSP_0697                     ;$0892 | voice 6 left volume ($60) <- ($1A+x)
     incw $1A                                ;$0895 |
@@ -524,14 +524,14 @@ CODE_087D:
     mov y, #$61                             ;$089E |
     call write_DSP_0697                     ;$08A0 | voice 6 right volume ($61) <- $10
     mov a, x                                ;$08A3 |
-    bra CODE_08AF                           ;$08A4 |
+    bra .CODE_08AF                          ;$08A4 |
 
 .CODE_08A6
     mov y, #$61
     call write_DSP_0697                     ;$08A8 | voice 6 right volume ($61) <- ($1A+x)
     incw $1A                                ;$08AB |
     mov a, ($1A+x)                          ;$08AD |
-CODE_08AF:
+.CODE_08AF
     cmp a, #$DA
     beq CODE_0920                           ;$08B1 |
     cmp a, #$DD                             ;$08B3 |
@@ -539,11 +539,11 @@ CODE_08AF:
     cmp a, #$EB                             ;$08B7 |
     beq CODE_0902                           ;$08B9 |
     cmp a, #$FF                             ;$08BB |
-    bne CODE_08C3                           ;$08BD |
+    bne .CODE_08C3                          ;$08BD |
     decw $1A                                ;$08BF |
     bra CODE_087D                           ;$08C1 |
 
-CODE_08C3:
+.CODE_08C3
     mov x, #$0C
     call rout_05C5                          ;$08C5 |
     mov a, #$40                             ;$08C8 |
@@ -555,18 +555,18 @@ CODE_08D3:
     clr $13.7
     mov x, #$0C                             ;$08D5 |
     mov a, $90+x                            ;$08D7 |
-    beq CODE_08E0                           ;$08D9 |
+    beq .CODE_08E0                          ;$08D9 |
     call rout_09CD                          ;$08DB |
-    bra CODE_08EE                           ;$08DE |
+    bra .CODE_08EE                          ;$08DE |
 
-CODE_08E0:
+.CODE_08E0
     mov a, #$02
     cmp a, $0384                            ;$08E2 |
-    bne CODE_08EE                           ;$08E5 |
+    bne .CODE_08EE                          ;$08E5 |
     mov a, #$40                             ;$08E7 |
     mov y, #$5C                             ;$08E9 |
     call write_DSP_0697                     ;$08EB | KOFF ($5C) <- $40
-CODE_08EE:
+.CODE_08EE
     ret
 
 CODE_08EF:
@@ -600,26 +600,26 @@ CODE_0920:
     mov $2F, a                              ;$0922 |
     mov y, #$3D                             ;$0924 |
     call write_DSP_0697                     ;$0926 | NON ($3D) <- $00
-CODE_0929:
+.CODE_0929
     mov x, #$00
     incw $1A                                ;$092B |
     mov a, ($1A+x)                          ;$092D |
-    bmi CODE_094E                           ;$092F |
+    bmi .CODE_094E                          ;$092F |
     mov y, #$09                             ;$0931 |
     mul ya                                  ;$0933 |
     mov x, a                                ;$0934 |
     mov y, #$60                             ;$0935 |
     mov $12, #$08                           ;$0937 |
-CODE_093A:
+.CODE_093A
     mov a, $5570+x
     call write_DSP_0697                     ;$093D | voice DSP registers $60-$67 <- $5570+x
     inc x                                   ;$0940 |
     inc y                                   ;$0941 |
-    dbnz $12, CODE_093A                     ;$0942 |
+    dbnz $12, .CODE_093A                    ;$0942 |
     mov a, $5570+x                          ;$0945 |
     mov $021C, a                            ;$0948 |
     jmp CODE_087B                           ;$094B |
-CODE_094E:
+.CODE_094E
     and a, #$1F
     mov $2E, a                              ;$0950 |
     mov y, #$6C                             ;$0952 |
@@ -628,7 +628,7 @@ CODE_094E:
     mov $2F, a                              ;$0959 |
     mov y, #$3D                             ;$095B |
     call write_DSP_0697                     ;$095D | NON ($3D) <- $40
-    bra CODE_0929                           ;$0960 |
+    bra .CODE_0929                          ;$0960 |
 
 rout_0962:
     mov y, #$09
@@ -636,12 +636,11 @@ rout_0962:
     mov x, a                                ;$0965 |
     mov y, #$50                             ;$0966 |
     mov $12, #$08                           ;$0968 |
-CODE_096B:
-    mov a, $5570+x
-    call write_DSP_0697                     ;$096E | voice DSP registers $50-$57 <- $5570+x
-    inc x                                   ;$0971 |
-    inc y                                   ;$0972 |
-    dbnz $12, CODE_096B                     ;$0973 |
+-   mov a, $5570+x                          ;$096B |\
+    call write_DSP_0697                     ;$096E || voice DSP registers $50-$57 <- $5570+x
+    inc x                                   ;$0971 ||
+    inc y                                   ;$0972 ||
+    dbnz $12, -                             ;$0973 |/
     mov a, $5570+x                          ;$0976 |
     mov $021A, a                            ;$0979 |
     ret                                     ;$097C |
@@ -895,19 +894,19 @@ CODE_0B33:
 incoming_music_0B40:
     setc
     cmp a, #$16                             ;$0B41 |
-    beq CODE_0B55                           ;$0B43 |
+    beq .CODE_0B55                          ;$0B43 |
     cmp a, #$10                             ;$0B45 |
-    beq CODE_0B55                           ;$0B47 |
+    beq .CODE_0B55                          ;$0B47 |
     cmp a, #$0F                             ;$0B49 |
-    beq CODE_0B55                           ;$0B4B |
+    beq .CODE_0B55                          ;$0B4B |
     cmp a, #$09                             ;$0B4D |
-    bcc CODE_0B5A                           ;$0B4F |
+    bcc .CODE_0B5A                          ;$0B4F |
     cmp a, #$0D                             ;$0B51 |
-    bcs CODE_0B5A                           ;$0B53 |
-CODE_0B55:
+    bcs .CODE_0B5A                          ;$0B53 |
+.CODE_0B55
     mov y, #$00
     mov $0387, y                            ;$0B57 |
-CODE_0B5A:
+.CODE_0B5A
     mov.b SpcOutBuf2_06, a
     mov $0C, #$02                           ;$0B5C |
     asl a                                   ;$0B5F |
@@ -917,7 +916,7 @@ CODE_0B5A:
     mov a, $135F+y                          ;$0B66 |
     mov $41, a                              ;$0B69 |
     mov x, #$0E                             ;$0B6B |
-CODE_0B6D:
+.CODE_0B6D
     mov a, #$0A
     mov $0281+x, a                          ;$0B6F |
     mov a, #$FF                             ;$0B72 |
@@ -932,7 +931,7 @@ CODE_0B6D:
     mov $C1+x, a                            ;$0B86 |
     dec x                                   ;$0B88 |
     dec x                                   ;$0B89 |
-    bpl CODE_0B6D                           ;$0B8A |
+    bpl .CODE_0B6D                          ;$0B8A |
     mov $58, a                              ;$0B8C |
     mov $60, a                              ;$0B8E |
     mov $52, a                              ;$0B90 |
@@ -940,9 +939,9 @@ CODE_0B6D:
     mov $57, #$C0                           ;$0B94 |
     mov $51, #$36                           ;$0B97 |
     mov y, #$20                             ;$0B9A |
-CODE_0B9C:
+.CODE_0B9C
     mov $02FF+y, a
-    dbnz y, CODE_0B9C                       ;$0B9F |
+    dbnz y, .CODE_0B9C                      ;$0B9F |
     bra CODE_0BA5                           ;$0BA1 |
 
 CODE_0BA3:
@@ -966,9 +965,9 @@ incoming_music_fade_0BAE:
 
 process_pending_port2_cmd_0BC0:
     mov.b a, SpcOutBuf2_06                  ;$0BC0 |\
-    beq .CODE_0BDE                          ;$0BC2 |/
+    beq .CODE_0BDE                          ;$0BC2 |/ branch if no music was playing
     cmp a, #!MusicCaveDrums_06              ;$0BC4 |
-    beq +                                   ;$0BC6 |\
+    beq +                                   ;$0BC6 |\ skip if playing 06 (TODO: not sure if level or OW)
     and a, #$FC                             ;$0BC8 || test for musics 01..03
     bne .CODE_0BDC                          ;$0BCA |/
 +   mov a, $0386                            ;$0BCC |
@@ -988,11 +987,11 @@ process_pending_port2_cmd_0BC0:
     jmp incoming_music_0B40                 ;$0BE4 |
 
 no_incoming_music_0BE7:
-    mov a, $0C
-    bne CODE_0BFE                           ;$0BE9 |
-    mov.b a, SpcOutBuf2_06                  ;$0BEB |
-    bne CODE_0C46                           ;$0BED |
-CODE_0BEF:
+    mov a, $0C                              ;$0BE7 |\
+    bne CODE_0BFE                           ;$0BE9 |/
+    mov.b a, SpcOutBuf2_06                  ;$0BEB |\
+    bne keep_old_music_0C46                 ;$0BED |/
+return_0BEF:
     ret
 
 rout_0BF0:
@@ -1007,7 +1006,7 @@ rout_0BF0:
     ret                                     ;$0BFD |
 
 CODE_0BFE:
-    dbnz $0C, CODE_0BEF
+    dbnz $0C, return_0BEF
 CODE_0C01:
     call rout_0BF0
     movw $16, ya                            ;$0C04 |
@@ -1016,41 +1015,37 @@ CODE_0C01:
     mov a, $16                              ;$0C09 |
     beq CODE_0BA3                           ;$0C0B |
     dec.b MusicLoopCounter_42               ;$0C0D |
-    beq .CODE_0C1C                          ;$0C0F |
-    bpl .CODE_0C15                          ;$0C11 |
-    mov.b MusicLoopCounter_42, a            ;$0C13 |
-.CODE_0C15
-    call rout_0BF0
-    movw $40, ya                            ;$0C18 |
-    bra CODE_0C01                           ;$0C1A |
+    beq .CODE_0C1C                          ;$0C0F |\
+    bpl +                                   ;$0C11 ||\
+    mov.b MusicLoopCounter_42, a            ;$0C13 ||/
++   call rout_0BF0                          ;$0C15 ||
+    movw $40, ya                            ;$0C18 ||
+    bra CODE_0C01                           ;$0C1A |/
 
 .CODE_0C1C
     incw $40
     incw $40                                ;$0C1E |
     bra CODE_0C01                           ;$0C20 |
 .CODE_0C22
-    mov y, #$0F
-..CODE_0C24
-    mov a, ($16)+y
-    mov $0030+y, a                          ;$0C26 |
-    dec y                                   ;$0C29 |
-    bpl ..CODE_0C24                         ;$0C2A |
+    mov y, #$0F                             ;$0C22 |
+-   mov a, ($16)+y                          ;$0C24 |\
+    mov $0030+y, a                          ;$0C26 ||
+    dec y                                   ;$0C29 ||
+    bpl -                                   ;$0C2A |/
     mov x, #$0E                             ;$0C2C |
     mov.b CurrentChannel_48, #$80           ;$0C2E |
-..CODE_0C31
-    mov a, $31+x
-    beq ..CODE_0C40                         ;$0C33 |
-    mov a, #$01                             ;$0C35 |
-    mov $70+x, a                            ;$0C37 |
-    mov a, $C1+x                            ;$0C39 |
-    bne ..CODE_0C40                         ;$0C3B |
-    call rout_0D4A                          ;$0C3D |
-..CODE_0C40
-    lsr $48
-    dec x                                   ;$0C42 |
-    dec x                                   ;$0C43 |
-    bpl ..CODE_0C31                         ;$0C44 |
-CODE_0C46:
+-   mov a, $31+x                            ;$0C31 |\
+    beq +                                   ;$0C33 ||\
+    mov a, #$01                             ;$0C35 |||
+    mov $70+x, a                            ;$0C37 |||
+    mov a, $C1+x                            ;$0C39 |||
+    bne +                                   ;$0C3B |||
+    call rout_0D4A                          ;$0C3D ||/
++   lsr $48                                 ;$0C40 ||
+    dec x                                   ;$0C42 ||
+    dec x                                   ;$0C43 ||
+    bpl -                                   ;$0C44 |/
+keep_old_music_0C46:
     mov x, #$00
     mov $47, x                              ;$0C48 |
     mov.b CurrentChannel_48, #$01           ;$0C4A |
@@ -1237,7 +1232,7 @@ rout_0D56:
     mov y, #$3D                             ;$0D70 ||
     call write_DSP_0697                     ;$0D72 || NON ($3D) <- $2F & ~CurrentChannel_48
     mov y, #$00                             ;$0D75 ||
--    mov a, ($14)+y                         ;$0D77 ||\
+-   mov a, ($14)+y                          ;$0D77 ||\
     mov.w HwDspAddress_00F2, x              ;$0D79 |||
     mov.w HwDspData_00F3, a                 ;$0D7C |||
     inc x                                   ;$0D7F |||
