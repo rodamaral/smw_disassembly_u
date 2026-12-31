@@ -454,18 +454,18 @@ process_pending_port3_cmd_0816:
     beq +                                   ;$0823 ||
     cmp.b SpcOutBuf3_07, #!SFX1Up_05        ;$0825 ||
     beq +                                   ;$0828 ||
-++  mov.b a, SpcInEdge3_03                  ;$082A ||
-    bne .CODE_0837                          ;$082C |/
-+   mov a, $0D                              ;$082E |
-    bne .CODE_084B                          ;$0830 |
-    mov.b a, SpcOutBuf3_07                  ;$0832 |
-    bne port3_handle_buf_sfx_0876           ;$0834 |
-.return_0836
-    ret
+++  mov.b a, SpcInEdge3_03                  ;$082A || check input edge
+    bne .accept_most_incoming_0837          ;$082C |/ and branch if SFX is incoming
++   mov.b a, Port3Delay_0D                  ;$082E | if was playing $24, $1D or $05
+    bne .port3_set_sfx_pointer_084B         ;$0830 |\
+    mov.b a, SpcOutBuf3_07                  ;$0832 || 
+    bne .port3_handle_buf_sfx_0876          ;$0834 ||
+.return_0836                                ;      ||
+    ret                                     ;$0836 |/
 
-.CODE_0837
+.accept_most_incoming_0837
     mov.b SpcOutBuf3_07, a
-    mov $0D, #$02                           ;$0839 |
+    mov.b Port3Delay_0D, #$02               ;$0839 | $0D: 02
     mov a, #$40                             ;$083C |
     mov y, #$5C                             ;$083E |
     call write_DSP_0697                     ;$0840 | KOFF ($5C) <- $40
@@ -474,18 +474,18 @@ process_pending_port3_cmd_0816:
     mov $030C, a                            ;$0847 |
     ret                                     ;$084A |
 
-.CODE_084B
-    dbnz $0D, .return_0836
-    mov.b a, SpcOutBuf3_07                  ;$084E |
-    asl a                                   ;$0850 |
+.port3_set_sfx_pointer_084B
+    dbnz.b Port3Delay_0D, .return_0836      ;$084B | return if delay is active
+    mov.b a, SpcOutBuf3_07                  ;$084E | if delay decremented to zero,
+    asl a                                   ;$0850 | set port3 data pointer according to SpcOutBuf3_07
     mov y, a                                ;$0851 |
     mov a, $5619+y                          ;$0852 |
-    mov $1A, a                              ;$0855 |
+    mov.b Port3Ptr_1A, a                    ;$0855 |
     mov a, $561A+y                          ;$0857 |
-    mov $1B, a                              ;$085A |
-    bra CODE_087D                           ;$085C |
+    mov.b Port3Ptr_1A+1, a                  ;$085A | $1B
+    bra .handle_port3_pointer_087D          ;$085C |
 
-CODE_085E:
+.port3_mute_buf_085E
     mov.b SpcOutBuf3_07, #$00
     clr.b ChannelsMuted_1D.6                ;$0861 |
     mov a, #$00                             ;$0863 |
@@ -494,141 +494,137 @@ CODE_085E:
     call write_DSP_0697                     ;$0869 | NON ($3D) <- $00
     mov x, #$0C                             ;$086C |
     mov a, $CD                              ;$086E |
-    beq .CODE_0875                          ;$0870 |
-    jmp CODE_0D4B                           ;$0872 |
-.CODE_0875
-    ret
+    beq +                                   ;$0870 |\
+    jmp CODE_0D4B                           ;$0872 |/
++   ret                                     ;$0875 |
 
-port3_handle_buf_sfx_0876:
-    dec $0384
-    bne CODE_08D3                           ;$0879 |
-CODE_087B:
-    incw.b $1A
-CODE_087D:
+.port3_handle_buf_sfx_0876
+    dec Port3PauseTimer_0384
+    bne .port3_paused_08D3                  ;$0879 |
+.advance_pointer_087B
+    incw.b Port3Ptr_1A
+.handle_port3_pointer_087D
     mov x, #$00
-    mov a, ($1A+x)                          ;$087F |
-    beq CODE_085E                           ;$0881 |
-    bmi .CODE_08AF                          ;$0883 |
+    mov.b a, (Port3Ptr_1A+x)                ;$087F |\
+    beq .port3_mute_buf_085E                ;$0881 ||
+    bmi .handle_port3_data_08AF             ;$0883 |/
     mov $0385, a                            ;$0885 |
-    incw $1A                                ;$0888 |
-    mov a, ($1A+x)                          ;$088A |
-    mov $10, a                              ;$088C |
-    bmi .CODE_08AF                          ;$088E |
+    incw.b Port3Ptr_1A                      ;$0888 |
+    mov.b a, (Port3Ptr_1A+x)                ;$088A |
+    mov $10, a                              ;$088C |\
+    bmi .handle_port3_data_08AF             ;$088E |/
     mov y, #$60                             ;$0890 |
     call write_DSP_0697                     ;$0892 | voice 6 left volume ($60) <- ($1A+x)
-    incw $1A                                ;$0895 |
-    mov a, ($1A+x)                          ;$0897 |
-    bpl .CODE_08A6                          ;$0899 |
-    mov x, a                                ;$089B |
-    mov a, $10                              ;$089C |
-    mov y, #$61                             ;$089E |
-    call write_DSP_0697                     ;$08A0 | voice 6 right volume ($61) <- $10
-    mov a, x                                ;$08A3 |
-    bra .CODE_08AF                          ;$08A4 |
+    incw.b Port3Ptr_1A                      ;$0895 |
+    mov.b a, (Port3Ptr_1A+x)                ;$0897 |
+    bpl .read_next_byte_08A6                ;$0899 |\
+    mov x, a                                ;$089B ||
+    mov a, $10                              ;$089C ||
+    mov y, #$61                             ;$089E ||
+    call write_DSP_0697                     ;$08A0 || voice 6 right volume ($61) <- $10
+    mov a, x                                ;$08A3 ||
+    bra .handle_port3_data_08AF             ;$08A4 |/
 
-.CODE_08A6
+.read_next_byte_08A6
     mov y, #$61
     call write_DSP_0697                     ;$08A8 | voice 6 right volume ($61) <- ($1A+x)
-    incw $1A                                ;$08AB |
-    mov a, ($1A+x)                          ;$08AD |
-.CODE_08AF
+    incw.b Port3Ptr_1A                      ;$08AB |
+    mov.b a, (Port3Ptr_1A+x)                ;$08AD |
+.handle_port3_data_08AF
     cmp a, #$DA
-    beq CODE_0920                           ;$08B1 |
+    beq .handle_port3_DA_data_0920          ;$08B1 |
     cmp a, #$DD                             ;$08B3 |
-    beq CODE_08EF                           ;$08B5 |
+    beq .handle_port3_DD_data_08EF          ;$08B5 |
     cmp a, #$EB                             ;$08B7 |
-    beq CODE_0902                           ;$08B9 |
+    beq .handle_port3_EB_data_0902          ;$08B9 |
     cmp a, #$FF                             ;$08BB |
-    bne .CODE_08C3                          ;$08BD |
-    decw $1A                                ;$08BF |
-    bra CODE_087D                           ;$08C1 |
+    bne .handle_port3_most_data_08C3        ;$08BD |\ branch if not end of data? (TODO)
+    decw.b Port3Ptr_1A                      ;$08BF || handle #$EF
+    bra .handle_port3_pointer_087D          ;$08C1 |/
 
-.CODE_08C3
+.handle_port3_most_data_08C3
     mov x, #$0C
     call rout_05C5                          ;$08C5 |
     mov a, #$40                             ;$08C8 |
     call rout_0D32                          ;$08CA |
-CODE_08CD:
+.continue_DD_EB_data_08CD
     mov a, $0385
-    mov $0384, a                            ;$08D0 |
-CODE_08D3:
+    mov Port3PauseTimer_0384, a             ;$08D0 |
+.port3_paused_08D3
     clr $13.7
     mov x, #$0C                             ;$08D5 |
     mov a, $90+x                            ;$08D7 |
-    beq .CODE_08E0                          ;$08D9 |
-    call rout_09CD                          ;$08DB |
-    bra .CODE_08EE                          ;$08DE |
+    beq ..no_vo_pitch_slide_08E0            ;$08D9 |\
+    call rout_09CD                          ;$08DB ||
+    bra ..return_08EE                       ;$08DE |/
 
-.CODE_08E0
+..no_vo_pitch_slide_08E0
     mov a, #$02
-    cmp a, $0384                            ;$08E2 |
-    bne .CODE_08EE                          ;$08E5 |
-    mov a, #$40                             ;$08E7 |
-    mov y, #$5C                             ;$08E9 |
-    call write_DSP_0697                     ;$08EB | KOFF ($5C) <- $40
-.CODE_08EE
+    cmp a, Port3PauseTimer_0384             ;$08E2 |
+    bne ..return_08EE                       ;$08E5 |\ return if pause timer is not 02
+    mov a, #$40                             ;$08E7 ||
+    mov y, #$5C                             ;$08E9 ||
+    call write_DSP_0697                     ;$08EB |/ KOFF ($5C) <- $40
+..return_08EE
     ret
 
-CODE_08EF:
+.handle_port3_DD_data_08EF
     mov x, #$00
-    incw $1A                                ;$08F1 |
-    mov a, ($1A+x)                          ;$08F3 |
+    incw.b Port3Ptr_1A                      ;$08F1 |
+    mov.b a, (Port3Ptr_1A+x)                ;$08F3 |
     mov $46, #$0C                           ;$08F5 |
     mov x, #$0C                             ;$08F8 |
     call rout_05C5                          ;$08FA |
     mov a, #$40                             ;$08FD |
     call rout_0D32                          ;$08FF |
-CODE_0902:
+.handle_port3_EB_data_0902
     mov x, #$00
-    incw $1A                                ;$0904 |
-    mov a, ($1A+x)                          ;$0906 |
+    incw.b Port3Ptr_1A                      ;$0904 |
+    mov.b a, (Port3Ptr_1A+x)                ;$0906 |
     mov $9D, a                              ;$0908 |
-    incw $1A                                ;$090A |
-    mov a, ($1A+x)                          ;$090C |
+    incw.b Port3Ptr_1A                      ;$090A |
+    mov.b a, (Port3Ptr_1A+x)                ;$090C |
     mov $9C, a                              ;$090E |
     push a                                  ;$0910 |
-    incw $1A                                ;$0911 |
-    mov a, ($1A+x)                          ;$0913 |
+    incw.b Port3Ptr_1A                      ;$0911 |
+    mov.b a, (Port3Ptr_1A+x)                ;$0913 |
     pop y                                   ;$0915 |
     mov $46, #$0C                           ;$0916 |
     mov x, #$0C                             ;$0919 |
     call rout_0F5D                          ;$091B |
-    bra CODE_08CD                           ;$091E |
+    bra .continue_DD_EB_data_08CD           ;$091E |
 
-CODE_0920:
+.handle_port3_DA_data_0920
     mov a, #$00
     mov $2F, a                              ;$0922 |
     mov y, #$3D                             ;$0924 |
     call write_DSP_0697                     ;$0926 | NON ($3D) <- $00
-.CODE_0929
-    mov x, #$00
-    incw $1A                                ;$092B |
-    mov a, ($1A+x)                          ;$092D |
-    bmi .CODE_094E                          ;$092F |
-    mov y, #$09                             ;$0931 |
-    mul ya                                  ;$0933 |
-    mov x, a                                ;$0934 |
-    mov y, #$60                             ;$0935 |
-    mov $12, #$08                           ;$0937 |
-.CODE_093A
-    mov a, $5570+x
-    call write_DSP_0697                     ;$093D | voice DSP registers $60-$67 <- $5570+x
-    inc x                                   ;$0940 |
-    inc y                                   ;$0941 |
-    dbnz $12, .CODE_093A                    ;$0942 |
-    mov a, $5570+x                          ;$0945 |
-    mov $021C, a                            ;$0948 |
-    jmp CODE_087B                           ;$094B |
-.CODE_094E
-    and a, #$1F
-    mov $2E, a                              ;$0950 |
-    mov y, #$6C                             ;$0952 |
-    call write_DSP_0697                     ;$0954 | FLG ($6C) <- A & $1F
-    mov a, #$40                             ;$0957 |
-    mov $2F, a                              ;$0959 |
-    mov y, #$3D                             ;$095B |
-    call write_DSP_0697                     ;$095D | NON ($3D) <- $40
-    bra .CODE_0929                          ;$0960 |
+--  mov x, #$00                             ;$0929 |\
+    incw.b Port3Ptr_1A                      ;$092B ||
+    mov.b a, (Port3Ptr_1A+x)                ;$092D ||
+    bmi +                                   ;$092F ||\
+    mov y, #$09                             ;$0931 |||
+    mul ya                                  ;$0933 |||
+    mov x, a                                ;$0934 |||
+    mov y, #$60                             ;$0935 |||
+    mov $12, #$08                           ;$0937 |||
+-   mov a, $5570+x                          ;$093A |||\
+    call write_DSP_0697                     ;$093D |||| voice DSP registers $60-$67 <- $5570+x
+    inc x                                   ;$0940 ||||
+    inc y                                   ;$0941 ||||
+    dbnz $12, -                             ;$0942 |||/
+    mov a, $5570+x                          ;$0945 |||
+    mov $021C, a                            ;$0948 |||
+    jmp .advance_pointer_087B               ;$094B ||/
++   and a, #$1F                             ;$094E ||
+    mov $2E, a                              ;$0950 ||
+    mov y, #$6C                             ;$0952 ||
+    call write_DSP_0697                     ;$0954 || FLG ($6C) <- A & $1F
+    mov a, #$40                             ;$0957 ||
+    mov $2F, a                              ;$0959 ||
+    mov y, #$3D                             ;$095B ||
+    call write_DSP_0697                     ;$095D || NON ($3D) <- $40
+    bra --                                  ;$0960 |/
 
 rout_0962:
     mov y, #$09

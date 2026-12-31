@@ -20,10 +20,13 @@ SpcOutBuf3_07: skip 1
 ; Most recent input values sampled from SPC I/O ports $F4-$F7
 SpcInBuf_08: skip 4
 
-skip 10
+skip 1
+Port3Delay_0D: skip 1
+
+skip 8
 PitchValue_16: skip 2
 Sfx1DF9Ptr_18: skip 2
-Sfx1DFCPtr_1A: skip 2
+Port3Ptr_1A: skip 2
 skip 1
 ChannelsMuted_1D: skip 1
 skip 18
@@ -88,7 +91,9 @@ HwTimerCounter2_00FF: skip 1
 NoteLength_0100: skip 16
 skip 626
 PauseTimer_0382: skip 1 ; TODO
-skip 5
+skip 1
+Port3PauseTimer_0384: skip 1 ; TODO
+skip 3
 SpcPauseState_0388: skip 1
 skip 373
 HotResetA5_04FE: skip 1
