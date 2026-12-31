@@ -63,7 +63,7 @@ main_loop:                                  ;      \
     call process_port0_cmd_06AE             ;$055B || process pending port 0 command state
     mov x, #$00                             ;$055E || select SPC I/O port 0
     call read_write_IO                      ;$0560 ||
-    call process_pending_port1_cmd_09E5     ;$0563 || advance command/control state
+    call process_port1_cmd_09E5             ;$0563 || advance command/control state
     mov x, #$01                             ;$0566 || select SPC I/O port 1
     call read_write_IO                      ;$0568 ||
     call process_pending_port3_cmd_0816     ;$056B || advance port 3 command state
@@ -649,7 +649,7 @@ enable_yoshi_drum_097D:
     cmp a, #!MusicCaveDrums_06              ;$097F |
     beq +                                   ;$0981 |\
     and a, #$FC                             ;$0983 ||
-    bne CODE_0A03                           ;$0985 |/
+    bne process_port1_CODE_0A03             ;$0985 |/
 +   mov a, $0386                            ;$0987 |
     bne CODE_099A                           ;$098A |
     mov a, #$09                             ;$098C |
@@ -660,7 +660,7 @@ disable_yoshi_drum_0995:                    ;      |/
     mov a, #$00                             ;$0995 |
 +   mov $0386, a                            ;$0997 |
 CODE_099A:
-    bra CODE_0A03                           ;$099A |
+    bra process_port1_CODE_0A03             ;$099A |
 
 ; Special value used by the SPC to get ready to download data
 get_ready_to_receive_data_099C:
@@ -698,7 +698,10 @@ rout_09CD:
     mov.b CurrentChannel_48, #$00           ;$09DF |
     jmp CODE_0634                           ;$09E2 |
 
-process_pending_port1_cmd_09E5:
+
+process_port1:                              ;      | port 1 namespace
+
+.cmd_09E5
     mov.b a, SpcInEdge1_01                  ;$09E5 |
     cmp a, #!SFXSpecialSPC_FF               ;$09E7 |\
     beq get_ready_to_receive_data_099C      ;$09E9 |/
@@ -707,29 +710,29 @@ process_pending_port1_cmd_09E5:
     cmp a, #!SFXYoshiDrumOff_03             ;$09EF |\
     beq disable_yoshi_drum_0995             ;$09F1 |/
     cmp a, #!SFXJump_01                     ;$09F3 |\
-    beq process_normal_jump_0A14            ;$09F5 |/
+    beq .process_normal_jump_0A14           ;$09F5 |/
     mov.b a, SpcOutBuf1_05                  ;$09F7 |
     cmp a, #!SFXJump_01                     ;$09F9 |
-    beq CODE_0A03                           ;$09FB |\ skip if a Normal Jump was playing
+    beq .CODE_0A03                          ;$09FB |\ skip if a Normal Jump was playing
     mov.b a, SpcInEdge1_01                  ;$09FD ||
     cmp a, #!SFXGrinder_04                  ;$09FF ||
-    beq port1_incoming_grinder_sfx_0A0E     ;$0A01 |/
-CODE_0A03:
+    beq .incoming_grinder_sfx_0A0E          ;$0A01 |/
+.CODE_0A03
     mov.b a, SpcOutBuf1_05
     cmp a, #!SFXJump_01                     ;$0A05 |
-    beq port1_process_normal_jump_0A51      ;$0A07 |
+    beq .process_normal_jump_0A51           ;$0A07 |
     cmp a, #!SFXGrinder_04                  ;$0A09 |
-    beq port1_handle_grinder_sfx_0A11       ;$0A0B |
-return_0A0D:
+    beq .handle_grinder_sfx_0A11            ;$0A0B |
+.return_0A0D
     ret
 
-port1_incoming_grinder_sfx_0A0E:
+.incoming_grinder_sfx_0A0E
     jmp port1_incoming_grinder_sfx_0ACE
 
-port1_handle_grinder_sfx_0A11:
+.handle_grinder_sfx_0A11
     jmp port1_handle_grinder_sfx_0B08
 
-process_normal_jump_0A14:
+.process_normal_jump_0A14
     mov.b SpcOutBuf1_05, a
     mov a, #$04                             ;$0A16 |
     mov $0383, a                            ;$0A18 |
@@ -743,14 +746,14 @@ process_normal_jump_0A14:
     dbnz y, -                               ;$0A2B |/
     ret                                     ;$0A2D |
 
-CODE_0A2E:
+.CODE_0A2E
     dec $0383
-    bne return_0A0D                         ;$0A31 |
+    bne .return_0A0D                        ;$0A31 |
     mov $1C, #$30                           ;$0A33 |
-    bra CODE_0A68                           ;$0A36 |
-CODE_0A38:
+    bra .CODE_0A68                          ;$0A36 |
+.CODE_0A38
     cmp $1C, #$2A
-    bne CODE_0A99                           ;$0A3B |
+    bne .CODE_0A99                          ;$0A3B |
     mov $46, #$0E                           ;$0A3D |
     mov x, #$0E                             ;$0A40 |
     mov y, #$00                             ;$0A42 |
@@ -759,22 +762,21 @@ CODE_0A38:
     mov $9E, y                              ;$0A48 |
     mov a, #$B9                             ;$0A4A |
     call rout_0F5D                          ;$0A4C |
-    bra CODE_0A99                           ;$0A4F |
+    bra .CODE_0A99                          ;$0A4F |
 
-port1_process_normal_jump_0A51:
+.process_normal_jump_0A51
     mov a, $0383
-    bne CODE_0A2E                           ;$0A54 |
-    dbnz $1C, CODE_0A38                     ;$0A56 |
+    bne .CODE_0A2E                          ;$0A54 |
+    dbnz $1C, .CODE_0A38                    ;$0A56 |
     mov.b SpcOutBuf1_05, #$00               ;$0A59 |
     clr.b ChannelsMuted_1D.7                ;$0A5C |
     mov x, #$0E                             ;$0A5E |
     mov a, $CF                              ;$0A60 |
-    beq .CODE_0A67                          ;$0A62 |\
+    beq +                                   ;$0A62 |\
     jmp CODE_0D4B                           ;$0A64 |/
-.CODE_0A67
-    ret
++   ret                                     ;$0A67 |
 
-CODE_0A68:
+.CODE_0A68
     call rout_0AB1
     mov a, #$B2                             ;$0A6B |
     mov $46, #$0E                           ;$0A6D |
@@ -796,20 +798,18 @@ CODE_0A68:
     call write_DSP_0697                     ;$0A91 | voice 7 right volume ($71) <- $38
     mov a, #$80                             ;$0A94 |
     call rout_0D32                          ;$0A96 |
-CODE_0A99:
+.CODE_0A99
     mov a, #$02
-    cbne $1C, .CODE_0AA5                    ;$0A9B |
-    mov a, #$80                             ;$0A9E |
-    mov y, #$5C                             ;$0AA0 |
-    call write_DSP_0697                     ;$0AA2 | KOFF ($5C) <- $80
-.CODE_0AA5
-    clr $13.7
+    cbne $1C, +                             ;$0A9B |\
+    mov a, #$80                             ;$0A9E ||
+    mov y, #$5C                             ;$0AA0 ||
+    call write_DSP_0697                     ;$0AA2 |/ KOFF ($5C) <- $80
++   clr $13.7                               ;$0AA5 |
     mov a, $9E                              ;$0AA7 |
-    beq .CODE_0AB0                          ;$0AA9 |
-    mov x, #$0E                             ;$0AAB |
-    call rout_09CD                          ;$0AAD |
-.CODE_0AB0
-    ret
+    beq +                                   ;$0AA9 |\
+    mov x, #$0E                             ;$0AAB ||
+    call rout_09CD                          ;$0AAD |/
++   ret                                     ;$0AB0 |
 
 rout_0AB1:
     mov a, #$08
