@@ -2783,14 +2783,14 @@ SPCIO3_1DFC: skip 1 ;done
 !SFXCastleBomb_1A = $1A
 !SFXCastleFuse_1B = $1B
 !SFXSPBlkEjection_1C = $1C
-!SFXRunningOutOfTime_1D = $1D
+!SFXRunOutTime_1D = $1D
 !SFXWhistlinChuckWhistle_1E = $1E
 !SFXMountYoshi_1F = $1F
 !SFXLemmyWendyLava_20 = $20
 !SFXYoshiTongue_21 = $21
 !SFXSavePrompt_22 = $22
 !SFXOntoLevelTile_23 = $23
-!SFXPowRunningOut_24 = $24
+!SFXPowRunOut_24 = $24
 !SFXYoshiStompsEnemy_25 = $25
 !SFXSwooper_26 = $26
 !SFXPodoboo_27 = $27

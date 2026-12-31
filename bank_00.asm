@@ -7303,7 +7303,7 @@ timers_and_animation_00C47E:
     BEQ +                                   ;$00C551 |
     CPY.b #$1E                              ;$00C553 |
     BNE +                                   ;$00C555 |
-    LDA.b #!SFXPowRunningOut_24             ;$00C557 |
+    LDA.b #!SFXPowRunOut_24                 ;$00C557 |
     STA.w SPCIO3_1DFC                       ;$00C559 | P-Switch time running out
 +   LDX.b #$06                              ;$00C55C |
 -   LDA.w UnusedTimer_14A8,X                ;$00C55E |

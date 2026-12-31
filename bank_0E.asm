@@ -446,11 +446,11 @@ CODE_07F3:
     jmp CODE_0752                           ;$0813 |
 
 process_pending_port3_cmd_0816:
-    cmp.b SpcOutBuf3_07, #!SFXPowRunningOut_24
+    cmp.b SpcOutBuf3_07, #!SFXPowRunOut_24
     beq +                                   ;$0819 |\
-    cmp.b SpcInEdge3_03, #!SFXPowRunningOut_24 ;$081B ||
+    cmp.b SpcInEdge3_03, #!SFXPowRunOut_24  ;$081B ||
     beq ++                                  ;$081E ||
-    cmp.b SpcOutBuf3_07, #!SFXRunningOutOfTime_1D ;$0820 ||
+    cmp.b SpcOutBuf3_07, #!SFXRunOutTime_1D ;$0820 ||
     beq +                                   ;$0823 ||
     cmp.b SpcOutBuf3_07, #!SFX1Up_05        ;$0825 ||
     beq +                                   ;$0828 ||
