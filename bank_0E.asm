@@ -13,7 +13,7 @@ base $0500
     mov x, #$CF                             ;$0501 |\ Initialize the stack pointer to $01CF
     mov sp, x                               ;$0503 |/
     mov a, #$00                             ;$0504 |\
-    mov $0386, a                            ;$0506 ||
+    mov EnableYoshiDrums_0386, a            ;$0506 ||
     mov $0387, a                            ;$0509 ||
     mov SpcPauseState_0388, a               ;$050C ||
     mov $0389, a                            ;$050F |/
@@ -45,13 +45,13 @@ base $0500
     mov a, #$10                             ;$053B |\ Set timer 0 to 16 ticks
     mov.w HwTimerTarget0_00FA, a            ;$053D |/ Thus, each 16 timer 0 ticks, counter 0 ($FD) will increase
     mov a, #$36                             ;$0540 |\ Initialize tempo
-    mov.b MasterTempo_50+1, a               ;$0542 |/
+    mov.b MasterTempoHigh_51, a             ;$0542 |/
     mov a, #$01                             ;$0544 | Enable timer 0 ($FA)
     mov.w HwSpcControl_00F1, a              ;$0546 /
 
 main_loop:                                  ;      \
     mov.w y, HwTimerCounter0_00FD           ;$0549 |\ read and clear timer 0's counter
-    beq main_loop                           ;$054C |/  wait again when no timer ticks have elapsed
+    beq main_loop                           ;$054C |/ busy waiter for new timer ticks every ~2ms
     push y                                  ;$054E | preserve the elapsed timer count for the tempo step
     mov a, #$38                             ;$054F | scale elapsed timer ticks into fractional audio sub-ticks
     mul ya                                  ;$0551 |
@@ -59,30 +59,31 @@ main_loop:                                  ;      \
     adc.b a, SpcTimer_44                    ;$0553 | add the saved fractional remainder
     mov.b SpcTimer_44, a                    ;$0555 | keep the low byte of the sub-tick accumulator
     bcc +                                   ;$0557 |\ skip this work until the sub-tick accumulator overflows (enter 21,875% of time)
-    inc.b SpcTimer_44+1                     ;$0559 || advance the high byte of the tick counter
-    call process_port0_cmd_06AE             ;$055B || process pending port 0 command state
-    mov x, #$00                             ;$055E || select SPC I/O port 0
+    inc.b SpcTimer_44+1                     ;$0559 || advance the high byte of the tick counter ($45)
+    call process_port0_cmd_06AE             ;$055B ||
+    mov x, #$00                             ;$055E || read new port 0 input
     call read_write_IO                      ;$0560 ||
-    call process_port1_cmd_09E5             ;$0563 || advance command/control state
-    mov x, #$01                             ;$0566 || select SPC I/O port 1
+    call process_port1_cmd_09E5             ;$0563 ||
+    mov x, #$01                             ;$0566 || read new port 1 input
     call read_write_IO                      ;$0568 ||
-    call process_pending_port3_cmd_0816     ;$056B || advance port 3 command state
-    mov x, #$03                             ;$056E || select SPC I/O port 3
+    call process_port3_cmd_0816             ;$056B ||
+    mov x, #$03                             ;$056E || read new port 3 input
     call read_write_IO                      ;$0570 |/
-+   mov.b a, MasterTempo_50+1               ;$0573 | load the tempo scale for the second scheduler
++   mov.b a, MasterTempoHigh_51             ;$0573 | load the tempo scale for the second scheduler
     pop y                                   ;$0575 | restore the elapsed timer count
     mul ya                                  ;$0576 | scale elapsed ticks by the tempo value
     clrc                                    ;$0577 |
-    adc.b a, TemporalFraction_49            ;$0578 | add the saved tempo fraction
-    mov.b TemporalFraction_49, a            ;$057A | keep the new fractional remainder
-    bcc ++                                  ;$057C |\ branch to channel updates when this accumulator does not wrap (enter 21,09375% of time)
+    adc.b a, MusicSchedulerTimer_49         ;$0578 | add the saved tempo fraction
+    mov.b MusicSchedulerTimer_49, a         ;$057A | keep the new fractional remainder
+    bcc .skip_port2_058D                    ;$057C |\ branch to channel updates when this accumulator does not wrap (enter 21,09375% of time)
     mov a, SpcPauseState_0388               ;$057E || check whether port 2 service is gated
     bne +                                   ;$0581 ||\ skip the extra port 2 state update when gated
-    call process_pending_port2_cmd_0BC0     ;$0583 ||/
-+   mov x, #$02                             ;$0586 || select SPC I/O port 2
+    call process_port2_cmd_0BC0             ;$0583 ||/
++   mov x, #$02                             ;$0586 || read new port 2 input
     call read_write_IO                      ;$0588 ||
     bra main_loop                           ;$058B |/ restart
-++  mov.b a, SpcOutBuf2_06                  ;$058D | check whether port 2 has pending output state
+.skip_port2_058D
+    mov.b a, SpcOutBuf2_06                  ;$058D | check whether port 2 has pending output state
     beq main_loop                           ;$058F | restart to timer polling when it is zero
     mov x, #$0E                             ;$0591 | start at the last of eight channel slots
     mov.b CurrentChannel_48, #$80           ;$0593 | set the mask for the first channel checked
@@ -120,58 +121,56 @@ read_write_IO:                              ;      \
     mov a, y                                ;$05C3 | And copy it to A
     ret                                     ;$05C4 /
 
-rout_05C5:
-    cmp a, #$D0
-    bcs .CODE_05CE                          ;$05C7 |
-    cmp a, #$C6                             ;$05C9 |
-    bcc .CODE_05E3                          ;$05CB |
+handle_stream_data_05C5:
+    cmp a, #$D0                             ;$05C5 |\ branch if data >= D0
+    bcs .CODE_05CE                          ;$05C7 |/
+    cmp a, #$C6                             ;$05C9 |\
+    bcc .CODE_05E3                          ;$05CB |/ branch if data < C6
 .return_05CD
     ret
 
 .CODE_05CE
-    mov $C1+x, a
+    mov.b VoInstrument_C0+1+x, a            ;$05CE | $C1
     setc                                    ;$05D0 |
     sbc a, #$D0                             ;$05D1 |
     mov y, #$06                             ;$05D3 |
     mov $14, #$A5                           ;$05D5 |
     mov $15, #$5F                           ;$05D8 |
-    call rout_0D56                          ;$05DB |
-    bne .return_05CD                        ;$05DE |
+    call rout_0D56                          ;$05DB |\
+    bne .return_05CD                        ;$05DE |/ return if no current channel or it is muted
     inc y                                   ;$05E0 |
     mov a, ($14)+y                          ;$05E1 |
 .CODE_05E3
     and a, #$7F
     clrc                                    ;$05E5 |
-    adc a, $43                              ;$05E6 |
+    adc.b a, MasterTranspose_43             ;$05E6 |
     mov $02B1+x, a                          ;$05E8 |
     mov a, $02D1+x                          ;$05EB |
     mov $02B0+x, a                          ;$05EE |
     mov a, #$00                             ;$05F1 |
     mov $0330+x, a                          ;$05F3 |
     mov $0360+x, a                          ;$05F6 |
-    mov $A0+x, a                            ;$05F9 |
+    mov.b VoVibrato_A0+x, a                 ;$05F9 |
     mov $0110+x, a                          ;$05FB |
     mov $B0+x, a                            ;$05FE |
-    or ($5C), ($48)                         ;$0600 |
-    or ($47), ($48)                         ;$0603 |
+    or ($5C), (CurrentChannel_48)           ;$0600 |
+    or ($47), (CurrentChannel_48)           ;$0603 |
     mov a, $0300+x                          ;$0606 |
-    mov $90+x, a                            ;$0609 |
-    beq .CODE_062B                          ;$060B |
-    mov a, $0301+x                          ;$060D |
-    mov $91+x, a                            ;$0610 |
-    mov a, $0320+x                          ;$0612 |
-    bne .CODE_0621                          ;$0615 |
-    mov a, $02B1+x                          ;$0617 |
-    setc                                    ;$061A |
-    sbc a, $0321+x                          ;$061B |
-    mov $02B1+x, a                          ;$061E |
-.CODE_0621
-    mov a, $0321+x
-    clrc                                    ;$0624 |
-    adc a, $02B1+x                          ;$0625 |
-    call rout_0F5D                          ;$0628 |
-.CODE_062B
-    mov a, $02B1+x
+    mov.b VoPitchSlide_90+x, a              ;$0609 |
+    beq ++                                  ;$060B |\
+    mov a, $0301+x                          ;$060D ||
+    mov.b VoPitchSlide_90+1+x, a            ;$0610 || $91
+    mov a, $0320+x                          ;$0612 ||
+    bne +                                   ;$0615 ||\
+    mov a, $02B1+x                          ;$0617 |||
+    setc                                    ;$061A |||
+    sbc a, $0321+x                          ;$061B |||
+    mov $02B1+x, a                          ;$061E ||/
++   mov a, $0321+x                          ;$0622 ||
+    clrc                                    ;$0624 ||
+    adc a, $02B1+x                          ;$0625 ||
+    call rout_0F5D                          ;$0628 |/
+++  mov a, $02B1+x                          ;$062B |
     mov y, a                                ;$062E |
     mov a, $02B0+x                          ;$062F |
     movw $10, ya                            ;$0632 |
@@ -247,7 +246,7 @@ process_port0:                              ;      | port 0 namespace
 .running_out_069E
     mov a, #$0A
     mov $0387, a                            ;$06A0 |
-    mov a, $51                              ;$06A3 |
+    mov.b a, MasterTempoHigh_51             ;$06A3 |
     call rout_0E14                          ;$06A5 |
     mov a, #$1D                             ;$06A8 |
     mov.b SpcInEdge3_03, a                  ;$06AA |
@@ -286,8 +285,8 @@ process_port0:                              ;      | port 0 namespace
 
 ..CODE_06E7
     mov a, #$16
-    mov $62, a                              ;$06E9 |
-    mov $64, a                              ;$06EB |
+    mov.b EchoVolLeftHigh_62, a             ;$06E9 |
+    mov.b EchoVolRightHigh_64, a            ;$06EB |
     call rout_0EEB                          ;$06ED |
     mov a, #$00                             ;$06F0 |
 ..CODE_06F2
@@ -305,7 +304,7 @@ process_port0:                              ;      | port 0 namespace
 +   mov a, #$10                             ;$070B |
     mov y, #$5C                             ;$070D |
     call write_DSP_0697                     ;$070F | KOFF ($5C) <- $10
-    set.b ChannelsMuted_1D.4                ;$0712 |
+    set.b ChannelsMuted_1D.4                ;$0712 | mute channel 5
     mov a, #$00                             ;$0714 |
     mov $0308, a                            ;$0716 |
     ret                                     ;$0719 |
@@ -331,9 +330,9 @@ process_port0:                              ;      | port 0 namespace
     mov y, #$6C                             ;$0739 ||
     call write_DSP_0697                     ;$073B |/ FLG ($6C) <- $60
 +   mov.b SpcOutBuf0_04, #!SFXNothing_00    ;$073E |
-    clr.b ChannelsMuted_1D.4                ;$0741 |
+    clr.b ChannelsMuted_1D.4                ;$0741 | unmute channel 5
     mov x, #$08                             ;$0743 |
-    mov a, $C9                              ;$0745 |
+    mov.b a, VoInstrument_C0+9              ;$0745 | $C9
     beq +                                   ;$0747 |\
     jmp CODE_0D4B                           ;$0749 |/
 +   ret                                     ;$074C |
@@ -380,7 +379,7 @@ process_port0:                              ;      | port 0 namespace
     cmp a, #$FF                             ;$0792 ||
     beq .handle_port0_FF_data_071F          ;$0794 |/
     mov x, #$08                             ;$0796 | handle most data:
-    call rout_05C5                          ;$0798 |
+    call handle_stream_data_05C5            ;$0798 |
     mov a, #$10                             ;$079B |
     call rout_0D32                          ;$079D |
 .continue_EB_DD_data_07A0
@@ -389,7 +388,7 @@ process_port0:                              ;      | port 0 namespace
 .port0_paused_07A6
     clr $13.7
     mov x, #$08                             ;$07A8 |
-    mov a, $90+x                            ;$07AA |
+    mov.b a, VoPitchSlide_90+x              ;$07AA |
     beq .no_vo_pitch_slide_07B3             ;$07AC |\
     call rout_09CD                          ;$07AE ||
     bra .return_07C1                        ;$07B1 |/
@@ -408,24 +407,24 @@ process_port0:                              ;      | port 0 namespace
     mov x, #$00
     incw.b Port0Ptr_18                      ;$07C4 |
     mov.b a, (Port0Ptr_18+x)                ;$07C6 |
-    mov $46, #$08                           ;$07C8 |
+    mov CurrentChannel2_46, #$08            ;$07C8 |
     mov x, #$08                             ;$07CB |
-    call rout_05C5                          ;$07CD |
+    call handle_stream_data_05C5            ;$07CD |
     mov a, #$10                             ;$07D0 |
     call rout_0D32                          ;$07D2 |
 .handle_port0_EB_data_07D5
     mov x, #$00
     incw.b Port0Ptr_18                      ;$07D7 |
     mov.b a, (Port0Ptr_18+x)                ;$07D9 |
-    mov $99, a                              ;$07DB |
+    mov.b VoPitchSlide_90+9, a              ;$07DB | $99
     incw.b Port0Ptr_18                      ;$07DD |
     mov.b a, (Port0Ptr_18+x)                ;$07DF |
-    mov $98, a                              ;$07E1 |
+    mov.b VoPitchSlide_90+8, a              ;$07E1 | $98
     push a                                  ;$07E3 |
     incw.b Port0Ptr_18                      ;$07E4 |
     mov.b a, (Port0Ptr_18+x)                ;$07E6 |
     pop y                                   ;$07E8 |
-    mov $46, #$08                           ;$07E9 |
+    mov CurrentChannel2_46, #$08            ;$07E9 |
     mov x, #$08                             ;$07EC |
     call rout_0F5D                          ;$07EE |
     bra .continue_EB_DD_data_07A0           ;$07F1 |
@@ -448,7 +447,7 @@ process_port0:                              ;      | port 0 namespace
     mov $0218, a                            ;$0810 |
     jmp .advance_pointer_0752               ;$0813 |
 
-process_pending_port3_cmd_0816:
+process_port3_cmd_0816:
     cmp.b SpcOutBuf3_07, #!SFXPowRunOut_24
     beq +                                   ;$0819 |\
     cmp.b SpcInEdge3_03, #!SFXPowRunOut_24  ;$081B ||
@@ -460,9 +459,9 @@ process_pending_port3_cmd_0816:
 ++  mov.b a, SpcInEdge3_03                  ;$082A || check input edge
     bne .accept_most_incoming_0837          ;$082C |/ and branch if SFX is incoming
 +   mov.b a, Port3Delay_0D                  ;$082E | if was playing $24, $1D or $05
-    bne .port3_set_sfx_pointer_084B         ;$0830 |\
+    bne .set_sfx_pointer_084B               ;$0830 |\
     mov.b a, SpcOutBuf3_07                  ;$0832 || 
-    bne .port3_handle_buf_sfx_0876          ;$0834 ||
+    bne .handle_buf_sfx_0876                ;$0834 ||
 .return_0836                                ;      ||
     ret                                     ;$0836 |/
 
@@ -472,13 +471,13 @@ process_pending_port3_cmd_0816:
     mov a, #$40                             ;$083C |
     mov y, #$5C                             ;$083E |
     call write_DSP_0697                     ;$0840 | KOFF ($5C) <- $40
-    set.b ChannelsMuted_1D.6                ;$0843 |
+    set.b ChannelsMuted_1D.6                ;$0843 | mute channel 7
     mov a, #$00                             ;$0845 |
     mov $030C, a                            ;$0847 |
     ret                                     ;$084A |
 
-.port3_set_sfx_pointer_084B
-    dbnz.b Port3Delay_0D, .return_0836      ;$084B | return if delay is active
+.set_sfx_pointer_084B
+    dbnz.b Port3Delay_0D, .return_0836      ;$084B | decrement and return if delay is active
     mov.b a, SpcOutBuf3_07                  ;$084E | if delay decremented to zero,
     asl a                                   ;$0850 | set port3 data pointer according to SpcOutBuf3_07
     mov y, a                                ;$0851 |
@@ -490,18 +489,18 @@ process_pending_port3_cmd_0816:
 
 .port3_mute_buf_085E
     mov.b SpcOutBuf3_07, #$00
-    clr.b ChannelsMuted_1D.6                ;$0861 |
+    clr.b ChannelsMuted_1D.6                ;$0861 | unmute channel 7
     mov a, #$00                             ;$0863 |
     mov $2F, a                              ;$0865 |
     mov y, #$3D                             ;$0867 |
     call write_DSP_0697                     ;$0869 | NON ($3D) <- $00
     mov x, #$0C                             ;$086C |
-    mov a, $CD                              ;$086E |
+    mov.b a, VoInstrument_C0+$D             ;$086E | $CD
     beq +                                   ;$0870 |\
     jmp CODE_0D4B                           ;$0872 |/
 +   ret                                     ;$0875 |
 
-.port3_handle_buf_sfx_0876
+.handle_buf_sfx_0876
     dec Port3PauseTimer_0384
     bne .port3_paused_08D3                  ;$0879 |
 .advance_pointer_087B
@@ -547,7 +546,7 @@ process_pending_port3_cmd_0816:
 
 .handle_port3_most_data_08C3
     mov x, #$0C
-    call rout_05C5                          ;$08C5 |
+    call handle_stream_data_05C5            ;$08C5 |
     mov a, #$40                             ;$08C8 |
     call rout_0D32                          ;$08CA |
 .continue_DD_EB_data_08CD
@@ -556,7 +555,7 @@ process_pending_port3_cmd_0816:
 .port3_paused_08D3
     clr $13.7
     mov x, #$0C                             ;$08D5 |
-    mov a, $90+x                            ;$08D7 |
+    mov.b a, VoPitchSlide_90+x              ;$08D7 |
     beq ..no_vo_pitch_slide_08E0            ;$08D9 |\
     call rout_09CD                          ;$08DB ||
     bra ..return_08EE                       ;$08DE |/
@@ -575,24 +574,24 @@ process_pending_port3_cmd_0816:
     mov x, #$00
     incw.b Port3Ptr_1A                      ;$08F1 |
     mov.b a, (Port3Ptr_1A+x)                ;$08F3 |
-    mov $46, #$0C                           ;$08F5 |
+    mov CurrentChannel2_46, #$0C            ;$08F5 |
     mov x, #$0C                             ;$08F8 |
-    call rout_05C5                          ;$08FA |
+    call handle_stream_data_05C5            ;$08FA |
     mov a, #$40                             ;$08FD |
     call rout_0D32                          ;$08FF |
 .handle_port3_EB_data_0902
     mov x, #$00
     incw.b Port3Ptr_1A                      ;$0904 |
     mov.b a, (Port3Ptr_1A+x)                ;$0906 |
-    mov $9D, a                              ;$0908 |
+    mov.b VoPitchSlide_90+$D, a             ;$0908 | $9D
     incw.b Port3Ptr_1A                      ;$090A |
     mov.b a, (Port3Ptr_1A+x)                ;$090C |
-    mov $9C, a                              ;$090E |
+    mov.b VoPitchSlide_90+$C, a             ;$090E | $9C
     push a                                  ;$0910 |
     incw.b Port3Ptr_1A                      ;$0911 |
     mov.b a, (Port3Ptr_1A+x)                ;$0913 |
     pop y                                   ;$0915 |
-    mov $46, #$0C                           ;$0916 |
+    mov CurrentChannel2_46, #$0C            ;$0916 |
     mov x, #$0C                             ;$0919 |
     call rout_0F5D                          ;$091B |
     bra .continue_DD_EB_data_08CD           ;$091E |
@@ -650,7 +649,7 @@ enable_yoshi_drum_097D:
     beq +                                   ;$0981 |\
     and a, #$FC                             ;$0983 ||
     bne process_port1_CODE_0A03             ;$0985 |/
-+   mov a, $0386                            ;$0987 |
++   mov a, EnableYoshiDrums_0386            ;$0987 |
     bne CODE_099A                           ;$098A |
     mov a, #$09                             ;$098C |
     call rout_0962                          ;$098E |
@@ -658,7 +657,7 @@ enable_yoshi_drum_097D:
     bne +                                   ;$0993 |\
 disable_yoshi_drum_0995:                    ;      |/
     mov a, #$00                             ;$0995 |
-+   mov $0386, a                            ;$0997 |
++   mov EnableYoshiDrums_0386, a            ;$0997 |
 CODE_099A:
     bra process_port1_CODE_0A03             ;$099A |
 
@@ -679,7 +678,7 @@ get_ready_to_receive_data_099C:
     mov.b ChannelsMuted_1D, a               ;$09B7 |/
     mov $0387, a                            ;$09B9 |
     mov SpcPauseState_0388, a               ;$09BC |
-    mov $0386, a                            ;$09BF |
+    mov EnableYoshiDrums_0386, a            ;$09BF |
     mov $0389, a                            ;$09C2 |
     mov a, #$20                             ;$09C5 |
     mov y, #$6C                             ;$09C7 |
@@ -689,7 +688,7 @@ get_ready_to_receive_data_099C:
 rout_09CD:
     mov a, #$B0
     mov y, #$02                             ;$09CF |
-    dec $90+x                               ;$09D1 |
+    dec.b VoPitchSlide_90+x                 ;$09D1 |
     call rout_1075                          ;$09D3 |
     mov a, $02B1+x                          ;$09D6 |
     mov y, a                                ;$09D9 |
@@ -739,7 +738,7 @@ process_port1:                              ;      | port 1 namespace
     mov a, #$80                             ;$0A1B |
     mov y, #$5C                             ;$0A1D |
     call write_DSP_0697                     ;$0A1F | KOFF ($5C) <- $80
-    set.b ChannelsMuted_1D.7                ;$0A22 |
+    set.b ChannelsMuted_1D.7                ;$0A22 | mute channel 8
     mov a, #$00                             ;$0A24 |
     mov y, #$20                             ;$0A26 |
 -   mov $02FF+y, a                          ;$0A28 |\
@@ -754,12 +753,12 @@ process_port1:                              ;      | port 1 namespace
 .CODE_0A38
     cmp $1C, #$2A
     bne .CODE_0A99                          ;$0A3B |
-    mov $46, #$0E                           ;$0A3D |
+    mov CurrentChannel2_46, #$0E            ;$0A3D |
     mov x, #$0E                             ;$0A40 |
     mov y, #$00                             ;$0A42 |
-    mov $9F, y                              ;$0A44 |
+    mov.b VoPitchSlide_90+$F, y             ;$0A44 | $9F
     mov y, #$12                             ;$0A46 |
-    mov $9E, y                              ;$0A48 |
+    mov.b VoPitchSlide_90+$E, y             ;$0A48 | $9E
     mov a, #$B9                             ;$0A4A |
     call rout_0F5D                          ;$0A4C |
     bra .CODE_0A99                          ;$0A4F |
@@ -769,9 +768,9 @@ process_port1:                              ;      | port 1 namespace
     bne .CODE_0A2E                          ;$0A54 |
     dbnz $1C, .CODE_0A38                    ;$0A56 |
     mov.b SpcOutBuf1_05, #$00               ;$0A59 |
-    clr.b ChannelsMuted_1D.7                ;$0A5C |
+    clr.b ChannelsMuted_1D.7                ;$0A5C | unmute channel 8
     mov x, #$0E                             ;$0A5E |
-    mov a, $CF                              ;$0A60 |
+    mov.b a, VoInstrument_C0+$F             ;$0A60 | $CF
     beq +                                   ;$0A62 |\
     jmp CODE_0D4B                           ;$0A64 |/
 +   ret                                     ;$0A67 |
@@ -779,13 +778,13 @@ process_port1:                              ;      | port 1 namespace
 .CODE_0A68
     call rout_0AB1
     mov a, #$B2                             ;$0A6B |
-    mov $46, #$0E                           ;$0A6D |
+    mov CurrentChannel2_46, #$0E            ;$0A6D |
     mov x, #$0E                             ;$0A70 |
-    call rout_05C5                          ;$0A72 |
+    call handle_stream_data_05C5            ;$0A72 |
     mov y, #$00                             ;$0A75 |
-    mov $9F, y                              ;$0A77 |
+    mov.b VoPitchSlide_90+$F, y             ;$0A77 | $9F
     mov y, #$05                             ;$0A79 |
-    mov $9E, y                              ;$0A7B |
+    mov.b VoPitchSlide_90+$E, y             ;$0A7B | $9E
     mov a, #$B5                             ;$0A7D |
     call rout_0F5D                          ;$0A7F |
     mov a, #$38                             ;$0A82 |
@@ -805,7 +804,7 @@ process_port1:                              ;      | port 1 namespace
     mov y, #$5C                             ;$0AA0 ||
     call write_DSP_0697                     ;$0AA2 |/ KOFF ($5C) <- $80
 +   clr $13.7                               ;$0AA5 |
-    mov a, $9E                              ;$0AA7 |
+    mov.b a, VoPitchSlide_90+$E             ;$0AA7 | $9E
     beq +                                   ;$0AA9 |\
     mov x, #$0E                             ;$0AAB ||
     call rout_09CD                          ;$0AAD |/
@@ -836,7 +835,7 @@ port1_incoming_grinder_sfx_0ACE:
     mov a, #$80                             ;$0AD5 |
     mov y, #$5C                             ;$0AD7 |
     call write_DSP_0697                     ;$0AD9 | KOFF ($5C) <- $80
-    set.b ChannelsMuted_1D.7                ;$0ADC |
+    set.b ChannelsMuted_1D.7                ;$0ADC | mute channel 8
     mov a, #$00                             ;$0ADE |
     mov y, #$20                             ;$0AE0 |
 -   mov $02FF+y, a                          ;$0AE1 |\
@@ -857,9 +856,9 @@ CODE_0AF7:
     mov a, #$07
     call rout_0AB3                          ;$0AF9 |
     mov a, #$A4                             ;$0AFC |
-    mov $46, #$0E                           ;$0AFE |
+    mov CurrentChannel2_46, #$0E            ;$0AFE |
     mov x, #$0E                             ;$0B01 |
-    call rout_05C5                          ;$0B03 |
+    call handle_stream_data_05C5            ;$0B03 |
     bra CODE_0B1C                           ;$0B06 |
 
 port1_handle_grinder_sfx_0B08:
@@ -867,9 +866,9 @@ port1_handle_grinder_sfx_0B08:
     bne CODE_0AE8                           ;$0B0B |
     dbnz $1C, CODE_0AF2                     ;$0B0D |
     mov.b SpcOutBuf1_05, #$00               ;$0B10 |
-    clr.b ChannelsMuted_1D.7                ;$0B13 |
+    clr.b ChannelsMuted_1D.7                ;$0B13 | unmute channel 8
     mov x, #$0E                             ;$0B15 |
-    mov a, $CF                              ;$0B17 |
+    mov.b a, VoInstrument_C0+$F             ;$0B17 | $CF
     jmp CODE_0D4B                           ;$0B19 |
 CODE_0B1C:
     mov a, #$28
@@ -907,13 +906,13 @@ incoming_music_0B40:
     mov $0387, y                            ;$0B57 |
 .CODE_0B5A
     mov.b SpcOutBuf2_06, a
-    mov $0C, #$02                           ;$0B5C |
+    mov.b Port2Delay_0C, #$02               ;$0B5C |
     asl a                                   ;$0B5F |
     mov y, a                                ;$0B60 |
     mov a, $135E+y                          ;$0B61 |
-    mov $40, a                              ;$0B64 |
+    mov.b BlockPtr_40, a                    ;$0B64 |
     mov a, $135F+y                          ;$0B66 |
-    mov $41, a                              ;$0B69 |
+    mov.b BlockPtr_40+1, a                  ;$0B69 | $41
     mov x, #$0E                             ;$0B6B |
 .CODE_0B6D
     mov a, #$0A
@@ -922,21 +921,21 @@ incoming_music_0B40:
     mov $0241+x, a                          ;$0B74 |
     mov a, #$00                             ;$0B77 |
     mov $02D1+x, a                          ;$0B79 |
-    mov $81+x, a                            ;$0B7C |
-    mov $80+x, a                            ;$0B7E |
-    mov $A1+x, a                            ;$0B80 |
+    mov.b VoPanFade_80+1+x, a               ;$0B7C | $81
+    mov.b VoPanFade_80+x, a                 ;$0B7E |
+    mov.b VoVibrato_A0+1+x, a               ;$0B80 | $A1
     mov.b Tremolo_B1+x, a                   ;$0B82 |
-    mov $C0+x, a                            ;$0B84 |
-    mov $C1+x, a                            ;$0B86 |
+    mov.b VoInstrument_C0+x, a              ;$0B84 |
+    mov.b VoInstrument_C0+1+x, a            ;$0B86 | $C1
     dec x                                   ;$0B88 |
     dec x                                   ;$0B89 |
     bpl .CODE_0B6D                          ;$0B8A |
-    mov $58, a                              ;$0B8C |
+    mov.b VolFadeTimer_58, a                ;$0B8C |
     mov $60, a                              ;$0B8E |
-    mov $52, a                              ;$0B90 |
-    mov $43, a                              ;$0B92 |
-    mov $57, #$C0                           ;$0B94 |
-    mov $51, #$36                           ;$0B97 |
+    mov.b TempoSetTimer_52, a               ;$0B90 |
+    mov.b MasterTranspose_43, a             ;$0B92 |
+    mov MasterVolume_57, #$C0               ;$0B94 |
+    mov.b MasterTempoHigh_51, #$36          ;$0B97 | restore normal music tempo
     mov y, #$20                             ;$0B9A |
 .CODE_0B9C
     mov $02FF+y, a
@@ -953,61 +952,61 @@ CODE_0BA5:
 
 incoming_music_fade_0BAE:
     mov x, #$F0
-    mov $58, x                              ;$0BB0 |
+    mov.b VolFadeTimer_58, x                ;$0BB0 |
     mov a, #$00                             ;$0BB2 |
-    mov $59, a                              ;$0BB4 |
+    mov.b VolFadeVal_59, a                  ;$0BB4 |
     setc                                    ;$0BB6 |
-    sbc a, $57                              ;$0BB7 |
+    sbc.b a, MasterVolume_57                ;$0BB7 |
     call rout_0F76                          ;$0BB9 |
     movw $5A, ya                            ;$0BBC |
     bra no_incoming_music_0BE7              ;$0BBE |
 
-process_pending_port2_cmd_0BC0:
+process_port2_cmd_0BC0:
     mov.b a, SpcOutBuf2_06                  ;$0BC0 |\
-    beq .CODE_0BDE                          ;$0BC2 |/ branch if no music was playing
+    beq .handle_incoming_music_0BDE         ;$0BC2 |/ branch if no music was playing
     cmp a, #!MusicCaveDrums_06              ;$0BC4 |
     beq +                                   ;$0BC6 |\ skip if playing 06 (TODO: not sure if level or OW)
     and a, #$FC                             ;$0BC8 || test for musics 01..03
-    bne .CODE_0BDC                          ;$0BCA |/
-+   mov a, $0386                            ;$0BCC |
-    bne .CODE_0BDC                          ;$0BCF |\
+    bne .unmute_channel_5_0BDC              ;$0BCA |/
++   mov a, EnableYoshiDrums_0386            ;$0BCC |
+    bne .unmute_channel_5_0BDC              ;$0BCF |\
     mov a, #$20                             ;$0BD1 ||
     mov y, #$5C                             ;$0BD3 ||
     call write_DSP_0697                     ;$0BD5 || KOFF ($5C) <- $20
-    set.b ChannelsMuted_1D.5                ;$0BD8 ||
-    bra .CODE_0BDE                          ;$0BDA |/
+    set.b ChannelsMuted_1D.5                ;$0BD8 || mute channel 6
+    bra .handle_incoming_music_0BDE         ;$0BDA |/
 
-.CODE_0BDC
-    clr.b ChannelsMuted_1D.5
-.CODE_0BDE
+.unmute_channel_5_0BDC
+    clr.b ChannelsMuted_1D.5                ;$0BE0 | unmute channel 6
+.handle_incoming_music_0BDE
     mov.b a, SpcInEdge2_02
     bmi incoming_music_fade_0BAE            ;$0BE0 |
     beq no_incoming_music_0BE7              ;$0BE2 |
     jmp incoming_music_0B40                 ;$0BE4 |
 
 no_incoming_music_0BE7:
-    mov a, $0C                              ;$0BE7 |\
-    bne CODE_0BFE                           ;$0BE9 |/
+    mov.b a, Port2Delay_0C                  ;$0BE7 |\
+    bne port2_delay_0BFE                    ;$0BE9 |/ branch if there is delay
     mov.b a, SpcOutBuf2_06                  ;$0BEB |\
     bne keep_old_music_0C46                 ;$0BED |/
 return_0BEF:
     ret
 
-rout_0BF0:
+read_advance_port2_pointer_0BF0:
     mov y, #$00
-    mov a, ($40)+y                          ;$0BF2 |
-    incw $40                                ;$0BF4 |
+    mov.b a, (BlockPtr_40)+y                ;$0BF2 |
+    incw.b BlockPtr_40                      ;$0BF4 |
     push a                                  ;$0BF6 |
-    mov a, ($40)+y                          ;$0BF7 |
-    incw $40                                ;$0BF9 |
+    mov.b a, (BlockPtr_40)+y                ;$0BF7 |
+    incw.b BlockPtr_40                      ;$0BF9 |
     mov y, a                                ;$0BFB |
     pop a                                   ;$0BFC |
     ret                                     ;$0BFD |
 
-CODE_0BFE:
-    dbnz $0C, return_0BEF
+port2_delay_0BFE:
+    dbnz.b Port2Delay_0C, return_0BEF       ;$0BFE | decrement and return if delay is active
 CODE_0C01:
-    call rout_0BF0
+    call read_advance_port2_pointer_0BF0
     movw $16, ya                            ;$0C04 |
     mov a, y                                ;$0C06 |
     bne .CODE_0C22                          ;$0C07 |
@@ -1017,13 +1016,13 @@ CODE_0C01:
     beq .CODE_0C1C                          ;$0C0F |\
     bpl +                                   ;$0C11 ||\
     mov.b MusicLoopCounter_42, a            ;$0C13 ||/
-+   call rout_0BF0                          ;$0C15 ||
-    movw $40, ya                            ;$0C18 ||
++   call read_advance_port2_pointer_0BF0    ;$0C15 ||
+    movw.b BlockPtr_40, ya                  ;$0C18 ||
     bra CODE_0C01                           ;$0C1A |/
 
 .CODE_0C1C
-    incw $40
-    incw $40                                ;$0C1E |
+    incw.b BlockPtr_40
+    incw.b BlockPtr_40                      ;$0C1E |
     bra CODE_0C01                           ;$0C20 |
 .CODE_0C22
     mov y, #$0F                             ;$0C22 |
@@ -1036,8 +1035,8 @@ CODE_0C01:
 -   mov a, $31+x                            ;$0C31 |\
     beq +                                   ;$0C33 ||\
     mov a, #$01                             ;$0C35 |||
-    mov $70+x, a                            ;$0C37 |||
-    mov a, $C1+x                            ;$0C39 |||
+    mov.b VoTimers_70+x, a                  ;$0C37 |||
+    mov.b a, VoInstrument_C0+1+x            ;$0C39 ||| $C1
     bne +                                   ;$0C3B |||
     call rout_0D4A                          ;$0C3D ||/
 +   lsr $48                                 ;$0C40 ||
@@ -1049,26 +1048,26 @@ keep_old_music_0C46:
     mov $47, x                              ;$0C48 |
     mov.b CurrentChannel_48, #$01           ;$0C4A |
 .CODE_0C4D
-    mov $46, x
+    mov.b CurrentChannel2_46, x
     mov a, $31+x                            ;$0C4F |
     beq .CODE_0CC9                          ;$0C51 |
-    dec $70+x                               ;$0C53 |
+    dec.b VoTimers_70+x                     ;$0C53 |
     bne .CODE_0CC6                          ;$0C55 |
 .CODE_0C57
-    call rout_125E
+    call port2_next_stream_byte_125E
     bne .CODE_0C7A                          ;$0C5A |
-    mov a, $C0+x                            ;$0C5C |
+    mov.b a, VoInstrument_C0+x              ;$0C5C |
     beq CODE_0C01                           ;$0C5E |
-    dec $C0+x                               ;$0C60 |
+    dec.b VoInstrument_C0+x                 ;$0C60 |
     bne .CODE_0C6E                          ;$0C62 |
     mov a, $03E0+x                          ;$0C64 |
-    mov $30+x, a                            ;$0C67 |
+    mov.b VoPhrasePtr_30+x, a               ;$0C67 |
     mov a, $03E1+x                          ;$0C69 |
     bra .CODE_0C76                          ;$0C6C |
 
 .CODE_0C6E
     mov a, $03F0+x
-    mov $30+x, a                            ;$0C71 |
+    mov.b VoPhrasePtr_30+x, a               ;$0C71 |
     mov a, $03F1+x                          ;$0C73 |
 .CODE_0C76
     mov $31+x, a
@@ -1077,7 +1076,7 @@ keep_old_music_0C46:
 .CODE_0C7A
     bmi +                                   ;$0C7A |\
     mov $0200+x, a                          ;$0C7C ||
-    call rout_125E                          ;$0C7F ||
+    call port2_next_stream_byte_125E        ;$0C7F ||
     bmi +                                   ;$0C82 ||
     push a                                  ;$0C84 ||
     xcn a                                   ;$0C85 ||
@@ -1090,8 +1089,8 @@ keep_old_music_0C46:
     mov y, a                                ;$0C92 ||
     mov a, DATA_1270+y                      ;$0C93 ||
     mov $0211+x, a                          ;$0C96 ||
-    or ($5C), ($48)                         ;$0C99 ||
-    call rout_125E                          ;$0C9C |/
+    or ($5C), (CurrentChannel_48)           ;$0C99 ||
+    call port2_next_stream_byte_125E        ;$0C9C |/
 +   cmp a, #$DA                             ;$0C9F |
     bcc .CODE_0CA8                          ;$0CA1 |\
     call dispatch_stream_command_0D40       ;$0CA3 ||
@@ -1103,10 +1102,10 @@ keep_old_music_0C46:
     and.b a, ChannelsMuted_1D               ;$0CAB |
     pop a                                   ;$0CAD |
     bne .CODE_0CB3                          ;$0CAE |
-    call rout_05C5                          ;$0CB0 |
+    call handle_stream_data_05C5            ;$0CB0 |
 .CODE_0CB3
     mov a, $0200+x
-    mov $70+x, a                            ;$0CB6 |
+    mov.b VoTimers_70+x, a                  ;$0CB6 |
     mov y, a                                ;$0CB8 |
     mov a, $0201+x                          ;$0CB9 |
     mul ya                                  ;$0CBC |
@@ -1114,7 +1113,7 @@ keep_old_music_0C46:
     bne .CODE_0CC1                          ;$0CBE |
     inc a                                   ;$0CC0 |
 .CODE_0CC1
-    mov $0100+x, a
+    mov NoteLength_0100+x, a
     bra .CODE_0CC9                          ;$0CC4 |
 
 .CODE_0CC6
@@ -1126,41 +1125,41 @@ keep_old_music_0C46:
     bcs .CODE_0CD2                          ;$0CCD |
     jmp .CODE_0C4D                          ;$0CCF |
 .CODE_0CD2
-    mov a, $52
+    mov.b a, TempoSetTimer_52
     beq .CODE_0CE3                          ;$0CD4 |
-    dbnz $52, .CODE_0CDD                    ;$0CD6 |
-    movw ya, $52                            ;$0CD9 |
+    dbnz.b TempoSetTimer_52, .CODE_0CDD     ;$0CD6 |
+    movw.b ya, TempoSetTimer_52             ;$0CD9 |
     bra .CODE_0CE1                          ;$0CDB |
 
 .CODE_0CDD
     movw ya, $54
-    addw ya, $50                            ;$0CDF |
+    addw ya, MasterTempoLow_50              ;$0CDF |
 .CODE_0CE1
-    movw $50, ya
+    movw MasterTempoLow_50, ya
 .CODE_0CE3
     mov a, $60
     beq .CODE_0D03                          ;$0CE5 |
     dbnz $60, .CODE_0CF4                    ;$0CE7 |
     mov a, #$00                             ;$0CEA |
-    mov y, $62                              ;$0CEC |
-    movw $61, ya                            ;$0CEE |
-    mov y, $64                              ;$0CF0 |
+    mov.b y, EchoVolLeftHigh_62             ;$0CEC |
+    movw EchoVolLeft_61, ya                 ;$0CEE |
+    mov.b y, EchoVolRightHigh_64            ;$0CF0 |
     bra .CODE_0CFE                          ;$0CF2 |
 
 .CODE_0CF4
     movw ya, $65
-    addw ya, $61                            ;$0CF6 |
-    movw $61, ya                            ;$0CF8 |
+    addw ya, EchoVolLeft_61                 ;$0CF6 |
+    movw EchoVolLeft_61, ya                 ;$0CF8 |
     movw ya, $67                            ;$0CFA |
-    addw ya, $63                            ;$0CFC |
+    addw ya, EchoVolRight_63                ;$0CFC |
 .CODE_0CFE
-    movw $63, ya
+    movw EchoVolRight_63, ya
     call rout_0EEB                          ;$0D00 |
 .CODE_0D03
-    mov a, $58
+    mov.b a, VolFadeTimer_58
     beq .CODE_0D17                          ;$0D05 |
-    dbnz $58, .CODE_0D0E                    ;$0D07 |
-    movw ya, $58                            ;$0D0A |
+    dbnz VolFadeTimer_58, .CODE_0D0E        ;$0D07 |
+    movw ya, VolFadeTimer_58                ;$0D0A |
     bra .CODE_0D12                          ;$0D0C |
 
 .CODE_0D0E
@@ -1193,24 +1192,30 @@ rout_0D32:
     mov y, #$4C                             ;$0D3B |
     jmp write_DSP_0697                      ;$0D3D |
 
+; input
+;  A: stream command ID (word index into table)
 dispatch_stream_command_0D40:
     asl a
     mov x, a                                ;$0D41 |
     mov a, #$00                             ;$0D42 |
-    jmp (command_pointers-$B4+x)            ;$0D44 |
+    jmp (command_pointers_000F90-$B4+x)     ;$0D44 |
 
 set_instrument:
-    call rout_125C
+    call get_current_channel2_125C
 
 rout_0D4A:
     inc a
 CODE_0D4B:
-    mov $C1+x, a
+    mov.b VoInstrument_C0+1+x, a            ;$0D4B | $C1
     dec a                                   ;$0D4D |
     mov y, #$05                             ;$0D4E |
     mov $14, #$46                           ;$0D50 |
     mov $15, #$5F                           ;$0D53 |
 
+; Input: X: Channel offset
+; Output:
+;   A: 0 if the channel is not muted;
+;      CurrentChannel_48 & ChannelsMuted_1D otherwise
 rout_0D56:
     mul ya
     addw ya, $14                            ;$0D57 |
@@ -1245,7 +1250,7 @@ rout_0D56:
 +   ret                                     ;$0D8D |
 
 set_pan:
-    call rout_125C
+    call get_current_channel2_125C
     and a, #$1F                             ;$0D91 |
     mov $0281+x, a                          ;$0D93 |
     mov a, y                                ;$0D96 |
@@ -1253,14 +1258,14 @@ set_pan:
     mov $02A1+x, a                          ;$0D99 |
     mov a, #$00                             ;$0D9C |
     mov $0280+x, a                          ;$0D9E |
-    or ($5C), ($48)                         ;$0DA1 |
+    or ($5C), (CurrentChannel_48)           ;$0DA1 |
     ret                                     ;$0DA4 |
 
 fade_pan:
-    call rout_125C
-    mov $81+x, a                            ;$0DA8 |
+    call get_current_channel2_125C
+    mov.b VoPanFade_80+1+x, a               ;$0DA8 | $81
     push a                                  ;$0DAA |
-    call rout_125E                          ;$0DAB |
+    call port2_next_stream_byte_125E        ;$0DAB |
     mov $02A0+x, a                          ;$0DAE |
     setc                                    ;$0DB1 |
     sbc a, $0281+x                          ;$0DB2 |
@@ -1272,87 +1277,87 @@ fade_pan:
     ret                                     ;$0DC0 |
 
 enable_vibrato:
-    call rout_125C
+    call get_current_channel2_125C
     mov $0340+x, a                          ;$0DC4 |
     mov a, #$00                             ;$0DC7 |
     mov $0341+x, a                          ;$0DC9 |
-    call rout_125E                          ;$0DCC |
+    call port2_next_stream_byte_125E        ;$0DCC |
     mov $0331+x, a                          ;$0DCF |
 
-    call rout_125E                          ;$0DD2 |
+    call port2_next_stream_byte_125E        ;$0DD2 |
 disable_vibrato:
-    mov x, $46
-    mov $A1+x, a                            ;$0DD7 |
+    mov.b x, CurrentChannel2_46
+    mov.b VoVibrato_A0+1+x, a               ;$0DD7 | $A1
     ret                                     ;$0DD9 |
 
 fade_vibrato:
-    call rout_125C
+    call get_current_channel2_125C
     mov $0341+x, a                          ;$0DDD |
     push a                                  ;$0DE0 |
-    mov a, $A1+x                            ;$0DE1 |
+    mov.b a, VoVibrato_A0+1+x               ;$0DE1 | $A1
     mov $0351+x, a                          ;$0DE3 |
     pop x                                   ;$0DE6 |
     mov y, #$00                             ;$0DE7 |
     div ya, x                               ;$0DE9 |
-    mov x, $46                              ;$0DEA |
+    mov.b x, CurrentChannel2_46             ;$0DEA |
     mov $0350+x, a                          ;$0DEC |
     ret                                     ;$0DEF |
 
 set_global_volume:
-    call rout_125C
-    mov $57, a                              ;$0DF3 |
+    call get_current_channel2_125C
+    mov.b MasterVolume_57, a                ;$0DF3 |
     mov $56, #$00                           ;$0DF5 |
     mov $5C, #$FF                           ;$0DF8 |
     ret                                     ;$0DFB |
 
 fade_global_volume:
-    call rout_125C
-    mov $58, a                              ;$0DFF |
-    call rout_125E                          ;$0E01 |
-    mov $59, a                              ;$0E04 |
-    mov x, $58                              ;$0E06 |
+    call get_current_channel2_125C
+    mov.b VolFadeTimer_58, a                ;$0DFF |
+    call port2_next_stream_byte_125E        ;$0E01 |
+    mov.b VolFadeVal_59, a                  ;$0E04 |
+    mov.b x, VolFadeTimer_58                ;$0E06 |
     setc                                    ;$0E08 |
-    sbc a, $57                              ;$0E09 |
+    sbc.b a, MasterVolume_57                ;$0E09 |
     call rout_0F76                          ;$0E0B |
     movw $5A, ya                            ;$0E0E |
     ret                                     ;$0E10 |
 
 set_tempo:
-    call rout_125C
+    call get_current_channel2_125C
 
 rout_0E14:
     adc a, $0387
-    mov $51, a                              ;$0E17 |
-    mov $50, #$00                           ;$0E19 |
+    mov.b MasterTempoHigh_51, a             ;$0E17 |
+    mov.b MasterTempoLow_50, #$00           ;$0E19 |
     ret                                     ;$0E1C |
 
 fade_tempo:
-    call rout_125C
-    mov $52, a                              ;$0E20 |
-    call rout_125E                          ;$0E22 |
+    call get_current_channel2_125C
+    mov.b TempoSetTimer_52, a               ;$0E20 |
+    call port2_next_stream_byte_125E        ;$0E22 |
     adc a, $0387                            ;$0E25 |
-    mov $53, a                              ;$0E28 |
-    mov x, $52                              ;$0E2A |
+    mov.b TempoSetVal_53, a                 ;$0E28 |
+    mov.b x, TempoSetTimer_52               ;$0E2A |
     setc                                    ;$0E2C |
-    sbc a, $51                              ;$0E2D |
+    sbc.b a, MasterTempoHigh_51             ;$0E2D |
     call rout_0F76                          ;$0E2F |
     movw $54, ya                            ;$0E32 |
     ret                                     ;$0E34 |
 
 set_global_transposition:
-    call rout_125C
-    mov $43, a                              ;$0E38 |
+    call get_current_channel2_125C
+    mov.b MasterTranspose_43, a             ;$0E38 |
     ret                                     ;$0E3A |
 
 enable_tremolo:
-    call rout_125C
+    call get_current_channel2_125C
     mov $0370+x, a                          ;$0E3E |
-    call rout_125E                          ;$0E41 |
+    call port2_next_stream_byte_125E        ;$0E41 |
     mov $0362+x, a                          ;$0E44 |
-    call rout_125E                          ;$0E47 |
+    call port2_next_stream_byte_125E        ;$0E47 |
 
 disable_tremolo:
-    mov x, $46
+    mov.b x, CurrentChannel2_46
     mov.b Tremolo_B1+x, a                   ;$0E4C |
     ret                                     ;$0E4E |
 
@@ -1363,33 +1368,34 @@ pitch_envelope_to_note:
 pitch_envelope_from_note:
     mov a, #$00
 CODE_0E55:
-    mov x, $46
+    mov.b x, CurrentChannel2_46
     mov $0320+x, a                          ;$0E57 |
-    call rout_125C                          ;$0E5A |
+    call get_current_channel2_125C          ;$0E5A |
     mov $0301+x, a                          ;$0E5D |
-    call rout_125E                          ;$0E60 |
+    call port2_next_stream_byte_125E        ;$0E60 |
     mov $0300+x, a                          ;$0E63 |
-    call rout_125E                          ;$0E66 |
+    call port2_next_stream_byte_125E        ;$0E66 |
     mov $0321+x, a                          ;$0E69 |
     ret                                     ;$0E6C |
 
-    mov x, $46                              ;$0E6D |
+.unreachable:
+    mov.b x, CurrentChannel2_46             ;$0E6D |
     mov $0300+x, a                          ;$0E6F |
     ret                                     ;$0E72 |
 
 set_channel_volume:
-    call rout_125C
+    call get_current_channel2_125C
     mov $0241+x, a                          ;$0E76 |
     mov a, #$00                             ;$0E79 |
     mov $0240+x, a                          ;$0E7B |
-    or ($5C), ($48)                         ;$0E7E |
+    or ($5C), (CurrentChannel_48)           ;$0E7E |
     ret                                     ;$0E81 |
 
 fade_channel_volume:
-    call rout_125C
-    mov $80+x, a                            ;$0E85 |
+    call get_current_channel2_125C
+    mov.b VoPanFade_80+x, a                 ;$0E85 |
     push a                                  ;$0E87 |
-    call rout_125E                          ;$0E88 |
+    call port2_next_stream_byte_125E        ;$0E88 |
     mov $0260+x, a                          ;$0E8B |
     setc                                    ;$0E8E |
     sbc a, $0241+x                          ;$0E8F |
@@ -1401,18 +1407,18 @@ fade_channel_volume:
     ret                                     ;$0E9D |
 
 set_channel_fine_tuning:
-    call rout_125C
+    call get_current_channel2_125C
     mov $02D1+x, a                          ;$0EA1 |
     ret                                     ;$0EA4 |
 
 call_loop:
-    call rout_125C
+    call get_current_channel2_125C
     push a                                  ;$0EA8 |
-    call rout_125E                          ;$0EA9 |
+    call port2_next_stream_byte_125E        ;$0EA9 |
     push a                                  ;$0EAC |
-    call rout_125E                          ;$0EAD |
-    mov $C0+x, a                            ;$0EB0 |
-    mov a, $30+x                            ;$0EB2 |
+    call port2_next_stream_byte_125E        ;$0EAD |
+    mov.b VoInstrument_C0+x, a              ;$0EB0 |
+    mov.b a, VoPhrasePtr_30+x               ;$0EB2 |
     mov $03E0+x, a                          ;$0EB4 |
     mov a, $31+x                            ;$0EB7 |
     mov $03E1+x, a                          ;$0EB9 |
@@ -1420,60 +1426,60 @@ call_loop:
     mov $31+x, a                            ;$0EBD |
     mov $03F1+x, a                          ;$0EBF |
     pop a                                   ;$0EC2 |
-    mov $30+x, a                            ;$0EC3 |
+    mov.b VoPhrasePtr_30+x, a               ;$0EC3 |
     mov $03F0+x, a                          ;$0EC5 |
     ret                                     ;$0EC8 |
 
 enable_echo:
-    call rout_125C
+    call get_current_channel2_125C
     mov $0389, a                            ;$0ECC |
     mov y, #$4D                             ;$0ECF |
     call write_DSP_0697                     ;$0ED1 | DIR ($4D) <- A
-    call rout_125E                          ;$0ED4 |
+    call port2_next_stream_byte_125E        ;$0ED4 |
     mov a, #$00                             ;$0ED7 |
-    movw $61, ya                            ;$0ED9 |
-    call rout_125E                          ;$0EDB |
+    movw EchoVolLeft_61, ya                 ;$0ED9 |
+    call port2_next_stream_byte_125E        ;$0EDB |
     mov a, #$00                             ;$0EDE |
-    movw $63, ya                            ;$0EE0 |
+    movw EchoVolRight_63, ya                ;$0EE0 |
     mov $2E, a                              ;$0EE2 |
     and a, #$1F                             ;$0EE4 |
     mov y, #$6C                             ;$0EE6 |
     call write_DSP_0697                     ;$0EE8 | FLG ($6C) <- A & $1F
 
 rout_0EEB:
-    mov a, $62
+    mov.b a, EchoVolLeftHigh_62
     mov y, #$2C                             ;$0EED |
     call write_DSP_0697                     ;$0EEF | echo volume left ($2C) <- $62
-    mov a, $64                              ;$0EF2 |
+    mov.b a, EchoVolRightHigh_64            ;$0EF2 |
     mov y, #$3C                             ;$0EF4 |
     jmp write_DSP_0697                      ;$0EF6 |
 
 fade_echo_volume:
-    call rout_125C
+    call get_current_channel2_125C
     mov $60, a                              ;$0EFC |
-    call rout_125E                          ;$0EFE |
+    call port2_next_stream_byte_125E        ;$0EFE |
     mov $69, a                              ;$0F01 |
     mov x, $60                              ;$0F03 |
     setc                                    ;$0F05 |
-    sbc a, $62                              ;$0F06 |
+    sbc.b a, EchoVolLeftHigh_62             ;$0F06 |
     call rout_0F76                          ;$0F08 |
     movw $65, ya                            ;$0F0B |
-    call rout_125E                          ;$0F0D |
+    call port2_next_stream_byte_125E        ;$0F0D |
     mov $6A, a                              ;$0F10 |
     mov x, $60                              ;$0F12 |
     setc                                    ;$0F14 |
-    sbc a, $64                              ;$0F15 |
+    sbc.b a, EchoVolRightHigh_64            ;$0F15 |
     call rout_0F76                          ;$0F17 |
     movw $67, ya                            ;$0F1A |
     ret                                     ;$0F1C |
 
 disable_echo:
-    mov x, $46
+    mov.b x, CurrentChannel2_46
     mov $0389, a                            ;$0F1F |
 rout_0F22:
     mov y, a
-    movw $61, ya                            ;$0F23 |
-    movw $63, ya                            ;$0F25 |
+    movw EchoVolLeft_61, ya                 ;$0F23 |
+    movw EchoVolRight_63, ya                ;$0F25 |
     call rout_0EEB                          ;$0F27 |
     mov $2E, a                              ;$0F2A |
     or a, #$20                              ;$0F2C |
@@ -1481,13 +1487,13 @@ rout_0F22:
     jmp write_DSP_0697                      ;$0F30 | FLG ($6C) <- $20
 
 set_echo_parameters:
-    call rout_125C
+    call get_current_channel2_125C
     mov y, #$7D                             ;$0F36 |
     call write_DSP_0697                     ;$0F38 | echo feedback ($7D) <- A
-    call rout_125E                          ;$0F3B |
+    call port2_next_stream_byte_125E        ;$0F3B |
     mov y, #$0D                             ;$0F3E |
     call write_DSP_0697                     ;$0F40 | echo enable ($0D) <- A
-    call rout_125E                          ;$0F43 |
+    call port2_next_stream_byte_125E        ;$0F43 |
     mov y, #$08                             ;$0F46 |
     mul ya                                  ;$0F48 |
     mov x, a                                ;$0F49 |
@@ -1501,7 +1507,7 @@ CODE_0F4C:
     adc a, #$10                             ;$0F55 |
     mov y, a                                ;$0F57 |
     bpl CODE_0F4C                           ;$0F58 |
-    mov x, $46                              ;$0F5A |
+    mov.b x, CurrentChannel2_46             ;$0F5A |
     ret                                     ;$0F5C |
 
 rout_0F5D:
@@ -1510,7 +1516,7 @@ rout_0F5D:
     setc                                    ;$0F62 |
     sbc a, $02B1+x                          ;$0F63 |
     push a                                  ;$0F66 |
-    mov a, $90+x                            ;$0F67 |
+    mov.b a, VoPitchSlide_90+x              ;$0F67 |
     mov x, a                                ;$0F69 |
     pop a                                   ;$0F6A |
     call rout_0F76                          ;$0F6B |
@@ -1520,26 +1526,26 @@ rout_0F5D:
     ret                                     ;$0F75 |
 
 rout_0F76:
-    bcs rout_0F85
+    bcs divide_twice_by_x_0F85
     eor a, #$FF                             ;$0F78 |
     inc a                                   ;$0F7A |
-    call rout_0F85                          ;$0F7B |
+    call divide_twice_by_x_0F85             ;$0F7B |
     movw $14, ya                            ;$0F7E |
     movw ya, $0E                            ;$0F80 |
     subw ya, $14                            ;$0F82 |
     ret                                     ;$0F84 |
 
-rout_0F85:
+divide_twice_by_x_0F85:
     mov y, #$00
     div ya, x                               ;$0F87 |
     push a                                  ;$0F88 |
     mov a, #$00                             ;$0F89 |
     div ya, x                               ;$0F8B |
     pop y                                   ;$0F8C |
-    mov x, $46                              ;$0F8D |
+    mov.b x, CurrentChannel2_46             ;$0F8D |
     ret                                     ;$0F8F |
 
-command_pointers:
+command_pointers_000F90:
     dw set_instrument                       ;$0F90 |               
     dw set_pan                              ;$0F92 |
     dw fade_pan                             ;$0F94 |
@@ -1573,12 +1579,12 @@ DATA_0FC2:
     db $04
 
 rout_0FDB:
-    mov a, $80+x
+    mov.b a, VoPanFade_80+x
     beq CODE_0FEB                           ;$0FDD |
-    or ($5C), ($48)                         ;$0FDF |
+    or ($5C), (CurrentChannel_48)           ;$0FDF |
     mov a, #$40                             ;$0FE2 |
     mov y, #$02                             ;$0FE4 |
-    dec $80+x                               ;$0FE6 |
+    dec.b VoPanFade_80+x                    ;$0FE6 |
     call rout_1075                          ;$0FE8 |
 CODE_0FEB:
     mov.b a, Tremolo_B1+x
@@ -1586,7 +1592,7 @@ CODE_0FEB:
     beq CODE_1013                           ;$0FEE |
     mov a, $0370+x                          ;$0FF0 |
     cbne $B0+x, CODE_1011                   ;$0FF3 |
-    or ($5C), ($48)                         ;$0FF6 |
+    or ($5C), (CurrentChannel_48)           ;$0FF6 |
     mov a, $0360+x                          ;$0FF9 |
     bpl CODE_1005                           ;$0FFC |
     inc y                                   ;$0FFE |
@@ -1607,7 +1613,7 @@ CODE_1013:
     mov a, $0211+x
     call rout_124D                          ;$1016 |
 CODE_1019:
-    mov a, $81+x
+    mov.b a, VoPanFade_80+1+x               ;$1019 | $81
     bne CODE_1024                           ;$101B |
     mov.b a, CurrentChannel_48              ;$101D |
     and a, $5C                              ;$101F |
@@ -1617,7 +1623,7 @@ CODE_1019:
 CODE_1024:
     mov a, #$80
     mov y, #$02                             ;$1026 |
-    dec $81+x                               ;$1028 |
+    dec.b VoPanFade_80+1+x                  ;$1028 | $81
     call rout_1075                          ;$102A |
 CODE_102D:
     mov a, $0281+x
@@ -1705,9 +1711,9 @@ rout_10A1:
     clrp                                    ;$10A4 |
     beq .CODE_10AC                          ;$10A5 |
     mov a, #$02                             ;$10A7 |
-    cbne $70+x, .CODE_10D8                  ;$10A9 |
+    cbne VoTimers_70+x, .CODE_10D8          ;$10A9 |
 .CODE_10AC
-    mov a, $30+x
+    mov.b a, VoPhrasePtr_30+x
     mov y, $31+x                            ;$10AE |
     movw $14, ya                            ;$10B0 |
     mov y, #$00                             ;$10B2 |
@@ -1728,7 +1734,7 @@ rout_10A1:
     mov y, a                                ;$10C8 |
     pop a                                   ;$10C9 |
     clrc                                    ;$10CA |
-    adc a, command_pointers-$A8+y           ;$10CB |
+    adc a, command_pointers_000F90-$A8+y    ;$10CB |
     mov y, a                                ;$10CE |
     bra .CODE_10B4                          ;$10CF |
 
@@ -1738,7 +1744,7 @@ rout_10A1:
     call write_DSP_safe                     ;$10D5 |
 .CODE_10D8
     clr $13.7
-    mov a, $90+x                            ;$10DA |
+    mov.b a, VoPitchSlide_90+x              ;$10DA |
     beq ..CODE_10E4                         ;$10DC |
     mov.b a, CurrentChannel_48              ;$10DE |
     and.b a, ChannelsMuted_1D               ;$10E0 |
@@ -1758,18 +1764,18 @@ rout_10A1:
 
 .CODE_10FB
     call rout_1260
-    call rout_125E                          ;$10FE |
-    mov $91+x, a                            ;$1101 |
-    call rout_125E                          ;$1103 |
-    mov $90+x, a                            ;$1106 |
-    call rout_125E                          ;$1108 |
+    call port2_next_stream_byte_125E        ;$10FE |
+    mov.b VoPitchSlide_90+1+x, a            ;$1101 | $91
+    call port2_next_stream_byte_125E        ;$1103 |
+    mov.b VoPitchSlide_90+x, a              ;$1106 |
+    call port2_next_stream_byte_125E        ;$1108 |
     clrc                                    ;$110B |
-    adc a, $43                              ;$110C |
+    adc.b a, MasterTranspose_43             ;$110C |
     call rout_0F5D                          ;$110E |
 .CODE_1111
-    mov a, $91+x
+    mov.b a, VoPitchSlide_90+1+x            ;$1111 | $91
     beq .CODE_1119                          ;$1113 |
-    dec $91+x                               ;$1115 |
+    dec.b VoPitchSlide_90+1+x               ;$1115 | $91
     bra .CODE_112A                          ;$1117 |
 
 .CODE_1119
@@ -1779,14 +1785,14 @@ rout_10A1:
     set $13.7                               ;$111F |
     mov a, #$B0                             ;$1121 |
     mov y, #$02                             ;$1123 |
-    dec $90+x                               ;$1125 |
+    dec.b VoPitchSlide_90+x                 ;$1125 |
     call rout_1075                          ;$1127 |
 .CODE_112A
     mov a, $02B1+x
     mov y, a                                ;$112D |
     mov a, $02B0+x                          ;$112E |
     movw $10, ya                            ;$1131 |
-    mov a, $A1+x                            ;$1133 |
+    mov.b a, VoVibrato_A0+1+x               ;$1133 | $A1
     beq ..CODE_1140                         ;$1135 |
     mov a, $0340+x                          ;$1137 |
     cmp.b a, VoVibrato_A0+x                 ;$113A |
@@ -1802,17 +1808,17 @@ rout_10A1:
     cmp a, $0110+x                          ;$1149 |
     bne .CODE_1155                          ;$114C |
     mov a, $0351+x                          ;$114E |
-    mov $A1+x, a                            ;$1151 |
+    mov.b VoVibrato_A0+1+x, a               ;$1151 | $A1
     bra .CODE_1166                          ;$1153 |
 
 .CODE_1155
     mov a, $0110+x
     beq ..CODE_115C                         ;$1158 |
-    mov a, $A1+x                            ;$115A |
+    mov.b a, VoVibrato_A0+1+x               ;$115A | $A1
 ..CODE_115C
     clrc
     adc a, $0350+x                          ;$115D |
-    mov $A1+x, a                            ;$1160 |
+    mov.b VoVibrato_A0+1+x, a               ;$1160 | $A1
     setp                                    ;$1162 |
     inc $10+x                               ;$1163 |
     clrp                                    ;$1165 |
@@ -1830,7 +1836,7 @@ CODE_1170:
     eor a, #$FF                             ;$1176 |
 .CODE_1178
     mov y, a
-    mov a, $A1+x                            ;$1179 |
+    mov.b a, VoVibrato_A0+1+x               ;$1179 | $A1
     cmp a, #$F1                             ;$117B |
     bcs .CODE_1185                          ;$117D |
     mul ya                                  ;$117F |
@@ -1863,7 +1869,7 @@ update_channel_1198:
     mov y, a                                ;$11AA |
     mov a, $0280+x                          ;$11AB |
     movw $10, ya                            ;$11AE |
-    mov.b a, $81+x                          ;$11B0 |
+    mov.b a, VoPanFade_80+1+x               ;$11B0 | $81
     bne .CODE_11B9                          ;$11B2 |
     bbs $13.7, .CODE_11C3                   ;$11B4 |
     bra .CODE_11C6                          ;$11B7 |
@@ -1881,9 +1887,9 @@ update_channel_1198:
     mov y, a                                ;$11CB |
     mov a, $02B0+x                          ;$11CC |
     movw $10, ya                            ;$11CF |
-    mov a, $90+x                            ;$11D1 |
+    mov.b a, VoPitchSlide_90+x              ;$11D1 |
     beq +                                   ;$11D3 |\
-    mov a, $91+x                            ;$11D5 ||
+    mov.b a, VoPitchSlide_90+1+x            ;$11D5 || $91
     bne +                                   ;$11D7 ||
     mov a, $02C1+x                          ;$11D9 ||
     mov y, a                                ;$11DC ||
@@ -1898,7 +1904,7 @@ update_channel_1198:
 ..CODE_11EB
     mov a, $0340+x
     cbne.b VoVibrato_A0+x, ..CODE_11E7      ;$11EE |
-    mov.b y, TemporalFraction_49            ;$11F1 |
+    mov.b y, MusicSchedulerTimer_49         ;$11F1 |
     mov a, $0331+x                          ;$11F3 |
     mul ya                                  ;$11F6 |
     mov a, y                                ;$11F7 |
@@ -1916,12 +1922,12 @@ rout_1201:
     subw ya, $16                            ;$120A |
     movw $16, ya                            ;$120C |
 .CODE_120E
-    mov.b y, TemporalFraction_49
+    mov.b y, MusicSchedulerTimer_49
     mov a, $16                              ;$1210 |
     mul ya                                  ;$1212 |
     mov $14, y                              ;$1213 |
     mov $15, #$00                           ;$1215 |
-    mov.b y, TemporalFraction_49            ;$1218 |
+    mov.b y, MusicSchedulerTimer_49         ;$1218 |
     mov a, $17                              ;$121A |
     mul ya                                  ;$121C |
     addw ya, $14                            ;$121D |
@@ -1936,7 +1942,7 @@ rout_1201:
 
 rout_122D:
     set $13.7
-    mov.b y, TemporalFraction_49            ;$122F |
+    mov.b y, MusicSchedulerTimer_49         ;$122F |
     mov a, $0362+x                          ;$1231 |
     mul ya                                  ;$1234 |
     mov a, y                                ;$1235 |
@@ -1958,7 +1964,7 @@ rout_124D:
     mov y, a
     mov a, $0241+x                          ;$124E |
     mul ya                                  ;$1251 |
-    mov a, $57                              ;$1252 |
+    mov.b a, MasterVolume_57                ;$1252 |
     mul ya                                  ;$1254 |
     mov a, y                                ;$1255 |
     mul ya                                  ;$1256 |
@@ -1966,13 +1972,13 @@ rout_124D:
     mov $0371+x, a                          ;$1258 |
     ret                                     ;$125B |
 
-rout_125C:
-    mov x, $46
+get_current_channel2_125C:
+    mov.b x, CurrentChannel2_46
 
-rout_125E:
-    mov a, ($30+x)
+port2_next_stream_byte_125E:
+    mov a, (VoPhrasePtr_30+x)
 rout_1260:
-    inc $30+x
+    inc VoPhrasePtr_30+x
     bne +                                   ;$1262 |\
     inc $31+x                               ;$1264 |/
 +   mov y, a                                ;$1266 |
